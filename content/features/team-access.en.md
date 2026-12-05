@@ -1,7 +1,7 @@
 ---
 slug: "team-access"
 title: "How do I share browser profiles with a team without sharing passwords?"
-description: "Mirage teams share profiles end to end encrypted: invite by link or e-mail, check a safety number, give roles per section and access per folder or profile."
+description: "Mirage teams share profiles end to end encrypted: invite by link or e-mail, check a safety number, give roles per section and limit what each member can do with a profile."
 answer: "Create a team in Mirage and invite people by link or e-mail. Each member gets a role, such as manager, member or viewer, and access to the folders and profiles they need. Team data is end-to-end encrypted with keys on members' devices. Removing someone changes the team key at once, so they cannot read anything new."
 updated: "2026-12-05"
 order: 15
@@ -29,15 +29,16 @@ Cloud sync turned on and the Team plan or higher; see [pricing](/pricing/). Ever
 | Member | Edit, where given access | View | Edit | View | None |
 | Viewer | View, where given access | None | None | View | None |
 
-A custom role sets View, Edit, Manage or None per section: profiles, proxies, extensions, automation, members, billing, journal and settings.
+On plans with roles of your own, a custom role sets View, Edit, Manage or None per section: profiles, proxies, extensions, automation, members, billing, journal and settings.
 
 ## How do I limit someone to some profiles?
 
-Give access per folder or per profile, at one of four levels: view, run, edit or manage. Members and viewers see only what they were given. A typical agency setup:
+Members and viewers work only with the profiles and folders given to them; owners, admins and managers see all of them. On top of that, a role can limit what a member does with a team profile:
 
-- folder **Client A**: run for two account managers, manage for the team lead;
-- folder **Client B**: run for one manager;
-- proxies: view for members, so they can use them without seeing passwords in lists.
+- open it without its saved passwords;
+- launch it only by hand, so scripts and AI agents cannot drive it.
+
+Mirage tells the member when such a limit applies. To give the team a profile, select it on the Profiles page and choose **More › Share with team**.
 
 ## What does encryption mean for a team?
 
@@ -51,4 +52,4 @@ The server stores team data it cannot read. A member who can open a profile can 
 
 No. A profile is held by one device at a time and released when it closes, so sessions do not overwrite each other. Team webhooks report holds, joins and role changes; see [webhooks](/features/webhooks/).
 
-Scenario for agencies: [one browser for many client accounts](/use-cases/agencies/).
+Scenario for agencies: [one browser for many client accounts](/use-cases/agencies/). Full guide: [teams](/docs/guides/teams/).
