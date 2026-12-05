@@ -3,7 +3,7 @@ import type { AddonKind } from "../lib/billing.js";
 import type { TelemetryEventName } from "../lib/telemetry-catalogue.js";
 import type { LegalDoc, Locale } from "../lib/legal.js";
 import type { RoadmapStage, RoadmapStatus } from "../lib/roadmap/items.js";
-import type { UseCase } from "../lib/waitlist/types.js";
+import type { Platform, UseCase } from "../lib/waitlist/types.js";
 
 const en = {
   meta: {
@@ -220,6 +220,25 @@ const en = {
     sending: "Sending…",
     consent: "By joining you agree to receive emails about Mirage Browser. See the",
     privacyLink: "Privacy Policy",
+    platform: "Which system do you need the build for?",
+    platforms: {
+      windows: {
+        name: "Windows",
+        requirement: "10 and 11, x64",
+        note: "Windows alpha build as an installer. The link and its SHA-256 checksum come with the invitation.",
+      },
+      macos: {
+        name: "macOS",
+        requirement: "12 or later, Apple silicon and Intel",
+        note: "macOS alpha build as a DMG. The link and its SHA-256 checksum come with the invitation.",
+      },
+      linux: {
+        name: "Linux",
+        requirement: "Ubuntu 22.04 or later, x64",
+        note: "Linux alpha build as an AppImage or DEB. The link and its SHA-256 checksum come with the invitation.",
+      },
+    } satisfies Record<Platform, { name: string; requirement: string; note: string }>,
+    submitFor: "Request the {os} build",
     success: "Check your inbox: we sent a confirmation link.",
     errors: {
       invalid: "That email address doesn't look right.",
@@ -712,6 +731,25 @@ const ru: Strings = {
     sending: "Отправляем…",
     consent: "Записываясь, вы соглашаетесь получать письма о Mirage Browser. Подробнее — в",
     privacyLink: "Политике конфиденциальности",
+    platform: "Для какой системы нужна сборка?",
+    platforms: {
+      windows: {
+        name: "Windows",
+        requirement: "10 и 11, x64",
+        note: "Альфа-сборка для Windows в виде установщика. Ссылка и контрольная сумма SHA-256 придут вместе с приглашением.",
+      },
+      macos: {
+        name: "macOS",
+        requirement: "12 и новее, Apple silicon и Intel",
+        note: "Альфа-сборка для macOS в виде DMG. Ссылка и контрольная сумма SHA-256 придут вместе с приглашением.",
+      },
+      linux: {
+        name: "Linux",
+        requirement: "Ubuntu 22.04 и новее, x64",
+        note: "Альфа-сборка для Linux в виде AppImage или DEB. Ссылка и контрольная сумма SHA-256 придут вместе с приглашением.",
+      },
+    },
+    submitFor: "Запросить сборку для {os}",
     success: "Проверьте почту: мы отправили ссылку для подтверждения.",
     errors: {
       invalid: "Похоже, в адресе почты ошибка.",
