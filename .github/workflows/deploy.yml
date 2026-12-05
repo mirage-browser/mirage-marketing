@@ -55,6 +55,7 @@ jobs:
         env:
           # Unset variables give the preview build: placeholders in legal pages and noindex everywhere.
           MIRAGE_SITE_PUBLISH: ${{ vars.MIRAGE_SITE_PUBLISH }}
+          MIRAGE_PAYMENTS_OPEN: ${{ vars.MIRAGE_PAYMENTS_OPEN }}
           MIRAGE_OPERATOR_NAME: ${{ vars.MIRAGE_OPERATOR_NAME }}
           MIRAGE_OPERATOR_COUNTRY_EN: ${{ vars.MIRAGE_OPERATOR_COUNTRY_EN }}
           MIRAGE_OPERATOR_COUNTRY_RU: ${{ vars.MIRAGE_OPERATOR_COUNTRY_RU }}

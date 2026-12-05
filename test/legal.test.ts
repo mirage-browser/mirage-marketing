@@ -66,6 +66,36 @@ describe("site config", () => {
     );
   });
 
+  const publishEnv = {
+    MIRAGE_SITE_PUBLISH: "1",
+    MIRAGE_SITE_URL: "https://mirage.example",
+    MIRAGE_OPERATOR_COUNTRY_EN: "Ukraine",
+    MIRAGE_OPERATOR_COUNTRY_RU: "Украина",
+    MIRAGE_CONTACT_EMAIL: "hello@mirage.example",
+    MIRAGE_PRIVACY_EMAIL: "privacy@mirage.example",
+    MIRAGE_ABUSE_EMAIL: "abuse@mirage.example",
+    MIRAGE_TURNSTILE_SITE_KEY: "0x4AAAAAAA",
+  };
+
+  it("publishes without a personal name and says when the details come", () => {
+    const config = loadSiteConfig(publishEnv);
+    expect(config.legal.en.operator_name).toBe("Mirage");
+    expect(config.legal.en.operator).toMatch(/before paid plans open/);
+    expect(config.legal.ru.operator).toMatch(/до открытия платных тарифов/);
+  });
+
+  it("refuses to open payments without the operator's name", () => {
+    expect(() => loadSiteConfig({ ...publishEnv, MIRAGE_PAYMENTS_OPEN: "1" })).toThrow(
+      /MIRAGE_OPERATOR_NAME/,
+    );
+    const config = loadSiteConfig({
+      ...publishEnv,
+      MIRAGE_PAYMENTS_OPEN: "1",
+      MIRAGE_OPERATOR_NAME: "Jane Doe",
+    });
+    expect(config.legal.en.operator).toBe("Jane Doe, a sole proprietor registered in Ukraine");
+  });
+
   it("accepts a complete publish config and enables Umami only with both values", () => {
     const config = loadSiteConfig({
       MIRAGE_SITE_PUBLISH: "1",

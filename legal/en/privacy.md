@@ -1,7 +1,7 @@
 ---
 title: Privacy Policy
-version: 0.2.0
-updated: 2026-12-04
+version: 0.3.0
+updated: 2026-12-05
 status: draft
 ---
 
@@ -13,7 +13,7 @@ This English version is the authoritative one. Translations are provided for con
 
 ## 1. Who is responsible
 
-The service operator and data controller is {{operator_name}}, an individual based in {{operator_country}} ("we"). Questions about your data and requests to export or delete it: {{privacy_email}}.
+The service operator and data controller ("we") is {{operator}}. Questions about your data and requests to export or delete it: {{privacy_email}}.
 
 We are established outside the European Union. The GDPR applies to us because we offer the Service to people in the EU, and we apply the same rules to every user. Our representative in the EU under Article 27 GDPR: {{eu_representative}}. The Law of Ukraine "On Personal Data Protection" also applies.
 

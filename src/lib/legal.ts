@@ -14,6 +14,8 @@ export type Locale = (typeof LOCALES)[number];
 
 export const legalVarsSchema = z.object({
   operator_name: z.string().min(1),
+  /** Full description of the operator used in the opening clauses. */
+  operator: z.string().min(1),
   operator_country: z.string().min(1),
   site_url: z.string().min(1),
   contact_email: z.string().min(1),

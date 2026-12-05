@@ -1,12 +1,14 @@
 // Build-time site configuration. Values that are not known yet (operator, domain, mailboxes)
 // come from environment variables. A publish build (MIRAGE_SITE_PUBLISH=1) refuses to build
-// with any of them missing, so a page with "[operator name]" never goes live.
+// with any of them missing, so a page with a "[placeholder]" never goes live. The operator's
+// personal name is optional until paid plans open: MIRAGE_PAYMENTS_OPEN=1 requires it.
 import { PUBLIC_SITE_URL } from "./billing.js";
 import { z } from "zod";
 import { legalVarsSchema, type LegalVars } from "./legal.js";
 
 const envSchema = z.object({
   MIRAGE_SITE_PUBLISH: z.enum(["0", "1"]).default("0"),
+  MIRAGE_PAYMENTS_OPEN: z.enum(["0", "1"]).default("0"),
   MIRAGE_SITE_URL: z.url().optional(),
   MIRAGE_OPERATOR_NAME: z.string().min(1).optional(),
   MIRAGE_OPERATOR_COUNTRY_EN: z.string().min(1).optional(),
@@ -54,8 +56,12 @@ export function loadSiteConfig(raw: Record<string, string | undefined>): SiteCon
   };
 
   const siteUrl = need("MIRAGE_SITE_URL", PREVIEW_URL);
+  const name = env.MIRAGE_OPERATOR_NAME;
+  if (env.MIRAGE_PAYMENTS_OPEN === "1" && !name) missing.push("MIRAGE_OPERATOR_NAME");
+  const countryEn = need("MIRAGE_OPERATOR_COUNTRY_EN", "[country]");
+  const countryRu = need("MIRAGE_OPERATOR_COUNTRY_RU", "[страна]");
   const common = {
-    operator_name: need("MIRAGE_OPERATOR_NAME", "[operator name]"),
+    operator_name: name ?? "Mirage",
     site_url: siteUrl,
     contact_email: need("MIRAGE_CONTACT_EMAIL", "[contact email]"),
     privacy_email: need("MIRAGE_PRIVACY_EMAIL", "[privacy email]"),
@@ -64,12 +70,18 @@ export function loadSiteConfig(raw: Record<string, string | undefined>): SiteCon
   const legal = {
     en: legalVarsSchema.parse({
       ...common,
-      operator_country: need("MIRAGE_OPERATOR_COUNTRY_EN", "[country]"),
+      operator_country: countryEn,
+      operator: name
+        ? `${name}, a sole proprietor registered in ${countryEn}`
+        : `a sole proprietor registered in ${countryEn}; the full name and registration details will be published here before paid plans open`,
       eu_representative: env.MIRAGE_EU_REPRESENTATIVE_EN ?? "not appointed yet",
     }),
     ru: legalVarsSchema.parse({
       ...common,
-      operator_country: need("MIRAGE_OPERATOR_COUNTRY_RU", "[страна]"),
+      operator_country: countryRu,
+      operator: name
+        ? `${name}, физическое лицо — предприниматель, ${countryRu}`
+        : `физическое лицо — предприниматель, ${countryRu}; полное имя и регистрационные данные будут опубликованы здесь до открытия платных тарифов`,
       eu_representative: env.MIRAGE_EU_REPRESENTATIVE_RU ?? "пока не назначен",
     }),
   };
