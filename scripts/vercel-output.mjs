@@ -18,10 +18,24 @@ export const API_PLACEHOLDER = "/api-unavailable.json";
 /** Where the function from scripts/vercel-ip-function.mjs is mounted. */
 export const IP_FUNCTION = "/api/ip";
 
-/** Routes of the Vercel config for a set of security headers. */
-export function vercelRoutes(headers) {
+/** `https://host` of the documentation deployment from MIRAGE_DOCS_ORIGIN, or undefined when unset. */
+export function docsOrigin(value) {
+  if (!value) return undefined;
+  const url = new URL(value);
+  if (url.protocol !== "https:" || url.pathname !== "/" || url.search || url.hash)
+    throw new Error(`MIRAGE_DOCS_ORIGIN must be an https origin without a path, got ${value}`);
+  return url.origin;
+}
+
+/**
+ * Routes of the Vercel config for a set of security headers. With `docs`, /docs/ is served from that
+ * deployment under the site's own address; its pages carry their own headers, because the site's
+ * Content-Security-Policy lists only the site's scripts.
+ */
+export function vercelRoutes(headers, docs) {
   return [
-    { src: "/(.*)", headers, continue: true },
+    { src: docs ? "^/(?!docs(?:/|$))(.*)$" : "/(.*)", headers, continue: true },
+    ...(docs ? [{ src: "^/docs(/.*)?$", dest: `${docs}/docs$1` }] : []),
     // Fingerprinted assets never change under the same name.
     {
       src: "/(_astro|docs/_astro)/(.*)",
@@ -58,7 +72,11 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const headers = securityHeaders({ scripts: inlineScriptsIn(dist), umamiSrc: process.env.MIRAGE_UMAMI_SRC });
   writeFileSync(
     join(out, "config.json"),
-    JSON.stringify({ version: 3, routes: vercelRoutes(headers) }, null, 2),
+    JSON.stringify(
+      { version: 3, routes: vercelRoutes(headers, docsOrigin(process.env.MIRAGE_DOCS_ORIGIN)) },
+      null,
+      2,
+    ),
   );
   console.warn(`Vercel output written to ${out}`);
 }
