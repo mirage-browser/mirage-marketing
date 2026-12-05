@@ -1,47 +1,52 @@
 ---
-// The interactive block of a feature page, chosen by the page's `demo` front matter.
-// Demos without a block yet render nothing, so a content page never waits for the site.
-import AppDemo from "./AppDemo.astro";
+// What a feature page shows under its short answer: real screens of the app for this feature,
+// then the interactive block its `demo` front matter asks for, if there is one.
+import AppShot from "./AppShot.astro";
 import FingerprintDemo from "./FingerprintDemo.astro";
 import PolicyDemo from "./PolicyDemo.astro";
 import { CONTENT_UI } from "../i18n/content.js";
+import { LANDING } from "../i18n/landing.js";
+import { FEATURE_SHOTS } from "../lib/app-shots.js";
 import type { DocMeta } from "../lib/content/schema.js";
-import type { Locale } from "../lib/legal.js";
+import type { Locale } from "../lib/locales.js";
 
 interface Props {
   locale: Locale;
-  demo: NonNullable<DocMeta["demo"]>;
+  slug: string;
+  demo: DocMeta["demo"];
 }
-const { locale, demo } = Astro.props;
+const { locale, slug, demo } = Astro.props;
 const ui = CONTENT_UI[locale];
-const sections = {
-  "proxy-check": "proxies",
-  sync: "sync",
-  scenario: "automation",
-  team: "team",
-  recording: "recordings",
-} as const;
-const section = demo in sections ? sections[demo as keyof typeof sections] : undefined;
+const alt = LANDING[locale].tour.alt;
+const shots = FEATURE_SHOTS[slug] ?? [];
 ---
-{demo === "fingerprint" && <div class="try"><FingerprintDemo locale={locale} /></div>}
-{demo === "mcp" && <div class="try"><PolicyDemo locale={locale} /></div>}
 {
-  section && (
-    <aside class="try" aria-label={ui.tryIt}>
-      <p class="try-head">
-        <strong>{ui.tryIt}</strong> <span class="muted small">{ui.tryItNote}</span>
-      </p>
-      <AppDemo locale={locale} initial={section} autoplay={false} />
-    </aside>
+  shots.length > 0 && (
+    <figure class="shots" aria-label={ui.inApp}>
+      {shots.map((name) => (
+        <AppShot locale={locale} name={name} crop alt={alt[name]} sizes="(min-width: 1120px) 1040px, calc(100vw - 2 * var(--gutter))" />
+      ))}
+      <figcaption class="muted small">{ui.inAppNote}</figcaption>
+    </figure>
   )
 }
+{demo === "fingerprint" && <div class="try"><FingerprintDemo locale={locale} /></div>}
+{demo === "mcp" && <div class="try"><PolicyDemo locale={locale} /></div>}
 
 <style>
+  /* Wider than the text column, so the screens stay readable. */
+  .shots {
+    --w: min(1040px, 100vw - 2 * var(--gutter));
+    width: var(--w);
+    margin: 32px calc((100% - var(--w)) / 2) 40px;
+    display: grid;
+    gap: 20px;
+  }
+  .shots figcaption {
+    margin: -6px 0 0;
+  }
   .try {
     margin: 32px 0 40px;
     max-width: 680px;
-  }
-  .try-head {
-    margin: 0 0 12px;
   }
 </style>

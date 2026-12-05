@@ -4,7 +4,8 @@ import { pageHref } from "../lib/seo.js";
 import { docsHref } from "../lib/docs.js";
 // The landing: the page design carried over from the mirage-marketing prototype, with the
 // copy, prices and limits of the real site. Sections are separate components so each keeps its own styles.
-import AppDemo from "./AppDemo.astro";
+import AppShot from "./AppShot.astro";
+import ProductTour from "./ProductTour.astro";
 import EncryptionFlow from "./EncryptionFlow.astro";
 import FingerprintDemo from "./FingerprintDemo.astro";
 import PolicyDemo from "./PolicyDemo.astro";
@@ -12,6 +13,7 @@ import PlanCards from "./PlanCards.astro";
 import WaitlistForm from "./WaitlistForm.astro";
 import { STRINGS } from "../i18n/strings.js";
 import { LANDING } from "../i18n/landing.js";
+import { TOUR_ROWS } from "../lib/app-shots.js";
 import { COMPETITOR_PRICES, assertFreshPrices } from "../lib/competitors.js";
 import { fill } from "../lib/pricing.js";
 import { siteConfig } from "../lib/site.js";
@@ -49,10 +51,12 @@ const tileHref = (i: number) => (TILE_PAGES[i] ? pageHref(locale, `/features/${T
 ---
 <section class="hero">
   <div class="backdrop" aria-hidden="true"></div>
-  <div class="wrap hero-grid">
-    <div class="pitch">
+  <div class="wrap pitch">
+    <div class="headline">
       <span class="badge"><i class="live"></i>{t.hero.badge}</span>
       <h1>{t.hero.title}</h1>
+    </div>
+    <div class="offer">
       <p class="lead">{t.hero.lead}</p>
       <div class="actions">
         <a class="btn btn-primary" href="#waitlist">{t.hero.primary}</a>
@@ -60,9 +64,9 @@ const tileHref = (i: number) => (TILE_PAGES[i] ? pageHref(locale, `/features/${T
       </div>
       <p class="muted small note">{t.hero.note}</p>
     </div>
-    <div class="stage">
-      <AppDemo locale={locale} />
-    </div>
+  </div>
+  <div class="wrap stage">
+    <ProductTour locale={locale} />
   </div>
   <div class="wrap">
     <ul class="stats" role="list">
@@ -90,6 +94,25 @@ const tileHref = (i: number) => (TILE_PAGES[i] ? pageHref(locale, `/features/${T
         </div>
       ))}
     </dl>
+  </div>
+</section>
+
+<section id="inside" class="inside" aria-labelledby="inside-title">
+  <div class="wrap">
+    <span class="kicker">{l.tour.kicker}</span>
+    <h2 id="inside-title">{l.tour.title}</h2>
+    <p class="lead">{l.tour.lead}</p>
+    <ol class="rows" role="list">
+      {TOUR_ROWS.map((name, i) => (
+        <li class="row" data-reveal>
+          <div class="row-text">
+            <h3>{l.tour.rows[i]!.title}</h3>
+            <p>{l.tour.rows[i]!.text}</p>
+          </div>
+          <AppShot locale={locale} name={name} crop alt={l.tour.alt[name]} sizes="(min-width: 1020px) 760px, calc(100vw - 2 * var(--gutter))" />
+        </li>
+      ))}
+    </ol>
   </div>
 </section>
 
@@ -317,20 +340,24 @@ const tileHref = (i: number) => (TILE_PAGES[i] ? pageHref(locale, `/features/${T
       transform: translate(-6%, 8%) rotate(24deg) scale(1.12);
     }
   }
-  .hero-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr);
-    gap: clamp(28px, 4.5vw, 64px);
-    align-items: center;
-  }
+  /* The pitch reads across: the claim on the left, the offer on the right, so the app window
+     below still starts inside the first screen. */
   .pitch {
-    min-width: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: clamp(20px, 4vw, 56px);
+    align-items: end;
+  }
+  .offer .lead {
+    margin: 0;
+    font-size: 1.0625rem;
   }
   .hero h1 {
-    font-size: clamp(2.15rem, 4.7vw, 3.9rem);
+    font-size: clamp(2.15rem, 4.2vw, 3.4rem);
     line-height: 1.04;
     letter-spacing: -0.035em;
-    margin: 22px 0 20px;
+    margin: 22px 0 0;
+    text-wrap: balance;
   }
   .live {
     width: 7px;
@@ -354,41 +381,42 @@ const tileHref = (i: number) => (TILE_PAGES[i] ? pageHref(locale, `/features/${T
     display: flex;
     gap: 12px;
     flex-wrap: wrap;
-    margin: 28px 0 14px;
+    margin: 22px 0 12px;
   }
   .note {
     margin: 0;
   }
   .stage {
-    min-width: 0;
-    perspective: 1600px;
+    margin-top: clamp(28px, 4vw, 48px);
+    perspective: 1800px;
   }
   /* One entrance for the whole first screen: the text settles, then the app window leans into place. */
   @media (prefers-reduced-motion: no-preference) {
     /* The headline and the lead only move: fading them in would delay the largest paint of the page. */
-    .pitch > * {
+    .headline > *,
+    .offer > * {
       animation: settle 0.7s var(--ease-out) backwards;
     }
-    .pitch > .badge,
-    .pitch > .actions,
-    .pitch > .note {
+    .badge,
+    .offer > .actions,
+    .offer > .note {
       animation-name: rise;
     }
-    .pitch > :nth-child(2) {
+    .headline > h1 {
       animation-delay: 0.05s;
     }
-    .pitch > :nth-child(3) {
+    .offer > :nth-child(1) {
       animation-delay: 0.12s;
     }
-    .pitch > :nth-child(4) {
+    .offer > :nth-child(2) {
       animation-delay: 0.19s;
     }
-    .pitch > :nth-child(5) {
+    .offer > :nth-child(3) {
       animation-delay: 0.26s;
     }
     .stage > :global(*) {
-      animation: lean 1s var(--ease-out) 0.15s backwards;
-      transform-origin: 50% 100%;
+      animation: lean 1s var(--ease-out) 0.2s backwards;
+      transform-origin: 50% 0%;
     }
     .stats li {
       animation: rise 0.7s var(--ease-out) backwards;
@@ -409,7 +437,7 @@ const tileHref = (i: number) => (TILE_PAGES[i] ? pageHref(locale, `/features/${T
   @keyframes lean {
     from {
       opacity: 0;
-      transform: rotateX(14deg) rotateY(-10deg) translateY(36px) scale(0.94);
+      transform: rotateX(18deg) translateY(48px) scale(0.96);
     }
   }
   .stats {
@@ -920,16 +948,51 @@ const tileHref = (i: number) => (TILE_PAGES[i] ? pageHref(locale, `/features/${T
     margin-bottom: 0;
   }
 
+  /* ---------- inside the app ---------- */
+  .inside .lead {
+    max-width: 62ch;
+  }
+  .rows {
+    list-style: none;
+    margin: clamp(32px, 5vw, 64px) 0 0;
+    padding: 0;
+    display: grid;
+    gap: clamp(48px, 7vw, 96px);
+  }
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 0.75fr) minmax(0, 2fr);
+    gap: clamp(24px, 4vw, 56px);
+    align-items: center;
+  }
+  .row:nth-child(even) {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 0.75fr);
+  }
+  .row:nth-child(even) .row-text {
+    order: 1;
+  }
+  .row-text h3 {
+    font-size: clamp(1.25rem, 2vw, 1.6rem);
+    letter-spacing: -0.02em;
+    margin: 0 0 12px;
+  }
+  .row-text p {
+    margin: 0;
+    color: var(--text-muted);
+  }
+
   /* ---------- smaller screens ---------- */
   @media (max-width: 1020px) {
-    .hero-grid,
+    .pitch,
+    .row,
+    .row:nth-child(even),
     .answer-grid,
     .sec-grid,
     .cta-panel {
       grid-template-columns: minmax(0, 1fr);
     }
-    .stage {
-      max-width: 640px;
+    .row:nth-child(even) .row-text {
+      order: 0;
     }
     .who {
       grid-template-columns: repeat(2, minmax(0, 1fr));

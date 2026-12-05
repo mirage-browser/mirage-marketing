@@ -63,7 +63,7 @@ const jsonLd = [
         {meta.author && <> · {meta.author}</>}
       </p>
       <p class="lead">{meta.answer}</p>
-      {meta.demo && meta.demo !== "none" && <FeatureDemo locale={locale} demo={meta.demo} />}
+      {collection === "features" && <FeatureDemo locale={locale} slug={slug} demo={meta.demo} />}
       <Fragment set:html={html} />
       <ContentCta locale={locale} />
     </article>
