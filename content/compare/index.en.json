@@ -1,0 +1,12 @@
+{
+  "kind": "hub",
+  "updated": "2026-12-05",
+  "title": "Antidetect browsers for teams: a comparison",
+  "description": "Mirage Browser next to Dolphin Anty, AdsPower, GoLogin, Multilogin, Octo Browser and Kameleo: engine, free plan and entry price, each dated and sourced.",
+  "answer": "Six established antidetect browsers and Mirage differ mostly in engine, free plan, seat pricing and where the API starts. Most are Chromium-based. AdsPower, Kameleo and Mirage offer a Firefox-based core. Mirage is the only one here in closed alpha, and it encrypts cloud profiles end to end. The table lists each entry price with its source and date.",
+  "tableTitle": "How do the entry plans compare?",
+  "vsTitle": "Mirage compared one to one",
+  "altTitle": "Looking for an alternative?",
+  "switchTitle": "Moving from Dolphin Anty or AdsPower",
+  "switchText": "What the importer carries over, what changes and what stays behind."
+}

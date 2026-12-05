@@ -1,0 +1,214 @@
+---
+// The landing's encryption diagram: a profile leaves the device already encrypted, the cloud
+// holds ciphertext, the team reads it again. The claims follow docs/architecture/10-data-flows.md and the
+// /security/ page; the moving ciphertext is decoration and hidden from assistive technology.
+import { LANDING } from "../i18n/landing.js";
+import type { Locale } from "../lib/legal.js";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = LANDING[locale].security;
+const [device, cloud, team] = t.nodes;
+---
+<div class="flow" data-reveal="scale" data-flow>
+  <ol>
+    <li class="node own">
+      <span class="glyph" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 5h16v11H4zM2 19h20M9 19l.5-3M15 19l-.5-3" /></svg>
+      </span>
+      <h3>{device?.title}</h3>
+      <p>{device?.text}</p>
+      <span class="sample mono" aria-hidden="true">{t.plain}</span>
+    </li>
+    <li class="wire" aria-hidden="true"><i></i><i></i><i></i></li>
+    <li class="node">
+      <span class="glyph" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 10.5 3.8 3.8 0 0 1 17.5 18z" /></svg>
+      </span>
+      <h3>{cloud?.title}</h3>
+      <p>{cloud?.text}</p>
+      <span class="sample cipher mono" aria-hidden="true" data-cipher>9f3a c21e 77b0 4d8c e05f</span>
+    </li>
+    <li class="wire" aria-hidden="true"><i></i><i></i><i></i></li>
+    <li class="node own">
+      <span class="glyph" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 19c0-3 3-5 6-5s6 2 6 5M16 5.2a3 3 0 0 1 0 5.6M18 14.3c1.8.7 3 2.300 3 4.700" /></svg>
+      </span>
+      <h3>{team?.title}</h3>
+      <p>{team?.text}</p>
+      <span class="sample mono" aria-hidden="true">{t.plain}</span>
+    </li>
+  </ol>
+</div>
+
+<script>
+  // The cloud's sample keeps changing, as ciphertext with a fresh nonce would. It runs only while the
+  // diagram is on screen and never for people who asked for less motion.
+  const HEX = "0123456789abcdef";
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    for (const flow of document.querySelectorAll<HTMLElement>("[data-flow]")) {
+      const cipher = flow.querySelector<HTMLElement>("[data-cipher]");
+      if (!cipher) continue;
+      let timer: number | undefined;
+      const scramble = () => {
+        cipher.textContent = [...(cipher.textContent ?? "")]
+          .map((ch) => (ch === " " || Math.random() > 0.35 ? ch : (HEX[Math.floor(Math.random() * 16)] ?? ch)))
+          .join("");
+      };
+      new IntersectionObserver(([entry]) => {
+        window.clearInterval(timer);
+        if (entry?.isIntersecting) timer = window.setInterval(scramble, 140);
+      }).observe(flow);
+    }
+  }
+</script>
+
+<style>
+  .flow {
+    display: grid;
+    align-items: center;
+    padding: clamp(20px, 3vw, 32px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background:
+      radial-gradient(420px 260px at 50% 110%, rgb(44 197 189 / 0.1), transparent 70%),
+      var(--surface);
+  }
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 36px minmax(0, 1fr) 36px minmax(0, 1fr);
+    align-items: stretch;
+  }
+  .node {
+    display: grid;
+    align-content: start;
+    gap: 8px;
+    padding: 18px 16px;
+    border: 1px solid var(--border-strong);
+    border-radius: 14px;
+    background: var(--surface-raised);
+  }
+  /* Where the keys are, the border is teal: the device and the team can read, the cloud cannot. */
+  .node.own {
+    border-color: color-mix(in srgb, var(--accent) 60%, var(--border));
+    background: var(--accent-weak);
+  }
+  .glyph {
+    display: inline-grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--surface-sunken);
+    color: var(--text-muted);
+  }
+  .own .glyph {
+    color: var(--accent);
+  }
+  .glyph path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  h3 {
+    margin: 4px 0 0;
+    font-size: 1rem;
+  }
+  p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.86rem;
+    line-height: 1.45;
+  }
+  .sample {
+    margin-top: 6px;
+    padding: 6px 8px;
+    border-radius: 7px;
+    background: var(--surface-sunken);
+    color: var(--accent);
+    font-size: 0.7rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+  .cipher {
+    color: var(--text-faint);
+  }
+  .wire {
+    position: relative;
+    align-self: center;
+    height: 2px;
+    background: repeating-linear-gradient(90deg, var(--control-border) 0 4px, transparent 4px 8px);
+  }
+  .wire i {
+    position: absolute;
+    top: -3px;
+    left: 0;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .wire i {
+      animation: packet 2.4s linear infinite;
+    }
+    .wire i:nth-child(2) {
+      animation-delay: 0.8s;
+    }
+    .wire i:nth-child(3) {
+      animation-delay: 1.6s;
+    }
+  }
+  @keyframes packet {
+    0% {
+      left: 0;
+      opacity: 0;
+    }
+    15%,
+    85% {
+      opacity: 1;
+    }
+    100% {
+      left: calc(100% - 8px);
+      opacity: 0;
+    }
+  }
+  @media (max-width: 700px) {
+    ol {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .wire {
+      justify-self: center;
+      width: 2px;
+      height: 28px;
+      background: repeating-linear-gradient(180deg, var(--control-border) 0 4px, transparent 4px 8px);
+    }
+    .wire i {
+      top: 0;
+      left: -3px;
+      animation-name: packet-down;
+    }
+  }
+  @keyframes packet-down {
+    0% {
+      top: 0;
+      opacity: 0;
+    }
+    15%,
+    85% {
+      opacity: 1;
+    }
+    100% {
+      top: calc(100% - 8px);
+      opacity: 0;
+    }
+  }
+</style>

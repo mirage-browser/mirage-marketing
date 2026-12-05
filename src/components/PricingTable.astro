@@ -1,0 +1,88 @@
+---
+import { STRINGS } from "../i18n/strings.js";
+import { fill, formatBytes, plans } from "../lib/pricing.js";
+import type { Locale } from "../lib/legal.js";
+
+interface Props {
+  locale: Locale;
+  /** Every limit, not only the headline ones. */
+  full?: boolean;
+}
+const { locale, full = false } = Astro.props;
+const t = STRINGS[locale].pricing;
+const all = plans();
+const nf = new Intl.NumberFormat(locale === "ru" ? "ru-RU" : "en-US");
+const count = (n: number | null) => (n === null ? t.unlimited : nf.format(n));
+const bytes = (n: number | null) => (n === null ? t.unlimited : formatBytes(n, locale));
+const days = (n: number) => fill(t.days, { n });
+const money = (n: number) => `$${Number.isInteger(n) ? n : n.toFixed(2)}`;
+
+type Row = [string, (p: (typeof all)[number]) => string];
+const rows: Row[] = [
+  [t.rows.profiles, (p) => count(p.limits.profiles)],
+  [t.rows.cloud, (p) => count(p.limits.cloudProfiles)],
+  [t.rows.members, (p) => count(p.limits.members)],
+  [t.rows.workspaces, (p) => count(p.limits.workspaces)],
+  [t.rows.api, (p) => count(p.limits.apiBrowsers)],
+  ...(full
+    ? ([
+        [t.rows.creations, (p) => count(p.limits.profileCreationsPerMonth)],
+        [t.rows.storage, (p) => bytes(p.limits.storageBytes)],
+        [t.rows.syncUpload, (p) => bytes(p.limits.syncUploadBytesPerMonth)],
+        [t.rows.maxProfile, (p) => bytes(p.limits.maxProfileBytes)],
+        // Blackbox recordings stay on the computer for now: the cloud limit is not shown until cloud
+        // recordings exist and the server checks it.
+        [t.rows.syncWindows, (p) => count(p.limits.syncWindows)],
+        [t.rows.audit, (p) => days(p.limits.auditRetentionDays)],
+        [t.rows.trash, (p) => days(p.limits.trashDays)],
+        [t.rows.roles, (p) => (p.limits.flexibleRoles ? t.yes : t.no)],
+      ] satisfies Row[])
+    : []),
+];
+---
+<div class="table-wrap" tabindex="0" role="region" aria-label={t.title}>
+  <table class="pricing">
+    <thead>
+      <tr>
+        <td></td>
+        {all.map((p) => (
+          <th scope="col">
+            <div class="plan">{p.name}</div>
+            {p.monthly === null ? (
+              <div class="price">{t.onRequest}</div>
+            ) : (
+              <>
+                <div class="price">{money(p.monthly)}<span class="muted small"> {t.perMonth}</span></div>
+                {p.yearlyMonthly !== null && p.yearlyMonthly > 0 && (
+                  <div class="muted small">{money(p.yearlyMonthly)} {t.yearly}</div>
+                )}
+              </>
+            )}
+          </th>
+        ))}
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map(([label, value]) => (
+        <tr><th scope="row">{label}</th>{all.map((p) => <td>{value(p)}</td>)}</tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .pricing th[scope="col"] {
+    color: var(--text);
+    min-width: 130px;
+  }
+  .plan {
+    font-weight: 700;
+  }
+  .price {
+    font-size: 1.3rem;
+    font-weight: 700;
+  }
+  .pricing th[scope="row"] {
+    white-space: nowrap;
+  }
+</style>

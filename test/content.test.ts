@@ -1,0 +1,188 @@
+import { readFileSync, readdirSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { ADDONS, PLAN_LIMITS, PLAN_PRICES } from "../src/lib/billing.js";
+import { describe, expect, it } from "vitest";
+import { parseFrontmatter } from "../src/lib/content/frontmatter.js";
+import {
+  comparePage,
+  comparePages,
+  compareShared,
+  competitors,
+  doc,
+  docs,
+  localesOf,
+  staleCompetitorFacts,
+} from "../src/lib/content/load.js";
+import { DOC_COLLECTIONS, type ContentLocale } from "../src/lib/content/schema.js";
+
+const root = fileURLToPath(new URL("../content/", import.meta.url));
+/** Languages every content page must exist in today; pt and es join later. */
+const REQUIRED: readonly ContentLocale[] = ["en", "ru"];
+const DAY_MS = 86_400_000;
+
+const words = (text: string): number => text.trim().split(/\s+/).length;
+
+function files(dir: string): string[] {
+  return readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+    e.isDirectory() ? files(`${dir}${e.name}/`) : [`${dir}${e.name}`],
+  );
+}
+
+const allDocs = DOC_COLLECTIONS.flatMap((collection) =>
+  docs(collection).map((entry) => ({ collection, ...entry, ...doc(collection, entry.slug, entry.locale) })),
+);
+
+describe("competitor facts carry a source and a check date", () => {
+  it("links each competitor to its own site over https and dates the check, never in the future", () => {
+    for (const c of competitors()) {
+      const brand = (c.product.split(" ")[0] ?? "").toLowerCase();
+      expect(new URL(c.source).hostname).toContain(brand);
+      expect(Date.parse(`${c.checkedOn}T00:00:00Z`)).toBeLessThanOrEqual(Date.now());
+    }
+  });
+
+  it("calls facts stale only after the limit", () => {
+    const checked = competitors().map((c) => Date.parse(`${c.checkedOn}T00:00:00Z`));
+    expect(staleCompetitorFacts(new Date(Math.min(...checked) + 35 * DAY_MS), 35)).toEqual([]);
+    expect(staleCompetitorFacts(new Date(Math.max(...checked) + 36 * DAY_MS), 35)).toHaveLength(
+      checked.length,
+    );
+  });
+});
+
+describe("comparison pages", () => {
+  const pages = comparePages();
+  const slugs = [...new Set(pages.map((p) => p.slug))];
+
+  it("has a one-to-one page for every competitor, four alternatives pages and the hub", () => {
+    for (const c of competitors()) expect(slugs).toContain(`mirage-vs-${c.slug}`);
+    expect(slugs.filter((s) => s.endsWith("-alternatives"))).toHaveLength(4);
+    expect(slugs).toContain("index");
+  });
+
+  it("exists in English and Russian, with the same shape in both", () => {
+    for (const slug of slugs) {
+      expect(localesOf(pages, slug)).toEqual(expect.arrayContaining([...REQUIRED]));
+      const [en, ru] = [comparePage(slug, "en"), comparePage(slug, "ru")];
+      expect(ru.kind).toBe(en.kind);
+      if (en.kind === "vs" && ru.kind === "vs") {
+        expect(ru.competitor).toBe(en.competitor);
+        expect(ru.chooseThem).toHaveLength(en.chooseThem.length);
+        expect(ru.chooseMirage).toHaveLength(en.chooseMirage.length);
+      }
+      if (en.kind === "alternatives" && ru.kind === "alternatives") {
+        expect(ru.options.map((o) => o.product)).toEqual(en.options.map((o) => o.product));
+        expect(en.options.map((o) => o.product)).toContain("mirage");
+        expect(en.options.map((o) => o.product)).not.toContain(en.competitor);
+      }
+    }
+  });
+
+  it("answers in the first paragraph in at most 60 words", () => {
+    for (const p of pages) {
+      const page = comparePage(p.slug, p.locale);
+      expect(words(page.answer), `${p.slug}.${p.locale}`).toBeLessThanOrEqual(60);
+    }
+  });
+
+  it("names the competitor in the title of its page", () => {
+    for (const p of pages) {
+      const page = comparePage(p.slug, p.locale);
+      if (page.kind === "hub") continue;
+      const product = competitors().find((c) => c.slug === page.competitor)?.product ?? "";
+      expect(page.title).toContain(product);
+    }
+  });
+
+  it("shows Mirage plans as the billing contract sells them", () => {
+    for (const locale of REQUIRED) {
+      const { mirage } = compareShared(locale);
+      const [free, pro, team, agency] = mirage.plans;
+      expect(free?.profiles).toContain(String(PLAN_LIMITS.free.profiles));
+      expect(free?.notes).toContain(String(PLAN_LIMITS.free.members));
+      const cases = [
+        [pro, "pro"],
+        [team, "team"],
+        [agency, "agency"],
+      ] as const;
+      for (const [row, id] of cases) {
+        expect(row?.price).toContain(`$${(PLAN_PRICES[id]?.month ?? 0) / 100} `);
+        expect(row?.profiles.replace(/[,\s]/g, "")).toContain(String(PLAN_LIMITS[id].cloudProfiles));
+        expect(row?.notes).toMatch(new RegExp(`^${PLAN_LIMITS[id].members} `));
+      }
+      expect(team?.notes).toContain(`$${(ADDONS.seat_1.planMonthCents?.team ?? 0) / 100} `);
+      expect(agency?.notes).toContain(`$${(ADDONS.seat_1.planMonthCents?.agency ?? 0) / 100} `);
+      expect(mirage.free).toContain(String(PLAN_LIMITS.free.profiles));
+      expect(mirage.entry).toContain(`$${(PLAN_PRICES.pro?.month ?? 0) / 100} `);
+    }
+  });
+});
+
+describe("Markdown pages", () => {
+  it("exist in English and Russian", () => {
+    for (const collection of DOC_COLLECTIONS) {
+      const list = docs(collection);
+      for (const slug of new Set(list.map((d) => d.slug))) {
+        expect(localesOf(list, slug), `${collection}/${slug}`).toEqual(expect.arrayContaining([...REQUIRED]));
+      }
+    }
+  });
+
+  it("answer in at most 60 words and ask a question in every H2", () => {
+    for (const d of allDocs) {
+      const where = `${d.collection}/${d.slug}.${d.locale}`;
+      expect(words(d.meta.answer), where).toBeLessThanOrEqual(60);
+      const h2 = d.markdown.split("\n").filter((line) => line.startsWith("## "));
+      expect(h2.length, where).toBeGreaterThan(0);
+      for (const line of h2) expect(line, where).toMatch(/\?$/);
+    }
+  });
+
+  it("use standard Markdown without HTML, and absolute internal links without a language prefix", () => {
+    const compareSlugs = new Set([...comparePages(), ...docs("compare")].map((p) => p.slug));
+    for (const d of allDocs) {
+      const where = `${d.collection}/${d.slug}.${d.locale}`;
+      expect(d.markdown.replace(/`[^`\n]*`/g, ""), where).not.toMatch(/<[a-z/!]/i);
+      for (const [, href = ""] of d.markdown.matchAll(/\]\(([^)]+)\)/g)) {
+        if (href.startsWith("https://")) continue;
+        expect(href, where).toMatch(/^\/(?!ru\/|pt\/|es\/)[a-z0-9/-]*\/$/);
+        const compare = /^\/compare\/([a-z0-9-]+)\/$/.exec(href);
+        if (compare) expect(compareSlugs.has(compare[1] ?? ""), `${where} links to ${href}`).toBe(true);
+      }
+    }
+  });
+
+  it("rejects front matter that is not key: JSON value", () => {
+    const parsed = parseFrontmatter('---\ntitle: "A"\ntags: ["x"]\n---\nBody', "f");
+    expect(parsed).toEqual({ data: { title: "A", tags: ["x"] }, body: "Body" });
+    expect(() => parseFrontmatter("---\ntitle: A\n---\n", "f")).toThrow(/must be JSON/);
+    expect(() => parseFrontmatter("no front matter", "f")).toThrow(/no front matter/);
+  });
+});
+
+describe("content follows the compliance copy rules", () => {
+  // The list of compliance-copy.test.ts plus phrases a comparison tempts one to write.
+  const BANNED = [
+    /undetectab/i,
+    /необнаружим/i,
+    /\bno kyc\b/i,
+    /без kyc/i,
+    /bypass/i,
+    /обход\w* (бан|блокир|верификац|капч)/i,
+    /avoid (bans|blocks)/i,
+    /account farm/i,
+    /фарм\w* аккаунт/i,
+    /multi-?account/i,
+    /мультиаккаунт/i,
+    /100% ?(anonym|аноним)/i,
+    /\b(best|лучший|лучшая|лучшее) (antidetect|антидетект)/i,
+  ];
+
+  it("has none of the banned phrases in any content file", () => {
+    const hits = files(root).flatMap((file) => {
+      const text = readFileSync(file, "utf8");
+      return BANNED.filter((re) => re.test(text)).map((re) => `${file.slice(root.length)}: ${String(re)}`);
+    });
+    expect(hits).toEqual([]);
+  });
+});

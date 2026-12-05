@@ -1,0 +1,68 @@
+---
+import Base from "../layouts/Base.astro";
+import PricingTable from "./PricingTable.astro";
+import { STRINGS, localePrefix } from "../i18n/strings.js";
+import { OVERLIMIT_DAYS, TRIAL_DAYS, addons, fill, planName, yearlySavingPercent } from "../lib/pricing.js";
+import type { Locale } from "../lib/legal.js";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const s = STRINGS[locale];
+const t = s.pricing;
+const prefix = localePrefix(locale);
+const list = addons();
+---
+<Base locale={locale} title={t.title} description={t.metaDescription} path="/pricing/">
+  <section>
+    <div class="wrap">
+      <h1>{t.title}</h1>
+      <p class="lead">{fill(t.lead, { saving: yearlySavingPercent() })}</p>
+      <p><span class="badge">{t.payStatus}</span></p>
+      <PricingTable locale={locale} full />
+      <p class="muted small">{fill(t.trial, { days: TRIAL_DAYS })}</p>
+      <p><a class="btn btn-primary" href={`${prefix}/#waitlist`}>{s.nav.join}</a></p>
+    </div>
+  </section>
+
+  <section id="addons">
+    <div class="wrap">
+      <h2>{t.addonsTitle}</h2>
+      <p class="lead">{t.addonsLead}</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label={t.addonsTitle}>
+        <table>
+          <thead>
+            <tr><th scope="col">{t.addon}</th><th scope="col">{t.addonPrice}</th><th scope="col">{t.addonPlans}</th></tr>
+          </thead>
+          <tbody>
+            {list.map((a) => (
+              <tr>
+                <td>
+                  {t.addons[a.kind]}
+                  {a.caps.map((c) => <div class="muted small">{fill(t.addonCap, { n: c.max, plan: planName(c.plan) })}</div>)}
+                </td>
+                <td>
+                  {a.prices
+                    ? a.prices.map((p) => <div>{planName(p.plan)}: ${p.monthly} {t.perMonth}</div>)
+                    : <>${a.monthly} {t.perMonth}</>}
+                </td>
+                <td>{a.plans.map(planName).join(", ")}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="payment">
+    <div class="wrap">
+      <h2>{t.payTitle}</h2>
+      <div class="prose">
+        <ul>{t.pay.map((item) => <li>{fill(item, { days: OVERLIMIT_DAYS })}</li>)}</ul>
+        <p>{t.refundsText} <a href={`${prefix}/legal/refunds/`}>{t.refunds}</a>.</p>
+      </div>
+    </div>
+  </section>
+</Base>

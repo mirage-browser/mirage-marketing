@@ -1,0 +1,31 @@
+---
+import Base from "../layouts/Base.astro";
+import { STRINGS, localePrefix } from "../i18n/strings.js";
+import type { Locale } from "../lib/legal.js";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = STRINGS[locale];
+---
+<Base locale={locale} title={t.download.title} description={t.download.metaDescription} path="/download/">
+  <section>
+    <div class="wrap prose">
+      <h1>{t.download.title}</h1>
+      <p class="lead">{t.download.lead}</p>
+      <p><a class="btn btn-primary" href={`${localePrefix(locale)}/#waitlist`}>{t.nav.join}</a></p>
+      <h2>{t.download.systems}</h2>
+      <ul>{t.download.systemsList.map((s) => <li>{s}</li>)}</ul>
+      <h2>{t.download.warningsTitle}</h2>
+      {t.download.warnings.map((w) => (
+        <>
+          <h3>{w.title}</h3>
+          <p>{w.text}</p>
+        </>
+      ))}
+      <h2>{t.download.verifyTitle}</h2>
+      <p>{t.download.verifyText}</p>
+    </div>
+  </section>
+</Base>

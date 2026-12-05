@@ -1,0 +1,110 @@
+// Plans as the site shows them, derived from the billing contract so prices and limits never drift from
+// what the server sells.
+import {
+  ADDONS,
+  addonMonthCents,
+  OVERLIMIT_DAYS,
+  PLAN_LIMITS,
+  PLAN_PRICES,
+  TRIAL_DAYS,
+  type AddonKind,
+  type PlanId,
+  type PlanLimits,
+} from "./billing.js";
+import type { Locale } from "./legal.js";
+
+export { OVERLIMIT_DAYS, TRIAL_DAYS };
+
+export const PLAN_ORDER = [
+  "free",
+  "pro",
+  "team",
+  "agency",
+  "enterprise",
+] as const satisfies readonly PlanId[];
+export const ADDON_ORDER = [
+  "cloud_profiles_50",
+  "api_browsers_50",
+  "workspace_1",
+  "seat_1",
+] as const satisfies readonly AddonKind[];
+
+const NAMES: Record<PlanId, string> = {
+  free: "Free",
+  pro: "Pro",
+  team: "Team",
+  agency: "Agency",
+  enterprise: "Enterprise",
+};
+
+export interface PlanView {
+  id: PlanId;
+  name: string;
+  /** Dollars a month; null when the plan is sold on request. */
+  monthly: number | null;
+  /** Dollars a month when billed yearly; null when there is no yearly price. */
+  yearlyMonthly: number | null;
+  limits: PlanLimits;
+}
+
+export function planName(id: PlanId): string {
+  return NAMES[id];
+}
+
+export function plans(): PlanView[] {
+  return PLAN_ORDER.map((id) => {
+    const price = PLAN_PRICES[id];
+    const free = id === "free";
+    return {
+      id,
+      name: NAMES[id],
+      monthly: free ? 0 : price ? price.month / 100 : null,
+      yearlyMonthly: free ? 0 : price ? Math.round(price.year / 12) / 100 : null,
+      limits: PLAN_LIMITS[id],
+    };
+  });
+}
+
+/** The largest yearly discount, rounded down, so "up to N%" is never an overstatement. */
+export function yearlySavingPercent(): number {
+  const savings = Object.values(PLAN_PRICES).map((p) => Math.floor((1 - p.year / (p.month * 12)) * 100));
+  return Math.max(...savings);
+}
+
+export interface AddonView {
+  kind: AddonKind;
+  /** Dollars a month on every plan that sells it. */
+  monthly: number;
+  /** Set when the price depends on the plan, as for an extra seat. */
+  prices: { plan: PlanId; monthly: number }[] | null;
+  plans: PlanId[];
+  caps: { plan: PlanId; max: number }[];
+}
+
+export function addons(): AddonView[] {
+  return ADDON_ORDER.map((kind) => {
+    const a = ADDONS[kind];
+    return {
+      kind,
+      monthly: a.monthCents / 100,
+      prices: a.planMonthCents
+        ? a.plans.map((plan) => ({ plan, monthly: addonMonthCents(kind, plan) / 100 }))
+        : null,
+      plans: a.plans,
+      caps: Object.entries(a.maxQuantity).map(([plan, max]) => ({ plan: plan as PlanId, max: max ?? 0 })),
+    };
+  });
+}
+
+/** "1 GB", "512 MB", "1,5 ГБ": binary units, as the server counts them. */
+export function formatBytes(bytes: number, locale: Locale): string {
+  const gb = bytes / 1024 ** 3;
+  const units = locale === "ru" ? { gb: "ГБ", mb: "МБ" } : { gb: "GB", mb: "MB" };
+  const nf = new Intl.NumberFormat(locale === "ru" ? "ru-RU" : "en-US", { maximumFractionDigits: 1 });
+  return gb >= 1 ? `${nf.format(gb)} ${units.gb}` : `${nf.format(bytes / 1024 ** 2)} ${units.mb}`;
+}
+
+/** Fills {name} placeholders in a site string. */
+export function fill(text: string, vars: Record<string, string | number>): string {
+  return text.replace(/\{(\w+)\}/g, (m, k: string) => (k in vars ? String(vars[k]) : m));
+}

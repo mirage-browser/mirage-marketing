@@ -1,0 +1,93 @@
+---
+import { docsHref } from "../lib/docs.js";
+// Support page. Addresses come from the site config, so a preview build shows
+// visible placeholders and a publish build refuses to build without them.
+import Base from "../layouts/Base.astro";
+import { STRINGS } from "../i18n/strings.js";
+import type { Locale } from "../lib/legal.js";
+import { siteConfig } from "../lib/site.js";
+import { supportMailto } from "../lib/support.js";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = STRINGS[locale].support;
+const config = siteConfig();
+const vars = config.legal[locale];
+const telegram = config.telegram[locale];
+const help = docsHref(locale, "help/");
+---
+<Base locale={locale} title={t.title} description={t.metaDescription} path="/support/">
+  <section>
+    <div class="wrap prose">
+      <h1>{t.title}</h1>
+      <p class="lead">{t.lead}</p>
+
+      <div class="card help">
+        <h2>{t.helpTitle}</h2>
+        <p class="muted">{t.helpText}</p>
+        {help && <a class="btn btn-ghost" href={help}>{t.helpLink}</a>}
+      </div>
+
+      <h2>{t.channelsTitle}</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label={t.channelsTitle}>
+        <table>
+          <thead><tr><th scope="col">{t.channel}</th><th scope="col">{t.who}</th><th scope="col">{t.response}</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><a href={`mailto:${vars.contact_email}`}>{t.rows.email[0]}</a><br /><span class="muted small">{vars.contact_email}</span></td>
+              <td>{t.rows.email[1]}</td>
+              <td>{t.rows.email[2]}</td>
+            </tr>
+            {telegram && (
+              <tr>
+                <td><a href={telegram} rel="noopener">{t.rows.chat[0]}</a></td>
+                <td>{t.rows.chat[1]}</td>
+                <td>{t.rows.chat[2]}</td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </div>
+
+      <h2>{t.includeTitle}</h2>
+      <ol>{t.include.map((line) => <li>{line}</li>)}</ol>
+      <p><strong>{t.never}</strong></p>
+      <p>
+        <a class="btn btn-primary write" href={supportMailto(vars.contact_email, locale)} data-to={vars.contact_email} data-locale={locale}>{t.write}</a>
+      </p>
+
+      <h2>{t.otherTitle}</h2>
+      <ul>
+        <li>{t.privacy}: <a href={`mailto:${vars.privacy_email}`}>{vars.privacy_email}</a></li>
+        <li>{t.abuse}: <a href={`mailto:${vars.abuse_email}`}>{vars.abuse_email}</a></li>
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { supportMailto } from "../lib/support.js";
+
+  // The app opens this page as /support/?app=<version>&os=<platform>; put them into the email.
+  const params = new URLSearchParams(location.search);
+  if (params.has("app") || params.has("os")) {
+    for (const link of document.querySelectorAll<HTMLAnchorElement>("a.write")) {
+      const locale = link.dataset.locale === "ru" ? "ru" : "en";
+      link.href = supportMailto(link.dataset.to ?? "", locale, { app: params.get("app"), os: params.get("os") });
+    }
+  }
+</script>
+
+<style>
+  .help {
+    margin: 24px 0 8px;
+  }
+  .help h2 {
+    margin-top: 0;
+  }
+  .write {
+    margin-top: 8px;
+  }
+</style>

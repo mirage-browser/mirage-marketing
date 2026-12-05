@@ -1,0 +1,19 @@
+---
+import Base from "../layouts/Base.astro";
+import type { Locale } from "../lib/legal.js";
+
+interface Props {
+  locale: Locale;
+  path: string;
+  title: string;
+}
+const { locale, path, title } = Astro.props;
+---
+<Base locale={locale} title={title} path={path} noindex>
+  <section>
+    <div class="wrap prose">
+      <h1>{title}</h1>
+      <slot />
+    </div>
+  </section>
+</Base>

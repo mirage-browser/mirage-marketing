@@ -1,0 +1,85 @@
+{
+  "labels": {
+    "updated": "Updated {date}",
+    "feature": "What",
+    "mirage": "Mirage Browser",
+    "rows": {
+      "engine": "Browser engine",
+      "availability": "Availability",
+      "free": "Free plan",
+      "entry": "Cheapest paid plan",
+      "discount": "Discount for longer billing",
+      "sync": "Who can read cloud profiles"
+    },
+    "plan": "Plan",
+    "price": "Price",
+    "profiles": "Profiles",
+    "notes": "Seats and API",
+    "differences": "How do Mirage and {product} differ?",
+    "theirPrice": "How much does {product} cost?",
+    "ourPrice": "How much does Mirage cost?",
+    "chooseThem": "When is {product} the better choice?",
+    "chooseMirage": "When is Mirage the better choice?",
+    "migration": "Can I move my profiles from {product} to Mirage?",
+    "sourceNote": "Read from the public pricing page of {product} on {date}. Prices change, so check the source before you decide.",
+    "source": "Source",
+    "themAvailability": "Public download",
+    "themSync": "Ask the vendor who holds the encryption keys of your cloud profiles",
+    "oursNote": "Mirage prices are preliminary until the public beta. Every plan includes the Local API, SDK, CLI and MCP server.",
+    "allPlans": "All plans and limits",
+    "related": "More comparisons",
+    "hub": "All comparisons",
+    "options": "Which alternatives are worth comparing?",
+    "option": "Product",
+    "fits": "Fits when",
+    "reasons": "Why do people look for an alternative to {product}?",
+    "stay": "When should you stay with {product}?",
+    "criteria": "How do you choose between them?",
+    "vsLink": "Mirage vs {product}",
+    "altLink": "{product} alternatives",
+    "cta": "Join the waitlist"
+  },
+  "mirage": {
+    "engine": "Firefox-based core built on the open-source Camoufox project. A Chromium core is on the roadmap",
+    "availability": "Closed alpha by invitation. Public downloads open with the beta",
+    "free": "10 profiles, all of them can sync to the cloud, 2 seats, API and MCP included",
+    "entry": "Pro: $9 a month, unlimited local profiles, 50 cloud profiles, 3 seats",
+    "discount": "About a third off when paid yearly",
+    "sync": "Only you: profiles are encrypted on your device, servers store ciphertext and hold no keys",
+    "fits": "You want a Firefox-based core, cloud profiles the vendor cannot read, and an API and MCP server on the free plan. It is in closed alpha, so it suits teams that can wait for an invitation",
+    "plans": [
+      {
+        "name": "Free",
+        "price": "$0",
+        "profiles": "10, all can be in the cloud",
+        "notes": "2 seats"
+      },
+      {
+        "name": "Pro",
+        "price": "$9 a month",
+        "profiles": "Unlimited local, 50 in the cloud",
+        "notes": "3 seats"
+      },
+      {
+        "name": "Team",
+        "price": "$29 a month",
+        "profiles": "Unlimited local, 300 in the cloud",
+        "notes": "3 seats, extra seat $6 a month"
+      },
+      {
+        "name": "Agency",
+        "price": "$79 a month",
+        "profiles": "Unlimited local, 1,000 in the cloud",
+        "notes": "10 seats, extra seat $4 a month"
+      }
+    ]
+  },
+  "criteria": [
+    "Engine. Most products run a Chromium-based core. If your work needs a Firefox-based browser, the list is short.",
+    "Who holds the keys. Cloud sync is convenient, but ask whether the vendor can read your cookies and proxies. With end-to-end encryption it cannot.",
+    "How seats are priced. A low plan price can double once every teammate is a paid add-on.",
+    "Where the API starts. Some vendors include it on the free plan, others only on a mid-tier plan.",
+    "The cost of moving. Check what an importer carries over and what you set up again.",
+    "Track record. An established product with public downloads is a safer choice than one in alpha, including ours."
+  ]
+}

@@ -1,0 +1,81 @@
+name: Deploy
+
+# Builds the site and uploads the prebuilt output to Vercel. The build runs here, so only static files
+# leave the runner. The `production` environment holds VERCEL_TOKEN; without it the job stops early.
+# Runs only on pushes to main, so a pull request from a fork never sees the token.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+env:
+  VERCEL_TELEMETRY_DISABLED: "1"
+  VERCEL_CLI: vercel@68.6.0
+
+jobs:
+  deploy:
+    name: build · deploy to Vercel
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: production
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_SCOPE: ${{ vars.VERCEL_SCOPE || 'outliner' }}
+      VERCEL_PROJECT: ${{ vars.VERCEL_PROJECT || 'mirage-site' }}
+    steps:
+      - name: Stop when the token is not set
+        id: gate
+        run: |
+          if [ -z "$VERCEL_TOKEN" ]; then
+            echo "::warning::VERCEL_TOKEN is not set in the 'production' environment, skipping the deploy"
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.gate.outputs.ready == 'true'
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        if: steps.gate.outputs.ready == 'true'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: steps.gate.outputs.ready == 'true'
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+        if: steps.gate.outputs.ready == 'true'
+      - name: Build the site
+        if: steps.gate.outputs.ready == 'true'
+        env:
+          # Unset variables give the preview build: placeholders in legal pages and noindex everywhere.
+          MIRAGE_SITE_PUBLISH: ${{ vars.MIRAGE_SITE_PUBLISH }}
+          MIRAGE_OPERATOR_NAME: ${{ vars.MIRAGE_OPERATOR_NAME }}
+          MIRAGE_OPERATOR_COUNTRY_EN: ${{ vars.MIRAGE_OPERATOR_COUNTRY_EN }}
+          MIRAGE_OPERATOR_COUNTRY_RU: ${{ vars.MIRAGE_OPERATOR_COUNTRY_RU }}
+          MIRAGE_CONTACT_EMAIL: ${{ vars.MIRAGE_CONTACT_EMAIL }}
+          MIRAGE_PRIVACY_EMAIL: ${{ vars.MIRAGE_PRIVACY_EMAIL }}
+          MIRAGE_ABUSE_EMAIL: ${{ vars.MIRAGE_ABUSE_EMAIL }}
+          MIRAGE_EU_REPRESENTATIVE_EN: ${{ vars.MIRAGE_EU_REPRESENTATIVE_EN }}
+          MIRAGE_EU_REPRESENTATIVE_RU: ${{ vars.MIRAGE_EU_REPRESENTATIVE_RU }}
+          MIRAGE_TURNSTILE_SITE_KEY: ${{ vars.MIRAGE_TURNSTILE_SITE_KEY }}
+          MIRAGE_UMAMI_SRC: ${{ vars.MIRAGE_UMAMI_SRC }}
+          MIRAGE_UMAMI_WEBSITE_ID: ${{ vars.MIRAGE_UMAMI_WEBSITE_ID }}
+          MIRAGE_TELEGRAM_EN: ${{ vars.MIRAGE_TELEGRAM_EN }}
+          MIRAGE_TELEGRAM_RU: ${{ vars.MIRAGE_TELEGRAM_RU }}
+        run: |
+          # An unset repository variable arrives as an empty string, which the site config rejects.
+          for name in $(compgen -e MIRAGE_); do [ -n "${!name}" ] || unset "$name"; done
+          pnpm build
+          pnpm vercel:output
+      - name: Deploy
+        if: steps.gate.outputs.ready == 'true'
+        run: |
+          # `link` creates the project on the first run and writes .vercel/project.json next to the output.
+          pnpm dlx "$VERCEL_CLI" link --yes --project "$VERCEL_PROJECT" --scope "$VERCEL_SCOPE" --token "$VERCEL_TOKEN"
+          pnpm dlx "$VERCEL_CLI" deploy --prebuilt --prod --yes --scope "$VERCEL_SCOPE" --token "$VERCEL_TOKEN"

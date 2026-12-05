@@ -1,0 +1,57 @@
+# Mirage Browser website
+
+Source of [mirage-browser.app](https://mirage-browser.app): landing, pricing, security, download, comparisons, legal pages and the waitlist. Static site on [Astro](https://astro.build), English at the root and Russian under `/ru/`.
+
+## Develop
+
+```bash
+pnpm install
+pnpm dev          # http://localhost:4321
+pnpm check        # format, lint, typecheck, tests, build
+pnpm a11y         # after build: axe and reflow at 320 px on every page
+pnpm cwv          # after build: LCP, TBT and CLS against the budget
+```
+
+Node 24 and pnpm 10 (`.nvmrc`, `packageManager`).
+
+## Where things are
+
+| Path | What |
+| --- | --- |
+| `src/pages/` | Routes. Russian pages mirror the English ones under `ru/` |
+| `src/components/` | Page sections. `Landing.astro` is the home page, `AppDemo.astro` the product demo drawn in HTML |
+| `src/i18n/` | Copy in English and Russian with identical keys |
+| `src/lib/billing.ts` | Plans, limits, prices and add-ons. Every figure on the site comes from here |
+| `content/` | Comparison and use-case pages as plain data, see `content/README.md` |
+| `legal/` | Legal texts in Markdown with `{{placeholders}}` filled from the environment |
+| `functions/`, `migrations/` | Waitlist and roadmap API for Cloudflare Pages Functions with D1 |
+| `scripts/` | Security headers, Vercel output, accessibility and performance checks |
+
+## Rules for copy
+
+- No claims of being impossible to detect, no promises about third-party platforms, no competitor logos. `test/compliance-copy.test.ts` holds the banned phrases.
+- A competitor's price always carries its source and the date it was checked, and a test fails when the date is older than 35 days.
+- Motion respects `prefers-reduced-motion`. The site is dark only.
+
+## Build for publishing
+
+Without configuration the build is a preview: legal pages show visible placeholders and `robots.txt` closes the whole site. A publishing build needs every value below and fails without them.
+
+| Variable | What |
+| --- | --- |
+| `MIRAGE_SITE_PUBLISH=1` | Turns on strict checks and indexing |
+| `MIRAGE_SITE_URL` | Site address, defaults to `PUBLIC_SITE_URL` in `src/lib/billing.ts` |
+| `MIRAGE_OPERATOR_NAME`, `MIRAGE_OPERATOR_COUNTRY_EN`, `MIRAGE_OPERATOR_COUNTRY_RU` | Operator of the service |
+| `MIRAGE_CONTACT_EMAIL`, `MIRAGE_PRIVACY_EMAIL`, `MIRAGE_ABUSE_EMAIL` | Mailboxes |
+| `MIRAGE_TURNSTILE_SITE_KEY` | Public Cloudflare Turnstile key |
+| `MIRAGE_UMAMI_SRC`, `MIRAGE_UMAMI_WEBSITE_ID` | Cookieless Umami analytics, optional |
+
+## Deploy
+
+`.github/workflows/deploy.yml` builds the site on every push to `main` and uploads the prebuilt output to Vercel (`pnpm vercel:output` writes `.vercel/output` with the security headers and the CSP script hashes). It needs the secret `VERCEL_TOKEN` in the `production` environment of the repository; the variables from the table above are read from the same environment. Never commit a token or a key.
+
+On Vercel the `/api/*` routes answer 503 `not_configured` until the waitlist and roadmap functions are ported from Cloudflare Pages Functions: the forms say that the list opens soon and collect nothing.
+
+The documentation under `/docs` is built elsewhere. Put a built bundle into `docs-dist/` before `pnpm build` and the site serves it and links to it; without the bundle the links are hidden.
+
+© Mirage Browser. All rights reserved. Firefox is a trademark of the Mozilla Foundation.

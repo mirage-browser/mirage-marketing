@@ -1,0 +1,86 @@
+// Build-time site configuration. Values that are not known yet (operator, domain, mailboxes)
+// come from environment variables. A publish build (MIRAGE_SITE_PUBLISH=1) refuses to build
+// with any of them missing, so a page with "[operator name]" never goes live.
+import { PUBLIC_SITE_URL } from "./billing.js";
+import { z } from "zod";
+import { legalVarsSchema, type LegalVars } from "./legal.js";
+
+const envSchema = z.object({
+  MIRAGE_SITE_PUBLISH: z.enum(["0", "1"]).default("0"),
+  MIRAGE_SITE_URL: z.url().optional(),
+  MIRAGE_OPERATOR_NAME: z.string().min(1).optional(),
+  MIRAGE_OPERATOR_COUNTRY_EN: z.string().min(1).optional(),
+  MIRAGE_OPERATOR_COUNTRY_RU: z.string().min(1).optional(),
+  MIRAGE_CONTACT_EMAIL: z.email().optional(),
+  MIRAGE_PRIVACY_EMAIL: z.email().optional(),
+  MIRAGE_ABUSE_EMAIL: z.email().optional(),
+  // EU representative under GDPR Art. 27 and DSA Art. 13: name and postal address.
+  // Not required to publish: until it is appointed the texts say so plainly.
+  MIRAGE_EU_REPRESENTATIVE_EN: z.string().min(1).optional(),
+  MIRAGE_EU_REPRESENTATIVE_RU: z.string().min(1).optional(),
+  // Public Telegram chats by language (support page). Only t.me links are accepted.
+  MIRAGE_TELEGRAM_EN: z.url().startsWith("https://t.me/").optional(),
+  MIRAGE_TELEGRAM_RU: z.url().startsWith("https://t.me/").optional(),
+  // Cloudflare Turnstile site key (public). Required for a publish build; previews may
+  // run with the honeypot only.
+  MIRAGE_TURNSTILE_SITE_KEY: z.string().min(1).optional(),
+  // Self-hosted Umami: no cookies, no persistent id. Off when unset.
+  MIRAGE_UMAMI_SRC: z.url().optional(),
+  MIRAGE_UMAMI_WEBSITE_ID: z.uuid().optional(),
+});
+
+export type SiteEnv = z.infer<typeof envSchema>;
+
+export interface SiteConfig {
+  publish: boolean;
+  siteUrl: string;
+  legal: Record<"en" | "ru", LegalVars>;
+  turnstileSiteKey: string | undefined;
+  umami: { src: string; websiteId: string } | undefined;
+  telegram: Record<"en" | "ru", string | undefined>;
+}
+
+const PREVIEW_URL = PUBLIC_SITE_URL;
+
+export function loadSiteConfig(raw: Record<string, string | undefined>): SiteConfig {
+  const env = envSchema.parse(raw);
+  const publish = env.MIRAGE_SITE_PUBLISH === "1";
+  const missing: string[] = [];
+  const need = (key: keyof SiteEnv, preview: string): string => {
+    const value = env[key];
+    if (typeof value === "string") return value;
+    if (publish) missing.push(key);
+    return preview;
+  };
+
+  const siteUrl = need("MIRAGE_SITE_URL", PREVIEW_URL);
+  const common = {
+    operator_name: need("MIRAGE_OPERATOR_NAME", "[operator name]"),
+    site_url: siteUrl,
+    contact_email: need("MIRAGE_CONTACT_EMAIL", "[contact email]"),
+    privacy_email: need("MIRAGE_PRIVACY_EMAIL", "[privacy email]"),
+    abuse_email: need("MIRAGE_ABUSE_EMAIL", "[abuse email]"),
+  };
+  const legal = {
+    en: legalVarsSchema.parse({
+      ...common,
+      operator_country: need("MIRAGE_OPERATOR_COUNTRY_EN", "[country]"),
+      eu_representative: env.MIRAGE_EU_REPRESENTATIVE_EN ?? "not appointed yet",
+    }),
+    ru: legalVarsSchema.parse({
+      ...common,
+      operator_country: need("MIRAGE_OPERATOR_COUNTRY_RU", "[страна]"),
+      eu_representative: env.MIRAGE_EU_REPRESENTATIVE_RU ?? "пока не назначен",
+    }),
+  };
+  if (publish && !env.MIRAGE_TURNSTILE_SITE_KEY) missing.push("MIRAGE_TURNSTILE_SITE_KEY");
+  if (missing.length > 0) {
+    throw new Error(`Publish build needs: ${missing.join(", ")}`);
+  }
+  const umami =
+    env.MIRAGE_UMAMI_SRC && env.MIRAGE_UMAMI_WEBSITE_ID
+      ? { src: env.MIRAGE_UMAMI_SRC, websiteId: env.MIRAGE_UMAMI_WEBSITE_ID }
+      : undefined;
+  const telegram = { en: env.MIRAGE_TELEGRAM_EN, ru: env.MIRAGE_TELEGRAM_RU };
+  return { publish, siteUrl, legal, turnstileSiteKey: env.MIRAGE_TURNSTILE_SITE_KEY, umami, telegram };
+}

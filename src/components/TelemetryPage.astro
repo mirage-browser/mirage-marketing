@@ -1,0 +1,45 @@
+---
+import Base from "../layouts/Base.astro";
+import { STRINGS } from "../i18n/strings.js";
+import type { Locale } from "../lib/legal.js";
+import { telemetryCatalogue } from "../lib/telemetry-catalogue.js";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = STRINGS[locale].telemetry;
+const events = telemetryCatalogue();
+---
+<Base locale={locale} title={t.title} description={t.metaDescription} path="/telemetry/">
+  <section>
+    <div class="wrap prose">
+      <h1>{t.title}</h1>
+      <p class="lead">{t.lead}</p>
+      <h2>{t.crashTitle}</h2>
+      <p>{t.crashText}</p>
+      <h2>{t.analyticsTitle}</h2>
+      <p>{t.analyticsText}</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label={t.analyticsTitle}>
+        <table>
+          <thead><tr><th scope="col">{t.event}</th><th scope="col">{t.meaning}</th><th scope="col">{t.props}</th></tr></thead>
+          <tbody>
+            {events.map((e) => (
+              <tr>
+                <td><code>{e.name}</code></td>
+                <td>{t.events[e.name]}</td>
+                <td>
+                  {e.props.length === 0
+                    ? t.none
+                    : e.props.map((p) => (
+                        <div><code>{p.name}</code>: {p.values.join(", ")}</div>
+                      ))}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,538 @@
+{
+  "$comment": "Facts about competitors read from their own public pages. Every entry carries its source and the day it was checked (YYYY-MM-DD). Re-check monthly: docs/marketing/seo/calendar.md.",
+  "competitors": [
+    {
+      "slug": "dolphin-anty",
+      "product": "Dolphin Anty",
+      "source": "https://docs.dolphin-anty.com/en/personal-cabinet/plans-in-dolphin-anty",
+      "checkedOn": "2026-12-05",
+      "engine": {
+        "en": "Chromium-based",
+        "ru": "На базе Chromium"
+      },
+      "free": {
+        "en": "3 profiles",
+        "ru": "3 профиля"
+      },
+      "entry": {
+        "en": "Starter: $10 a month for 20 profiles",
+        "ru": "Starter: $10 в месяц за 20 профилей"
+      },
+      "discount": {
+        "en": "20% for 6 months, 40% for 12 months",
+        "ru": "20% за 6 месяцев, 40% за 12 месяцев"
+      },
+      "plans": [
+        {
+          "name": "Free",
+          "price": {
+            "en": "$0",
+            "ru": "$0"
+          },
+          "profiles": {
+            "en": "3",
+            "ru": "3"
+          },
+          "notes": {
+            "en": "Up to 3 profiles open at once, 20 profile creations a month",
+            "ru": "До 3 открытых профилей сразу, 20 созданий профиля в месяц"
+          }
+        },
+        {
+          "name": "Starter",
+          "price": {
+            "en": "from $10 a month",
+            "ru": "от $10 в месяц"
+          },
+          "profiles": {
+            "en": "20–60",
+            "ru": "20–60"
+          },
+          "notes": {
+            "en": "2 devices at once",
+            "ru": "2 устройства одновременно"
+          }
+        },
+        {
+          "name": "Base",
+          "price": {
+            "en": "$89 a month",
+            "ru": "$89 в месяц"
+          },
+          "profiles": {
+            "en": "100",
+            "ru": "100"
+          },
+          "notes": {
+            "en": "Extra team member $10 a month",
+            "ru": "Дополнительный участник $10 в месяц"
+          }
+        },
+        {
+          "name": "Team",
+          "price": {
+            "en": "$159 a month",
+            "ru": "$159 в месяц"
+          },
+          "profiles": {
+            "en": "300",
+            "ru": "300"
+          },
+          "notes": {
+            "en": "Extra team member $20 a month",
+            "ru": "Дополнительный участник $20 в месяц"
+          }
+        },
+        {
+          "name": "Enterprise",
+          "price": {
+            "en": "from $299 a month",
+            "ru": "от $299 в месяц"
+          },
+          "profiles": {
+            "en": "1,000+",
+            "ru": "1,000+"
+          },
+          "notes": {
+            "en": "Extra team member $25 a month",
+            "ru": "Дополнительный участник $25 в месяц"
+          }
+        }
+      ],
+      "moreSources": []
+    },
+    {
+      "slug": "adspower",
+      "product": "AdsPower",
+      "source": "https://www.adspower.com/pricing",
+      "checkedOn": "2026-12-05",
+      "engine": {
+        "en": "Chromium-based and Firefox-based cores",
+        "ru": "Ядра на базе Chromium и на базе Firefox"
+      },
+      "free": {
+        "en": "2 profiles, no Local API, no team members",
+        "ru": "2 профиля, без Local API и без участников"
+      },
+      "entry": {
+        "en": "Professional: 10 to 100 profiles, price set by a calculator",
+        "ru": "Professional: от 10 до 100 профилей, цену считает калькулятор"
+      },
+      "discount": {
+        "en": "15% for 90 days, 50% for 360 days",
+        "ru": "15% за 90 дней, 50% за 360 дней"
+      },
+      "plans": [
+        {
+          "name": "Free",
+          "price": {
+            "en": "$0",
+            "ru": "$0"
+          },
+          "profiles": {
+            "en": "2",
+            "ru": "2"
+          },
+          "notes": {
+            "en": "No Local API, no team members",
+            "ru": "Без Local API и без участников"
+          }
+        },
+        {
+          "name": "Professional",
+          "price": {
+            "en": "by calculator",
+            "ru": "по калькулятору"
+          },
+          "profiles": {
+            "en": "10–100",
+            "ru": "10–100"
+          },
+          "notes": {
+            "en": "Team member $5 a month each; Local API, 120 requests a minute",
+            "ru": "Участник $5 в месяц; Local API, 120 запросов в минуту"
+          }
+        },
+        {
+          "name": "Business",
+          "price": {
+            "en": "$61 a month for 200 profiles",
+            "ru": "$61 в месяц за 200 профилей"
+          },
+          "profiles": {
+            "en": "200–5,000",
+            "ru": "200–5,000"
+          },
+          "notes": {
+            "en": "Team member $5 a month each; Local API, 300 requests a minute",
+            "ru": "Участник $5 в месяц; Local API, 300 запросов в минуту"
+          }
+        },
+        {
+          "name": "Enterprise",
+          "price": {
+            "en": "on request",
+            "ru": "по запросу"
+          },
+          "profiles": {
+            "en": "5,000+",
+            "ru": "5,000+"
+          },
+          "notes": {
+            "en": "Local API, 600 requests a minute",
+            "ru": "Local API, 600 запросов в минуту"
+          }
+        }
+      ],
+      "moreSources": []
+    },
+    {
+      "slug": "gologin",
+      "product": "GoLogin",
+      "source": "https://gologin.com/pricing/",
+      "checkedOn": "2026-12-05",
+      "engine": {
+        "en": "Chromium-based (Orbita)",
+        "ru": "На базе Chromium (Orbita)"
+      },
+      "free": {
+        "en": "Up to 3 profiles, no REST API",
+        "ru": "До 3 профилей, без REST API"
+      },
+      "entry": {
+        "en": "Professional: from $9 a month",
+        "ru": "Professional: от $9 в месяц"
+      },
+      "discount": {
+        "en": "50% when paid yearly",
+        "ru": "50% при оплате за год"
+      },
+      "plans": [
+        {
+          "name": "Free",
+          "price": {
+            "en": "$0",
+            "ru": "$0"
+          },
+          "profiles": {
+            "en": "up to 3",
+            "ru": "до 3"
+          },
+          "notes": {
+            "en": "No REST API, no team members",
+            "ru": "Без REST API и без участников"
+          }
+        },
+        {
+          "name": "Professional",
+          "price": {
+            "en": "from $9 a month",
+            "ru": "от $9 в месяц"
+          },
+          "profiles": {
+            "en": "10–100",
+            "ru": "10–100"
+          },
+          "notes": {
+            "en": "REST API, 300 requests a minute",
+            "ru": "REST API, 300 запросов в минуту"
+          }
+        },
+        {
+          "name": "Business",
+          "price": {
+            "en": "$99 a month",
+            "ru": "$99 в месяц"
+          },
+          "profiles": {
+            "en": "300 or 500",
+            "ru": "300 или 500"
+          },
+          "notes": {
+            "en": "1 team member included; REST API, 500 requests a minute",
+            "ru": "1 участник включён; REST API, 500 запросов в минуту"
+          }
+        },
+        {
+          "name": "Enterprise",
+          "price": {
+            "en": "$179 a month",
+            "ru": "$179 в месяц"
+          },
+          "profiles": {
+            "en": "1,000",
+            "ru": "1,000"
+          },
+          "notes": {
+            "en": "1 team member included; REST API, 800 requests a minute",
+            "ru": "1 участник включён; REST API, 800 запросов в минуту"
+          }
+        }
+      ],
+      "moreSources": []
+    },
+    {
+      "slug": "multilogin",
+      "product": "Multilogin",
+      "source": "https://multilogin.com/pricing/",
+      "checkedOn": "2026-12-05",
+      "engine": {
+        "en": "Chromium-based (Mimic). New Firefox-based (Stealthfox) profiles can no longer be created since version 12.19",
+        "ru": "На базе Chromium (Mimic). Новые профили на базе Firefox (Stealthfox) нельзя создавать с версии 12.19"
+      },
+      "free": {
+        "en": "5 cloud profiles, no API access",
+        "ru": "5 облачных профилей, без доступа к API"
+      },
+      "entry": {
+        "en": "Pro: $159 a year, shown as $13.25 a month, for 10 profiles",
+        "ru": "Pro: $159 в год, на странице показано как $13,25 в месяц, за 10 профилей"
+      },
+      "discount": {
+        "en": "The page shows yearly prices; ask the vendor about monthly billing",
+        "ru": "На странице показаны годовые цены; про помесячную оплату уточняйте у вендора"
+      },
+      "plans": [
+        {
+          "name": "Free",
+          "price": {
+            "en": "$0",
+            "ru": "$0"
+          },
+          "profiles": {
+            "en": "5",
+            "ru": "5"
+          },
+          "notes": {
+            "en": "Cloud profiles only, no API access",
+            "ru": "Только облачные профили, без доступа к API"
+          }
+        },
+        {
+          "name": "Pro",
+          "price": {
+            "en": "from $159 a year",
+            "ru": "от $159 в год"
+          },
+          "profiles": {
+            "en": "10–50",
+            "ru": "10–50"
+          },
+          "notes": {
+            "en": "Up to 2 team seats; API; 1 to 3 GB of proxy traffic",
+            "ru": "До 2 мест в команде; API; от 1 до 3 ГБ прокси-трафика"
+          }
+        },
+        {
+          "name": "Business",
+          "price": {
+            "en": "from $336 a year",
+            "ru": "от $336 в год"
+          },
+          "profiles": {
+            "en": "100–10,000",
+            "ru": "100–10,000"
+          },
+          "notes": {
+            "en": "Unlimited team seats; API; 5 GB of proxy traffic",
+            "ru": "Без ограничения мест в команде; API; 5 ГБ прокси-трафика"
+          }
+        }
+      ],
+      "moreSources": [
+        {
+          "label": {
+            "en": "Multilogin release notes, version 12.19",
+            "ru": "Заметки к выпуску Multilogin 12.19"
+          },
+          "url": "https://multilogin.com/release-notes/"
+        }
+      ]
+    },
+    {
+      "slug": "octo-browser",
+      "product": "Octo Browser",
+      "source": "https://octobrowser.net/pricing/",
+      "checkedOn": "2026-12-05",
+      "engine": {
+        "en": "Chromium-based",
+        "ru": "На базе Chromium"
+      },
+      "free": {
+        "en": "No free plan on the pricing page",
+        "ru": "Бесплатного тарифа на странице цен нет"
+      },
+      "entry": {
+        "en": "Lite: €10 a month, before VAT",
+        "ru": "Lite: €10 в месяц без НДС"
+      },
+      "discount": {
+        "en": "Lower monthly price when billed for 3, 6 or 12 months",
+        "ru": "Цена за месяц ниже при оплате за 3, 6 или 12 месяцев"
+      },
+      "plans": [
+        {
+          "name": "Lite",
+          "price": {
+            "en": "€10 a month",
+            "ru": "€10 в месяц"
+          },
+          "profiles": {
+            "en": "3",
+            "ru": "3"
+          },
+          "notes": {
+            "en": "No API",
+            "ru": "Без API"
+          }
+        },
+        {
+          "name": "Starter",
+          "price": {
+            "en": "€29 a month",
+            "ru": "€29 в месяц"
+          },
+          "profiles": {
+            "en": "see the source",
+            "ru": "см. источник"
+          },
+          "notes": {
+            "en": "No API",
+            "ru": "Без API"
+          }
+        },
+        {
+          "name": "Base",
+          "price": {
+            "en": "€79 a month",
+            "ru": "€79 в месяц"
+          },
+          "profiles": {
+            "en": "see the source",
+            "ru": "см. источник"
+          },
+          "notes": {
+            "en": "API included",
+            "ru": "API включён"
+          }
+        },
+        {
+          "name": "Team",
+          "price": {
+            "en": "€169 a month",
+            "ru": "€169 в месяц"
+          },
+          "profiles": {
+            "en": "see the source",
+            "ru": "см. источник"
+          },
+          "notes": {
+            "en": "Team members included; API included",
+            "ru": "Участники включены; API включён"
+          }
+        },
+        {
+          "name": "Advanced",
+          "price": {
+            "en": "€329 a month",
+            "ru": "€329 в месяц"
+          },
+          "profiles": {
+            "en": "see the source",
+            "ru": "см. источник"
+          },
+          "notes": {
+            "en": "API included",
+            "ru": "API включён"
+          }
+        }
+      ],
+      "moreSources": []
+    },
+    {
+      "slug": "kameleo",
+      "product": "Kameleo",
+      "source": "https://kameleo.io/pricing",
+      "checkedOn": "2026-12-05",
+      "engine": {
+        "en": "Chromium-based (Chroma) and Firefox-based (Junglefox) cores",
+        "ru": "Ядра на базе Chromium (Chroma) и на базе Firefox (Junglefox)"
+      },
+      "free": {
+        "en": "2 browsers at once, 300 minutes of use, 100 cloud profiles, 3 team members, API included",
+        "ru": "2 браузера одновременно, 300 минут работы, 100 облачных профилей, 3 участника, API включён"
+      },
+      "entry": {
+        "en": "Startup: €59 a month for 10 browsers at once",
+        "ru": "Startup: €59 в месяц за 10 браузеров одновременно"
+      },
+      "discount": {
+        "en": "Lower price when billed yearly: Startup €45 a month",
+        "ru": "При оплате за год дешевле: Startup €45 в месяц"
+      },
+      "plans": [
+        {
+          "name": "Free",
+          "price": {
+            "en": "€0",
+            "ru": "€0"
+          },
+          "profiles": {
+            "en": "2 browsers at once",
+            "ru": "2 браузера одновременно"
+          },
+          "notes": {
+            "en": "300 minutes of browser use; 3 team members; API, 60 requests a minute",
+            "ru": "300 минут работы браузера; 3 участника; API, 60 запросов в минуту"
+          }
+        },
+        {
+          "name": "Startup",
+          "price": {
+            "en": "€59 a month",
+            "ru": "€59 в месяц"
+          },
+          "profiles": {
+            "en": "10 browsers at once",
+            "ru": "10 браузеров одновременно"
+          },
+          "notes": {
+            "en": "Unlimited team members; API, 120 requests a minute",
+            "ru": "Без ограничения участников; API, 120 запросов в минуту"
+          }
+        },
+        {
+          "name": "Business",
+          "price": {
+            "en": "€299 a month",
+            "ru": "€299 в месяц"
+          },
+          "profiles": {
+            "en": "100 browsers at once",
+            "ru": "100 браузеров одновременно"
+          },
+          "notes": {
+            "en": "Unlimited team members; API, 600 requests a minute",
+            "ru": "Без ограничения участников; API, 600 запросов в минуту"
+          }
+        },
+        {
+          "name": "Enterprise",
+          "price": {
+            "en": "€1,499 a month",
+            "ru": "€1499 в месяц"
+          },
+          "profiles": {
+            "en": "1,000 browsers at once",
+            "ru": "1000 браузеров одновременно"
+          },
+          "notes": {
+            "en": "Unlimited team members; API, 1,200 requests a minute",
+            "ru": "Без ограничения участников; API, 1200 запросов в минуту"
+          }
+        }
+      ],
+      "moreSources": []
+    }
+  ]
+}

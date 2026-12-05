@@ -1,0 +1,505 @@
+---
+// Plan cards and the cost calculator of the landing. Prices and limits come from the billing
+// contract through lib/pricing.ts; the monthly/yearly switch is two radio buttons and CSS, so it works
+// without a script.
+import { STRINGS } from "../i18n/strings.js";
+import { LANDING } from "../i18n/landing.js";
+import { calcData } from "../lib/calculator.js";
+import { TRIAL_DAYS, fill, planName, plans, yearlySavingPercent } from "../lib/pricing.js";
+import type { Locale } from "../lib/legal.js";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = STRINGS[locale].pricing;
+const l = LANDING[locale].pricing;
+const nf = new Intl.NumberFormat(locale === "ru" ? "ru-RU" : "en-US");
+const money = (n: number) => `$${Number.isInteger(n) ? n : n.toFixed(2)}`;
+
+const cards = plans().map((p) => {
+  const b = l.bullets;
+  const n = (value: number) => nf.format(value);
+  const lim = p.limits;
+  const bullets = [
+    lim.profiles !== null && lim.profiles === lim.cloudProfiles
+      ? fill(b.profilesAll, { n: n(lim.profiles) })
+      : lim.profiles === null
+        ? b.local
+        : null,
+    lim.profiles !== null && lim.profiles === lim.cloudProfiles
+      ? null
+      : lim.cloudProfiles === null
+        ? b.cloudUnlimited
+        : fill(b.cloud, { n: n(lim.cloudProfiles) }),
+    lim.members === null ? null : fill(b.seats, { n: n(lim.members) }),
+    lim.apiBrowsers === null ? b.apiUnlimited : fill(b.api, { n: n(lim.apiBrowsers) }),
+    lim.workspaces === null
+      ? b.workspacesUnlimited
+      : lim.workspaces > 1
+        ? fill(b.workspaces, { n: n(lim.workspaces) })
+        : null,
+    lim.flexibleRoles ? b.roles : null,
+  ].filter((x): x is string => x !== null);
+  return { ...p, bullets, blurb: l.blurbs[p.id] };
+});
+
+const calc = calcData();
+const calcStrings = {
+  ...l.calc,
+  names: Object.fromEntries(calc.plans.map((p) => [p.id, planName(p.id as Parameters<typeof planName>[0])])),
+};
+---
+<div class="pricing">
+  <div class="head">
+    <div>
+      <h2>{t.title}</h2>
+      <p class="lead">{fill(t.lead, { saving: yearlySavingPercent() })}</p>
+    </div>
+    <fieldset class="period">
+      <legend class="visually-hidden">{l.billing}</legend>
+      <label><input type="radio" name="period" value="month" checked /><span>{l.monthly}</span></label>
+      <label><input type="radio" name="period" value="year" /><span>{l.yearly} <em>{fill(l.save, { saving: yearlySavingPercent() })}</em></span></label>
+    </fieldset>
+  </div>
+
+  <ul class="cards" role="list">
+    {cards.map((p) => (
+      <li class:list={["plan", { featured: p.id === "team" }]} data-reveal>
+        <div class="top">
+          <h3>{p.name}</h3>
+          {p.id === "team" && <span class="trial mono">{fill(l.trialBadge, { days: TRIAL_DAYS })}</span>}
+        </div>
+        <p class="blurb">{p.blurb}</p>
+        {p.monthly === null ? (
+          <p class="price"><span class="amount request">{t.onRequest}</span></p>
+        ) : p.monthly === 0 ? (
+          <p class="price"><span class="amount">$0</span><span class="per">{l.forever}</span></p>
+        ) : (
+          <>
+            <p class="price by-month"><span class="amount">{money(p.monthly)}</span><span class="per">{l.perMonth}<br />{l.monthlyNote}</span></p>
+            <p class="price by-year"><span class="amount">{money(p.yearlyMonthly ?? p.monthly)}</span><span class="per">{l.perMonth}<br />{l.yearlyNote}</span></p>
+          </>
+        )}
+        <ul class="bullets">
+          {p.bullets.map((x) => <li>{x}</li>)}
+        </ul>
+      </li>
+    ))}
+  </ul>
+  <p class="muted small trial-note">{fill(t.trial, { days: TRIAL_DAYS })}</p>
+
+  <div class="calc" data-reveal="scale" data-calc={JSON.stringify(calc)} data-strings={JSON.stringify(calcStrings)}>
+    <div class="calc-in">
+      <h3>{l.calc.title}</h3>
+      <p class="muted">{l.calc.lead}</p>
+      <div class="fields">
+        <label for="calc-profiles">{l.calc.profiles}</label>
+        <input id="calc-profiles" type="range" min="10" max="1500" step="10" value="100" />
+        <output for="calc-profiles" class="mono">100</output>
+        <label for="calc-seats">{l.calc.seats}</label>
+        <input id="calc-seats" type="range" min="1" max="30" step="1" value="3" />
+        <output for="calc-seats" class="mono">3</output>
+      </div>
+    </div>
+    <div class="calc-out" role="status" aria-live="polite">
+      <span class="cap">{l.calc.result}</span>
+      <strong class="fit">Pro</strong>
+      <span class="sum"><b class="mono">$12</b> {l.calc.perMonth}</span>
+      <span class="parts muted small">Pro $9 + {fill(l.calc.bundles, { n: 1 })} $3</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { cheapestFit, type CalcData } from "../lib/calc-fit.js";
+
+  const fill = (text: string, n: number) => text.replace("{n}", String(n));
+  const dollars = (cents: number) => `$${cents % 100 === 0 ? cents / 100 : (cents / 100).toFixed(2)}`;
+
+  for (const root of document.querySelectorAll<HTMLElement>("[data-calc]")) {
+    const data = JSON.parse(root.dataset.calc ?? "{}") as CalcData;
+    const s = JSON.parse(root.dataset.strings ?? "{}") as Record<string, string> & { names: Record<string, string> };
+    const profiles = root.querySelector<HTMLInputElement>("#calc-profiles");
+    const seats = root.querySelector<HTMLInputElement>("#calc-seats");
+    const outputs = root.querySelectorAll<HTMLOutputElement>("output");
+    const fit = root.querySelector<HTMLElement>(".fit");
+    const sum = root.querySelector<HTMLElement>(".sum");
+    const parts = root.querySelector<HTMLElement>(".parts");
+    if (!profiles || !seats || !fit || !sum || !parts) continue;
+
+    const paint = (input: HTMLInputElement) => {
+      const share = (Number(input.value) - Number(input.min)) / (Number(input.max) - Number(input.min));
+      input.style.setProperty("--fill", `${share * 100}%`);
+    };
+    const update = () => {
+      const p = Number(profiles.value);
+      const n = Number(seats.value);
+      if (outputs[0]) outputs[0].value = String(p);
+      if (outputs[1]) outputs[1].value = String(n);
+      paint(profiles);
+      paint(seats);
+      const best = cheapestFit(data, p, n);
+      if (!best) {
+        fit.textContent = "Enterprise";
+        sum.hidden = true;
+        parts.textContent = s.enterprise ?? "";
+        return;
+      }
+      const plan = data.plans.find((x) => x.id === best.plan);
+      fit.textContent = s.names[best.plan] ?? best.plan;
+      sum.hidden = false;
+      const amount = sum.querySelector("b");
+      if (amount) amount.textContent = dollars(best.cents);
+      const lines =
+        best.cents === 0
+          ? [s.free ?? ""]
+          : [
+              `${s.names[best.plan] ?? ""} ${dollars(plan?.monthCents ?? 0)}`,
+              best.bundles > 0 ? `${fill(s.bundles ?? "", best.bundles)} ${dollars(best.bundles * (plan?.bundleCents ?? 0))}` : "",
+              best.extraSeats > 0 ? `${fill(s.extraSeats ?? "", best.extraSeats)} ${dollars(best.extraSeats * (plan?.seatCents ?? 0))}` : "",
+            ];
+      parts.textContent = lines.filter(Boolean).join(" + ");
+    };
+    profiles.addEventListener("input", update);
+    seats.addEventListener("input", update);
+    update();
+  }
+</script>
+
+<style>
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 32px;
+    align-items: end;
+    justify-content: space-between;
+    margin-bottom: clamp(20px, 3vw, 36px);
+  }
+  .head .lead {
+    margin-bottom: 0;
+  }
+  .period {
+    display: inline-flex;
+    margin: 0;
+    padding: 4px;
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+    background: var(--surface);
+  }
+  .period label {
+    position: relative;
+    cursor: pointer;
+  }
+  .period input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .period span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 14px;
+    border-radius: 8px;
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 0.92rem;
+    white-space: nowrap;
+    transition:
+      background-color 0.2s var(--ease),
+      color 0.2s var(--ease);
+  }
+  .period em {
+    font-style: normal;
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--accent-weak);
+    color: var(--accent);
+  }
+  .period input:checked + span {
+    background: var(--surface-raised);
+    color: var(--text);
+    box-shadow: inset 0 0 0 1px var(--border-strong);
+  }
+  .period input:focus-visible + span {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .cards {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .plan {
+    display: flex;
+    flex-direction: column;
+    padding: 22px 20px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    transition:
+      border-color 0.25s var(--ease),
+      translate 0.25s var(--ease);
+  }
+  .plan:hover {
+    border-color: var(--border-strong);
+    translate: 0 -3px;
+  }
+  .plan.featured {
+    border-color: color-mix(in srgb, var(--accent) 65%, var(--border));
+    background: linear-gradient(180deg, var(--accent-weak), var(--surface) 55%);
+    box-shadow: 0 24px 60px -30px rgb(44 197 189 / 0.5);
+  }
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .plan h3 {
+    margin: 0;
+    font-size: 1.08rem;
+  }
+  .trial {
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--accent-fg);
+    font-size: 0.68rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .blurb {
+    margin: 6px 0 0;
+    min-height: 2.9em;
+    color: var(--text-muted);
+    font-size: 0.86rem;
+    line-height: 1.45;
+  }
+  .price {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 16px 0 0;
+    min-height: 56px;
+  }
+  .amount {
+    font-size: 2.3rem;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .amount.request {
+    font-size: 1.35rem;
+    letter-spacing: -0.02em;
+  }
+  .per {
+    color: var(--text-muted);
+    font-size: 0.76rem;
+    line-height: 1.35;
+  }
+  .by-year {
+    display: none;
+  }
+  .pricing:has(input[value="year"]:checked) .by-year {
+    display: flex;
+  }
+  .pricing:has(input[value="year"]:checked) .by-month {
+    display: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .pricing:has(input[value="year"]:checked) .by-year .amount,
+    .pricing:has(input[value="month"]:checked) .by-month .amount {
+      animation: price-in 0.35s var(--ease-out);
+    }
+  }
+  @keyframes price-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+  .bullets {
+    list-style: none;
+    margin: 18px 0 0;
+    padding: 18px 0 0;
+    border-top: 1px solid var(--border);
+    display: grid;
+    gap: 10px;
+    font-size: 0.88rem;
+    line-height: 1.4;
+  }
+  .bullets li {
+    position: relative;
+    padding-left: 18px;
+    color: var(--text-muted);
+  }
+  .bullets li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 0.5em;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .trial-note {
+    margin: 16px 0 0;
+  }
+
+  .calc {
+    margin-top: clamp(24px, 4vw, 40px);
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    overflow: hidden;
+  }
+  .calc-in {
+    padding: clamp(20px, 3vw, 32px);
+  }
+  .calc h3 {
+    margin: 0 0 6px;
+    font-size: 1.3rem;
+  }
+  .calc-in > p {
+    margin: 0;
+    max-width: 56ch;
+    font-size: 0.94rem;
+  }
+  .fields {
+    margin-top: 22px;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) 5ch;
+    gap: 16px;
+    align-items: center;
+  }
+  .fields label {
+    font-weight: 600;
+    font-size: 0.92rem;
+  }
+  .fields output {
+    text-align: right;
+    font-weight: 600;
+  }
+  input[type="range"] {
+    --fill: 0%;
+    appearance: none;
+    width: 100%;
+    height: 28px;
+    margin: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+  input[type="range"]::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--accent) var(--fill), var(--border-strong) var(--fill));
+  }
+  input[type="range"]::-moz-range-track {
+    height: 6px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--accent) var(--fill), var(--border-strong) var(--fill));
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    margin-top: -8px;
+    border-radius: 50%;
+    border: 3px solid var(--accent);
+    background: var(--bg);
+    transition: scale 0.15s var(--ease);
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 3px solid var(--accent);
+    background: var(--bg);
+  }
+  input[type="range"]:active::-webkit-slider-thumb {
+    scale: 1.15;
+  }
+  .calc-out {
+    display: grid;
+    align-content: center;
+    gap: 6px;
+    padding: clamp(20px, 3vw, 32px);
+    border-left: 1px solid var(--border);
+    background: linear-gradient(150deg, var(--accent-weak), var(--surface-raised));
+  }
+  .cap {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--accent);
+  }
+  .fit {
+    font-size: 2rem;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+  .sum b {
+    font-size: 1.3rem;
+    font-weight: 600;
+  }
+  .parts {
+    min-height: 2.8em;
+  }
+
+  @media (max-width: 1100px) {
+    .cards {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .blurb {
+      min-height: 0;
+    }
+  }
+  @media (max-width: 760px) {
+    .cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .calc {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .calc-out {
+      border-left: 0;
+      border-top: 1px solid var(--border);
+    }
+  }
+  @media (max-width: 520px) {
+    .cards {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .period {
+      width: 100%;
+    }
+    .period label {
+      flex: 1;
+    }
+    .period span {
+      justify-content: center;
+      padding: 0 8px;
+    }
+    .fields {
+      grid-template-columns: minmax(0, 1fr) 5ch;
+    }
+    .fields label {
+      grid-column: 1 / -1;
+      margin-bottom: -10px;
+    }
+  }
+</style>

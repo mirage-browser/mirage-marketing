@@ -1,0 +1,11 @@
+---
+import MessagePage from "../components/MessagePage.astro";
+import { STRINGS } from "../i18n/strings.js";
+const t = STRINGS.en.pages.notFound;
+const ru = STRINGS.ru.pages.notFound;
+---
+<MessagePage locale="en" path="/404/" title={t.title}>
+  <p>{t.text}</p>
+  <p><a class="btn btn-primary" href="/">{t.home}</a></p>
+  <p lang="ru" class="muted">{ru.title}. <a href="/ru/">{ru.home}</a></p>
+</MessagePage>

@@ -1,0 +1,154 @@
+// Search-engine files and structured data. Pure functions, so tests run without a build.
+import { PLAN_PRICES, type PlanId } from "./billing.js";
+import { LEGAL_DOCS, LOCALES, type Locale } from "./legal.js";
+
+/**
+ * Indexed pages, as paths without the locale prefix. Every one exists in every locale. A test walks
+ * src/pages and fails when a page is added without being listed here or in NOINDEX_PREFIXES.
+ */
+export const INDEXED_PATHS: readonly string[] = [
+  "/",
+  "/pricing/",
+  "/security/",
+  "/download/",
+  "/roadmap/",
+  "/support/",
+  "/telemetry/",
+  ...LEGAL_DOCS.map((doc) => `/legal/${doc}/`),
+];
+
+/** Pages that read a token from the URL or only confirm an action: never indexed. */
+export const NOINDEX_PREFIXES: readonly string[] = ["/waitlist/", "/billing/", "/404/"];
+
+export function localized(locale: Locale, path: string): string {
+  return locale === "en" ? path : `/${locale}${path}`;
+}
+
+const xmlEscape = (s: string): string =>
+  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+/** sitemap.xml with every locale of a page and hreflang alternates, as Google recommends. */
+export function sitemapXml(siteUrl: string, paths: readonly string[] = INDEXED_PATHS): string {
+  const abs = (p: string) => xmlEscape(new URL(p, siteUrl).href);
+  const urls = paths.flatMap((path) =>
+    LOCALES.map((locale) => {
+      const alternates = [
+        ...LOCALES.map(
+          (alt) => `    <xhtml:link rel="alternate" hreflang="${alt}" href="${abs(localized(alt, path))}"/>`,
+        ),
+        `    <xhtml:link rel="alternate" hreflang="x-default" href="${abs(path)}"/>`,
+      ];
+      return `  <url>\n    <loc>${abs(localized(locale, path))}</loc>\n${alternates.join("\n")}\n  </url>`;
+    }),
+  );
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${urls.join("\n")}
+</urlset>
+`;
+}
+
+/**
+ * Search and AI crawlers we welcome by name. Everyone already falls under
+ * "User-agent: *", but naming them documents the choice and keeps it if the "*" group ever narrows.
+ * Training crawlers are allowed on purpose: we want models to know the product.
+ */
+export const NAMED_CRAWLERS: readonly {
+  agent: string;
+  owner: string;
+  use: "search" | "user" | "training";
+}[] = [
+  { agent: "Googlebot", owner: "Google", use: "search" },
+  { agent: "Bingbot", owner: "Microsoft", use: "search" },
+  { agent: "OAI-SearchBot", owner: "OpenAI", use: "search" },
+  { agent: "ChatGPT-User", owner: "OpenAI", use: "user" },
+  { agent: "PerplexityBot", owner: "Perplexity", use: "search" },
+  { agent: "Perplexity-User", owner: "Perplexity", use: "user" },
+  { agent: "Claude-SearchBot", owner: "Anthropic", use: "search" },
+  { agent: "Claude-User", owner: "Anthropic", use: "user" },
+  { agent: "GPTBot", owner: "OpenAI", use: "training" },
+  { agent: "ClaudeBot", owner: "Anthropic", use: "training" },
+  { agent: "Google-Extended", owner: "Google", use: "training" },
+  { agent: "CCBot", owner: "Common Crawl", use: "training" },
+];
+
+/**
+ * robots.txt: previews are closed to crawlers; a publish build points at the site and docs sitemaps.
+ * A crawler obeys only the most specific group that names it, so the named group repeats the closed
+ * prefixes of the "*" group.
+ */
+export function robotsTxt(siteUrl: string, publish: boolean, docs = true): string {
+  if (!publish) return "User-agent: *\nDisallow: /\n";
+  const rules = [
+    "Allow: /",
+    ...new Set(LOCALES.flatMap((locale) => NOINDEX_PREFIXES.map((p) => `Disallow: ${localized(locale, p)}`))),
+  ];
+  const lines = [
+    ...NAMED_CRAWLERS.map((c) => `User-agent: ${c.agent}`),
+    ...rules,
+    "",
+    "User-agent: *",
+    ...rules,
+    "",
+    `Sitemap: ${new URL("/sitemap.xml", siteUrl).href}`,
+    ...(docs ? [`Sitemap: ${new URL("/docs/sitemap-index.xml", siteUrl).href}`] : []),
+  ];
+  return `${lines.join("\n")}\n`;
+}
+
+export interface HomeLdInput {
+  locale: Locale;
+  siteUrl: string;
+  pageUrl: string;
+  description: string;
+  faq: readonly { q: string; a: string }[];
+}
+
+/** schema.org data for the home page: who we are, what the app is and costs, and the FAQ. */
+export function homeJsonLd(input: HomeLdInput): object[] {
+  const { locale, siteUrl, pageUrl, description, faq } = input;
+  const monthly = (Object.entries(PLAN_PRICES) as [PlanId, { month: number }][]).map(
+    ([, p]) => p.month / 100,
+  );
+  const org = { "@type": "Organization", "@id": `${siteUrl}#org`, name: "Mirage Browser", url: siteUrl };
+  return [
+    {
+      "@context": "https://schema.org",
+      ...org,
+      logo: new URL("/apple-touch-icon.png", siteUrl).href,
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      name: "Mirage Browser",
+      url: pageUrl,
+      description,
+      inLanguage: locale,
+      applicationCategory: "BrowserApplication",
+      operatingSystem: "Windows 10, Windows 11, macOS 12+, Linux",
+      publisher: { "@id": `${siteUrl}#org` },
+      offers: {
+        "@type": "AggregateOffer",
+        priceCurrency: "USD",
+        lowPrice: "0",
+        highPrice: String(Math.max(...monthly)),
+        offerCount: monthly.length + 1,
+      },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      inLanguage: locale,
+      mainEntity: faq.map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: { "@type": "Answer", text: item.a },
+      })),
+    },
+  ];
+}
+
+/** JSON for a <script type="application/ld+json">: "<" is escaped so text can never close the tag. */
+export function jsonLdScript(data: object): string {
+  return JSON.stringify(data).replace(/</g, "\\u003c");
+}

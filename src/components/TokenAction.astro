@@ -1,0 +1,65 @@
+---
+// Confirm / unsubscribe pages. The token arrives in the URL fragment, so it never reaches
+// server or CDN logs, and the action needs a click, so mail scanners that open links do nothing.
+import MessagePage from "./MessagePage.astro";
+import { STRINGS } from "../i18n/strings.js";
+import type { Locale } from "../lib/legal.js";
+
+interface Props {
+  locale: Locale;
+  action: "confirm" | "unsubscribe";
+}
+const { locale, action } = Astro.props;
+const p = STRINGS[locale].pages;
+const text = action === "confirm" ? p.confirm : p.unsubscribe;
+const messages =
+  action === "confirm"
+    ? { confirmed: p.confirm.confirmed, already: p.confirm.already, expired: p.confirm.expired, invalid: p.confirm.invalid }
+    : { done: p.unsubscribe.done, invalid: p.unsubscribe.invalid };
+const network = STRINGS[locale].waitlist.errors.network;
+---
+<MessagePage locale={locale} path={`/waitlist/${action}/`} title={text.title}>
+  <div class="token-action" data-action={action} data-messages={JSON.stringify({ ...messages, network })}>
+    <p>{text.text}</p>
+    <button class="btn btn-primary" type="button">{text.button}</button>
+    <p class="status" role="status" aria-live="polite"></p>
+  </div>
+</MessagePage>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>(".token-action")) {
+    const button = root.querySelector("button");
+    const status = root.querySelector<HTMLElement>(".status");
+    const messages = JSON.parse(root.dataset.messages ?? "{}") as Record<string, string>;
+    const action = root.dataset.action;
+    const token = new URLSearchParams(location.hash.slice(1)).get("token") ?? "";
+    const show = (kind: "ok" | "error", key: string) => {
+      if (!status) return;
+      status.dataset.kind = kind;
+      status.textContent = messages[key] ?? messages.invalid ?? "";
+    };
+    if (!token) show("error", "invalid");
+    button?.addEventListener("click", async () => {
+      button.disabled = true;
+      try {
+        const res = await fetch(`/api/waitlist/${action}`, {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ token }),
+        });
+        const body = (await res.json().catch(() => ({}))) as { result?: string; removed?: boolean };
+        if (action === "confirm") {
+          const result = body.result ?? "invalid";
+          show(result === "confirmed" || result === "already" ? "ok" : "error", result);
+        } else {
+          show(body.removed ? "ok" : "error", body.removed ? "done" : "invalid");
+        }
+        // Do not keep the token in history once used.
+        history.replaceState(null, "", location.pathname);
+      } catch {
+        show("error", "network");
+        button.disabled = false;
+      }
+    });
+  }
+</script>

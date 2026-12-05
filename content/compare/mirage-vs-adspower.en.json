@@ -1,0 +1,21 @@
+{
+  "kind": "vs",
+  "competitor": "adspower",
+  "updated": "2026-12-05",
+  "title": "Mirage vs AdsPower",
+  "description": "Mirage Browser and AdsPower compared: engines, free plan, team seats, Local API and prices read from the public pricing page on a stated date.",
+  "answer": "AdsPower is an established antidetect browser with Chromium-based and Firefox-based cores and a calculator-priced plan ladder. Mirage is a Firefox-based newcomer in closed alpha with end-to-end encrypted cloud profiles and an API on its free plan. Choose AdsPower if you need both engines today, and Mirage if you want keys only you hold.",
+  "chooseThem": [
+    "You need Chromium-based and Firefox-based profiles side by side today. Mirage ships a Firefox-based core first.",
+    "You need a browser you can download today. Mirage is in closed alpha and sends builds by invitation.",
+    "You want the AI agent built into the product. The AdsPower pricing page lists AI Agent credits in its paid plans. Mirage connects outside agents through MCP and has no agent of its own.",
+    "You run a large fleet. The AdsPower per-profile price falls as the number of profiles grows."
+  ],
+  "chooseMirage": [
+    "You want to try automation for free. Mirage Free has 10 profiles with the Local API. The AdsPower free plan has 2 profiles and no Local API.",
+    "You want seats in the plan price. Mirage includes 2 or 3 seats on its lower plans. AdsPower charges $5 a month for each member beyond the admin.",
+    "You want cloud profiles that the vendor cannot read. Mirage encrypts them on your device and its servers hold no keys.",
+    "You connect AI agents. Mirage has an MCP server with a policy per profile: allowed sites, actions that need your approval, no access to passwords."
+  ],
+  "migration": "Yes. Export the profiles in AdsPower to Excel with cookies and proxy columns, then pick the file in Mirage. XLSX, CSV and the AdsPower TXT template are read. Names, notes, groups, start pages, the OS, proxies and cookies come across. Passwords and 2FA keys are not stored, and the preview counts what stays behind."
+}

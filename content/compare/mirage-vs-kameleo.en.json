@@ -1,0 +1,21 @@
+{
+  "kind": "vs",
+  "competitor": "kameleo",
+  "updated": "2026-12-05",
+  "title": "Mirage vs Kameleo",
+  "description": "Mirage Browser and Kameleo compared: engines, pricing by browsers at once versus by profiles, team work, API and prices read on a stated date.",
+  "answer": "Kameleo is built for developers: it charges for browsers running at once, includes unlimited local profiles and offers Chromium-based and Firefox-based cores. Mirage is a Firefox-based newcomer in closed alpha, built for teams that work in profiles by hand and with scripts. Choose Kameleo for large automation fleets, and Mirage for team work with encrypted cloud profiles.",
+  "chooseThem": [
+    "You run automation at scale. Kameleo prices by browsers open at once, with unlimited local profiles and unlimited team members on paid plans.",
+    "You need both engines or mobile browser emulation today. The Kameleo pricing page lists both. Mirage has a Firefox-based desktop core.",
+    "You deploy in containers. The Kameleo pricing page mentions official Docker images. Mirage has no server build yet.",
+    "You need a browser you can download today. Mirage is in closed alpha and sends builds by invitation."
+  ],
+  "chooseMirage": [
+    "People on your team work in profiles by hand. Mirage has roles, folders, an activity journal, a window synchronizer and the Blackbox session recorder.",
+    "You want a free plan without a time limit. The Kameleo free tier has 300 minutes of browser use. Mirage Free has 10 profiles and no minute limit.",
+    "You want cloud profiles that the vendor cannot read. Mirage encrypts them on your device and its servers hold no keys.",
+    "You connect AI agents. Mirage has an MCP server with a policy per profile: allowed sites, actions that need your approval, no access to passwords."
+  ],
+  "migration": "Not with an importer yet. Mirage has importers for Dolphin Anty and AdsPower only. From Kameleo you can recreate profiles in bulk from a CSV, TXT or XLSX list with names, proxies and notes, and import cookies exported as JSON or Netscape files. Each profile gets a new device fingerprint, so sites may ask you to sign in again."
+}

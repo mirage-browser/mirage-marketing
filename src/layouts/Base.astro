@@ -1,0 +1,74 @@
+---
+import "../styles/site.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { STRINGS, localePrefix, otherLocale } from "../i18n/strings.js";
+import { siteConfig } from "../lib/site.js";
+import { jsonLdScript } from "../lib/seo.js";
+import type { Locale } from "../lib/legal.js";
+
+/** An indexed page must say what it is about in its own words: search results show it. */
+type Indexing = { noindex: true; description?: string } | { noindex?: false; description: string };
+
+type Props = Indexing & {
+  locale: Locale;
+  title?: string;
+  /** Path without the locale prefix, e.g. "/download/". */
+  path: string;
+  /**
+   * Umami on this page. Off by default on noindex pages (confirm, unsubscribe…) and on pages that read a
+   * token from the URL, so the analytics script never sees one.
+   */
+  analytics?: boolean;
+  /** schema.org objects, each rendered as its own ld+json script. */
+  jsonLd?: object[];
+};
+
+const { locale, title, description, path, noindex = false, jsonLd = [] } = Astro.props;
+const analytics = Astro.props.analytics ?? !noindex;
+const t = STRINGS[locale];
+const config = siteConfig();
+const alt = otherLocale(locale);
+const canonical = new URL(`${localePrefix(locale)}${path}`, config.siteUrl).href;
+const alternate = new URL(`${localePrefix(alt)}${path}`, config.siteUrl).href;
+const fullTitle = title ? `${title} · Mirage Browser` : t.meta.title;
+---
+<!doctype html>
+<html lang={locale} data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description ?? t.meta.description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang={locale} href={canonical} />
+    <link rel="alternate" hreflang={alt} href={alternate} />
+    <link rel="alternate" hreflang="x-default" href={new URL(path, config.siteUrl).href} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#0F1416" />
+    <meta name="color-scheme" content="dark" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description ?? t.meta.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Mirage Browser" />
+    <meta property="og:locale" content={t.meta.ogLocale} />
+    <meta property="og:locale:alternate" content={STRINGS[alt].meta.ogLocale} />
+    <meta property="og:image" content={new URL("/og.png", config.siteUrl).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {(noindex || !config.publish) && <meta name="robots" content="noindex" />}
+    {jsonLd.map((data) => <script type="application/ld+json" set:html={jsonLdScript(data)} />)}
+    {config.umami && analytics && <script is:inline defer src={config.umami.src} data-website-id={config.umami.websiteId} data-do-not-track="true"></script>}
+  </head>
+  <body>
+    <a class="skip" href="#main">{t.nav.skip}</a>
+    <Header locale={locale} path={path} />
+    <main id="main" class="page-top">
+      <slot />
+    </main>
+    <Footer locale={locale} />
+  </body>
+</html>

@@ -1,0 +1,10 @@
+---
+import LegalPage from "../../../components/LegalPage.astro";
+import { LEGAL_DOCS, type LegalDoc } from "../../../lib/legal.js";
+
+export function getStaticPaths() {
+  return LEGAL_DOCS.map((doc) => ({ params: { doc } }));
+}
+const doc = Astro.params.doc as LegalDoc;
+---
+<LegalPage locale="ru" doc={doc} />

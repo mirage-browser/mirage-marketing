@@ -1,0 +1,45 @@
+import { ADDONS, PLAN_LIMITS, PLAN_PRICES } from "../src/lib/billing.js";
+import { describe, expect, it } from "vitest";
+import { STRINGS } from "../src/i18n/strings.js";
+import { addons, fill, formatBytes, plans, yearlySavingPercent } from "../src/lib/pricing.js";
+
+describe("pricing from the billing contract", () => {
+  it("shows the prices and limits the server sells", () => {
+    for (const p of plans()) {
+      expect(p.limits).toEqual(PLAN_LIMITS[p.id]);
+      const price = PLAN_PRICES[p.id];
+      if (price) {
+        expect(p.monthly).toBe(price.month / 100);
+        expect(p.yearlyMonthly).toBe(Math.round(price.year / 12) / 100);
+      }
+    }
+    expect(plans().find((p) => p.id === "free")?.monthly).toBe(0);
+    expect(plans().find((p) => p.id === "enterprise")?.monthly).toBeNull();
+    expect(addons().map((a) => a.monthly * 100)).toEqual(addons().map((a) => ADDONS[a.kind].monthCents));
+  });
+
+  it("never overstates the yearly discount", () => {
+    const saving = yearlySavingPercent();
+    for (const p of Object.values(PLAN_PRICES)) {
+      expect(p.year).toBeLessThanOrEqual(p.month * 12 * (1 - (saving - 1) / 100));
+    }
+    expect(saving).toBeLessThan(35);
+  });
+
+  it("fills every placeholder of the pricing copy", () => {
+    for (const locale of ["en", "ru"] as const) {
+      const t = STRINGS[locale].pricing;
+      const texts = [
+        fill(t.lead, { saving: 34 }),
+        fill(t.trial, { days: 14 }),
+        ...t.pay.map((x) => fill(x, { days: 60 })),
+      ];
+      for (const text of texts) expect(text).not.toMatch(/\{\w+\}/);
+    }
+  });
+
+  it("formats storage in the page language", () => {
+    expect(formatBytes(512 * 1024 ** 2, "en")).toBe("512 MB");
+    expect(formatBytes(1024 ** 3, "ru")).toBe("1 ГБ");
+  });
+});

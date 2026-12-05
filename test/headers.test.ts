@@ -1,0 +1,63 @@
+import { describe, expect, it } from "vitest";
+import { buildHeaders, inlineScripts, securityHeaders, sha256 } from "../scripts/headers.mjs";
+import { API_PLACEHOLDER, vercelRoutes } from "../scripts/vercel-output.mjs";
+
+describe("_headers", () => {
+  it("hashes only executable inline scripts", () => {
+    const html = `<script>a()</script><script type="module">b()</script>
+      <script src="/x.js"></script><script type="application/ld+json">{}</script>`;
+    expect(inlineScripts(html)).toEqual(["a()", "b()"]);
+  });
+
+  it("allows our files, the inline hashes, Turnstile and the Umami host, and nothing framed", () => {
+    const headers = buildHeaders({
+      scripts: ["a()", "a()"],
+      umamiSrc: "https://stats.example.com/script.js",
+    });
+    const csp = /Content-Security-Policy: (.*)/.exec(headers)?.[1] ?? "";
+    expect(csp).toContain(
+      `script-src 'self' ${sha256("a()")} https://challenges.cloudflare.com https://stats.example.com`,
+    );
+    expect(csp.match(/sha256-/g)).toHaveLength(1);
+    expect(csp).toContain("connect-src 'self' https://stats.example.com");
+    expect(csp).toContain("frame-ancestors 'none'");
+    expect(headers).toContain("Referrer-Policy: no-referrer");
+    expect(buildHeaders({ scripts: [] })).toContain("connect-src 'self';");
+  });
+
+  it("refuses a policy Cloudflare would drop", () => {
+    const many = Array.from({ length: 60 }, (_, i) => `s${i}()`);
+    expect(() => buildHeaders({ scripts: many })).toThrow(/move inline scripts/);
+  });
+});
+
+describe("Vercel output", () => {
+  const routes = vercelRoutes(securityHeaders({ scripts: ["a()"] }));
+
+  it("sends the same security headers on every path as Cloudflare does", () => {
+    const first = routes[0] as { src: string; headers: Record<string, string>; continue: boolean };
+    expect(first.src).toBe("/(.*)");
+    expect(first.continue).toBe(true);
+    expect(first.headers["Content-Security-Policy"]).toContain(sha256("a()"));
+    expect(buildHeaders({ scripts: ["a()"] })).toContain(first.headers["Content-Security-Policy"]);
+    expect(first.headers["X-Frame-Options"]).toBe("DENY");
+  });
+
+  it("answers the API with 'not configured' before any file is looked up", () => {
+    const api = routes.findIndex((r) => "dest" in r && r.dest === API_PLACEHOLDER);
+    const files = routes.findIndex((r) => "handle" in r && r.handle === "filesystem");
+    expect(api).toBeGreaterThan(-1);
+    expect(api).toBeLessThan(files);
+    expect(routes[api]).toMatchObject({ src: "/api/(.*)", status: 503 });
+  });
+
+  it("redirects a page address without the trailing slash, and leaves files alone", () => {
+    const redirect = routes.find((r) => "status" in r && r.status === 308) as { src: string };
+    const re = new RegExp(redirect.src);
+    expect(re.test("/pricing")).toBe(true);
+    expect(re.test("/ru/legal/privacy")).toBe(true);
+    expect(re.test("/pricing/")).toBe(false);
+    expect(re.test("/robots.txt")).toBe(false);
+    expect(re.test("/")).toBe(false);
+  });
+});

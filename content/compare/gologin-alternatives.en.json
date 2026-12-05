@@ -1,0 +1,40 @@
+{
+  "kind": "alternatives",
+  "competitor": "gologin",
+  "updated": "2026-12-05",
+  "options": [
+    {
+      "product": "mirage"
+    },
+    {
+      "product": "dolphin-anty",
+      "fits": "Your team works on Chromium and uses the Dolphin Anty scenario builder and team roles"
+    },
+    {
+      "product": "adspower",
+      "fits": "You want Chromium-based and Firefox-based cores in one product and a price that falls per profile as the fleet grows"
+    },
+    {
+      "product": "octo-browser",
+      "fits": "You want a Chromium-based product with a plan ladder in euros and the API from a mid-tier plan"
+    },
+    {
+      "product": "kameleo",
+      "fits": "You are a developer who pays for browsers running at once, not for profiles"
+    }
+  ],
+  "title": "GoLogin alternatives",
+  "description": "Five alternatives to GoLogin compared by engine, free plan and entry price, with each price dated and linked to its source.",
+  "answer": "The main alternatives to GoLogin are Dolphin Anty, AdsPower, Octo Browser, Kameleo and Mirage Browser. Dolphin Anty and AdsPower add team tools on lower plans, Kameleo suits developers, and Mirage is a Firefox-based option in closed alpha with team seats and an API on its free plan.",
+  "reasons": [
+    "The free plan has up to 3 profiles and no REST API.",
+    "The pricing table lists a team member from the Business plan at $99 a month.",
+    "GoLogin runs a Chromium-based core, and some teams want a Firefox-based one.",
+    "Some teams want cloud profiles that the vendor cannot read."
+  ],
+  "stay": [
+    "You work alone, and the Professional plan with the yearly discount covers your profiles.",
+    "Your scripts already use its REST API and its rate limits suit you.",
+    "You need Chromium today."
+  ]
+}

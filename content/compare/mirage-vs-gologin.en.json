@@ -1,0 +1,21 @@
+{
+  "kind": "vs",
+  "competitor": "gologin",
+  "updated": "2026-12-05",
+  "title": "Mirage vs GoLogin",
+  "description": "Mirage Browser and GoLogin compared: engine, free plan, team access, API and prices read from the public pricing page on a stated date.",
+  "answer": "GoLogin is an established Chromium-based antidetect browser with a low entry price and public downloads. Mirage is a Firefox-based newcomer in closed alpha, with end-to-end encrypted cloud profiles and team seats and an API on its free plan. Choose GoLogin if you need Chromium today, and Mirage if you work as a team from the start.",
+  "chooseThem": [
+    "Your work depends on a Chromium-based browser or on Chrome extensions. Mirage's first core is Firefox-based.",
+    "You need a browser you can download today. Mirage is in closed alpha and sends builds by invitation.",
+    "You want to move without rebuilding. Mirage has no GoLogin importer yet.",
+    "You pay yearly and work alone. The GoLogin yearly discount is 50%, and its entry plan starts lower than Mirage Pro."
+  ],
+  "chooseMirage": [
+    "You are a team on a small budget. Mirage includes 2 seats on Free and 3 on Pro. The GoLogin pricing table lists a team member from the Business plan at $99 a month.",
+    "You want the API before you pay. Mirage Free includes the Local API and MCP server. The GoLogin free plan has no REST API.",
+    "You want cloud profiles that the vendor cannot read. Mirage encrypts them on your device and its servers hold no keys.",
+    "You connect AI agents. Mirage has an MCP server with a policy per profile: allowed sites, actions that need your approval, no access to passwords."
+  ],
+  "migration": "Not with an importer yet. Mirage has importers for Dolphin Anty and AdsPower only. From GoLogin you can recreate profiles in bulk from a CSV, TXT or XLSX list with names, proxies and notes, and import cookies exported as JSON or Netscape files. Each profile gets a new device fingerprint, so sites may ask you to sign in again."
+}

@@ -1,0 +1,85 @@
+---
+import { docsHref } from "../lib/docs.js";
+// What Mirage can and cannot see. Every claim follows the product architecture; change them together.
+import Base from "../layouts/Base.astro";
+import { STRINGS, localePrefix } from "../i18n/strings.js";
+import type { Locale } from "../lib/legal.js";
+import { siteConfig } from "../lib/site.js";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = STRINGS[locale].security;
+const prefix = localePrefix(locale);
+const contact = siteConfig().legal[locale].contact_email;
+const cloudGuide = docsHref(locale, "guides/cloud/");
+---
+<Base locale={locale} title={t.title} description={t.metaDescription} path="/security/">
+  <section>
+    <div class="wrap">
+      <h1>{t.title}</h1>
+      <p class="lead">{t.lead}</p>
+      <h2>{t.tableTitle}</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label={t.tableTitle}>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">{t.data}</th>
+              <th scope="col">{t.leaves}</th>
+              <th scope="col">{t.form}</th>
+              <th scope="col">{t.reader}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {t.rows.map(([data, leaves, form, reader]) => (
+              <tr><th scope="row">{data}</th><td>{leaves}</td><td>{form}</td><td>{reader}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap prose-cols">
+      <div>
+        <h2>{t.keysTitle}</h2>
+        <ul>{t.keys.map((item) => <li>{item}</li>)}</ul>
+      </div>
+      <div>
+        <h2>{t.cannotTitle}</h2>
+        <ul>{t.cannot.map((item) => <li>{item}</li>)}</ul>
+        <h2>{t.limitsTitle}</h2>
+        <ul>{t.limits.map((item) => <li>{item}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>{t.moreTitle}</h2>
+      <ul>
+        <li><a href={`${prefix}/legal/privacy/`}>{t.privacy}</a></li>
+        <li><a href={`${prefix}/telemetry/`}>{t.telemetry}</a></li>
+        {cloudGuide && <li><a href={cloudGuide}>{t.cloudGuide}</a></li>}
+      </ul>
+      <p>{t.report} <a href={`mailto:${contact}`}>{contact}</a>.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .prose-cols {
+    display: grid;
+    gap: 32px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  }
+  th[scope="row"] {
+    color: var(--text);
+    font-weight: 600;
+  }
+  li {
+    margin: 8px 0;
+  }
+</style>

@@ -1,0 +1,93 @@
+[
+  {
+    "name": "app.first_run",
+    "props": []
+  },
+  {
+    "name": "app.started",
+    "props": []
+  },
+  {
+    "name": "profile.created",
+    "props": [
+      {
+        "name": "method",
+        "values": ["quick", "custom", "template", "import", "bulk"]
+      },
+      {
+        "name": "count",
+        "values": ["1", "2-10", "11-100", "101-1000", "1000+"]
+      }
+    ]
+  },
+  {
+    "name": "profile.launched",
+    "props": [
+      {
+        "name": "core",
+        "values": ["camoufox", "chromium"]
+      }
+    ]
+  },
+  {
+    "name": "core.launch_failed",
+    "props": [
+      {
+        "name": "reason",
+        "values": ["missing", "crashed", "timeout", "blocked_by_av", "other"]
+      }
+    ]
+  },
+  {
+    "name": "account.signed_in",
+    "props": []
+  },
+  {
+    "name": "cloud.enabled",
+    "props": []
+  },
+  {
+    "name": "plan.changed",
+    "props": [
+      {
+        "name": "from",
+        "values": ["free", "pro", "team", "agency", "enterprise", "trial", "none"]
+      },
+      {
+        "name": "to",
+        "values": ["free", "pro", "team", "agency", "enterprise", "trial", "none"]
+      }
+    ]
+  },
+  {
+    "name": "automation.used",
+    "props": [
+      {
+        "name": "kind",
+        "values": ["local_api", "sdk", "cli", "mcp"]
+      }
+    ]
+  },
+  {
+    "name": "app.recovered",
+    "props": [
+      {
+        "name": "profiles",
+        "values": ["1", "2-10", "11-100", "101-1000", "1000+"]
+      },
+      {
+        "name": "reopened",
+        "values": ["none", "some", "all"]
+      }
+    ]
+  },
+  {
+    "name": "update.installed",
+    "props": [
+      {
+        "name": "channel",
+        "values": ["stable", "beta"]
+      }
+    ]
+  }
+]

@@ -1,0 +1,123 @@
+---
+import { STRINGS, localePrefix } from "../i18n/strings.js";
+import { USE_CASES } from "../lib/waitlist/types.js";
+import type { Locale } from "../lib/legal.js";
+import { siteConfig } from "../lib/site.js";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = STRINGS[locale].waitlist;
+const siteKey = siteConfig().turnstileSiteKey;
+---
+<form class="waitlist card" method="post" action="/api/waitlist" data-errors={JSON.stringify(t.errors)} data-success={t.success} data-sending={t.sending}>
+  <input type="hidden" name="locale" value={locale} />
+  <div class="hp" aria-hidden="true">
+    <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+  </div>
+  <label for="wl-email">{t.email}</label>
+  <div class="row">
+    <input id="wl-email" type="email" name="email" required maxlength="254" autocomplete="email" placeholder={t.emailPlaceholder} />
+    <button class="btn btn-primary" type="submit">{t.submit}</button>
+  </div>
+  <label for="wl-use">{t.useCase}</label>
+  <select id="wl-use" name="useCase">
+    <option value="">{t.useCaseNone}</option>
+    {USE_CASES.map((u) => <option value={u}>{t.useCases[u]}</option>)}
+  </select>
+  {siteKey && <div class="cf-turnstile" data-sitekey={siteKey} data-language={locale}></div>}
+  <p class="muted small">{t.consent} <a href={`${localePrefix(locale)}/legal/privacy/`}>{t.privacyLink}</a>.</p>
+  <p class="status" role="status" aria-live="polite"></p>
+</form>
+{siteKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+
+<script>
+  // Progressive enhancement: without JS the form posts and the function redirects to a page.
+  for (const form of document.querySelectorAll<HTMLFormElement>("form.waitlist")) {
+    const status = form.querySelector<HTMLElement>(".status");
+    const button = form.querySelector<HTMLButtonElement>("button[type=submit]");
+    const errors = JSON.parse(form.dataset.errors ?? "{}") as Record<string, string>;
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!status || !button) return;
+      const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
+      const body = {
+        email: data.email,
+        locale: data.locale,
+        useCase: data.useCase || null,
+        website: data.website,
+        humanToken: data["cf-turnstile-response"],
+      };
+      const label = button.textContent;
+      button.disabled = true;
+      button.textContent = form.dataset.sending ?? "…";
+      try {
+        const res = await fetch(form.action, {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify(body),
+        });
+        const result = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+        if (result.ok) {
+          status.dataset.kind = "ok";
+          status.textContent = form.dataset.success ?? "";
+          form.reset();
+        } else {
+          status.dataset.kind = "error";
+          status.textContent = errors[result.error ?? "network"] ?? errors.network ?? "";
+        }
+      } catch {
+        status.dataset.kind = "error";
+        status.textContent = errors.network ?? "";
+      } finally {
+        button.disabled = false;
+        button.textContent = label;
+      }
+    });
+  }
+</script>
+
+<style>
+  .waitlist {
+    display: grid;
+    /* minmax(0, 1fr): long option texts must not widen the form past a 320 px screen (WCAG 1.4.10). */
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    max-width: 560px;
+    box-shadow: var(--shadow-lift);
+  }
+  label {
+    font-weight: 600;
+    font-size: 0.92rem;
+  }
+  .row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  input[type="email"],
+  select {
+    flex: 1 1 240px;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .row .btn {
+    flex: 0 1 auto;
+  }
+  .hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  p {
+    margin: 4px 0 0;
+  }
+  @media (max-width: 480px) {
+    .row .btn {
+      flex: 1 1 100%;
+    }
+  }
+</style>

@@ -1,0 +1,23 @@
+{
+  "kind": "vs",
+  "competitor": "multilogin",
+  "updated": "2026-12-05",
+  "title": "Mirage vs Multilogin",
+  "description": "Mirage Browser and Multilogin compared: Firefox-based profiles, free plan, team seats, API and prices read from the public pricing page on a stated date.",
+  "answer": "Multilogin is a long-established antidetect browser on a Chromium-based core, with proxy traffic in its plans. Since version 12.19 it no longer lets you create new Firefox-based profiles. Mirage is Firefox-based and in closed alpha, with end-to-end encrypted cloud profiles. Choose Multilogin for Chromium and bundled proxies, and Mirage for a Firefox-based core.",
+  "chooseThem": [
+    "Your work depends on a Chromium-based browser or on Chrome extensions. Mirage's first core is Firefox-based.",
+    "You need a browser you can download today. Mirage is in closed alpha and sends builds by invitation.",
+    "You want proxy traffic in the plan. Multilogin plans include 1 to 5 GB. Mirage sells no proxies, you bring your own.",
+    "You have a large team on about 100 profiles. Multilogin Business lists unlimited seats, and at the price its page showed on the check date it can cost less than Mirage Team with extra seats.",
+    "You need cloud phones. Multilogin sells them. Mirage has desktop profiles only."
+  ],
+  "chooseMirage": [
+    "You need new Firefox-based profiles. The Multilogin 12.19 release notes say Stealthfox profiles can no longer be created or cloned. The Mirage core is Firefox-based.",
+    "You want the API on the free plan. Mirage Free includes the Local API and MCP server. The Multilogin pricing page says its free plan has no API access.",
+    "You want to pay monthly from $9. The Multilogin pricing page showed yearly prices on the check date.",
+    "You want cloud profiles that the vendor cannot read. Mirage encrypts them on your device and its servers hold no keys.",
+    "You connect AI agents. Mirage has an MCP server with a policy per profile: allowed sites, actions that need your approval, no access to passwords."
+  ],
+  "migration": "Not with an importer yet. Mirage has importers for Dolphin Anty and AdsPower only. From Multilogin you can recreate profiles in bulk from a CSV, TXT or XLSX list with names, proxies and notes, and import cookies exported as JSON or Netscape files. Each profile gets a new device fingerprint, so sites may ask you to sign in again."
+}

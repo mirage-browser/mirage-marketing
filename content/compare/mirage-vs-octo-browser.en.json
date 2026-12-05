@@ -1,0 +1,20 @@
+{
+  "kind": "vs",
+  "competitor": "octo-browser",
+  "updated": "2026-12-05",
+  "title": "Mirage vs Octo Browser",
+  "description": "Mirage Browser and Octo Browser compared: engine, free plan, API access and prices read from the public pricing page on a stated date.",
+  "answer": "Octo Browser is an established Chromium-based antidetect browser with paid plans from €10 a month and no free plan on its pricing page. Mirage is a Firefox-based newcomer in closed alpha with a free plan of 10 profiles, an API on every plan and end-to-end encrypted cloud profiles. Choose Octo Browser if you need Chromium today.",
+  "chooseThem": [
+    "Your work depends on a Chromium-based browser or on Chrome extensions. Mirage's first core is Firefox-based.",
+    "You need a browser you can download today. Mirage is in closed alpha and sends builds by invitation.",
+    "You want to move without rebuilding. Mirage has no Octo Browser importer yet."
+  ],
+  "chooseMirage": [
+    "You want to start for free. Mirage Free has 10 profiles. The Octo Browser pricing page lists paid plans only.",
+    "You need the API on a small plan. Mirage includes the Local API on every plan. The Octo Browser page lists the API from the Base plan at €79 a month.",
+    "You want cloud profiles that the vendor cannot read. Mirage encrypts them on your device and its servers hold no keys.",
+    "You connect AI agents. Mirage has an MCP server with a policy per profile: allowed sites, actions that need your approval, no access to passwords."
+  ],
+  "migration": "Not with an importer yet. Mirage has importers for Dolphin Anty and AdsPower only. From Octo Browser you can recreate profiles in bulk from a CSV, TXT or XLSX list with names, proxies and notes, and import cookies exported as JSON or Netscape files. Each profile gets a new device fingerprint, so sites may ask you to sign in again."
+}

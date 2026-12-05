@@ -1,0 +1,18 @@
+# Cloudflare Pages project for the waitlist and roadmap functions (functions/). Not used by the Vercel deploy.
+# Secrets are set in the Cloudflare dashboard or with `wrangler pages secret put`, never here:
+#   RESEND_API_KEY, TURNSTILE_SECRET, ROADMAP_SECRET (roadmap votes, 32+ random characters)
+name = "mirage-site"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-11-01"
+
+[vars]
+# Set to the production origin once the domain is bought.
+SITE_ORIGIN = "https://mirage-browser.app"
+MAIL_FROM = "Mirage Browser <hello@example.invalid>"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "mirage-site"
+# Filled after `wrangler d1 create mirage-site`.
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"

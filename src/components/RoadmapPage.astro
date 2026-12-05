@@ -1,0 +1,377 @@
+---
+// Public roadmap with voting. The list is static; counts and voting are
+// progressive enhancement over /api/roadmap/*. The voter token from the email link lives in
+// localStorage on this device only; no cookies.
+import Base from "../layouts/Base.astro";
+import { STRINGS, localePrefix } from "../i18n/strings.js";
+import type { Locale } from "../lib/legal.js";
+import { ROADMAP_ITEMS, ROADMAP_STATUSES } from "../lib/roadmap/items.js";
+import { siteConfig } from "../lib/site.js";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = STRINGS[locale].roadmap;
+const w = STRINGS[locale].waitlist;
+const config = siteConfig();
+const siteKey = config.turnstileSiteKey;
+const contact = config.legal[locale].contact_email;
+const groups = ROADMAP_STATUSES.map((status) => ({
+  status,
+  items: ROADMAP_ITEMS.filter((i) => i.status === status),
+}));
+const messages = { ...t.errors, success: t.signInSuccess, forgotten: t.forgotten, sending: w.sending };
+---
+<Base locale={locale} title={t.title} description={t.metaDescription} path="/roadmap/" analytics={false}>
+  <section>
+    <div class="wrap">
+      <h1>{t.title}</h1>
+      <p class="lead prose">{t.lead}</p>
+
+      <div class="roadmap-app" data-messages={JSON.stringify(messages)} data-locale={locale}>
+        <div class="card signin" hidden>
+          <h2 class="h3">{t.signInTitle}</h2>
+          <p class="muted">{t.signInText}</p>
+          <form method="post" action="/api/roadmap/link">
+            <input type="hidden" name="locale" value={locale} />
+            <input type="hidden" name="item" value="" />
+            <div class="hp" aria-hidden="true">
+              <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+            </div>
+            <label for="rm-email">{w.email}</label>
+            <div class="row">
+              <input id="rm-email" type="email" name="email" required maxlength="254" autocomplete="email" placeholder={w.emailPlaceholder} />
+              <button class="btn btn-primary" type="submit">{t.signInSubmit}</button>
+            </div>
+            {siteKey && <div class="cf-turnstile" data-sitekey={siteKey} data-language={locale}></div>}
+            <p class="muted small"><a href={`${localePrefix(locale)}/legal/privacy/`}>{STRINGS[locale].legal.privacy}</a></p>
+          </form>
+          <p class="status" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="signed-in" hidden>
+          <p class="muted">{t.signedIn}</p>
+          <button class="btn btn-ghost forget" type="button">{t.forget}</button>
+        </div>
+        <p class="status app-status" role="status" aria-live="polite"></p>
+
+        {groups.map(({ status, items }) => (
+          <div class="group">
+            <h2>{t.statuses[status]} <span class="muted count-all">{items.length}</span></h2>
+            {items.length === 0 ? (
+              <p class="muted">{t.shippedEmpty}</p>
+            ) : (
+              <ul class="grid items" role="list">
+                {items.map((item) => (
+                  <li class="card item" id={item.id}>
+                    <span class="badge">{t.stages[item.stage]}</span>
+                    <h3>{item.title[locale]}</h3>
+                    <p class="muted">{item.summary[locale]}</p>
+                    {status !== "shipped" && (
+                      <button class="btn btn-ghost vote" type="button" data-item={item.id} aria-pressed="false" hidden>
+                        <span class="n">0</span>
+                        <span class="visually-hidden">{t.votesLabel}.</span>
+                        <span class="label" data-on={t.voted} data-off={t.vote}>{t.vote}</span>
+                      </button>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        ))}
+      </div>
+
+      <p class="muted">{t.suggest} <a href={`mailto:${contact}`}>{contact}</a></p>
+    </div>
+  </section>
+</Base>
+{siteKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+
+<script>
+  const KEY = "mirage.roadmap.voter";
+  const load = (): string | null => {
+    try {
+      return localStorage.getItem(KEY);
+    } catch {
+      return null;
+    }
+  };
+  const save = (token: string | null) => {
+    try {
+      if (token) localStorage.setItem(KEY, token);
+      else localStorage.removeItem(KEY);
+    } catch {
+      // Private mode: voting still works until the page is closed.
+    }
+  };
+  const post = async (path: string, body: unknown) => {
+    const res = await fetch(path, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    const json = (await res.json().catch(() => ({}))) as Record<string, unknown>;
+    return { status: res.status, json };
+  };
+
+  for (const app of document.querySelectorAll<HTMLElement>(".roadmap-app")) {
+    const messages = JSON.parse(app.dataset.messages ?? "{}") as Record<string, string>;
+    const signin = app.querySelector<HTMLElement>(".signin");
+    const form = signin?.querySelector("form");
+    const formStatus = signin?.querySelector<HTMLElement>(".status");
+    const signedIn = app.querySelector<HTMLElement>(".signed-in");
+    const appStatus = app.querySelector<HTMLElement>(".app-status");
+    const buttons = [...app.querySelectorAll<HTMLButtonElement>("button.vote")];
+    let token: string | null = load();
+
+    const say = (el: HTMLElement | null | undefined, kind: "ok" | "error" | "", key: string) => {
+      if (!el) return;
+      el.dataset.kind = kind;
+      el.textContent = key ? (messages[key] ?? messages.network ?? "") : "";
+    };
+    const openSignIn = (item: string | null, error?: string) => {
+      if (!signin || !form) return;
+      signin.hidden = false;
+      const field = form.querySelector<HTMLInputElement>("input[name=item]");
+      if (field) field.value = item ?? "";
+      if (error) say(formStatus, "error", error);
+      signin.scrollIntoView({ block: "center", behavior: "smooth" });
+      form.querySelector<HTMLInputElement>("input[name=email]")?.focus({ preventScroll: true });
+    };
+    const setMine = (votes: string[]) => {
+      const mine = new Set(votes);
+      for (const b of buttons) {
+        const on = mine.has(b.dataset.item ?? "");
+        b.setAttribute("aria-pressed", String(on));
+        const label = b.querySelector<HTMLElement>(".label");
+        if (label) label.textContent = (on ? label.dataset.on : label.dataset.off) ?? "";
+      }
+    };
+    const bump = (item: string, delta: number) => {
+      const n = buttons.find((b) => b.dataset.item === item)?.querySelector(".n");
+      if (n) n.textContent = String(Math.max(0, Number(n.textContent) + delta));
+    };
+    const setToken = (value: string | null) => {
+      token = value;
+      save(value);
+      if (signedIn) signedIn.hidden = value === null;
+      if (value && signin) signin.hidden = true;
+    };
+
+    // The token leaves the address bar before anything else runs or loads.
+    const fromLink = new URLSearchParams(location.hash.slice(1)).get("voter");
+    if (fromLink) history.replaceState(null, "", location.pathname);
+
+    // Counts first: when the API is not there (static preview), the page stays a plain list.
+    fetch("/api/roadmap/votes")
+      .then((res) => (res.ok ? (res.json() as Promise<{ counts?: Record<string, number> }>) : null))
+      .then(async (body) => {
+        if (!body?.counts) return;
+        for (const b of buttons) {
+          const n = b.querySelector(".n");
+          if (n) n.textContent = String(body.counts[b.dataset.item ?? ""] ?? 0);
+          b.hidden = false;
+        }
+        const candidate = fromLink ?? token;
+        if (!candidate) return;
+        const { json } = await post("/api/roadmap/session", { token: candidate });
+        if (json.result === "ok" && Array.isArray(json.votes)) {
+          setToken(candidate);
+          const votes = json.votes as string[];
+          // A vote cast on confirmation is not in the cached counts yet.
+          if (typeof json.cast === "string") bump(json.cast, 1);
+          setMine(votes);
+        } else {
+          setToken(null);
+          if (fromLink) openSignIn(null, json.result === "expired" ? "expired" : "invalid");
+        }
+      })
+      .catch(() => undefined);
+
+    for (const b of buttons) {
+      b.addEventListener("click", async () => {
+        const item = b.dataset.item ?? "";
+        if (!token) return openSignIn(item);
+        const on = b.getAttribute("aria-pressed") !== "true";
+        b.disabled = true;
+        try {
+          const { status, json } = await post("/api/roadmap/vote", { token, item, on });
+          if (status === 401) {
+            setToken(null);
+            setMine([]);
+            openSignIn(item, "session");
+          } else if (json.result === "ok" && Array.isArray(json.votes)) {
+            const votes = json.votes as string[];
+            const was = !on;
+            const now = votes.includes(item);
+            if (now !== was) bump(item, now ? 1 : -1);
+            setMine(votes);
+            say(appStatus, "", "");
+          } else {
+            say(appStatus, "error", "network");
+          }
+        } catch {
+          say(appStatus, "error", "network");
+        } finally {
+          b.disabled = false;
+        }
+      });
+    }
+
+    form?.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const button = form.querySelector<HTMLButtonElement>("button[type=submit]");
+      if (!button) return;
+      const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
+      const label = button.textContent;
+      button.disabled = true;
+      button.textContent = messages.sending ?? "…";
+      try {
+        const { json } = await post(form.action, {
+          email: data.email,
+          locale: data.locale,
+          item: data.item || null,
+          website: data.website,
+          humanToken: data["cf-turnstile-response"],
+        });
+        if (json.ok) {
+          say(formStatus, "ok", "success");
+          form.reset();
+        } else {
+          say(formStatus, "error", typeof json.error === "string" ? json.error : "network");
+        }
+      } catch {
+        say(formStatus, "error", "network");
+      } finally {
+        button.disabled = false;
+        button.textContent = label;
+      }
+    });
+
+    app.querySelector<HTMLButtonElement>("button.forget")?.addEventListener("click", async () => {
+      if (!token) return;
+      try {
+        const { json } = await post("/api/roadmap/forget", { token });
+        if (!json.ok) return say(appStatus, "error", "session");
+        for (const b of buttons) if (b.getAttribute("aria-pressed") === "true") bump(b.dataset.item ?? "", -1);
+        setMine([]);
+        setToken(null);
+        say(appStatus, "ok", "forgotten");
+      } catch {
+        say(appStatus, "error", "network");
+      }
+    });
+  }
+</script>
+
+<style>
+  .lead {
+    margin-bottom: 24px;
+  }
+  .group {
+    margin-top: 40px;
+  }
+  .group h2 {
+    font-size: 1.4rem;
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+  }
+  .count-all {
+    font-size: 1rem;
+    font-weight: 500;
+  }
+  .items {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .item h3 {
+    margin: 4px 0 0;
+    font-size: 1.1rem;
+  }
+  .item p {
+    margin: 0;
+    flex: 1;
+  }
+  .vote {
+    margin-top: 8px;
+    min-width: 140px;
+  }
+  .vote .n {
+    font-variant-numeric: tabular-nums;
+    min-width: 2ch;
+    text-align: right;
+  }
+  .vote[aria-pressed="true"] {
+    background: var(--accent-weak);
+    border-color: var(--accent);
+  }
+  .signin {
+    max-width: 600px;
+    margin: 16px 0;
+  }
+  .signin form {
+    display: grid;
+    gap: 8px;
+  }
+  .signin .h3 {
+    font-size: 1.15rem;
+    margin: 0 0 4px;
+  }
+  .signin label {
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  input[type="email"] {
+    flex: 1 1 240px;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border-strong);
+    background: var(--surface-raised);
+    color: var(--text);
+    font: inherit;
+  }
+  .hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .signed-in {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .signed-in[hidden],
+  .signin[hidden] {
+    display: none;
+  }
+  .signed-in p {
+    margin: 0;
+  }
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>

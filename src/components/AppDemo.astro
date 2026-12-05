@@ -1,0 +1,809 @@
+---
+// The product demo in the hero: the app's main screens redrawn in HTML, so they stay sharp on
+// any screen, weigh almost nothing and follow the page language. Names are neutral on purpose
+//: no marketplaces, ad networks or social networks.
+import { LANDING } from "../i18n/landing.js";
+import type { Locale } from "../lib/legal.js";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = LANDING[locale].demo;
+const tabs = [
+  { id: "profiles", label: t.tabs.profiles },
+  { id: "agents", label: t.tabs.agents },
+  { id: "sync", label: t.tabs.sync },
+  { id: "blackbox", label: t.tabs.blackbox },
+] as const;
+const profiles = [
+  { name: "Shop-DE-01", state: "running", geo: "DE", kind: "res", cloud: true },
+  { name: "Shop-DE-02", state: "stopped", geo: "DE", kind: "res", cloud: true },
+  { name: "Client-Alpha", state: "running", geo: "UK", kind: "mob", cloud: true },
+  { name: "QA-Mobile-US", state: "syncing", geo: "US", kind: "mob", cloud: true },
+  { name: "Storefront-EU", state: "stopped", geo: "NL", kind: "dc", cloud: false },
+] as const;
+// Which sidebar entry each tab lights up.
+const sidebarOf = { profiles: 0, agents: 5, sync: 3, blackbox: 6 } as const;
+---
+<div class="demo" data-demo data-approved={t.approved} data-denied={t.denied}>
+  <div class="window" role="group" aria-label={t.label}>
+    <div class="chrome" aria-hidden="true">
+      <span class="dots"><i></i><i></i><i></i></span>
+      <span class="addr mono">Mirage Browser</span>
+      <span class="e2e mono"><i></i>E2E</span>
+    </div>
+    <div class="body">
+      <ul class="sidebar" aria-hidden="true">
+        {t.sidebar.map((item, i) => (
+          <li data-side={i} class:list={{ on: i === sidebarOf.profiles }}>
+            <i></i>{item}
+          </li>
+        ))}
+      </ul>
+      <div class="views">
+        <div class="view on" id="demo-profiles" role="tabpanel" aria-labelledby="demo-tab-profiles" data-side={sidebarOf.profiles}>
+          <div class="toolbar">
+            <span class="search">{t.search}</span>
+            <span class="create">+ {t.create}</span>
+          </div>
+          <div class="rows">
+            <div class="row head">
+              <span>{t.columns.name}</span><span>{t.columns.state}</span><span class="geo">{t.columns.proxy}</span><span>{t.columns.sync}</span>
+            </div>
+            {profiles.map((p) => (
+              <div class="row">
+                <span class="name">{p.name}</span>
+                <span class={`state ${p.state}`}><i></i>{t.states[p.state]}</span>
+                <span class="mono geo">{p.geo} · {p.kind}</span>
+                <span class:list={["cloud", { off: !p.cloud }]}>{p.cloud ? t.encrypted : t.local}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div class="view" id="demo-agents" role="tabpanel" aria-labelledby="demo-tab-agents" data-side={sidebarOf.agents} hidden>
+          <div class="approval">
+            <strong>{t.agentTitle}</strong>
+            <p>{t.agentRequest}</p>
+            <p class="policy">{t.agentPolicy}</p>
+            <div class="choice">
+              <button type="button" class="allow" data-verdict="approved">{t.allow}</button>
+              <button type="button" class="deny" data-verdict="denied">{t.deny}</button>
+            </div>
+            <p class="verdict" role="status" aria-live="polite"></p>
+          </div>
+          <div class="journal">
+            <span class="cap">{t.journal}</span>
+            {t.journalRows.map((row, i) => (
+              <div class="jrow"><span class="mono">12:0{i + 4}</span><span>{row}</span></div>
+            ))}
+          </div>
+        </div>
+
+        <div class="view" id="demo-sync" role="tabpanel" aria-labelledby="demo-tab-sync" data-side={sidebarOf.sync} hidden>
+          <div class="srow lead">
+            <span class="name">Storefront-EU</span><span class="tag ok">{t.syncLeadingTag}</span>
+            <span class="meta mono">148</span>
+          </div>
+          <div class="srow">
+            <span class="name">Storefront-US</span><span class="tag ok">{t.syncOk}</span>
+            <span class="meta">{t.syncRepeated} <b class="mono">146</b></span>
+          </div>
+          <div class="srow">
+            <span class="name">Client-Alpha</span><span class="tag ok">{t.syncOk}</span>
+            <span class="meta">{t.syncRepeated} <b class="mono">148</b></span>
+          </div>
+          <div class="srow">
+            <span class="name">Support-QA</span><span class="tag warn">{t.syncPaused}</span>
+            <span class="meta acts"><em>{t.retry}</em><em>{t.skip}</em></span>
+          </div>
+          <div class="mirror" aria-hidden="true">
+            <i></i><i></i><i></i><i></i>
+          </div>
+        </div>
+
+        <div class="view" id="demo-blackbox" role="tabpanel" aria-labelledby="demo-tab-blackbox" data-side={sidebarOf.blackbox} hidden>
+          <div class="boxhead">
+            <strong>{t.boxTitle}: Shop-DE-01</strong>
+            <span class="stored">{t.boxStored}</span>
+          </div>
+          <div class="track" aria-hidden="true"><i></i></div>
+          <ol class="events">
+            {t.boxEvents.map((e, i) => (
+              <li class:list={{ bad: i === 2 }}><span class="mono">00:{String(4 + i * 9).padStart(2, "0")}</span><span>{e}</span></li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </div>
+    <div class="statusbar mono" aria-hidden="true"><i></i>{t.statusBar}<span>API 127.0.0.1:51752</span></div>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label={t.label}>
+    {tabs.map((tab, i) => (
+      <button type="button" role="tab" id={`demo-tab-${tab.id}`} aria-controls={`demo-${tab.id}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>
+        <span>{tab.label}</span>
+      </button>
+    ))}
+  </div>
+</div>
+
+<script>
+  // Tabs with arrow keys (WAI-ARIA tabs pattern). They also advance by themselves while the demo is on
+  // screen and untouched; the first click, key press or hover hands the control to the visitor for good.
+  const STEP_MS = 4800;
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  for (const demo of document.querySelectorAll<HTMLElement>("[data-demo]")) {
+    const tabs = [...demo.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const views = [...demo.querySelectorAll<HTMLElement>('[role="tabpanel"]')];
+    const side = [...demo.querySelectorAll<HTMLElement>("[data-side]")].filter((el) => el.tagName === "LI");
+    let current = 0;
+    let timer: number | undefined;
+    let auto = !calm;
+
+    const show = (index: number, focus = false) => {
+      current = (index + tabs.length) % tabs.length;
+      tabs.forEach((tab, i) => {
+        const on = i === current;
+        tab.setAttribute("aria-selected", String(on));
+        tab.tabIndex = on ? 0 : -1;
+        tab.classList.toggle("auto", on && auto);
+      });
+      views.forEach((view, i) => {
+        view.hidden = i !== current;
+        view.classList.toggle("on", i === current);
+      });
+      const lit = views[current]?.dataset.side;
+      for (const item of side) item.classList.toggle("on", item.dataset.side === lit);
+      if (focus) tabs[current]?.focus();
+    };
+
+    const stop = () => {
+      auto = false;
+      window.clearInterval(timer);
+      for (const tab of tabs) tab.classList.remove("auto");
+    };
+    const play = () => {
+      window.clearInterval(timer);
+      if (auto) timer = window.setInterval(() => show(current + 1), STEP_MS);
+    };
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener("click", () => {
+        stop();
+        show(i);
+      });
+      tab.addEventListener("keydown", (event) => {
+        const move = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 1, ArrowUp: -1 }[event.key];
+        if (move !== undefined) {
+          event.preventDefault();
+          stop();
+          show(current + move, true);
+        } else if (event.key === "Home" || event.key === "End") {
+          event.preventDefault();
+          stop();
+          show(event.key === "Home" ? 0 : tabs.length - 1, true);
+        }
+      });
+    });
+    demo.querySelector(".window")?.addEventListener("pointerdown", stop);
+
+    for (const button of demo.querySelectorAll<HTMLButtonElement>("[data-verdict]")) {
+      button.addEventListener("click", () => {
+        stop();
+        const verdict = demo.querySelector<HTMLElement>(".verdict");
+        const kind = button.dataset.verdict === "approved" ? "approved" : "denied";
+        if (verdict) {
+          verdict.dataset.kind = kind;
+          verdict.textContent = demo.dataset[kind] ?? "";
+        }
+      });
+    }
+
+    if (auto) {
+      tabs[0]?.classList.add("auto");
+      // Only tick while the demo is visible: nothing changes behind the reader's back.
+      new IntersectionObserver(
+        ([entry]) => (entry?.isIntersecting ? play() : window.clearInterval(timer)),
+        { threshold: 0.4 },
+      ).observe(demo);
+    }
+  }
+</script>
+
+<style>
+  .demo {
+    --row: 40px;
+    display: grid;
+    gap: 14px;
+    min-width: 0;
+  }
+  .window {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    box-shadow: var(--shadow-lift);
+    overflow: hidden;
+    font-size: 0.82rem;
+    line-height: 1.35;
+  }
+  .chrome {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface-raised);
+  }
+  .dots {
+    display: inline-flex;
+    gap: 6px;
+  }
+  .dots i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--border-strong);
+  }
+  .addr {
+    flex: 1;
+    color: var(--text-faint);
+    font-size: 0.75rem;
+  }
+  .e2e {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--accent-weak);
+    color: var(--accent);
+    font-size: 0.7rem;
+  }
+  .e2e i,
+  .statusbar i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--ok);
+  }
+  .e2e i {
+    background: var(--accent);
+  }
+  .body {
+    display: grid;
+    grid-template-columns: 148px minmax(0, 1fr);
+    min-height: 318px;
+  }
+  .sidebar {
+    list-style: none;
+    margin: 0;
+    padding: 10px 8px;
+    border-right: 1px solid var(--border);
+    background: var(--surface-sunken);
+    display: grid;
+    align-content: start;
+    gap: 2px;
+  }
+  .sidebar li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    border-radius: 6px;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition:
+      background-color 0.25s var(--ease),
+      color 0.25s var(--ease);
+  }
+  .sidebar li i {
+    flex: none;
+    width: 6px;
+    height: 6px;
+    border-radius: 2px;
+    background: var(--border-strong);
+    transition: background-color 0.25s var(--ease);
+  }
+  .sidebar li.on {
+    background: var(--accent-weak);
+    color: var(--text);
+  }
+  .sidebar li.on i {
+    background: var(--accent);
+  }
+  .views {
+    position: relative;
+    min-width: 0;
+  }
+  .view {
+    padding: 14px;
+    display: grid;
+    gap: 10px;
+    align-content: start;
+  }
+  .view[hidden] {
+    display: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .view.on {
+      animation: view-in 0.42s var(--ease-out);
+    }
+    .view.on > * {
+      animation: view-in 0.5s var(--ease-out) backwards;
+    }
+    .view.on > :nth-child(2) {
+      animation-delay: 0.06s;
+    }
+    .view.on > :nth-child(3) {
+      animation-delay: 0.12s;
+    }
+    .view.on > :nth-child(4) {
+      animation-delay: 0.18s;
+    }
+    .view.on > :nth-child(5) {
+      animation-delay: 0.24s;
+    }
+  }
+  @keyframes view-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+
+  .toolbar {
+    display: flex;
+    gap: 8px;
+    justify-content: space-between;
+  }
+  .search,
+  .create {
+    padding: 6px 10px;
+    border-radius: 7px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .search {
+    flex: 1;
+    max-width: 220px;
+    border: 1px solid var(--border-strong);
+    color: var(--text-faint);
+  }
+  .create {
+    background: var(--accent);
+    color: var(--accent-fg);
+    font-weight: 600;
+  }
+  .rows {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.2fr) 70px minmax(0, 1fr);
+    gap: 8px;
+    align-items: center;
+    min-height: var(--row);
+    padding: 0 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .row:last-child {
+    border-bottom: 0;
+  }
+  .row > span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .row.head {
+    min-height: 30px;
+    color: var(--text-faint);
+    font-size: 0.72rem;
+    background: var(--surface-raised);
+  }
+  .name {
+    font-weight: 600;
+    color: var(--text);
+  }
+  .state {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-muted);
+  }
+  .state i {
+    flex: none;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--border-strong);
+  }
+  .state.running {
+    color: var(--ok);
+  }
+  .state.running i {
+    background: var(--ok);
+    box-shadow: 0 0 0 3px rgb(70 196 127 / 0.18);
+  }
+  .state.syncing {
+    color: var(--accent);
+  }
+  .state.syncing i {
+    background: var(--accent);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .state.syncing i {
+      animation: pulse 1.4s ease-in-out infinite;
+    }
+  }
+  @keyframes pulse {
+    50% {
+      opacity: 0.25;
+      transform: scale(0.7);
+    }
+  }
+  .geo {
+    color: var(--text-muted);
+    font-size: 0.74rem;
+  }
+  .cloud {
+    color: var(--accent);
+    font-size: 0.76rem;
+  }
+  .cloud.off {
+    color: var(--text-faint);
+  }
+
+  .approval {
+    border: 1px solid color-mix(in srgb, var(--agent) 55%, var(--border));
+    border-radius: 10px;
+    padding: 14px;
+    background: color-mix(in srgb, var(--agent) 9%, var(--surface));
+  }
+  .approval strong {
+    color: var(--agent);
+  }
+  .approval p {
+    margin: 6px 0 0;
+    color: var(--text);
+  }
+  .approval .policy {
+    color: var(--text-muted);
+    font-size: 0.76rem;
+  }
+  .choice {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .choice button {
+    min-height: 32px;
+    padding: 0 12px;
+    border-radius: 7px;
+    border: 1px solid var(--border-strong);
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      transform 0.15s var(--ease),
+      filter 0.15s var(--ease);
+  }
+  .choice button:hover {
+    filter: brightness(1.15);
+  }
+  .choice button:active {
+    transform: scale(0.97);
+  }
+  .choice .allow {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-fg);
+  }
+  .verdict {
+    margin: 10px 0 0;
+    min-height: 1.35em;
+    font-size: 0.78rem;
+  }
+  .approval .verdict[data-kind="approved"] {
+    color: var(--ok);
+  }
+  .approval .verdict[data-kind="denied"] {
+    color: var(--warn);
+  }
+  .journal {
+    display: grid;
+    gap: 6px;
+  }
+  .cap {
+    color: var(--text-faint);
+    font-size: 0.72rem;
+  }
+  .jrow {
+    display: flex;
+    gap: 10px;
+    color: var(--text-muted);
+  }
+  .jrow .mono {
+    color: var(--text-faint);
+    font-size: 0.74rem;
+  }
+
+  .srow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-height: var(--row);
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  .srow.lead {
+    border-color: color-mix(in srgb, var(--accent) 50%, var(--border));
+    background: var(--accent-weak);
+  }
+  .tag {
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 600;
+  }
+  .tag.ok {
+    background: rgb(70 196 127 / 0.14);
+    color: var(--ok);
+  }
+  .tag.warn {
+    background: rgb(232 164 58 / 0.14);
+    color: var(--warn);
+  }
+  .meta {
+    margin-left: auto;
+    color: var(--text-muted);
+    font-size: 0.76rem;
+  }
+  .meta b {
+    color: var(--text);
+    font-weight: 600;
+  }
+  .acts {
+    display: inline-flex;
+    gap: 6px;
+  }
+  .acts em {
+    font-style: normal;
+    padding: 2px 8px;
+    border: 1px solid var(--border-strong);
+    border-radius: 6px;
+    color: var(--text);
+  }
+  /* Four windows repeating one pointer: what the synchronizer does, in one glance. */
+  .mirror {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  .mirror i {
+    position: relative;
+    height: 44px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface-sunken);
+    overflow: hidden;
+  }
+  .mirror i::after {
+    content: "";
+    position: absolute;
+    left: 18%;
+    top: 55%;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .mirror i:last-child::after {
+    background: var(--warn);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .mirror i::after {
+      animation: follow 3.2s var(--ease) infinite;
+    }
+    .mirror i:nth-child(2)::after {
+      animation-delay: 0.09s;
+    }
+    .mirror i:nth-child(3)::after {
+      animation-delay: 0.18s;
+    }
+    .mirror i:last-child::after {
+      animation: none;
+    }
+  }
+  @keyframes follow {
+    0%,
+    100% {
+      left: 18%;
+      top: 55%;
+    }
+    30% {
+      left: 62%;
+      top: 28%;
+    }
+    60% {
+      left: 74%;
+      top: 62%;
+      transform: scale(1);
+    }
+    66% {
+      transform: scale(1.7);
+    }
+    72% {
+      transform: scale(1);
+    }
+  }
+
+  .boxhead {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+  .stored {
+    color: var(--accent);
+    font-size: 0.74rem;
+  }
+  .track {
+    height: 6px;
+    border-radius: 3px;
+    background: var(--surface-raised);
+    overflow: hidden;
+  }
+  .track i {
+    display: block;
+    height: 100%;
+    width: 68%;
+    border-radius: 3px;
+    background: var(--rec);
+    transform-origin: 0 50%;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .view.on .track i {
+      animation: record 4.6s linear both;
+    }
+  }
+  @keyframes record {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  .events {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 2px;
+  }
+  .events li {
+    display: flex;
+    gap: 12px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    color: var(--text-muted);
+  }
+  .events li .mono {
+    color: var(--text-faint);
+    font-size: 0.74rem;
+  }
+  .events li.bad {
+    background: rgb(240 104 93 / 0.1);
+    color: var(--danger);
+  }
+
+  .statusbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px;
+    border-top: 1px solid var(--border);
+    color: var(--text-faint);
+    font-size: 0.7rem;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .statusbar span {
+    margin-left: auto;
+  }
+
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .tabs button {
+    position: relative;
+    min-height: 44px;
+    padding: 0 8px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text-muted);
+    font: inherit;
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+    overflow: hidden;
+    transition:
+      color 0.2s var(--ease),
+      border-color 0.2s var(--ease),
+      background-color 0.2s var(--ease);
+  }
+  .tabs button span {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .tabs button:hover {
+    color: var(--text);
+    border-color: var(--border-strong);
+  }
+  .tabs button[aria-selected="true"] {
+    color: var(--text);
+    border-color: color-mix(in srgb, var(--accent) 60%, var(--border));
+    background: var(--accent-weak);
+  }
+  /* The bar under the active tab fills while the demo plays by itself. */
+  .tabs button::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+  }
+  .tabs button.auto::after {
+    animation: tab-fill 4.8s linear forwards;
+  }
+  @keyframes tab-fill {
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  @media (max-width: 560px) {
+    .body {
+      grid-template-columns: minmax(0, 1fr);
+      min-height: 300px;
+    }
+    .sidebar {
+      display: none;
+    }
+    .row {
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.2fr) minmax(0, 1fr);
+    }
+    .row .geo {
+      display: none;
+    }
+    .statusbar span {
+      display: none;
+    }
+    .tabs {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>
