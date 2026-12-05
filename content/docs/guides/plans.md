@@ -23,8 +23,8 @@ The button to try Team for 14 days turns on the Team plan without a card. An ema
 
 **Choose a plan** opens the plan dialog. Pick the plan, the **Billing period** (yearly is cheaper) and the **Payment method**, then tick the agreement to the Terms of Service and the Refund Policy. Both texts open right in the dialog.
 
-- **Pay by card** opens the payment page in your browser. Paddle sells the subscription to you and charges the card. A card subscription renews every period until you turn renewal off.
-- **Pay with crypto** opens an invoice in your browser (USDT, BTC and other coins, through NOWPayments). Crypto pays for one period and does **not** renew by itself: Mirage reminds you 7, 3 and 1 days before the period ends. If an invoice was paid only in part, it shows how much arrived and **Pay the rest**.
+- **Pay by card** opens the payment page in your browser. The payment provider charges the card. A card subscription renews every period until you turn renewal off.
+- **Pay with crypto**, where it is offered, opens an invoice in your browser (USDT, BTC and other coins). Crypto pays for one period and does **not** renew by itself: Mirage reminds you 7, 3 and 1 days before the period ends. If an invoice was paid only in part, it shows how much arrived and **Pay the rest**.
 
 The page says it is waiting for the payment until the provider confirms it; then the plan changes by itself.
 
@@ -38,7 +38,7 @@ Payments are not available in some regions. The free plan and your data stay ava
 
 **Change plan** opens the same dialog on your current plan.
 
-- **Card.** Moving up takes effect at once. Paddle charges or credits the difference for the rest of the period.
+- **Card.** Moving up takes effect at once. The payment provider charges or credits the difference for the rest of the period.
 - **Crypto.** Moving up starts now, and the unused part of the current period is taken off the invoice. A cheaper plan is paid now and starts when the current period ends; the page shows it as already paid.
 
 **Turn off renewal** stops a card subscription at the end of the paid period; the plan works until then. **Turn renewal back on** cancels that. A crypto plan simply ends if the next period is not paid.
@@ -63,4 +63,4 @@ The first paying customers get the Founders discount, −30% on the plan and its
 
 ## Refunds
 
-The first payment for a plan is refunded in full on request within 14 days, once per account. Renewals you forgot to cancel can also be refunded on the terms of the [Refund Policy](/legal/refunds/), which lists all cases. To ask for a refund, write to hello@mirage-browser.app from your account email with the payment date. Paddle refunds card payments to the card; crypto is refunded in USDT to the address it came from.
+The first payment for a plan is refunded in full on request within 14 days, once per account. Renewals you forgot to cancel can also be refunded on the terms of the [Refund Policy](/legal/refunds/), which lists all cases. To ask for a refund, write to hello@mirage-browser.app from your account email with the payment date. Card payments are refunded to the card; crypto is refunded in USDT to the address it came from.
