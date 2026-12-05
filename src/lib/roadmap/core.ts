@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { DAY, RESEND_INTERVAL } from "../waitlist/core.js";
 import { hashToken, newId, newToken } from "../waitlist/tokens.js";
-import { WAITLIST_LOCALES } from "../waitlist/types.js";
+import { LOCALES, fullLocale } from "../locales.js";
 import { isVotable } from "./items.js";
 import type { HumanCheck, VoteStore, VoterMailer } from "./types.js";
 
@@ -15,7 +15,8 @@ export const linkRequestSchema = z.object({
     .toLowerCase()
     .max(254)
     .pipe(z.email({ pattern: z.regexes.html5Email })),
-  locale: z.enum(WAITLIST_LOCALES),
+  /** The page language: the link opens the roadmap in it; the email itself is English or Russian. */
+  locale: z.enum(LOCALES),
   item: z.string().max(64).refine(isVotable).nullable().default(null),
   // Honeypot, as on the waitlist form.
   website: z.string().max(0).optional(),
@@ -98,7 +99,7 @@ export async function requestLink(
   try {
     await deps.mailer.sendVoterLink({
       to: input.email,
-      locale: input.locale,
+      locale: fullLocale(input.locale),
       link: `${deps.origin}${prefix}/roadmap/#voter=${token}`,
     });
   } catch (error) {

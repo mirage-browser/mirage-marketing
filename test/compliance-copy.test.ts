@@ -16,6 +16,16 @@ const BANNED = [
   /avoid (bans|blocks)/i,
   /account farm/i,
   /фарм\w* аккаунт/i,
+  // Ukrainian, Portuguese and Spanish.
+  /невиявлюван/i,
+  /обх[іо]д\w* (бан|блокуван|верифікац|капч)/i,
+  /ферм\w* акаунт/i,
+  /indetect[aá]vel/i,
+  /indetectable/i,
+  /\bsem kyc\b/i,
+  /\bsin kyc\b/i,
+  /(evitar|contornar|burlar|eludir) (bans|banimentos|bloqueios|bloqueos|baneos)/i,
+  /(fazenda|granja) de contas|granja de cuentas/i,
 ];
 
 /** Every string in a nested object, with its path for the failure message. */
