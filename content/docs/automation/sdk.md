@@ -39,7 +39,7 @@ MIRAGE_API_KEY=mrg_… npx tsx script.ts
 | `profiles.list({ q, sort, dir, limit, offset })` | One page of profiles |
 | `profiles.iterate({ q, sort, dir, limit })` | Every profile, with `for await` |
 | `profiles.get(id)`, `profiles.find(name)` | A profile by id or exact name |
-| `profiles.create({ name, os, notes, proxyId, folderId, tagIds, templateId })` | Create a profile with its device OS, proxy, folder and tags |
+| `profiles.create({ name, os, coreKind, notes, proxyId, folderId, tagIds, templateId })` | Create a profile with its device OS, browser (`"camoufox"` for Firefox, `"chromium"` for Chrome), proxy, folder and tags |
 | `profiles.update(id, patch)` | Change name, notes, status, `proxyId`, `folderId` or the whole set of `tagIds` |
 | `profiles.list({ scope: "trash" \| "running", folderId, tagId, status })` | Filter the list; `folderId: "none"` for profiles outside folders |
 | `profiles.delete(id)`, `profiles.restore(id)` | To the trash (30 days) and back; a running profile is not deleted |
@@ -48,7 +48,9 @@ MIRAGE_API_KEY=mrg_… npx tsx script.ts
 | `profiles.start(id, { headless, automation })` | Start; with `automation` the answer has a one-time `wsEndpoint` |
 | `profiles.stop(id)` | Stop |
 | `profiles.connect(id, { headless })` | Start if needed and connect Playwright (Firefox or Chromium, by the profile): `{ browser, context, profile }` |
+| `profiles.mark(id, text)` | Put a mark with a note in the profile's [recording](/docs/guides/recordings/) |
 | `proxies.list`, `get`, `create`, `import`, `update`, `delete`, `check`, `changeIp` | The proxy manager |
+| `extensions.list`, `get`, `search`, `add`, `setAutoUpdate`, `update`, `delete`, `install(id, profileIds)`, `uninstall(id, profileIds)`, `ofProfile(profileId)` | The [extension library](/docs/guides/extensions-cookies/) |
 
 ## Python
 
@@ -100,6 +102,10 @@ human.type("me@example.com", page.get_by_label("Email"))
 
 Options: `speed` (2 is twice as fast), `seed` to repeat the same movements, and `typeLimit` (`type_limit`): text longer than this, 80 characters by default, is typed for its first 20 characters and then pasted, as a person pastes a long text. AI agents connected through MCP use the same input for every click and fill.
 
+## Read a page like a person
+
+`browse(page, human, { seconds, maxSeconds, links, acceptCookies })` stays on the page for `seconds` (or a random time up to `maxSeconds`), scrolls by varied amounts with pauses, moves the mouse, follows up to `links` links of the same site and, with `acceptCookies`, accepts cookie banners. It answers with the links it followed and how many banners and scrolls there were. Profile warm-up in the app runs the same code. In Python: `browse(page, human, seconds=30, links=2, accept_cookies=True)`, or `async_browse` for `async_playwright`.
+
 ## Connect Playwright without the SDK
 
 Start the profile with automation and connect with Playwright's Firefox client: Firefox profiles do not speak CDP, so `connectOverCDP` does not work for them. Chrome profiles take `chromium.connect` or CDP clients (see below).
@@ -124,7 +130,7 @@ A profile on the Chrome-based core answers the start with `automation.browser: "
 |---|---|---|
 | `wsEndpoint` | Playwright `chromium.connect` | Your Playwright must have the minor version in `playwrightVersion` |
 | `cdpEndpoint` | Puppeteer `browserWSEndpoint`, Playwright `connectOverCDP`, other CDP clients | Any version: Mirage checks the browser's protocol version, not the client's |
-| `debuggerAddress` | Selenium ChromeDriver `debuggerAddress` | `127.0.0.1:<port>` while the profile runs |
+| `debuggerAddress` | Selenium ChromeDriver `debuggerAddress` | Only when started with `debugger: true`; `127.0.0.1:<port>` while the session lives |
 
 ```ts
 import puppeteer from "puppeteer-core";
@@ -139,7 +145,7 @@ await browser.disconnect(); // the profile stays open
 ```python
 from selenium import webdriver
 
-endpoint = mirage.profiles.start(profile["id"], automation=True)["automation"]
+endpoint = mirage.profiles.start(profile["id"], automation=True, debugger=True)["automation"]
 options = webdriver.ChromeOptions()
 options.debugger_address = endpoint["debuggerAddress"]
 driver = webdriver.Chrome(options=options)  # a ChromeDriver for Chrome 158
@@ -152,7 +158,7 @@ Pass `defaultViewport: null` to Puppeteer so it keeps the profile's window size.
 What to know:
 
 - Each start answer is for one client: `wsEndpoint` and `cdpEndpoint` share a single-use token, so the one you open first takes it. Start again for another client.
-- The debugger port closes when the profile stops, or 10 seconds after its last client leaves.
+- The debugger port opens only when you start with `debugger: true` (`debugger=True` in Python). It takes no key: any program on your computer that finds it can drive the profile while the session lives. It closes when the profile stops, 10 seconds after its last client leaves, or at once when `wsEndpoint` or `cdpEndpoint` takes the session.
 - Mirage keeps the profile's fingerprint and proxy. Commands that change them (`Emulation.setUserAgentOverride`, `Emulation.setTimezoneOverride`, `Browser.setProxy` and the like) and the browser target itself are refused with a message that says why; the rest of the script goes on. Because Playwright opens its CDP sessions through the browser target, `newCDPSession` and `newBrowserCDPSession` are not available on Chrome profiles; Puppeteer and Selenium work without them.
 - AI agents through MCP work with Chrome profiles too. Their guarded click checks the element in an isolated world of the page instead of inside the browser core, so a click that ends up in a cross-site frame is reported as unconfirmed and the agent looks again.
 

@@ -222,7 +222,7 @@ Import cookies (JSON, Netscape or Base64): into the running browser at once, oth
 
 ## `POST /v1/profiles/{id}/start`
 
-Start the profile (or reuse it if it already runs) and return a Playwright endpoint; `firefox.connect(automation.wsEndpoint)` (`chromium.connect` for a Chromium profile) then sees the profile as `browser.contexts()[0]`; a Chromium profile also has `cdpEndpoint` and `debuggerAddress`
+Start the profile (or reuse it if it already runs) and return a Playwright endpoint; `firefox.connect(automation.wsEndpoint)` (`chromium.connect` for a Chromium profile) then sees the profile as `browser.contexts()[0]`; a Chromium profile also has `cdpEndpoint`, and `debuggerAddress` when started with `debugger: true`
 
 | Parameter | In | Type | Required | Notes |
 |---|---|---|---|---|
@@ -234,6 +234,7 @@ Start the profile (or reuse it if it already runs) and return a Playwright endpo
 |---|---|---|---|
 | `headless` | `boolean` | no | Default `false`. |
 | `automation` | `boolean` | no | Default `true`. |
+| `debugger` | `boolean` | no | Default `false`. |
 
 **Responses**
 
@@ -321,6 +322,8 @@ List proxies with their last check; passwords are never returned
 | `username` | `string` | no | Max length 255. |
 | `password` | `string` | no | Max length 255. |
 | `changeIpUrl` | `string` (uri) | no | Max length 2000. |
+| `rotateOnLaunch` | `boolean` | no |  |
+| `rotateEveryMin` | `integer` or `null` | no |  |
 | `tags` | array of `string` | no |  |
 
 **Responses**
@@ -389,6 +392,8 @@ Change a proxy; `null` clears the login, password or change-IP link
 | `username` | `string` or `null` | no |  |
 | `password` | `string` or `null` | no |  |
 | `changeIpUrl` | `string` (uri) or `null` | no |  |
+| `rotateOnLaunch` | `boolean` | no |  |
+| `rotateEveryMin` | `integer` or `null` | no |  |
 | `tags` | array of `string` | no |  |
 
 **Responses**
@@ -648,7 +653,7 @@ Ids of the profile's extensions in the order the browser loads them
 | `playwrightVersion` | `string` | yes |  |
 | `browser` | `"firefox"`, `"chromium"` | yes |  |
 | `cdpEndpoint` | `string` | no | Chromium profiles: DevTools WebSocket for Puppeteer and connectOverCDP; single-use, like wsEndpoint |
-| `debuggerAddress` | `string` | no | Chromium profiles: host:port for Selenium's debuggerAddress; open while the session lives |
+| `debuggerAddress` | `string` | no | Chromium profiles started with debugger: true: host:port for Selenium's debuggerAddress, open while the session lives |
 | `expiresAt` | `string` (date-time) | yes |  |
 
 ### CookieExport
@@ -822,7 +827,7 @@ Ids of the profile's extensions in the order the browser loads them
 | `run.state` | `"stopped"`, `"starting"`, `"running"`, `"stopping"`, `"crashed"` | yes |  |
 | `run.pid` | `integer` | no |  |
 | `run.since` | `string` (date-time) | no |  |
-| `run.reason` | `"requested"`, `"window_closed"`, `"crashed"`, `"launch_failed"`, `"host_lost"` | no |  |
+| `run.reason` | `"requested"`, `"window_closed"`, `"crashed"`, `"launch_failed"`, `"host_lost"`, `"taken_over"` | no |  |
 | `run.needsRestart` | `boolean` | no |  |
 | `risk` | `object` or `null` | yes |  |
 | `lastExit` | `object` or `null` | yes |  |
@@ -867,6 +872,8 @@ Ids of the profile's extensions in the order the browser loads them
 | `username` | `string` or `null` | yes |  |
 | `hasPassword` | `boolean` | yes |  |
 | `hasChangeIpUrl` | `boolean` | yes |  |
+| `rotateOnLaunch` | `boolean` | yes |  |
+| `rotateEveryMin` | `integer` or `null` | yes |  |
 | `tags` | array of `string` | yes |  |
 | `lastCheck` | [`ProxyCheck`](#proxycheck) or `null` | yes |  |
 | `profiles` | `integer` | yes | Min 0. |
