@@ -2,6 +2,8 @@
 // The interactive block of a feature page, chosen by the page's `demo` front matter.
 // Demos without a block yet render nothing, so a content page never waits for the site.
 import AppDemo from "./AppDemo.astro";
+import FingerprintDemo from "./FingerprintDemo.astro";
+import PolicyDemo from "./PolicyDemo.astro";
 import { CONTENT_UI } from "../i18n/content.js";
 import type { DocMeta } from "../lib/content/schema.js";
 import type { Locale } from "../lib/legal.js";
@@ -13,16 +15,16 @@ interface Props {
 const { locale, demo } = Astro.props;
 const ui = CONTENT_UI[locale];
 const sections = {
-  fingerprint: "templates",
   "proxy-check": "proxies",
   sync: "sync",
   scenario: "automation",
   team: "team",
   recording: "recordings",
-  mcp: "agents",
 } as const;
 const section = demo in sections ? sections[demo as keyof typeof sections] : undefined;
 ---
+{demo === "fingerprint" && <div class="try"><FingerprintDemo locale={locale} /></div>}
+{demo === "mcp" && <div class="try"><PolicyDemo locale={locale} /></div>}
 {
   section && (
     <aside class="try" aria-label={ui.tryIt}>
