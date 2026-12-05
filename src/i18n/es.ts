@@ -155,6 +155,12 @@ export const ES_LANDING: Pick<LandingStrings, "nav" | "demo"> = {
 };
 
 export const ES_CONTENT: Partial<ContentUi> = {
+  blogTitle: "Blog de Mirage Browser",
+  blogDescription:
+    "Explicaciones claras sobre perfiles de navegador, huellas digitales, proxies y las reglas que los rodean, del equipo que hace Mirage Browser.",
+  blogLead:
+    "Explicaciones claras sobre perfiles de navegador, huellas digitales y proxies, y sobre las reglas que los rodean.",
+  published: "Publicado el {date}",
   compareNav: "Comparativas",
   useCasesNav: "Casos de uso",
   blogNav: "Blog",

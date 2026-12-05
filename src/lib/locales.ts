@@ -1,5 +1,5 @@
-// Languages of the site. English and Russian carry every page. Ukrainian carries the main pages
-// and the feature pages; Portuguese and Spanish carry the feature pages. A page that does not exist
+// Languages of the site. English and Russian carry every page. Ukrainian carries the main pages;
+// Ukrainian, Portuguese and Spanish carry the feature pages and the blog. A page that does not exist
 // in a language links to its English version.
 
 export const LOCALES = ["en", "ru", "uk", "pt", "es"] as const;
