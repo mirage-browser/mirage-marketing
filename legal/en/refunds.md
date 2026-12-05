@@ -24,6 +24,8 @@ If the first payment was made from your Mirage balance, the refund returns the c
 
 ## 2a. Balance top-ups
 
+> **Not available yet.** The Mirage balance and top-ups are not open in the app. This section describes how they will work and applies from the day they open; we will announce that day by email and in the app.
+
 - An unspent top-up can be refunded within 14 days of being credited. A top-up that has been partly spent is not refunded as money.
 - The bonus for that top-up is taken back on refund; if the bonus was already spent, its amount comes off the refund.
 - We refund in USDT the dollar amount of the top-up minus the spent bonus and the network fee, to the address the payment came from, under section 5.
