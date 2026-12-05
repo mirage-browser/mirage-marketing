@@ -31,7 +31,8 @@ const config = siteConfig();
 const canonical = new URL(localized(locale, path), config.siteUrl).href;
 // Every language this page exists in, this one included.
 const alternates = pageLocales(path).map((alt) => ({ alt, href: new URL(localized(alt, path), config.siteUrl).href }));
-const fullTitle = title ? `${title} · Mirage Browser` : t.meta.title;
+// The brand is added once: a title that already names it (the blog hub, "Mirage vs …") stays as it is.
+const fullTitle = !title ? t.meta.title : title.includes("Mirage") ? title : `${title} · Mirage Browser`;
 ---
 <!doctype html>
 <html lang={locale} data-theme="dark">
