@@ -622,6 +622,29 @@ export const UK_LANDING: LandingStrings = {
 };
 
 export const UK_CONTENT: Partial<ContentUi> = {
+  check: {
+    noscript:
+      "Ця перевірка читає значення через JavaScript. Увімкніть його для цієї сторінки, щоб побачити результат.",
+    summaryTitle: "Чи узгоджуються значення?",
+    tzRow: "Часовий пояс браузера і часовий пояс IP-адреси",
+    rtcRow: "Публічна адреса WebRTC і IP-адреса",
+    reading: "Читаю…",
+    match: "Збігаються",
+    mismatch: "Відрізняються",
+    unknown: "Замало даних",
+    runAgain: "Перевірити ще раз",
+    learnMore: "Докладніше",
+    unavailable: "Недоступно в цьому браузері",
+    ipUnavailable: "Не вдалося отримати адресу. Спробуйте пізніше.",
+    ipZone: "часовий пояс {zone}",
+    fontsFound: "{n} шрифтів із тестового списку",
+    cores: "{n} ядер процесора",
+    memory: "близько {n} ГБ пам’яті",
+    hash: "хеш",
+    rtcNone: "WebRTC не повернув жодної адреси",
+    rtcPublic: "публічна",
+    rtcLocal: "локальна",
+  },
   useCasesTitle: "Для чого команди використовують Mirage Browser?",
   useCasesDescription:
     "Як агенції, інтернет-магазини, QA-команди, команди даних і розробники ШІ-агентів працюють з окремими профілями браузера в Mirage Browser.",

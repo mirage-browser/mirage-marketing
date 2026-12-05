@@ -137,6 +137,28 @@ export const PT_LANDING: Pick<LandingStrings, "nav" | "demo"> = {
 };
 
 export const PT_CONTENT: Partial<ContentUi> = {
+  check: {
+    noscript: "Este teste lê valores com JavaScript. Ative-o nesta página para ver o resultado.",
+    summaryTitle: "Os valores batem?",
+    tzRow: "Fuso horário do navegador e fuso horário do endereço IP",
+    rtcRow: "Endereço público do WebRTC e endereço IP",
+    reading: "Lendo…",
+    match: "Batem",
+    mismatch: "Diferem",
+    unknown: "Dados insuficientes",
+    runAgain: "Verificar de novo",
+    learnMore: "Saiba mais",
+    unavailable: "Indisponível neste navegador",
+    ipUnavailable: "Não foi possível obter o endereço. Tente mais tarde.",
+    ipZone: "fuso horário {zone}",
+    fontsFound: "{n} fontes da lista de teste",
+    cores: "{n} núcleos de processador",
+    memory: "cerca de {n} GB de memória",
+    hash: "hash",
+    rtcNone: "O WebRTC não retornou endereços",
+    rtcPublic: "público",
+    rtcLocal: "local",
+  },
   useCasesTitle: "Para que as equipes usam o Mirage Browser?",
   useCasesDescription:
     "Como agências, lojas online, equipes de QA, equipes de dados e desenvolvedores de agentes de IA trabalham com perfis de navegador separados no Mirage Browser.",

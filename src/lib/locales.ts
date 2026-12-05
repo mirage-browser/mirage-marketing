@@ -1,6 +1,6 @@
-// Languages of the site. English and Russian carry every page. Ukrainian carries the main pages;
-// Ukrainian, Portuguese and Spanish carry the feature pages, the blog, comparisons and use cases. A page that does not exist
-// in a language links to its English version.
+// Languages of the site. English and Russian carry every page. Ukrainian carries the main pages.
+// Ukrainian, Portuguese and Spanish carry the feature pages, the blog, comparisons, use cases and the
+// browser check. A page that does not exist in a language links to its English version.
 
 export const LOCALES = ["en", "ru", "uk", "pt", "es"] as const;
 export type Locale = (typeof LOCALES)[number];
@@ -17,9 +17,9 @@ export type MainLocale = (typeof MAIN_LOCALES)[number];
 export type PartialLocale = Exclude<Locale, FullLocale>;
 
 export const PARTIAL_PAGES: Record<PartialLocale, readonly string[]> = {
-  uk: ["/", "/pricing/", "/security/", "/download/", "/support/"],
-  pt: [],
-  es: [],
+  uk: ["/", "/pricing/", "/security/", "/download/", "/support/", "/check/"],
+  pt: ["/check/"],
+  es: ["/check/"],
 };
 
 /** BCP 47 tags for number and date formatting. */
