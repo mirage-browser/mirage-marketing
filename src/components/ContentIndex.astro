@@ -8,24 +8,31 @@ import type { Locale } from "../lib/legal.js";
 
 interface Props {
   locale: Locale;
+  collection: "use-cases" | "blog";
 }
-const { locale } = Astro.props;
+const { locale, collection } = Astro.props;
 const ui = CONTENT_UI[locale];
 const prefix = localePrefix(locale);
-const pages = docs("use-cases")
+const head =
+  collection === "blog"
+    ? { title: ui.blogTitle, description: ui.blogDescription, lead: ui.blogLead }
+    : { title: ui.useCasesTitle, description: ui.useCasesDescription, lead: ui.useCasesLead };
+// Newest first; use cases have no publication date and keep their file order.
+const pages = docs(collection)
   .filter((p) => p.locale === locale)
-  .map((p) => doc("use-cases", p.slug, locale).meta);
+  .map((p) => doc(collection, p.slug, locale).meta)
+  .sort((a, b) => (b.published ?? "").localeCompare(a.published ?? ""));
 ---
-<Base locale={locale} title={ui.useCasesTitle} description={ui.useCasesDescription} path="/use-cases/">
+<Base locale={locale} title={head.title} description={head.description} path={`/${collection}/`}>
   <section>
     <div class="wrap">
-      <h1>{ui.useCasesTitle}</h1>
-      <p class="lead">{ui.useCasesLead}</p>
+      <h1>{head.title}</h1>
+      <p class="lead">{head.lead}</p>
       <ul class="cases">
         {
           pages.map((page) => (
             <li class="card">
-              <h2><a href={`${prefix}/use-cases/${page.slug}/`}>{page.title}</a></h2>
+              <h2><a href={`${prefix}/${collection}/${page.slug}/`}>{page.title}</a></h2>
               <p class="muted">{page.description}</p>
             </li>
           ))
