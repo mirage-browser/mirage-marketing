@@ -5,10 +5,10 @@ import { STRINGS } from "../i18n/strings.js";
 import { localized } from "../lib/seo.js";
 import { homeJsonLd } from "../lib/seo.js";
 import { siteConfig } from "../lib/site.js";
-import type { MainLocale } from "../lib/locales.js";
+import type { Locale } from "../lib/locales.js";
 
 interface Props {
-  locale: MainLocale;
+  locale: Locale;
 }
 const { locale } = Astro.props;
 const t = STRINGS[locale];

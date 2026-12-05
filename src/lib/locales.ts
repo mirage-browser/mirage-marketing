@@ -1,6 +1,6 @@
-// Languages of the site. English and Russian carry every page. Ukrainian carries the main pages.
-// Ukrainian, Portuguese and Spanish carry the feature pages, the blog, comparisons, use cases and the
-// browser check. A page that does not exist in a language links to its English version.
+// Languages of the site. English and Russian carry every page. Ukrainian, Portuguese and Spanish carry
+// every page except the legal texts and the waitlist and billing pages, which link to English. A page
+// that does not exist in a language links to its English version.
 
 export const LOCALES = ["en", "ru", "uk", "pt", "es"] as const;
 export type Locale = (typeof LOCALES)[number];
@@ -9,17 +9,23 @@ export type Locale = (typeof LOCALES)[number];
 export const FULL_LOCALES = ["en", "ru"] as const satisfies readonly Locale[];
 export type FullLocale = (typeof FULL_LOCALES)[number];
 
-/** Languages with the main pages (home, pricing, security, download, support). */
-export const MAIN_LOCALES = ["en", "ru", "uk"] as const satisfies readonly Locale[];
-export type MainLocale = (typeof MAIN_LOCALES)[number];
-
-/** Static pages a partial language carries, besides the feature pages that exist in it. */
 export type PartialLocale = Exclude<Locale, FullLocale>;
 
+/** Static pages a partial language carries, besides the content pages that exist in it. */
+const MAIN_PAGES = [
+  "/",
+  "/pricing/",
+  "/security/",
+  "/download/",
+  "/support/",
+  "/roadmap/",
+  "/telemetry/",
+  "/check/",
+];
 export const PARTIAL_PAGES: Record<PartialLocale, readonly string[]> = {
-  uk: ["/", "/pricing/", "/security/", "/download/", "/support/", "/check/"],
-  pt: ["/check/"],
-  es: ["/check/"],
+  uk: MAIN_PAGES,
+  pt: MAIN_PAGES,
+  es: MAIN_PAGES,
 };
 
 /** BCP 47 tags for number and date formatting. */

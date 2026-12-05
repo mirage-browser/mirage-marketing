@@ -5,19 +5,19 @@ import { pageHref } from "../lib/seo.js";
 // localStorage on this device only; no cookies.
 import Base from "../layouts/Base.astro";
 import { STRINGS } from "../i18n/strings.js";
-import type { FullLocale } from "../lib/locales.js";
+import { fullLocale, type Locale } from "../lib/locales.js";
 import { ROADMAP_ITEMS, ROADMAP_STATUSES } from "../lib/roadmap/items.js";
 import { siteConfig } from "../lib/site.js";
 
 interface Props {
-  locale: FullLocale;
+  locale: Locale;
 }
 const { locale } = Astro.props;
 const t = STRINGS[locale].roadmap;
 const w = STRINGS[locale].waitlist;
 const config = siteConfig();
 const siteKey = config.turnstileSiteKey;
-const contact = config.legal[locale].contact_email;
+const contact = config.legal[fullLocale(locale)].contact_email;
 const groups = ROADMAP_STATUSES.map((status) => ({
   status,
   items: ROADMAP_ITEMS.filter((i) => i.status === status),
@@ -35,7 +35,7 @@ const messages = { ...t.errors, success: t.signInSuccess, forgotten: t.forgotten
           <h2 class="h3">{t.signInTitle}</h2>
           <p class="muted">{t.signInText}</p>
           <form method="post" action="/api/roadmap/link">
-            <input type="hidden" name="locale" value={locale} />
+            <input type="hidden" name="locale" value={fullLocale(locale)} />
             <input type="hidden" name="item" value="" />
             <div class="hp" aria-hidden="true">
               <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>

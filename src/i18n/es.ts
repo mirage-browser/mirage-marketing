@@ -1,5 +1,5 @@
-// Spanish copy. Spanish carries the feature pages, so it translates the site chrome and the blocks
-// those pages show; links to other pages lead to their English versions.
+// Spanish copy. Spanish carries every page but the legal texts and the waitlist and billing pages,
+// which stay in English.
 import type { LegalDoc } from "../lib/legal.js";
 import type { ContentUi } from "./content.js";
 import type { DemoStrings } from "./demos.js";
@@ -255,4 +255,553 @@ export const ES_DEMOS: DemoStrings = {
     outcome: { allow: "Permitido", ask: "Le pregunta antes", deny: "Denegado" },
     note: "Los pagos, las contraseñas guardadas y la concesión de acceso siempre necesitan su aprobación, diga lo que diga la política. El agente nunca ve contraseñas.",
   },
+};
+
+/** The main pages, the roadmap and the telemetry list in Spanish. */
+export const ES_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages"> = {
+  hero: {
+    badge: "En desarrollo · alfa cerrada pronto",
+    title: "Navegador antidetect para cientos de perfiles. Las claves solo las tienes tú.",
+    lead: "Mirage Browser es un navegador antidetect para equipos y automatización: perfiles aislados sobre un núcleo basado en Firefox, sincronización en la nube con cifrado de extremo a extremo, un plan gratuito con 10 perfiles y todas las funciones, y API y servidor MCP para agentes de IA desde el primer día.",
+    primary: "Unirse a la lista de espera",
+    secondary: "Ver precios",
+    note: "Windows, macOS y Linux. Solo hace falta un email.",
+  },
+  features: {
+    title: "Hecho para equipos que gestionan muchos clientes, tiendas y proyectos",
+    items: [
+      {
+        title: "No podemos leer tus perfiles",
+        text: "Cookies, huellas digitales, proxies y notas se cifran en tu dispositivo antes de llegar a la nube. Nuestros servidores guardan texto cifrado y nunca tienen las claves.",
+      },
+      {
+        title: "Un plan gratuito con el que se puede trabajar",
+        text: "10 perfiles, todos pueden estar en la nube, 2 puestos, la API y el MCP. Pagas por la escala, no por funciones básicas.",
+      },
+      {
+        title: "Automatización desde el primer día",
+        text: "Local API, Playwright, SDK y CLI en todos los planes. Abre, controla y cierra perfiles desde tus propios scripts.",
+      },
+      {
+        title: "Agentes de IA con límites",
+        text: "Conecta agentes por MCP con una política por perfil: sitios permitidos, acciones que necesitan tu aprobación y ningún acceso a contraseñas.",
+      },
+      {
+        title: "Sincronizador a nivel de motor",
+        text: "Repite las acciones de una ventana en decenas de perfiles, integrado en el núcleo del navegador y no añadido como extensión.",
+      },
+      {
+        title: "Grabador de sesiones Blackbox",
+        text: "Mira después qué pasó en un perfil: un registro cifrado de páginas, clics y errores de red, guardado donde tú elijas.",
+      },
+    ],
+  },
+  how: {
+    title: "De la instalación a un perfil funcionando en un minuto",
+    steps: [
+      {
+        title: "Instala, sin cuenta",
+        text: "Mirage funciona sin conexión desde el primer inicio. Los perfiles locales nunca salen de tu equipo.",
+      },
+      {
+        title: "Crea y abre un perfil",
+        text: "Elige una plantilla o usa la huella generada: pantalla, fuentes, WebGL y zona horaria coinciden entre sí y con tu proxy.",
+      },
+      {
+        title: "Añade la nube cuando la necesites",
+        text: "Inicia sesión para sincronizar perfiles entre equipos y compartirlos con tu equipo. Antes se cifran en tu dispositivo.",
+      },
+    ],
+  },
+  who: {
+    title: "Hecho para",
+    items: [
+      {
+        title: "Agencias",
+        text: "Cuentas de clientes separadas, roles por carpeta, perfiles compartidos sin pasarse contraseñas.",
+      },
+      {
+        title: "E-commerce y marketplaces",
+        text: "Un navegador estable y separado para cada tienda y cuenta de vendedor.",
+      },
+      {
+        title: "Marketing de afiliados y compra de medios",
+        text: "Campañas de cada cliente separadas, un proxy por perfil y el sincronizador para el trabajo repetido.",
+      },
+      {
+        title: "Automatización y agentes de IA",
+        text: "Playwright, SDK, CLI y MCP, con políticas que mantienen a los agentes dentro de los límites que marques.",
+      },
+      {
+        title: "Pruebas y QA",
+        text: "Mira un sitio como lo ven visitantes de otros dispositivos, idiomas y regiones.",
+      },
+    ],
+  },
+  compare: {
+    title: "Más barato para equipos, sin letra pequeña",
+    lead: "Ejemplo: 100 perfiles en la nube para un equipo de tres personas, al mes.",
+    product: "Producto",
+    price: "Precio al mes",
+    mirage: [
+      "Mirage Browser",
+      "12 $ (Pro + un complemento) o 29 $ (Team: 300 perfiles, 3 puestos incluidos)",
+    ],
+    note: "Los precios de la competencia salen de sus páginas públicas de precios de diciembre de 2026 y pueden cambiar.",
+  },
+  pricing: {
+    title: "Precios",
+    metaDescription:
+      "Planes y límites de Mirage Browser: plan gratuito con 10 perfiles, Pro con perfiles ilimitados, Team y Agency, puestos, complementos, pago con tarjeta y cripto.",
+    lead: "Precios preliminares; se fijan antes de la beta pública. El pago anual ahorra hasta un {saving} %. Se acepta cripto en todos los planes.",
+    perMonth: "/ mes",
+    yearly: "facturación anual",
+    onRequest: "Bajo pedido",
+    rows: {
+      profiles: "Perfiles, locales y en la nube",
+      cloud: "de ellos en la nube (E2E)",
+      members: "Puestos incluidos",
+      creations: "Perfiles nuevos al mes",
+      workspaces: "Espacios de trabajo",
+      api: "Navegadores API/MCP en paralelo",
+      storage: "Almacenamiento en la nube",
+      syncUpload: "Subida de sincronización al mes",
+      maxProfile: "Perfil en la nube más grande",
+      syncWindows: "Ventanas sincronizadas",
+      trash: "La papelera guarda perfiles borrados",
+      roles: "Roles y permisos personalizados",
+    },
+    unlimited: "Ilimitado",
+    days: "{n} días",
+    yes: "Sí",
+    no: "No",
+    trial: "Cada cuenta nueva empieza con {days} días de Team, sin tarjeta.",
+    allLimits: "Todos los límites, complementos y pagos",
+    addonsTitle: "Complementos",
+    addonsLead: "Añade capacidad a un plan de pago sin pasar al siguiente.",
+    addon: "Complemento",
+    addonPrice: "Precio",
+    addonPlans: "Planes",
+    addons: {
+      cloud_profiles_50: "+50 perfiles en la nube y +5 GB de almacenamiento",
+      api_browsers_50: "+50 navegadores API/MCP en paralelo",
+      workspace_1: "+1 espacio de trabajo de equipo",
+      seat_1: "+1 puesto (una persona en todos tus espacios de equipo)",
+    },
+    addonCap: "Hasta {n} en {plan}: a partir de ahí, el siguiente plan sale más barato.",
+    payTitle: "Cómo funciona el pago",
+    pay: [
+      "Eliges un plan y pagas en la app, con la sesión iniciada en tu cuenta de Mirage y el email confirmado.",
+      "Tarjeta: a través de nuestro socio de pagos (merchant of record), que gestiona impuestos y recibos. El plan se renueva solo; cancélalo cuando quieras y sigue activo hasta el final del periodo pagado.",
+      "Cripto: paga un mes o un año por adelantado y no se renueva sola. Paga otra vez para ampliar: el nuevo periodo empieza donde termina el actual.",
+      "Tras bajar de plan no se borra nada de inmediato: los perfiles en la nube por encima del nuevo límite se pueden descargar durante {days} días.",
+    ],
+    payStatus: "Los pagos se abren con la beta pública. Hasta entonces no se cobra nada.",
+    refunds: "Política de Reembolsos",
+    refundsText: "El primer pago se reembolsa por completo en un plazo de 14 días. Detalles en la",
+  },
+  faq: {
+    title: "Preguntas",
+    items: [
+      {
+        q: "¿Es legal?",
+        a: "Sí. Gestionar varias cuentas, probar sitios web y proteger tu privacidad son actividades legítimas. El fraude, el robo de cuentas, el spam y otros abusos están prohibidos por nuestra Política de Uso Aceptable, y cerramos las cuentas que la incumplen.",
+      },
+      {
+        q: "¿Qué motor de navegador usa Mirage?",
+        a: "El núcleo principal está basado en Firefox, construido sobre el proyecto de código abierto Camoufox, y comprobamos la coherencia de la huella en nuestro propio banco de pruebas de detección antes de cada versión del núcleo. Los perfiles con núcleo Chromium se están desplegando poco a poco.",
+      },
+      {
+        q: "¿Podéis ver lo que hago en los perfiles?",
+        a: "No. El tráfico de navegación va directo o por tu proxy, nunca por nosotros, y los perfiles en la nube están cifrados de extremo a extremo. Los informes de fallos se limpian de direcciones, rutas y datos de proxy en tu dispositivo, y puedes desactivarlos.",
+      },
+      {
+        q: "¿Necesito una cuenta?",
+        a: "No. La app funciona totalmente sin conexión con perfiles locales. La cuenta solo hace falta para la sincronización en la nube y los equipos.",
+      },
+      {
+        q: "¿Puedo pasarme desde Dolphin u otro navegador?",
+        a: "Sí. Mirage trae perfiles de Dolphin Anty y AdsPower con sus proxies, cookies, carpetas y etiquetas, y muestra antes qué cambia cuando el motor es distinto.",
+      },
+      {
+        q: "¿Cuándo puedo probarlo?",
+        a: "La alfa cerrada se abre primero para quienes están en la lista de espera. Apúntate y te enviaremos una invitación por email.",
+      },
+    ],
+  },
+  waitlist: {
+    title: "Unirse a la lista de espera",
+    lead: "Las invitaciones a la alfa van primero a la lista de espera. Un email de confirmación y después solo noticias del lanzamiento. Date de baja cuando quieras.",
+    email: "Email",
+    emailPlaceholder: "tu@ejemplo.com",
+    useCase: "¿Para qué usarás Mirage? (opcional)",
+    useCaseNone: "Prefiero no decirlo",
+    useCases: {
+      agency: "Agencia: cuentas de clientes",
+      ecommerce: "E-commerce y marketplaces",
+      affiliate: "Marketing de afiliados y compra de medios",
+      automation: "Automatización y agentes de IA",
+      privacy: "Privacidad",
+      qa: "Pruebas y QA",
+      other: "Otra cosa",
+    },
+    submit: "Unirme",
+    sending: "Enviando…",
+    consent: "Al unirte aceptas recibir emails sobre Mirage Browser. Consulta la",
+    privacyLink: "Política de Privacidad",
+    platform: "¿Para qué sistema necesitas la versión?",
+    platforms: {
+      windows: {
+        name: "Windows",
+        requirement: "10 y 11, x64",
+        note: "Versión alfa para Windows como instalador. El enlace y su checksum SHA-256 llegan con la invitación.",
+      },
+      macos: {
+        name: "macOS",
+        requirement: "12 o posterior, Apple silicon e Intel",
+        note: "Versión alfa para macOS como DMG. El enlace y su checksum SHA-256 llegan con la invitación.",
+      },
+      linux: {
+        name: "Linux",
+        requirement: "Ubuntu 22.04 o posterior, x64",
+        note: "Versión alfa para Linux como AppImage o DEB. El enlace y su checksum SHA-256 llegan con la invitación.",
+      },
+    },
+    submitFor: "Pedir la versión para {os}",
+    success: "Revisa tu bandeja de entrada: te hemos enviado un enlace de confirmación.",
+    errors: {
+      invalid: "Esa dirección de email no parece correcta.",
+      bot: "La comprobación anti-bots ha fallado. Recarga la página e inténtalo de nuevo.",
+      mail_failed: "No hemos podido enviar el email. Inténtalo de nuevo en unos minutos.",
+      not_configured: "La lista de espera abre muy pronto. Vuelve en uno o dos días.",
+      network: "Error de red. Inténtalo de nuevo.",
+    },
+  },
+  support: {
+    title: "Soporte",
+    metaDescription:
+      "Cómo obtener ayuda con Mirage Browser: centro de ayuda, email de soporte, chat de la comunidad y tiempos de respuesta.",
+    lead: "La mayoría de las respuestas está en el centro de ayuda. Si la tuya no está, escríbenos: un email con los datos de abajo suele resolverse en una sola respuesta.",
+    helpTitle: "Centro de ayuda",
+    helpText: "Problemas al iniciar, falsos positivos del antivirus, dónde se guardan tus datos.",
+    helpLink: "Abrir el centro de ayuda",
+    channelsTitle: "Canales y tiempos de respuesta",
+    channel: "Canal",
+    who: "Para",
+    response: "Respuesta",
+    rows: {
+      email: ["Email de soporte", "Todos", "1 día laborable en Pro y superiores, 3 días laborables en Free"],
+      chat: ["Chat de la comunidad en Telegram", "Todos", "Sin garantía: responden la comunidad y el equipo"],
+    },
+    write: "Escribir a soporte",
+    includeTitle: "Qué incluir",
+    include: [
+      "La versión de la app y tu sistema operativo. Se rellenan cuando abres esta página desde la app.",
+      "Qué hiciste, qué esperabas y qué pasó en su lugar.",
+      "El texto exacto del error o una captura, con el email, el proxy y los nombres de cuentas ocultos.",
+    ],
+    never:
+      "Soporte nunca te pide contraseñas, cookies, credenciales de proxy ni la clave de recuperación. No se las envíes a nadie que las pida en nuestro nombre.",
+    otherTitle: "Otras solicitudes",
+    privacy: "Tus datos personales: acceso, exportación, borrado",
+    abuse: "Denunciar un abuso de Mirage Browser",
+  },
+  roadmap: {
+    title: "Hoja de ruta",
+    metaDescription:
+      "Qué estamos construyendo en Mirage Browser y qué viene después. Vota las funciones que necesitas primero.",
+    lead: "Lo que construimos ahora, lo que llega con la alfa, la beta y la 1.0, y lo que estamos valorando. Vota lo que necesitas primero: cambia nuestro orden de trabajo.",
+    statuses: {
+      in_progress: "En curso",
+      planned: "Planificado",
+      considering: "En estudio",
+      shipped: "Lanzado",
+    },
+    stages: { alpha: "Alfa", beta: "Beta", v1: "1.0", later: "Más adelante" },
+    shippedEmpty: "Aún no hay nada aquí: las primeras funciones llegan con la alfa cerrada.",
+    vote: "Votar",
+    voted: "Votado",
+    votesLabel: "votos",
+    signInTitle: "Confirma tu email para votar",
+    signInText:
+      "Un email con un enlace, una vez por dispositivo. Solo guardamos un código irreversible de tu dirección, así que el mismo email cuenta una vez.",
+    signInSubmit: "Enviar enlace",
+    signInSuccess:
+      "Revisa tu bandeja de entrada: abre el enlace de nuestro email en este dispositivo para votar.",
+    signedIn: "Puedes votar en este dispositivo.",
+    forget: "Olvidar mis datos",
+    forgotten: "Tus votos y el registro sobre ti se han borrado.",
+    suggest: "¿Falta algo? Escríbenos a",
+    errors: {
+      invalid: "Esa dirección de email no parece correcta.",
+      bot: "La comprobación anti-bots ha fallado. Recarga la página e inténtalo de nuevo.",
+      mail_failed: "No hemos podido enviar el email. Inténtalo de nuevo en unos minutos.",
+      not_configured: "La votación abre junto con la lista de espera. Vuelve pronto.",
+      network: "Error de red. Inténtalo de nuevo.",
+      expired: "Este enlace ha caducado. Pide uno nuevo abajo.",
+      session: "Este dispositivo ya no tiene la sesión iniciada. Pide un enlace nuevo abajo.",
+    },
+  },
+  download: {
+    title: "Descargar",
+    metaDescription:
+      "Mirage Browser para Windows, macOS y Linux: sistemas compatibles, por qué SmartScreen o un antivirus pueden avisarte y cómo verificar la descarga.",
+    lead: "Mirage Browser está en alfa cerrada. Las versiones se envían por invitación a quienes están en la lista de espera; las descargas públicas se abren con la beta.",
+    systems: "Sistemas compatibles",
+    systemsList: [
+      "Windows 10 y 11 (x64)",
+      "macOS 12 o posterior (Apple silicon e Intel)",
+      "Ubuntu 22.04 o posterior y otros Linux modernos (x64)",
+    ],
+    warningsTitle: "Por qué tu sistema puede avisarte",
+    warnings: [
+      {
+        title: "Windows SmartScreen",
+        text: "Las apps nuevas empiezan sin reputación en SmartScreen, aunque estén firmadas. Si ves “Windows protegió su PC”, comprueba que el editor coincide con el nombre de esta página y elige Más información → Ejecutar de todas formas. El aviso desaparece a medida que más gente instala Mirage.",
+      },
+      {
+        title: "Alertas del antivirus",
+        text: "Los navegadores antidetect cambian cómo se presenta el navegador, y algunos antivirus lo marcan por heurística. Enviamos cada versión a Microsoft y a los principales fabricantes para revisión. Descarga solo desde este sitio o desde los enlaces de nuestros emails y compara el checksum SHA-256.",
+      },
+      {
+        title: "macOS",
+        text: "Las versiones finales están firmadas con Developer ID y notarizadas por Apple, así que se abren con normalidad. Las primeras versiones alfa pueden no estar firmadas: la primera vez, haz clic derecho en la app y elige Abrir.",
+      },
+    ],
+    verifyTitle: "Verifica la descarga",
+    verifyText:
+      "Cada versión incluye checksums SHA-256. En macOS y Linux ejecuta shasum -a 256 <archivo>; en Windows ejecuta certutil -hashfile <archivo> SHA256 y compara el resultado.",
+  },
+  telemetry: {
+    title: "Qué envía la app",
+    metaDescription:
+      "La lista completa de lo que envía Mirage Browser: informes de errores que puedes desactivar y analítica de producto opcional, generada a partir del código.",
+    lead: "Mirage envía dos tipos de datos, y controlas ambos en Ajustes → Privacidad. Esta lista se genera a partir del código que valida cada evento, así que siempre está completa.",
+    crashTitle: "Informes de errores: activados por defecto, se pueden desactivar",
+    crashText:
+      "Cuando la app se cierra de golpe o encuentra un error, envía el tipo de error, la traza de nuestro propio código, la versión de la app, el sistema y la arquitectura, y un id aleatorio de la instalación. Antes de enviarlo, la app sustituye por *** direcciones web, rutas de archivos de tu carpeta personal, direcciones IP, credenciales de proxy, emails y tokens largos. No se envían volcados de memoria.",
+    analyticsTitle: "Analítica de producto: solo si aceptas",
+    analyticsText:
+      "Si activas la analítica, la app envía los eventos de abajo por lotes, con la versión de la app, la plataforma, el canal de actualización, el plan y el id aleatorio de la instalación. Las horas se redondean hacia abajo a la hora entera. Los eventos no llevan texto libre ni identificadores de perfiles, sitios o cuentas.",
+    event: "Evento",
+    meaning: "Qué significa",
+    props: "Propiedades",
+    none: "ninguna",
+    events: {
+      "app.first_run": "La app se abrió por primera vez tras la instalación.",
+      "app.started": "La app se inició.",
+      "profile.created":
+        "Se crearon perfiles, y cómo: rápido, personalizado, desde una plantilla, por importación o en lote; la cantidad es un rango.",
+      "profile.launched": "Se abrió un perfil, y con qué núcleo de navegador.",
+      "core.launch_failed":
+        "El núcleo del navegador no arrancó, y el motivo general. Sirve para detener el despliegue de una actualización defectuosa.",
+      "account.signed_in": "Alguien inició sesión en una cuenta de Mirage en la app.",
+      "cloud.enabled": "Se activó la sincronización en la nube.",
+      "plan.changed": "El plan cambió de un nivel a otro.",
+      "automation.used": "Se usó la automatización: Local API, SDK, CLI o MCP.",
+      "app.recovered":
+        "Tras un cierre de toda la app, el usuario respondió a la ventana de recuperación: cuántos perfiles estaban abiertos (un rango) y si se reabrieron ninguno, algunos o todos.",
+      "update.installed": "Se instaló una actualización de la app desde el canal estable o beta.",
+    },
+  },
+  security: {
+    title: "Seguridad: qué podemos y qué no podemos ver",
+    metaDescription:
+      "Cómo cifra Mirage Browser los perfiles en tu dispositivo, qué ven nuestros servidores, quién tiene las claves y qué pasa si las pierdes.",
+    lead: "Mirage está hecho para que una brecha en nuestros servidores, o una petición que nos hagan, no exponga tus perfiles. Esto es exactamente lo que sale de tu equipo, en qué forma y quién puede leerlo.",
+    tableTitle: "Adónde van tus datos",
+    data: "Datos",
+    leaves: "Sale de tu equipo",
+    form: "En qué forma",
+    reader: "Quién puede leerlo",
+    rows: [
+      [
+        "Nombres de perfiles, etiquetas, notas",
+        "Solo perfiles en la nube",
+        "Cifrados en tu dispositivo",
+        "Miembros del espacio de trabajo",
+      ],
+      [
+        "Huellas y ajustes de proxy",
+        "Solo perfiles en la nube",
+        "Cifrados en tu dispositivo",
+        "Miembros que pueden ver el perfil",
+      ],
+      [
+        "Cookies y almacenamiento de sitios",
+        "Solo perfiles en la nube",
+        "Cifrados en tu dispositivo",
+        "Miembros que pueden abrir el perfil",
+      ],
+      [
+        "Grabaciones Blackbox",
+        "Solo si las sincronizas",
+        "Cifradas en tu dispositivo",
+        "Miembros que pueden ver el perfil",
+      ],
+      [
+        "Sitios que visitas, contenido de las páginas",
+        "Nunca a través de Mirage",
+        "Directo o por tu proxy",
+        "Nadie en Mirage",
+      ],
+      ["Email, métodos de inicio de sesión", "Sí, para una cuenta", "Texto plano", "Mirage"],
+      ["Datos de la tarjeta", "Solo al socio de pagos", "—", "El socio de pagos, nunca Mirage"],
+      ["Tamaños, revisiones, horas, ids", "Sí, para la sincronización", "Texto plano", "Mirage"],
+    ],
+    keysTitle: "Quién tiene las claves",
+    keys: [
+      "Cada perfil tiene su propia clave. Se envuelve con la clave de tu espacio de trabajo, que se envuelve para cada miembro. Nuestros servidores solo guardan claves envueltas y texto cifrado.",
+      "Iniciar sesión y desbloquear tus claves son cosas distintas: tu contraseña nunca se usa para derivar una clave, así que nosotros tampoco podemos derivarla.",
+      "Un equipo nuevo se aprueba desde uno en el que ya confías: muestra un código que confirmas en el de confianza.",
+      "Al activar la nube guardas una clave de recuperación de 24 palabras. Es la última vía de vuelta si pierdes todos los equipos de confianza.",
+      "Cuando alguien deja un equipo, la clave del espacio de trabajo se sustituye, así que no puede leer lo que se escriba después.",
+    ],
+    cannotTitle: "Qué no podemos hacer",
+    cannot: [
+      "Leer ni entregar tus perfiles en la nube, proxies o cookies: no tenemos las claves.",
+      "Recuperar tus datos cifrados si pierdes todos los equipos de confianza y la clave de recuperación. Los perfiles locales de tu equipo no se ven afectados.",
+      "Ver qué sitios abres: el tráfico de navegación nunca pasa por nosotros.",
+    ],
+    limitsTitle: "Límites honestos",
+    limits: [
+      "Los miembros del equipo que pueden abrir un perfil también pueden descifrarlo. Ocultar proxies o huellas a un rol es una regla de la interfaz, no cifrado.",
+      "Vemos cuántos perfiles tienes, su tamaño y cuándo cambian, porque la sincronización lo necesita.",
+      "Hay prevista una auditoría independiente de la criptografía antes del lanzamiento público.",
+    ],
+    moreTitle: "Más",
+    privacy: "Política de Privacidad",
+    telemetry: "Qué envía la app",
+    cloudGuide: "Guía de sincronización en la nube",
+    report: "¿Has encontrado una vulnerabilidad? Escribe a",
+  },
+  legalDescriptions: {
+    privacy:
+      "Qué datos personales recoge Mirage Browser, por qué, cuánto tiempo los guarda y cómo pedir su borrado.",
+    aup: "Qué puedes y qué no puedes hacer con Mirage Browser y qué pasa cuando se incumplen las reglas.",
+    terms: "Las condiciones de uso de Mirage Browser, su servicio en la nube y los planes de pago.",
+    refunds: "Cuándo y cómo reembolsa Mirage Browser los pagos de planes y complementos.",
+    "open-source":
+      "Componentes de código abierto de Mirage Browser, sus licencias y dónde obtener el código fuente del núcleo del navegador.",
+  },
+};
+
+/** The landing blocks besides the header and the app demo. */
+export const ES_LANDING_MAIN: Omit<LandingStrings, "nav" | "demo"> = {
+  stats: [
+    { title: "Cifrado en tu dispositivo", text: "Nuestros servidores solo guardan texto cifrado" },
+    { title: "10 perfiles gratis", text: "Con todas las funciones, la API y el MCP" },
+    { title: "API en todos los planes", text: "Playwright, SDK, CLI y MCP" },
+    { title: "Windows, macOS, Linux", text: "Los perfiles locales funcionan sin cuenta" },
+  ],
+  answer: {
+    kicker: "Respuesta corta",
+    text: "Mirage Browser es un navegador antidetect para quienes gestionan muchos clientes, tiendas y proyectos desde un solo equipo. Cada perfil es un navegador separado con sus propias cookies, huella y proxy; las copias en la nube se cifran en tu dispositivo, y una API permite que scripts y agentes de IA trabajen en los perfiles con tus reglas.",
+    facts: [
+      { name: "Categoría", value: "Navegador antidetect, automatización del navegador" },
+      { name: "Plataformas", value: "Windows 10 y 11, macOS 12+, Ubuntu 22.04+ y otros Linux x64" },
+      {
+        name: "Planes",
+        value: "Free, Pro, Team, Agency, Enterprise. 14 días de Team para cada cuenta nueva",
+      },
+      { name: "Estado", value: "Alfa cerrada por invitación. Las descargas públicas se abren con la beta" },
+    ],
+  },
+  features: {
+    kicker: "Qué hay dentro",
+    tags: ["Cifrado", "Plan gratuito", "Automatización", "Agentes de IA", "Sincronizador", "Blackbox"],
+    all: "Cada función en su propia página",
+    tryKicker: "Pruébalo aquí",
+  },
+  how: {
+    kicker: "Cómo funciona",
+    codeLabel: "Un script abre un perfil con el SDK",
+    codeComment: "la clave sale de MIRAGE_API_KEY",
+  },
+  security: {
+    kicker: "Privacidad",
+    title: "Aquí el cifrado de extremo a extremo es el límite de acceso, no una etiqueta",
+    lead: "Nuestros servidores sincronizan perfiles y mantienen unidos a los equipos, pero nunca se convierten en lectores de confianza de tus datos.",
+    nodes: [
+      {
+        title: "Tu dispositivo",
+        text: "Las claves se crean y se guardan aquí. Los perfiles se cifran antes de salir.",
+      },
+      { title: "Nube de Mirage", text: "Guarda texto cifrado y claves envueltas. No tiene con qué leerlos." },
+      {
+        title: "Tu equipo",
+        text: "Cada miembro desbloquea solo lo que su rol permite, en dispositivos que aprobaste.",
+      },
+    ],
+    plain: "cookies · huella · proxy",
+    points: [
+      {
+        title: "El tráfico nunca pasa por Mirage",
+        text: "Los sitios se abren directamente o por tu proxy. No somos un punto desde el que se puedan vigilar sesiones.",
+      },
+      {
+        title: "Funciona sin cuenta",
+        text: "La app funciona sin conexión con perfiles locales. La cuenta solo sirve para la sincronización en la nube y los equipos.",
+      },
+      {
+        title: "Informes que controlas tú",
+        text: "Los informes de fallos se limpian de direcciones, rutas y datos de proxy en tu dispositivo. La analítica de producto está desactivada hasta que la actives.",
+      },
+    ],
+    more: "Qué podemos y qué no podemos ver, completo",
+  },
+  who: { kicker: "Para quién es" },
+  compare: {
+    kicker: "Comparación",
+    source: "Fuente",
+    checked: "página pública de precios, revisada el {date}",
+  },
+  pricing: {
+    monthly: "Mensual",
+    yearly: "Anual",
+    billing: "Periodo de facturación",
+    save: "ahorra hasta un {saving} %",
+    free: "Gratis",
+    forever: "sin límite de tiempo",
+    trialBadge: "{days} días gratis",
+    perMonth: "/ mes",
+    yearlyNote: "al mes, facturación anual",
+    monthlyNote: "facturación mensual",
+    blurbs: {
+      free: "Para probarlo todo y para trabajos pequeños",
+      pro: "Para una persona con muchos perfiles",
+      team: "Para un equipo con carpetas compartidas y roles",
+      agency: "Para agencias con muchos clientes",
+      enterprise: "Límites y condiciones por contrato",
+    },
+    bullets: {
+      profilesAll: "{n} perfiles, todos pueden estar en la nube",
+      local: "Perfiles locales ilimitados",
+      cloud: "{n} perfiles en la nube",
+      cloudUnlimited: "Perfiles en la nube por contrato",
+      seats: "{n} puestos incluidos",
+      api: "{n} navegadores API/MCP en paralelo",
+      apiUnlimited: "Navegadores API/MCP por contrato",
+      workspaces: "{n} espacios de trabajo",
+      workspacesUnlimited: "Espacios de trabajo ilimitados",
+      roles: "Roles y permisos personalizados",
+    },
+    savings: { title: "La facturación anual ahorra", perYear: "{amount} al año" },
+    calc: {
+      title: "¿Cuánto pagará tu equipo?",
+      lead: "Indica el tamaño del equipo, los perfiles en la nube y el almacenamiento que necesitas. La calculadora elige el plan más barato con complementos.",
+      profiles: "Perfiles en la nube",
+      seats: "Personas",
+      storage: "Almacenamiento en la nube, GB",
+      perMonthYearly: "al mes, facturación anual",
+      yearTotal: "{amount} por 12 meses",
+      result: "Opción más barata",
+      perMonth: "al mes",
+      bundles: "{n} × complemento de capacidad (50 perfiles, 5 GB)",
+      extraSeats: "{n} puestos extra",
+      free: "El plan gratuito lo cubre",
+      enterprise: "Enterprise: escríbenos para pedir presupuesto",
+    },
+  },
+  cta: { kicker: "Alfa cerrada" },
 };
