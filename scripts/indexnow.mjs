@@ -2,6 +2,7 @@
 // sooner. Runs in the deploy workflow in two steps:
 //   node scripts/indexnow.mjs diff    before the deploy: compares each page in dist/ with the live one
 //   node scripts/indexnow.mjs submit  after the deploy: submits the pages that differed
+// INDEXNOW_ALL=1 makes diff list every page, to resubmit after a submission was refused.
 // The key is the public file dist/<key>.txt (from public/), as the protocol asks.
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
@@ -45,6 +46,11 @@ function fileOf(url) {
   return join(DIST, path.endsWith("/") ? `${path}index.html` : path);
 }
 
+function writeState(urls) {
+  mkdirSync(join(ROOT, ".indexnow"), { recursive: true });
+  writeFileSync(STATE, JSON.stringify(urls));
+}
+
 const hash = (text) => createHash("sha256").update(text).digest("hex");
 
 async function liveHash(url) {
@@ -58,6 +64,11 @@ async function liveHash(url) {
 
 async function diff() {
   const urls = buildUrls();
+  if (process.env.INDEXNOW_ALL === "1") {
+    writeState(urls);
+    console.log(`IndexNow: listing all ${urls.length} pages`);
+    return;
+  }
   const changed = [];
   for (let i = 0; i < urls.length; i += 8) {
     const batch = urls.slice(i, i + 8);
@@ -67,8 +78,7 @@ async function diff() {
       if (!existsSync(file) || live[j] !== hash(readFileSync(file, "utf8"))) changed.push(url);
     });
   }
-  mkdirSync(join(ROOT, ".indexnow"), { recursive: true });
-  writeFileSync(STATE, JSON.stringify(changed));
+  writeState(changed);
   console.log(`IndexNow: ${changed.length} of ${urls.length} pages are new or changed`);
 }
 

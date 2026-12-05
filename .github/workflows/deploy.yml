@@ -7,6 +7,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      indexnow_all:
+        description: Submit every page to IndexNow, not only the changed ones
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -84,6 +89,7 @@ jobs:
         if: steps.gate.outputs.ready == 'true' && (vars.MIRAGE_SITE_PUBLISH || '1') == '1'
         env:
           MIRAGE_SITE_URL: ${{ vars.MIRAGE_SITE_URL || 'https://mirage-browser.app' }}
+          INDEXNOW_ALL: ${{ inputs.indexnow_all && '1' || '' }}
         run: node scripts/indexnow.mjs diff
       - name: Deploy
         if: steps.gate.outputs.ready == 'true'
