@@ -45,6 +45,13 @@ const cards = plans().map((p) => {
 });
 
 const calc = calcData();
+// What yearly billing saves over twelve monthly payments, per paid plan.
+const savings = calc.plans
+  .filter((p) => p.monthCents > 0)
+  .map((p) => ({
+    name: planName(p.id as Parameters<typeof planName>[0]),
+    saved: (p.monthCents * 12 - p.yearCents) / 100,
+  }));
 const calcStrings = {
   ...l.calc,
   names: Object.fromEntries(calc.plans.map((p) => [p.id, planName(p.id as Parameters<typeof planName>[0])])),
@@ -89,24 +96,47 @@ const calcStrings = {
   </ul>
   <p class="muted small trial-note">{fill(t.trial, { days: TRIAL_DAYS })}</p>
 
+  <div class="savings" data-reveal>
+    <h3>{l.savings.title}</h3>
+    <ul>
+      {
+        savings.map((x) => (
+          <li>
+            <span>{x.name}</span>
+            <b class="mono">{fill(l.savings.perYear, { amount: money(x.saved) })}</b>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
   <div class="calc" data-reveal="scale" data-calc={JSON.stringify(calc)} data-strings={JSON.stringify(calcStrings)}>
     <div class="calc-in">
       <h3>{l.calc.title}</h3>
       <p class="muted">{l.calc.lead}</p>
       <div class="fields">
-        <label for="calc-profiles">{l.calc.profiles}</label>
-        <input id="calc-profiles" type="range" min="10" max="1500" step="10" value="100" />
-        <output for="calc-profiles" class="mono">100</output>
         <label for="calc-seats">{l.calc.seats}</label>
-        <input id="calc-seats" type="range" min="1" max="30" step="1" value="3" />
-        <output for="calc-seats" class="mono">3</output>
+        <input id="calc-seats" type="range" min="1" max="50" step="1" value="5" />
+        <output for="calc-seats" class="mono">5</output>
+        <label for="calc-profiles">{l.calc.profiles}</label>
+        <input id="calc-profiles" type="range" min="0" max="1500" step="10" value="300" />
+        <output for="calc-profiles" class="mono">300</output>
+        <label for="calc-storage">{l.calc.storage}</label>
+        <input id="calc-storage" type="range" min="1" max="300" step="1" value="50" />
+        <output for="calc-storage" class="mono">50</output>
       </div>
+      <fieldset class="calc-period">
+        <legend class="visually-hidden">{l.billing}</legend>
+        <label><input type="radio" name="calc-period" value="month" checked /> <span>{l.monthly}</span></label>
+        <label><input type="radio" name="calc-period" value="year" /> <span>{l.yearly}</span></label>
+      </fieldset>
     </div>
     <div class="calc-out" role="status" aria-live="polite">
       <span class="cap">{l.calc.result}</span>
-      <strong class="fit">Pro</strong>
-      <span class="sum"><b class="mono">$12</b> {l.calc.perMonth}</span>
-      <span class="parts muted small">Pro $9 + {fill(l.calc.bundles, { n: 1 })} $3</span>
+      <strong class="fit">Team</strong>
+      <span class="sum"><b class="mono">$41</b> <span class="unit">{l.calc.perMonth}</span></span>
+      <span class="parts muted small"></span>
+      <span class="total muted small"></span>
     </div>
   </div>
 </div>
@@ -114,55 +144,62 @@ const calcStrings = {
 <script>
   import { cheapestFit, type CalcData } from "../lib/calc-fit.js";
 
-  const fill = (text: string, n: number) => text.replace("{n}", String(n));
+  const fill = (text: string, values: Record<string, string | number>) =>
+    Object.entries(values).reduce((out, [key, value]) => out.replace(`{${key}}`, String(value)), text);
   const dollars = (cents: number) => `$${cents % 100 === 0 ? cents / 100 : (cents / 100).toFixed(2)}`;
 
   for (const root of document.querySelectorAll<HTMLElement>("[data-calc]")) {
     const data = JSON.parse(root.dataset.calc ?? "{}") as CalcData;
     const s = JSON.parse(root.dataset.strings ?? "{}") as Record<string, string> & { names: Record<string, string> };
-    const profiles = root.querySelector<HTMLInputElement>("#calc-profiles");
-    const seats = root.querySelector<HTMLInputElement>("#calc-seats");
-    const outputs = root.querySelectorAll<HTMLOutputElement>("output");
+    const ranges = [...root.querySelectorAll<HTMLInputElement>('input[type="range"]')];
+    const [seats, profiles, storage] = ranges;
+    const periods = [...root.querySelectorAll<HTMLInputElement>('input[name="calc-period"]')];
     const fit = root.querySelector<HTMLElement>(".fit");
     const sum = root.querySelector<HTMLElement>(".sum");
+    const unit = root.querySelector<HTMLElement>(".unit");
     const parts = root.querySelector<HTMLElement>(".parts");
-    if (!profiles || !seats || !fit || !sum || !parts) continue;
+    const total = root.querySelector<HTMLElement>(".total");
+    if (!seats || !profiles || !storage || !fit || !sum || !unit || !parts || !total) continue;
 
-    const paint = (input: HTMLInputElement) => {
-      const share = (Number(input.value) - Number(input.min)) / (Number(input.max) - Number(input.min));
-      input.style.setProperty("--fill", `${share * 100}%`);
-    };
     const update = () => {
-      const p = Number(profiles.value);
-      const n = Number(seats.value);
-      if (outputs[0]) outputs[0].value = String(p);
-      if (outputs[1]) outputs[1].value = String(n);
-      paint(profiles);
-      paint(seats);
-      const best = cheapestFit(data, p, n);
+      for (const input of ranges) {
+        const share = (Number(input.value) - Number(input.min)) / (Number(input.max) - Number(input.min));
+        input.style.setProperty("--fill", `${share * 100}%`);
+        const output = input.nextElementSibling;
+        if (output instanceof HTMLOutputElement) output.value = input.value;
+      }
+      const yearly = periods.some((p) => p.checked && p.value === "year");
+      const best = cheapestFit(data, {
+        seats: Number(seats.value),
+        cloudProfiles: Number(profiles.value),
+        storageGb: Number(storage.value),
+        yearly,
+      });
+      total.textContent = "";
       if (!best) {
         fit.textContent = "Enterprise";
         sum.hidden = true;
         parts.textContent = s.enterprise ?? "";
         return;
       }
-      const plan = data.plans.find((x) => x.id === best.plan);
-      fit.textContent = s.names[best.plan] ?? best.plan;
+      const name = s.names[best.plan] ?? best.plan;
+      fit.textContent = name;
       sum.hidden = false;
       const amount = sum.querySelector("b");
       if (amount) amount.textContent = dollars(best.cents);
+      unit.textContent = (yearly ? s.perMonthYearly : s.perMonth) ?? "";
       const lines =
         best.cents === 0
           ? [s.free ?? ""]
           : [
-              `${s.names[best.plan] ?? ""} ${dollars(plan?.monthCents ?? 0)}`,
-              best.bundles > 0 ? `${fill(s.bundles ?? "", best.bundles)} ${dollars(best.bundles * (plan?.bundleCents ?? 0))}` : "",
-              best.extraSeats > 0 ? `${fill(s.extraSeats ?? "", best.extraSeats)} ${dollars(best.extraSeats * (plan?.seatCents ?? 0))}` : "",
+              `${name} ${dollars(best.baseCents)}`,
+              best.bundles > 0 ? `${fill(s.bundles ?? "", { n: best.bundles })} ${dollars(best.bundlesCents)}` : "",
+              best.extraSeats > 0 ? `${fill(s.extraSeats ?? "", { n: best.extraSeats })} ${dollars(best.seatsCents)}` : "",
             ];
       parts.textContent = lines.filter(Boolean).join(" + ");
+      if (yearly && best.cents > 0) total.textContent = fill(s.yearTotal ?? "", { amount: dollars(best.cents * 12) });
     };
-    profiles.addEventListener("input", update);
-    seats.addEventListener("input", update);
+    root.addEventListener("input", update);
     update();
   }
 </script>
@@ -380,6 +417,72 @@ const calcStrings = {
     max-width: 56ch;
     font-size: 0.94rem;
   }
+  .savings {
+    margin-top: clamp(24px, 4vw, 40px);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 32px;
+    padding: 18px clamp(20px, 3vw, 32px);
+    border: 1px dashed rgb(44 197 189 / 0.4);
+    border-radius: var(--radius-lg);
+  }
+  .savings h3 {
+    margin: 0;
+    font-size: 1rem;
+  }
+  .savings ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 28px;
+  }
+  .savings li {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+    color: var(--text-muted);
+  }
+  .savings b {
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .calc-period {
+    margin: 22px 0 0;
+    padding: 4px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    display: inline-flex;
+    gap: 4px;
+  }
+  .calc-period label {
+    position: relative;
+    cursor: pointer;
+  }
+  .calc-period input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .calc-period span {
+    display: block;
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+  .calc-period input:checked + span {
+    background: var(--surface-raised);
+    color: var(--text);
+  }
+  .calc-period input:focus-visible + span {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
   .fields {
     margin-top: 22px;
     display: grid;
@@ -458,6 +561,9 @@ const calcStrings = {
   }
   .parts {
     min-height: 2.8em;
+  }
+  .total:empty {
+    display: none;
   }
 
   @media (max-width: 1100px) {
