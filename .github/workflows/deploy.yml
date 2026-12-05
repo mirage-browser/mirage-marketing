@@ -81,3 +81,9 @@ jobs:
           # `link` creates the project on the first run and writes .vercel/project.json next to the output.
           pnpm dlx "$VERCEL_CLI" link --yes --project "$VERCEL_PROJECT" --scope "$VERCEL_SCOPE" --token "$VERCEL_TOKEN"
           pnpm dlx "$VERCEL_CLI" deploy --prebuilt --prod --yes --scope "$VERCEL_SCOPE" --token "$VERCEL_TOKEN"
+      - name: Attach the domains
+        if: steps.gate.outputs.ready == 'true'
+        env:
+          # The first is the primary domain; the others redirect to it. Prints the DNS records Vercel wants.
+          VERCEL_DOMAINS: ${{ vars.VERCEL_DOMAINS || 'mirage-browser.app www.mirage-browser.app' }}
+        run: node scripts/vercel-domains.mjs
