@@ -27,7 +27,7 @@ Mirage Browser keeps many browser profiles apart: each one has its own fingerpri
 - [Automation overview](./automation/): the Local API, API keys and which tool to pick.
 - [SDK for TypeScript and Python](./automation/sdk/), [command line](./automation/cli/) and [AI agents (MCP)](./automation/agents/): connect Claude, Cursor or Codex with policies and confirmations.
 - [Move a script from Dolphin Anty](./automation/dolphin/).
-- [Scenarios without code](./automation/scenarios/), including warming up profiles, [webhooks](./automation/webhooks/), the [Telegram bot](./automation/telegram/) and [cloud access for scripts](./automation/cloud/).
+- [Scenarios without code](./automation/scenarios/), including warming up profiles, [webhooks](./automation/webhooks/), the [Telegram bot](./automation/telegram/), [cloud access for scripts](./automation/cloud/) and the [headless runner and Docker](./automation/headless/).
 - [Local API reference](./reference/local-api/): REST endpoints of the desktop app for scripts and AI agents, generated from the OpenAPI document.
 
 ## Help

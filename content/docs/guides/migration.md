@@ -31,7 +31,7 @@ You can also give Mirage JSON files saved from Dolphin's API (`GET /browser_prof
 
 ## What changes
 
-Mirage runs a Firefox-based core. A fingerprint from a Chromium browser would contradict it, so every moved profile gets a new consistent device of the same OS instead of a copy. Sites may notice the new browser and ask you to sign in again or confirm it is you. Move a few profiles first, run a self-check and check them in your accounts before you move the rest.
+Mirage does not copy the fingerprint from the file. A profile moved into Firefox gets a new consistent device of the same OS. Once the Chrome core is offered for this computer, the preview can keep Chrome profiles in Chrome: each gets a recorded real device of the same OS, the nearest to the original. In both cases it is not a copy. Sites may notice the new browser and ask you to sign in again or confirm it is you. Move a few profiles first, run a self-check and check them in your accounts before you move the rest.
 
 ## What stays behind
 
@@ -43,4 +43,4 @@ The preview counts each of these:
 - cookies cut off by Excel's cell limit: export cookies separately;
 - Android and iOS devices: they become Windows, Mirage has desktop devices only for now;
 - a fixed time zone or language: Mirage follows the proxy's exit; set them again in the profile editor if you need them;
-- Chrome extensions: install the Firefox versions from **Extensions**.
+- extensions: Mirage does not move them; install them again from **Extensions** (Chrome versions for Chrome profiles, Firefox versions for Firefox profiles).

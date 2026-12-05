@@ -23,7 +23,7 @@ This means:
 - **A copy does not open on another computer or under another user.** The encrypted secrets cannot be read there.
 - If you reinstall the operating system or reset the keychain, the old key is gone with it.
 
-To move profiles to another computer, use cloud sync when it is available in your plan.
+To move profiles to another computer, export them to an encrypted file (see [Profiles](/docs/guides/profiles/)) or use cloud sync (see [Cloud sync](/docs/guides/cloud/)).
 
 ## Backups
 

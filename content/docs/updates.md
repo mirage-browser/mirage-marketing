@@ -26,4 +26,6 @@ If a beta version breaks something you need, switch the channel back to **Stable
 - The Linux AppImage and `.tar.gz` archive. Download the new file from the site; your profiles are kept. The app does not replace an AppImage by itself, because only the signed `.deb` and `.rpm` repositories let it check who published an update.
 - Builds you compile yourself.
 
+On Linux the app still checks for a new version every few hours and says when one is out, in a notification and in **Settings → Updates and core**, with how to install it for your package. It never downloads or installs anything by itself there.
+
 The browser core inside profiles is updated separately from the app, so a fix for fingerprint detection can reach you without a full app update.

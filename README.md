@@ -52,7 +52,7 @@ Without configuration the build is a preview: legal pages show visible placehold
 
 On Vercel the `/api/*` routes answer 503 `not_configured` until the waitlist and roadmap functions are ported from Cloudflare Pages Functions: the forms say that the list opens soon and collect nothing.
 
-The documentation under `/docs/` is a Starlight project in `docs-site/`; its pages are Markdown files in `content/docs/` (English at the top, Russian in `ru/`). `pnpm build` builds it first and the site serves the result. Keep the paths of these files stable: the application's help links and an outside check read them.
+The documentation under `/docs/` is a Starlight project in `docs-site/`; its pages are Markdown files in `content/docs/` (English at the top, Russian in `ru/`). `pnpm build` builds it first and the site serves the result. Keep the paths of these files stable: the application's help links and an outside check read them. Do not edit them here: the source is `docs/user/` in the app's repository, which changes together with the app. Copy it with `node scripts/sync-docs.mjs <path to the app checkout>` and open a pull request with the result.
 
 `vercel.json` switches off Vercel's own builds from Git: only the Deploy workflow publishes, because only its output carries the security headers and the address function.
 

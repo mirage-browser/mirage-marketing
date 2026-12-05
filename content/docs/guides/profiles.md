@@ -10,7 +10,7 @@ A profile is a separate browser with its own fingerprint, cookies, storage, exte
 - **Quick profile** makes a profile in one click. It uses this computer's OS and no proxy.
 - **New profile** opens the full form. In it you choose the name, OS, proxy, folder and tags.
 - **One-time profile** opens at once. When you close it, the profile and all its data are deleted. Use it for a quick look at a site.
-- **Create several…** makes up to 1000 profiles at once. You can name them by pattern: `FB-{n:3}` gives `FB-001`, `FB-002` and so on. You can also make one profile per row of a CSV, TXT or XLSX file, with columns for name, proxy, cookies, tags and notes.
+- **Create several…** makes up to 1000 profiles at once. You can name them by pattern: `Shop-{n:3}` gives `Shop-001`, `Shop-002` and so on. You can also make one profile per row of a CSV, TXT or XLSX file, with columns for name, proxy, cookies, tags and notes.
 
 ### Firefox or Chrome
 
@@ -26,7 +26,7 @@ The proxy rule can be one proxy, no proxy, or **Proxies by tag**. With a tag, ea
 
 ## Launch and stop
 
-The ▶ button in the **State** column starts a profile. A profile that is still starting can be stopped too. If the launch fails, the reason appears next to the button.
+The ▶ button in the **Launch** column starts a profile. A profile that is still starting can be stopped too. If the launch fails, the reason appears next to the button.
 
 If the browser core is missing or was damaged by antivirus software, a **Reinstall core** button appears there as well. See [Antivirus removed or blocked a file](../../help/antivirus/).
 
@@ -46,7 +46,7 @@ The editor warns about values that contradict each other. Examples are a time zo
 
 **Self-check** in a profile's menu shows what a site sees: IP and place, platform and screen, WebRTC. It also lists every inconsistency and explains why it matters. **Check inside the browser** starts the profile in the background. A local check page then confirms that the browser really applies the profile's values, that WebRTC does not leak this computer's IP, and that canvas, audio and WebGL draw the same way as last time. The check page runs on this computer and sends nothing out.
 
-The **Risk** column sums up the last self-check of each profile.
+The **Consistency** column shows the score of the last self-check of each profile, 0–100: higher is better.
 
 ## Organize the list
 
