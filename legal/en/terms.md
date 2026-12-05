@@ -39,7 +39,7 @@ The app includes open source components, including a browser core based on Firef
 
 - Plans, limits and prices are published on the website. The free plan requires no payment and has no time limit for as long as we offer it.
 - Card payments go through a payment reseller (Merchant of Record) that acts as the seller and charges taxes; crypto payments go through a payment gateway. Their terms apply to the payment itself.
-- Card subscriptions renew automatically until you cancel; you can cancel at any time and keep access until the end of the paid period. A period paid with crypto or from your Mirage balance renews from the balance automatically when auto-renewal is on and the balance covers it (section 5a); otherwise we remind you 7, 3 and 1 days before it ends.
+- Card subscriptions renew automatically until you cancel; you can cancel at any time and keep access until the end of the paid period. A period paid with crypto does not renew by itself: we remind you 7, 3 and 1 days before it ends, and you extend it by paying again. Renewal from the Mirage balance is described in section 5a and applies once the balance opens.
 - A new account receives a trial whose terms are shown at sign-up. One trial per person.
 - We may change prices. A new price applies from the next billing period; we announce increases at least 30 days in advance.
 - Refunds follow the [Refund Policy](refunds.md).

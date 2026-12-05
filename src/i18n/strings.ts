@@ -88,7 +88,7 @@ const en = {
     items: [
       {
         title: "Agencies",
-        text: "Client accounts kept apart, roles per folder, an activity log of who opened what.",
+        text: "Client accounts kept apart, roles per folder, profiles shared without passing passwords around.",
       },
       {
         title: "E-commerce and marketplaces",
@@ -138,7 +138,6 @@ const en = {
       syncUpload: "Cloud sync upload a month",
       maxProfile: "Largest cloud profile",
       syncWindows: "Synchronized windows",
-      audit: "Activity log history",
       trash: "Trash keeps deleted profiles",
       roles: "Custom roles and permissions",
     },
@@ -602,7 +601,7 @@ const ru: Strings = {
     items: [
       {
         title: "Агентства",
-        text: "Аккаунты клиентов разделены, роли на папки, журнал: кто и что открывал.",
+        text: "Аккаунты клиентов разделены, роли на папки, профили передаются без пересылки паролей.",
       },
       {
         title: "E-commerce и маркетплейсы",
@@ -649,7 +648,6 @@ const ru: Strings = {
       syncUpload: "Загрузка в облако за месяц",
       maxProfile: "Самый большой облачный профиль",
       syncWindows: "Окна синхронизатора",
-      audit: "История журнала действий",
       trash: "Корзина хранит удалённые профили",
       roles: "Свои роли и права",
     },

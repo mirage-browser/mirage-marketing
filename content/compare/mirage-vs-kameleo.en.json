@@ -12,7 +12,7 @@
     "You need a browser you can download today. Mirage is in closed alpha and sends builds by invitation."
   ],
   "chooseMirage": [
-    "People on your team work in profiles by hand. Mirage has roles, folders, an activity journal, a window synchronizer and the Blackbox session recorder.",
+    "People on your team work in profiles by hand. Mirage has roles, folders, a window synchronizer and the Blackbox session recorder.",
     "You want a free plan without a time limit. The Kameleo free tier has 300 minutes of browser use. Mirage Free has 10 profiles and no minute limit.",
     "You want cloud profiles that the vendor cannot read. Mirage encrypts them on your device and its servers hold no keys.",
     "You connect AI agents. Mirage has an MCP server with a policy per profile: allowed sites, actions that need your approval, no access to passwords."
