@@ -1,0 +1,12 @@
+---
+title: Open source licenses
+description: Third-party components in Mirage Browser and where to find their license texts.
+---
+
+Mirage Browser is built with open source software. Every component keeps its own license.
+
+- **JavaScript packages** bundled into the app, such as React, Zod and i18next, are listed with their full license texts in `THIRD_PARTY_NOTICES.txt` inside the app. The list is generated during the build, and the build fails if a package's license is not on our allow list.
+- **Electron and Chromium** license texts are installed next to the app as `LICENSE.electron.txt` and `LICENSES.chromium.html`.
+- **The browser core** is based on [Camoufox](https://github.com/daijro/camoufox) and [Mozilla Firefox](https://hg.mozilla.org/mozilla-unified), under the Mozilla Public License 2.0. Open `about:license` in any profile window to read the full texts. The source code of our changes to MPL-covered files is available on request through support.
+
+We do not use components under licenses that would require us to publish the source code of the whole app, such as GPL or AGPL.

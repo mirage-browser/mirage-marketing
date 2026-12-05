@@ -52,7 +52,7 @@ Without configuration the build is a preview: legal pages show visible placehold
 
 On Vercel the `/api/*` routes answer 503 `not_configured` until the waitlist and roadmap functions are ported from Cloudflare Pages Functions: the forms say that the list opens soon and collect nothing.
 
-The documentation under `/docs` is built elsewhere. Put a built bundle into `docs-dist/` before `pnpm build` and the site serves it and links to it; without the bundle the links are hidden. On Vercel the documentation can also be a separate deployment: set `MIRAGE_DOCS_ORIGIN` to its `https://` origin and the site serves `/docs/` from it and shows the links.
+The documentation under `/docs/` is a Starlight project in `docs-site/`; its pages are Markdown files in `content/docs/` (English at the top, Russian in `ru/`). `pnpm build` builds it first and the site serves the result. Keep the paths of these files stable: the application's help links and an outside check read them.
 
 `vercel.json` switches off Vercel's own builds from Git: only the Deploy workflow publishes, because only its output carries the security headers and the address function.
 

@@ -5,3 +5,4 @@ dist/
 docs-dist/
 *.md
 src/styles/tokens.css
+docs-site/.astro/

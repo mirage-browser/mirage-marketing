@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildHeaders, inlineScripts, securityHeaders, sha256 } from "../scripts/headers.mjs";
-import { API_PLACEHOLDER, docsOrigin, vercelRoutes } from "../scripts/vercel-output.mjs";
+import { API_PLACEHOLDER, vercelRoutes } from "../scripts/vercel-output.mjs";
 
 describe("_headers", () => {
   it("hashes only executable inline scripts", () => {
@@ -62,28 +62,20 @@ describe("Vercel output", () => {
   });
 });
 
-describe("documentation from a separate deployment", () => {
-  const routes = vercelRoutes({ "X-Frame-Options": "DENY" }, "https://docs.example.test") as {
-    src: string;
-    dest?: string;
-  }[];
-
-  it("serves /docs/ from that deployment and leaves its headers alone", () => {
-    const [first, docs] = routes;
-    expect(new RegExp(first!.src).test("/pricing/")).toBe(true);
-    expect(new RegExp(first!.src).test("/docs/ru/start/")).toBe(false);
-    expect(new RegExp(first!.src).test("/docsearch/")).toBe(true);
-    expect(docs!.dest).toBe("https://docs.example.test/docs$1");
-    expect(new RegExp(docs!.src).test("/docs")).toBe(true);
-    expect(new RegExp(docs!.src).test("/docs/_astro/a.js")).toBe(true);
-  });
-
-  it("accepts only an https origin without a path", () => {
-    expect(docsOrigin(undefined)).toBeUndefined();
-    expect(docsOrigin("")).toBeUndefined();
-    expect(docsOrigin("https://docs.example.test/")).toBe("https://docs.example.test");
-    expect(() => docsOrigin("http://docs.example.test")).toThrow(/https origin/);
-    expect(() => docsOrigin("https://docs.example.test/docs/")).toThrow(/https origin/);
+describe("documentation pages", () => {
+  it("get a policy that lets the search compile WebAssembly, and only they do", () => {
+    const base = securityHeaders({ scripts: ["a()"] });
+    const docsCsp = securityHeaders({ scripts: ["a()"], wasm: true })["Content-Security-Policy"]!;
+    expect(base["Content-Security-Policy"]).not.toContain("wasm-unsafe-eval");
+    expect(docsCsp).toContain("'wasm-unsafe-eval'");
+    const routes = vercelRoutes(base, docsCsp) as { src: string; headers?: Record<string, string> }[];
+    const docs = routes[1]!;
+    expect(docs.headers).toEqual({ "Content-Security-Policy": docsCsp });
+    const re = new RegExp(docs.src);
+    expect(re.test("/docs/")).toBe(true);
+    expect(re.test("/docs/ru/install/")).toBe(true);
+    expect(re.test("/docsearch/")).toBe(false);
+    expect(re.test("/pricing/")).toBe(false);
   });
 });
 
