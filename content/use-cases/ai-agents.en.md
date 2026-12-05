@@ -43,6 +43,19 @@ When a step needs your answer, a card shows the action, the site and the goal th
 
 Yes. The Local API, the SDK for TypeScript and Python, and the command line start a profile and hand your script a Playwright connection. This suits agents you build yourself. See the [automation overview](/docs/automation/).
 
+```ts
+import { Mirage } from "@mirage-browser/sdk";
+
+const mirage = new Mirage(); // reads MIRAGE_API_KEY and finds the app
+const profile = await mirage.profiles.find("Agent 1");
+const { browser, context } = await mirage.profiles.connect(profile!.id);
+const page = context.pages()[0] ?? (await context.newPage());
+await page.goto("https://example.com");
+await browser.close(); // the profile stays open
+```
+
+The SDK packages are published together with the public beta.
+
 ## Is it free to try?
 
 The free plan has 10 profiles and includes the API and the MCP server. Mirage is in closed alpha, so builds are sent by invitation. See [pricing](/pricing/).

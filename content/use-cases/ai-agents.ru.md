@@ -43,6 +43,19 @@ Mirage сам является MCP-сервером, ставить больше
 
 Да. Local API, SDK для TypeScript и Python и командная строка запускают профиль и отдают скрипту подключение Playwright. Это подходит для агентов, которых вы пишете сами. Смотрите [обзор автоматизации](/docs/automation/).
 
+```ts
+import { Mirage } from "@mirage-browser/sdk";
+
+const mirage = new Mirage(); // reads MIRAGE_API_KEY and finds the app
+const profile = await mirage.profiles.find("Agent 1");
+const { browser, context } = await mirage.profiles.connect(profile!.id);
+const page = context.pages()[0] ?? (await context.newPage());
+await page.goto("https://example.com");
+await browser.close(); // the profile stays open
+```
+
+Пакеты SDK публикуются вместе с публичной бетой.
+
 ## Можно ли попробовать бесплатно?
 
 В бесплатном тарифе 10 профилей, API и MCP-сервер включены. Mirage в закрытой альфе, сборки рассылаются по приглашениям. Смотрите [тарифы](/pricing/).

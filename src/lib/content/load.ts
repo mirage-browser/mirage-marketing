@@ -5,10 +5,12 @@ import { fileURLToPath } from "node:url";
 import { parseFrontmatter } from "./frontmatter.js";
 import {
   CONTENT_LOCALES,
+  checkSignalsSchema,
   comparePageSchema,
   compareSharedSchema,
   competitorsFileSchema,
   docSchema,
+  type CheckSignal,
   type ComparePage,
   type CompareShared,
   type Competitor,
@@ -79,6 +81,11 @@ export function doc(collection: DocCollection, slug: string, locale: ContentLoca
   if (meta.slug !== slug)
     throw new Error(`content/${file}: slug "${meta.slug}" does not match the file name`);
   return { meta, markdown: body };
+}
+
+/** Explanations for the values the browser check shows, keyed by `id` in the page code. */
+export function checkSignals(locale: ContentLocale): CheckSignal[] {
+  return checkSignalsSchema.parse(json(`check/signals.${locale}.json`)).signals;
 }
 
 /** Languages a page exists in, for hreflang. */

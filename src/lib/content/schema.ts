@@ -124,8 +124,26 @@ export const docSchema = z.object({
   /** Blog only. */
   published: day.optional(),
   tags: z.array(text).optional(),
+  /** Blog only: who wrote the article, shown next to the date. */
+  author: text.optional(),
 });
 export type DocMeta = z.infer<typeof docSchema>;
 
 export const DOC_COLLECTIONS = ["compare", "use-cases", "blog", "check"] as const;
 export type DocCollection = (typeof DOC_COLLECTIONS)[number];
+
+/** One value the browser check shows: what it is, why a site reads it, and the article that explains it. */
+export const checkSignalsSchema = z.object({
+  signals: z
+    .array(
+      z.object({
+        id: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
+        name: text,
+        what: text,
+        why: text,
+        learnMore: z.string().regex(/^\/blog\/[a-z0-9-]+\/$/),
+      }),
+    )
+    .min(1),
+});
+export type CheckSignal = z.infer<typeof checkSignalsSchema>["signals"][number];

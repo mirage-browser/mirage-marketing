@@ -9,6 +9,7 @@ the schemas are in `src/lib/content/`, the tests in `test/content.test.ts`.
 | `compare/_shared.<locale>.json` | Labels and the Mirage column of every comparison page |
 | `compare/<slug>.<locale>.json` | A comparison (`kind: vs`), an alternatives page or the hub (`index`) |
 | `<collection>/<slug>.<locale>.md` | A Markdown page with front matter: `compare`, `use-cases`, `blog`, `check` |
+| `check/signals.<locale>.json` | Explanations for the values the browser check shows: `id`, `name`, `what`, `why`, `learnMore` |
 
 Rules:
 

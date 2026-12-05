@@ -4,6 +4,7 @@ import { ADDONS, PLAN_LIMITS, PLAN_PRICES } from "../src/lib/billing.js";
 import { describe, expect, it } from "vitest";
 import { parseFrontmatter } from "../src/lib/content/frontmatter.js";
 import {
+  checkSignals,
   comparePage,
   comparePages,
   compareShared,
@@ -148,6 +149,40 @@ describe("Markdown pages", () => {
         expect(href, where).toMatch(/^\/(?!ru\/|pt\/|es\/)[a-z0-9/-]*\/$/);
         const compare = /^\/compare\/([a-z0-9-]+)\/$/.exec(href);
         if (compare) expect(compareSlugs.has(compare[1] ?? ""), `${where} links to ${href}`).toBe(true);
+      }
+    }
+  });
+
+  it("gives every blog article a publication date, tags, an author and a list of sources", () => {
+    for (const d of allDocs.filter((x) => x.collection === "blog")) {
+      const where = `blog/${d.slug}.${d.locale}`;
+      expect(d.meta.published, where).toBeDefined();
+      expect(d.meta.tags?.length ?? 0, where).toBeGreaterThan(0);
+      expect(d.meta.author, where).toBeDefined();
+      const last = d.markdown.slice(d.markdown.lastIndexOf("\n## "));
+      expect(last.match(/^- \[.+\]\(.+\)$/gm)?.length ?? 0, where).toBeGreaterThan(0);
+      const blog = /\]\(\/blog\/([a-z0-9-]+)\/\)/g;
+      for (const [, slug = ""] of d.markdown.matchAll(blog)) {
+        expect(
+          docs("blog").some((b) => b.slug === slug),
+          `${where} links to /blog/${slug}/`,
+        ).toBe(true);
+      }
+    }
+  });
+
+  it("explains the same browser check values in both languages, each with an article that exists", () => {
+    const en = checkSignals("en");
+    expect(new Set(en.map((s) => s.id)).size).toBe(en.length);
+    for (const locale of REQUIRED) {
+      const list = checkSignals(locale);
+      expect(list.map((s) => s.id)).toEqual(en.map((s) => s.id));
+      for (const s of list) {
+        const slug = s.learnMore.split("/")[2] ?? "";
+        expect(
+          docs("blog").some((b) => b.slug === slug && b.locale === locale),
+          `check/signals.${locale}: ${s.id} links to ${s.learnMore}`,
+        ).toBe(true);
       }
     }
   });
