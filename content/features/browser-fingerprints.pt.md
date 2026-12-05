@@ -34,7 +34,7 @@ Sim, em **Advanced**: seu próprio fuso horário, idioma e coordenadas têm prio
 ## Como verificar o que um site vê?
 
 1. Abra o menu de um perfil e escolha **Self-check**. Ele mostra IP e local, plataforma e tela, WebRTC e cada inconsistência com uma explicação.
-2. Escolha **Check inside the browser**. O Mirage inicia o perfil em segundo plano e abre uma página de verificação local. Ela confirma que o navegador realmente aplica os valores do perfil, que o WebRTC não revela o endereço deste computador e que canvas, áudio e WebGL desenham igual à última vez.
+2. Escolha **Check inside the browser**. O Mirage inicia o perfil em segundo plano e abre uma página de verificação local. Ela confirma que o navegador realmente aplica os valores do perfil, que o WebRTC não revela o endereço deste computador e mostra se canvas, áudio e WebGL desenham diferente da última verificação.
 3. Veja a coluna **Risk** na página de perfis: ela resume a última autoverificação de cada perfil.
 
 A página de verificação roda no seu computador e não envia nada. Para comparar com o que qualquer site vê, abra nossa [verificação de navegador](/check/) pública dentro do perfil.
@@ -45,7 +45,7 @@ O WebRTC vai **Through the proxy**, e os sites veem o endereço do proxy, ou fic
 
 ## A impressão digital continua igual entre execuções?
 
-Sim. Um computador real desenha a mesma imagem de canvas toda vez, e o perfil também. Um hash que muda a cada visita parece menos comum, não mais. Mais sobre isso em [What is canvas fingerprinting?](/blog/what-is-canvas-fingerprinting/).
+Quase toda. O dispositivo, a tela, as fontes, a placa de vídeo, os idiomas e o resto ficam guardados no perfil e são iguais a cada execução. A exceção é o canvas no núcleo Firefox: como a própria proteção do Firefox contra impressões digitais, ele muda alguns pixels, igual para um site durante uma sessão e diferente após a próxima execução. Em **Manual device values** você pode desligar isso, e o canvas passa a ser desenhado pelo seu computador como ele é. Mais em [O que é a impressão digital de canvas?](/blog/what-is-canvas-fingerprinting/).
 
 ## O que a impressão digital não esconde?
 

@@ -1,8 +1,8 @@
 ---
 slug: "browser-cores"
 title: "Perfiles Firefox o Chrome en Mirage: ¿qué núcleo elegir?"
-description: "Los perfiles de Mirage funcionan sobre un núcleo basado en Firefox, construido sobre Camoufox, y se está desplegando un núcleo basado en Chrome. Qué admite cada núcleo y cómo elegir."
-answer: "Los perfiles de Mirage funcionan sobre un núcleo basado en Firefox, construido sobre el proyecto abierto Camoufox. Un núcleo basado en Chrome se despliega equipo por equipo: cuando aparece, el campo Browser permite elegirlo para perfiles nuevos. Elige Chrome para extensiones de Chrome, Puppeteer o Selenium; elige Firefox para un motor distinto al que usa la mayoría de tu nicho."
+description: "Los perfiles de Mirage funcionan sobre un núcleo basado en Firefox, construido sobre Camoufox, y un núcleo basado en Chrome está en desarrollo. Qué admite cada núcleo y cómo elegir."
+answer: "Los perfiles de Mirage funcionan sobre un núcleo basado en Firefox, construido sobre el proyecto abierto Camoufox. Un núcleo basado en Chrome está en desarrollo: cuando se publique, el campo Browser permitirá elegirlo para perfiles nuevos. Elige Chrome para extensiones de Chrome, Puppeteer o Selenium; elige Firefox para un motor distinto al que usa la mayoría de tu nicho."
 updated: "2026-12-05"
 order: 4
 demo: "none"
@@ -12,7 +12,7 @@ demo: "none"
 
 | | Núcleo basado en Firefox | Núcleo basado en Chrome |
 |---|---|---|
-| Estado | Predeterminado para todo perfil | Se despliega poco a poco, aparece en el campo Browser cuando se ofrece |
+| Estado | Predeterminado para todo perfil | En desarrollo, aparecerá en el campo Browser al publicarse |
 | Base | Camoufox, un proyecto de código abierto | Chromium |
 | Extensiones | Complementos de Firefox | Extensiones de Chrome |
 | Playwright | Sí | Sí |

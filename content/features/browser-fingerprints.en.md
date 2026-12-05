@@ -34,7 +34,7 @@ Yes, under **Advanced**: your own time zone, language and coordinates win over t
 ## How do I check what a site sees?
 
 1. Open a profile's menu and choose **Self-check**. It shows IP and place, platform and screen, WebRTC, and every inconsistency with an explanation.
-2. Choose **Check inside the browser**. Mirage starts the profile in the background and opens a local check page. It confirms that the browser really applies the profile's values, that WebRTC does not reveal this computer's address, and that canvas, audio and WebGL draw the same way as last time.
+2. Choose **Check inside the browser**. Mirage starts the profile in the background and opens a local check page. It confirms that the browser really applies the profile's values, that WebRTC does not reveal this computer's address, and it shows whether canvas, audio and WebGL draw differently than at the last check.
 3. Look at the **Risk** column on the Profiles page: it sums up the last self-check of each profile.
 
 The check page runs on your computer and sends nothing out. To compare with what any website sees, open our public [browser check](/check/) inside the profile.
@@ -45,7 +45,7 @@ WebRTC is either sent **Through the proxy**, so sites see the proxy's address, o
 
 ## Does the fingerprint stay the same between launches?
 
-Yes. A real computer draws the same canvas picture every time, so a profile does too. A hash that changes on every visit looks less ordinary, not more. More on this in [What is canvas fingerprinting?](/blog/what-is-canvas-fingerprinting/).
+Mostly. The device, screen, fonts, graphics card, languages and the rest are stored with the profile and are the same at every launch. Canvas on the Firefox core is the exception: like Firefox's own fingerprinting protection, it changes a few pixels, the same for a site within one session and different after the next launch. Under **Manual device values** you can turn this off, and canvas is then drawn by your computer as it is. More in [What is canvas fingerprinting?](/blog/what-is-canvas-fingerprinting/).
 
 ## What can a fingerprint not hide?
 

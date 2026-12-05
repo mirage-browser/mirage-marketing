@@ -21,7 +21,7 @@ O núcleo, ou motor, é a parte do navegador que carrega e desenha as páginas e
 | Extensões | Chrome Web Store | Complementos do Firefox |
 | Automação | Playwright, Puppeteer, Selenium | Playwright |
 | Origem das mudanças | O Chromium é aberto, a maioria dos patches dos produtos é fechada | Projetos abertos como o Camoufox publicam seus patches |
-| Ritmo de atualização | Uma nova versão principal a cada quatro semanas, aproximadamente | Uma nova versão principal a cada quatro semanas, aproximadamente |
+| Ritmo de atualização | Uma nova versão principal a cada duas semanas | Uma nova versão principal a cada duas semanas |
 
 ## O motor precisa combinar com a impressão digital?
 
@@ -37,7 +37,7 @@ A maioria usa um núcleo baseado no Chromium. Alguns também oferecem um baseado
 
 ## O que o Mirage usa?
 
-O primeiro núcleo do Mirage é baseado no Firefox e construído sobre o projeto de código aberto Camoufox. Um núcleo baseado no Chromium está sendo liberado computador por computador: quando ele for oferecido, você escolhe Firefox ou Chrome ao criar um perfil. Até ele chegar a você, um fluxo que depende de extensões do Chrome ou do Puppeteer precisa de um produto baseado no Chromium. Veja [núcleos do navegador](/features/browser-cores/).
+O primeiro núcleo do Mirage é baseado no Firefox e construído sobre o projeto de código aberto Camoufox. Um núcleo baseado no Chromium está em desenvolvimento e ainda não é oferecido: quando for lançado, você escolherá Firefox ou Chrome ao criar um perfil. Até lá, um fluxo que depende de extensões do Chrome ou do Puppeteer precisa de um produto baseado no Chromium. Veja [núcleos do navegador](/features/browser-cores/).
 
 ## Como decidir?
 

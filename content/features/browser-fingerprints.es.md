@@ -34,7 +34,7 @@ Sí, en **Advanced**: tu propia zona horaria, idioma y coordenadas tienen priori
 ## ¿Cómo compruebo lo que ve un sitio?
 
 1. Abre el menú de un perfil y elige **Self-check**. Muestra IP y lugar, plataforma y pantalla, WebRTC y cada incoherencia con una explicación.
-2. Elige **Check inside the browser**. Mirage inicia el perfil en segundo plano y abre una página de comprobación local. Confirma que el navegador aplica de verdad los valores del perfil, que WebRTC no revela la dirección de este equipo y que canvas, audio y WebGL dibujan igual que la última vez.
+2. Elige **Check inside the browser**. Mirage inicia el perfil en segundo plano y abre una página de comprobación local. Confirma que el navegador aplica de verdad los valores del perfil, que WebRTC no revela la dirección de este equipo y muestra si canvas, audio y WebGL dibujan distinto que en la última comprobación.
 3. Mira la columna **Risk** en la página Profiles: resume la última autocomprobación de cada perfil.
 
 La página de comprobación corre en tu equipo y no envía nada fuera. Para comparar con lo que ve cualquier sitio, abre nuestra [comprobación de navegador](/check/) pública dentro del perfil.
@@ -45,7 +45,7 @@ WebRTC se envía **Through the proxy**, así los sitios ven la dirección del pr
 
 ## ¿La huella se mantiene igual entre inicios?
 
-Sí. Un equipo real dibuja la misma imagen de canvas cada vez, así que un perfil también. Un hash que cambia en cada visita parece menos corriente, no más. Más en [¿Qué es el canvas fingerprinting?](/blog/what-is-canvas-fingerprinting/).
+En su mayor parte. El dispositivo, la pantalla, las fuentes, la tarjeta gráfica, los idiomas y lo demás se guardan con el perfil y son iguales en cada inicio. La excepción es canvas en el núcleo Firefox: como la propia protección de Firefox contra huellas, cambia unos pocos píxeles, igual para un sitio durante una sesión y distinto tras el siguiente inicio. En **Manual device values** puedes desactivarlo, y entonces canvas lo dibuja tu ordenador tal cual. Más en [¿Qué es la huella digital de canvas?](/blog/what-is-canvas-fingerprinting/).
 
 ## ¿Qué no puede ocultar una huella digital?
 
