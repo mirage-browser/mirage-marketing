@@ -1,0 +1,40 @@
+{
+  "kind": "alternatives",
+  "competitor": "dolphin-anty",
+  "updated": "2026-12-05",
+  "options": [
+    {
+      "product": "mirage"
+    },
+    {
+      "product": "adspower",
+      "fits": "Você quer núcleos baseados no Chromium e no Firefox num só produto e um preço por perfil que cai conforme a frota cresce"
+    },
+    {
+      "product": "gologin",
+      "fits": "Você trabalha sozinho no Chromium e quer o menor preço de entrada com desconto anual"
+    },
+    {
+      "product": "octo-browser",
+      "fits": "Você quer um produto baseado no Chromium com planos em euros e a API a partir de um plano intermediário"
+    },
+    {
+      "product": "multilogin",
+      "fits": "Você quer tráfego de proxy no plano e assentos ilimitados no plano Business"
+    }
+  ],
+  "title": "Alternativas ao Dolphin Anty",
+  "description": "Cinco alternativas ao Dolphin Anty comparadas por motor, plano gratuito e preço de entrada, com cada preço datado e ligado à sua fonte.",
+  "answer": "As principais alternativas ao Dolphin Anty são AdsPower, GoLogin, Octo Browser, Multilogin e Mirage Browser. AdsPower e GoLogin são os mais próximos em preço, o Multilogin inclui proxies, e o Mirage é uma opção baseada no Firefox, em alfa fechada, com perfis na nuvem criptografados de ponta a ponta. A escolha depende do motor, da equipe e da automação.",
+  "reasons": [
+    "O plano gratuito tem 3 perfis, então o trabalho de verdade começa num plano pago.",
+    "A partir do plano Base, cada membro extra da equipe custa de $10 a $25 por mês.",
+    "O Dolphin Anty roda um núcleo baseado no Chromium, e algumas equipes querem um baseado no Firefox.",
+    "Algumas equipes querem perfis na nuvem que o fornecedor não consegue ler."
+  ],
+  "stay": [
+    "Seus scripts e cenários foram construídos em torno do Dolphin Anty e funcionam.",
+    "Seus perfis são antigos e os sites conhecem suas impressões digitais do Chromium. Qualquer mudança para outro motor lhes dá um novo dispositivo.",
+    "Seu plano atual cabe no tamanho da equipe, então o preço dos assentos não pesa."
+  ]
+}

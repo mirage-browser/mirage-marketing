@@ -1,0 +1,40 @@
+{
+  "kind": "alternatives",
+  "competitor": "adspower",
+  "updated": "2026-12-05",
+  "options": [
+    {
+      "product": "mirage"
+    },
+    {
+      "product": "dolphin-anty",
+      "fits": "Sua equipe trabalha no Chromium e usa o construtor de cenários e os papéis de equipe do Dolphin Anty"
+    },
+    {
+      "product": "gologin",
+      "fits": "Você trabalha sozinho no Chromium e quer o menor preço de entrada com desconto anual"
+    },
+    {
+      "product": "multilogin",
+      "fits": "Você quer tráfego de proxy no plano e assentos ilimitados no plano Business"
+    },
+    {
+      "product": "kameleo",
+      "fits": "Você é desenvolvedor e paga por navegadores rodando ao mesmo tempo, não por perfis"
+    }
+  ],
+  "title": "Alternativas ao AdsPower",
+  "description": "Cinco alternativas ao AdsPower comparadas por motor, plano gratuito e preço de entrada, com cada preço datado e ligado à sua fonte.",
+  "answer": "As principais alternativas ao AdsPower são Dolphin Anty, GoLogin, Multilogin, Kameleo e Mirage Browser. O Kameleo também oferece um núcleo baseado no Firefox, Dolphin Anty e GoLogin são baseados no Chromium, e o Mirage é uma opção baseada no Firefox, em alfa fechada, com API no plano gratuito e perfis na nuvem criptografados de ponta a ponta.",
+  "reasons": [
+    "O plano gratuito tem 2 perfis e não tem Local API, então não dá para testar automação de graça.",
+    "Cada membro da equipe além do administrador custa $5 por mês.",
+    "Os preços saem de uma calculadora, o que dificulta comparar planos.",
+    "Algumas equipes querem perfis na nuvem que o fornecedor não consegue ler."
+  ],
+  "stay": [
+    "Você usa perfis baseados no Chromium e no Firefox lado a lado.",
+    "Você depende do agente de IA embutido ou das ferramentas de RPA.",
+    "Você roda milhares de perfis e o preço por perfil decrescente compensa."
+  ]
+}

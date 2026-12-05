@@ -1,0 +1,20 @@
+{
+  "kind": "vs",
+  "competitor": "octo-browser",
+  "updated": "2026-12-05",
+  "title": "Mirage vs Octo Browser",
+  "description": "Mirage Browser y Octo Browser comparados: motor, plan gratuito, acceso a la API y precios leídos en la página pública de precios en una fecha indicada.",
+  "answer": "Octo Browser es un navegador antidetect consolidado basado en Chromium, con planes de pago desde €10 al mes y sin plan gratuito. Mirage es un recién llegado basado en Firefox, en alfa cerrada, con plan gratuito de 10 perfiles, API en todos los planes y perfiles en la nube cifrados de extremo a extremo. Octo Browser para Chromium hoy.",
+  "chooseThem": [
+    "Tu trabajo depende de un navegador basado en Chromium o de extensiones de Chrome. El primer núcleo de Mirage está basado en Firefox.",
+    "Necesitas un navegador que puedas descargar hoy. Mirage está en alfa cerrada y envía las versiones por invitación.",
+    "Quieres mudarte sin reconstruir nada. Mirage todavía no tiene importador de Octo Browser."
+  ],
+  "chooseMirage": [
+    "Quieres empezar gratis. Mirage Free tiene 10 perfiles. La página de precios de Octo Browser solo incluye planes de pago.",
+    "Necesitas la API en un plan pequeño. Mirage incluye la Local API en todos los planes. La página de Octo Browser incluye la API desde el plan Base, a €79 al mes.",
+    "Quieres perfiles en la nube que el proveedor no pueda leer. Mirage los cifra en tu dispositivo y sus servidores no guardan claves.",
+    "Conectas agentes de IA. Mirage tiene un servidor MCP con una política por perfil: sitios permitidos, acciones que piden tu aprobación, sin acceso a contraseñas."
+  ],
+  "migration": "Todavía no con un importador. Mirage tiene importadores solo para Dolphin Anty y AdsPower. Desde Octo Browser puedes recrear perfiles en bloque a partir de una lista CSV, TXT o XLSX con nombres, proxies y notas, e importar cookies exportadas como JSON o archivos Netscape. Cada perfil recibe una nueva huella de dispositivo, así que los sitios pueden pedirte que inicies sesión de nuevo."
+}

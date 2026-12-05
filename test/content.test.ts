@@ -14,7 +14,12 @@ import {
   localesOf,
   staleCompetitorFacts,
 } from "../src/lib/content/load.js";
-import { DOC_COLLECTIONS, type ContentLocale, type DocCollection } from "../src/lib/content/schema.js";
+import {
+  CONTENT_LOCALES,
+  DOC_COLLECTIONS,
+  type ContentLocale,
+  type DocCollection,
+} from "../src/lib/content/schema.js";
 
 const root = fileURLToPath(new URL("../content/", import.meta.url));
 /** Languages every content page must exist in today; pt and es join later. */
@@ -61,20 +66,25 @@ describe("comparison pages", () => {
     expect(slugs).toContain("index");
   });
 
-  it("exists in English and Russian, with the same shape in both", () => {
+  it("exists in English and Russian, with the same shape in every language", () => {
     for (const slug of slugs) {
       expect(localesOf(pages, slug)).toEqual(expect.arrayContaining([...REQUIRED]));
-      const [en, ru] = [comparePage(slug, "en"), comparePage(slug, "ru")];
-      expect(ru.kind).toBe(en.kind);
-      if (en.kind === "vs" && ru.kind === "vs") {
-        expect(ru.competitor).toBe(en.competitor);
-        expect(ru.chooseThem).toHaveLength(en.chooseThem.length);
-        expect(ru.chooseMirage).toHaveLength(en.chooseMirage.length);
-      }
-      if (en.kind === "alternatives" && ru.kind === "alternatives") {
-        expect(ru.options.map((o) => o.product)).toEqual(en.options.map((o) => o.product));
+      const en = comparePage(slug, "en");
+      if (en.kind === "alternatives") {
         expect(en.options.map((o) => o.product)).toContain("mirage");
         expect(en.options.map((o) => o.product)).not.toContain(en.competitor);
+      }
+      for (const locale of localesOf(pages, slug).filter((l) => l !== "en")) {
+        const other = comparePage(slug, locale);
+        expect(other.kind, `${slug}.${locale}`).toBe(en.kind);
+        if (en.kind === "vs" && other.kind === "vs") {
+          expect(other.competitor).toBe(en.competitor);
+          expect(other.chooseThem).toHaveLength(en.chooseThem.length);
+          expect(other.chooseMirage).toHaveLength(en.chooseMirage.length);
+        }
+        if (en.kind === "alternatives" && other.kind === "alternatives") {
+          expect(other.options.map((o) => o.product)).toEqual(en.options.map((o) => o.product));
+        }
       }
     }
   });
@@ -95,8 +105,10 @@ describe("comparison pages", () => {
     }
   });
 
-  it("shows Mirage plans as the billing contract sells them", () => {
-    for (const locale of REQUIRED) {
+  it("shows Mirage plans as the billing contract sells them, in every language that has them", () => {
+    const locales = CONTENT_LOCALES.filter((l) => existsSync(`${root}compare/_shared.${l}.json`));
+    expect(locales).toEqual(expect.arrayContaining([...REQUIRED]));
+    for (const locale of locales) {
       const { mirage } = compareShared(locale);
       const [free, pro, team, agency] = mirage.plans;
       expect(free?.profiles).toContain(String(PLAN_LIMITS.free.profiles));
@@ -108,7 +120,7 @@ describe("comparison pages", () => {
       ] as const;
       for (const [row, id] of cases) {
         expect(row?.price).toContain(`$${(PLAN_PRICES[id]?.month ?? 0) / 100} `);
-        expect(row?.profiles.replace(/[,\s]/g, "")).toContain(String(PLAN_LIMITS[id].cloudProfiles));
+        expect(row?.profiles.replace(/[,.\s]/g, "")).toContain(String(PLAN_LIMITS[id].cloudProfiles));
         expect(row?.notes).toMatch(new RegExp(`^${PLAN_LIMITS[id].members} `));
       }
       expect(team?.notes).toContain(`$${(ADDONS.seat_1.planMonthCents?.team ?? 0) / 100} `);

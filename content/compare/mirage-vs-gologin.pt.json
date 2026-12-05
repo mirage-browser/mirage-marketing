@@ -1,0 +1,21 @@
+{
+  "kind": "vs",
+  "competitor": "gologin",
+  "updated": "2026-12-05",
+  "title": "Mirage vs GoLogin",
+  "description": "Mirage Browser e GoLogin comparados: motor, plano gratuito, acesso da equipe, API e preços lidos na página pública de preços numa data informada.",
+  "answer": "O GoLogin é um navegador antidetect estabelecido baseado no Chromium, com preço de entrada baixo e downloads públicos. O Mirage é um recém-chegado baseado no Firefox, em alfa fechada, com perfis na nuvem criptografados de ponta a ponta e assentos e API no plano gratuito. GoLogin se precisa de Chromium hoje, Mirage se trabalha em equipe desde o início.",
+  "chooseThem": [
+    "Seu trabalho depende de um navegador baseado no Chromium ou de extensões do Chrome. O primeiro núcleo do Mirage é baseado no Firefox.",
+    "Você precisa de um navegador que possa baixar hoje. O Mirage está em alfa fechada e envia versões por convite.",
+    "Você quer migrar sem reconstruir. O Mirage ainda não tem importador do GoLogin.",
+    "Você paga por ano e trabalha sozinho. O desconto anual do GoLogin é de 50%, e o plano de entrada dele começa abaixo do Mirage Pro."
+  ],
+  "chooseMirage": [
+    "Vocês são uma equipe com orçamento pequeno. O Mirage inclui 2 assentos no Free e 3 no Pro. A tabela de preços do GoLogin lista membro de equipe a partir do plano Business, de $99 por mês.",
+    "Você quer a API antes de pagar. O Mirage Free inclui a Local API e o servidor MCP. O plano gratuito do GoLogin não tem REST API.",
+    "Você quer perfis na nuvem que o fornecedor não consegue ler. O Mirage os criptografa no seu dispositivo e seus servidores não guardam chaves.",
+    "Você conecta agentes de IA. O Mirage tem um servidor MCP com uma política por perfil: sites permitidos, ações que pedem sua aprovação, sem acesso a senhas."
+  ],
+  "migration": "Ainda não com um importador. O Mirage tem importadores só para Dolphin Anty e AdsPower. Do GoLogin você pode recriar perfis em massa a partir de uma lista CSV, TXT ou XLSX com nomes, proxies e notas, e importar cookies exportados como JSON ou arquivos Netscape. Cada perfil recebe uma nova impressão digital de dispositivo, então os sites podem pedir login de novo."
+}

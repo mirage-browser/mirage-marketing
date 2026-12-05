@@ -1,0 +1,85 @@
+{
+  "labels": {
+    "updated": "Atualizado em {date}",
+    "feature": "O quê",
+    "mirage": "Mirage Browser",
+    "rows": {
+      "engine": "Motor do navegador",
+      "availability": "Disponibilidade",
+      "free": "Plano gratuito",
+      "entry": "Plano pago mais barato",
+      "discount": "Desconto por período maior",
+      "sync": "Quem pode ler os perfis na nuvem"
+    },
+    "plan": "Plano",
+    "price": "Preço",
+    "profiles": "Perfis",
+    "notes": "Assentos e API",
+    "differences": "Em que o Mirage e o {product} diferem?",
+    "theirPrice": "Quanto custa o {product}?",
+    "ourPrice": "Quanto custa o Mirage?",
+    "chooseThem": "Quando o {product} é a melhor escolha?",
+    "chooseMirage": "Quando o Mirage é a melhor escolha?",
+    "migration": "Posso levar meus perfis do {product} para o Mirage?",
+    "sourceNote": "Lido na página pública de preços do {product} em {date}. Os preços mudam, então confira a fonte antes de decidir.",
+    "source": "Fonte",
+    "themAvailability": "Download público",
+    "themSync": "Pergunte ao fornecedor quem guarda as chaves de criptografia dos seus perfis na nuvem",
+    "oursNote": "Os preços do Mirage são preliminares até a beta pública. Todo plano inclui Local API, SDK, CLI e servidor MCP.",
+    "allPlans": "Todos os planos e limites",
+    "related": "Mais comparações",
+    "hub": "Todas as comparações",
+    "options": "Quais alternativas vale comparar?",
+    "option": "Produto",
+    "fits": "Serve quando",
+    "reasons": "Por que as pessoas procuram uma alternativa ao {product}?",
+    "stay": "Quando ficar com o {product}?",
+    "criteria": "Como escolher entre eles?",
+    "vsLink": "Mirage vs {product}",
+    "altLink": "Alternativas ao {product}",
+    "cta": "Entrar na lista de espera"
+  },
+  "mirage": {
+    "engine": "Núcleo baseado no Firefox, construído sobre o projeto de código aberto Camoufox. Um núcleo baseado no Chrome está sendo liberado computador por computador",
+    "availability": "Alfa fechada, por convite. Os downloads públicos abrem com a beta",
+    "free": "10 perfis, todos podem sincronizar com a nuvem, 2 assentos, API e MCP incluídos",
+    "entry": "Pro: $9 por mês, perfis locais ilimitados, 50 perfis na nuvem, 3 assentos",
+    "discount": "Cerca de um terço a menos no pagamento anual",
+    "sync": "Só você: os perfis são criptografados no seu dispositivo, os servidores guardam texto cifrado e não têm as chaves",
+    "fits": "Você quer um núcleo baseado no Firefox, perfis na nuvem que o fornecedor não consegue ler, e API e servidor MCP no plano gratuito. Está em alfa fechada, então serve para equipes que podem esperar um convite",
+    "plans": [
+      {
+        "name": "Free",
+        "price": "$0",
+        "profiles": "10, todos podem ficar na nuvem",
+        "notes": "2 assentos"
+      },
+      {
+        "name": "Pro",
+        "price": "$9 por mês",
+        "profiles": "Locais ilimitados, 50 na nuvem",
+        "notes": "3 assentos"
+      },
+      {
+        "name": "Team",
+        "price": "$29 por mês",
+        "profiles": "Locais ilimitados, 300 na nuvem",
+        "notes": "3 assentos, assento extra $6 por mês"
+      },
+      {
+        "name": "Agency",
+        "price": "$79 por mês",
+        "profiles": "Locais ilimitados, 1.000 na nuvem",
+        "notes": "10 assentos, assento extra $4 por mês"
+      }
+    ]
+  },
+  "criteria": [
+    "Motor. A maioria dos produtos roda um núcleo baseado no Chromium. Se o seu trabalho precisa de um navegador baseado no Firefox, a lista é curta.",
+    "Quem guarda as chaves. A sincronização na nuvem é prática, mas pergunte se o fornecedor consegue ler seus cookies e proxies. Com criptografia de ponta a ponta, não consegue.",
+    "Como os assentos são cobrados. Um plano barato pode dobrar de preço quando cada colega vira um adicional pago.",
+    "Onde começa a API. Alguns fornecedores a incluem no plano gratuito, outros só num plano intermediário.",
+    "O custo da mudança. Confira o que o importador leva e o que você terá de configurar de novo.",
+    "Histórico. Um produto estabelecido com downloads públicos é uma escolha mais segura do que um em alfa, incluindo o nosso."
+  ]
+}

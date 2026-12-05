@@ -1,0 +1,12 @@
+{
+  "kind": "hub",
+  "updated": "2026-12-05",
+  "title": "Navegadores antidetect para equipos: una comparativa",
+  "description": "Mirage Browser junto a Dolphin Anty, AdsPower, GoLogin, Multilogin, Octo Browser y Kameleo: motor, plan gratuito y precio de entrada, cada uno con fecha y fuente.",
+  "answer": "Seis navegadores antidetect consolidados y Mirage se diferencian sobre todo en el motor, el plan gratuito, el precio de los puestos y dónde empieza la API. La mayoría se basan en Chromium. AdsPower, Kameleo y Mirage ofrecen un núcleo basado en Firefox. Solo Mirage está en alfa cerrada, y cifra los perfiles en la nube de extremo a extremo.",
+  "tableTitle": "¿Cómo se comparan los planes de entrada?",
+  "vsTitle": "Mirage comparado uno a uno",
+  "altTitle": "¿Buscas una alternativa?",
+  "switchTitle": "Pasar desde Dolphin Anty o AdsPower",
+  "switchText": "Qué traslada el importador, qué cambia y qué se queda atrás."
+}

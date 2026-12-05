@@ -1,0 +1,85 @@
+{
+  "labels": {
+    "updated": "Actualizado el {date}",
+    "feature": "Qué",
+    "mirage": "Mirage Browser",
+    "rows": {
+      "engine": "Motor del navegador",
+      "availability": "Disponibilidad",
+      "free": "Plan gratuito",
+      "entry": "Plan de pago más barato",
+      "discount": "Descuento por periodo más largo",
+      "sync": "Quién puede leer los perfiles en la nube"
+    },
+    "plan": "Plan",
+    "price": "Precio",
+    "profiles": "Perfiles",
+    "notes": "Puestos y API",
+    "differences": "¿En qué se diferencian Mirage y {product}?",
+    "theirPrice": "¿Cuánto cuesta {product}?",
+    "ourPrice": "¿Cuánto cuesta Mirage?",
+    "chooseThem": "¿Cuándo es mejor opción {product}?",
+    "chooseMirage": "¿Cuándo es mejor opción Mirage?",
+    "migration": "¿Puedo pasar mis perfiles de {product} a Mirage?",
+    "sourceNote": "Tomado de la página pública de precios de {product} el {date}. Los precios cambian, así que revisa la fuente antes de decidir.",
+    "source": "Fuente",
+    "themAvailability": "Descarga pública",
+    "themSync": "Pregunta al proveedor quién guarda las claves de cifrado de tus perfiles en la nube",
+    "oursNote": "Los precios de Mirage son preliminares hasta la beta pública. Todos los planes incluyen Local API, SDK, CLI y servidor MCP.",
+    "allPlans": "Todos los planes y límites",
+    "related": "Más comparativas",
+    "hub": "Todas las comparativas",
+    "options": "¿Qué alternativas vale la pena comparar?",
+    "option": "Producto",
+    "fits": "Encaja cuando",
+    "reasons": "¿Por qué se busca una alternativa a {product}?",
+    "stay": "¿Cuándo conviene quedarse con {product}?",
+    "criteria": "¿Cómo elegir entre ellos?",
+    "vsLink": "Mirage vs {product}",
+    "altLink": "Alternativas a {product}",
+    "cta": "Unirse a la lista de espera"
+  },
+  "mirage": {
+    "engine": "Núcleo basado en Firefox, construido sobre el proyecto de código abierto Camoufox. Un núcleo basado en Chrome se está desplegando ordenador por ordenador",
+    "availability": "Alfa cerrada por invitación. Las descargas públicas se abren con la beta",
+    "free": "10 perfiles, todos pueden sincronizarse con la nube, 2 puestos, API y MCP incluidos",
+    "entry": "Pro: $9 al mes, perfiles locales ilimitados, 50 perfiles en la nube, 3 puestos",
+    "discount": "Alrededor de un tercio menos con pago anual",
+    "sync": "Solo tú: los perfiles se cifran en tu dispositivo, los servidores guardan texto cifrado y no tienen las claves",
+    "fits": "Quieres un núcleo basado en Firefox, perfiles en la nube que el proveedor no puede leer, y API y servidor MCP en el plan gratuito. Está en alfa cerrada, así que encaja con equipos que pueden esperar una invitación",
+    "plans": [
+      {
+        "name": "Free",
+        "price": "$0",
+        "profiles": "10, todos pueden estar en la nube",
+        "notes": "2 puestos"
+      },
+      {
+        "name": "Pro",
+        "price": "$9 al mes",
+        "profiles": "Locales ilimitados, 50 en la nube",
+        "notes": "3 puestos"
+      },
+      {
+        "name": "Team",
+        "price": "$29 al mes",
+        "profiles": "Locales ilimitados, 300 en la nube",
+        "notes": "3 puestos, puesto extra $6 al mes"
+      },
+      {
+        "name": "Agency",
+        "price": "$79 al mes",
+        "profiles": "Locales ilimitados, 1.000 en la nube",
+        "notes": "10 puestos, puesto extra $4 al mes"
+      }
+    ]
+  },
+  "criteria": [
+    "Motor. La mayoría de los productos usan un núcleo basado en Chromium. Si tu trabajo necesita un navegador basado en Firefox, la lista es corta.",
+    "Quién guarda las claves. La sincronización en la nube es cómoda, pero pregunta si el proveedor puede leer tus cookies y proxies. Con cifrado de extremo a extremo, no puede.",
+    "Cómo se cobran los puestos. Un plan barato puede costar el doble cuando cada compañero es un complemento de pago.",
+    "Dónde empieza la API. Algunos proveedores la incluyen en el plan gratuito, otros solo en un plan intermedio.",
+    "El coste de mudarse. Comprueba qué traslada el importador y qué tendrás que configurar de nuevo.",
+    "Trayectoria. Un producto consolidado con descargas públicas es una opción más segura que uno en alfa, incluido el nuestro."
+  ]
+}
