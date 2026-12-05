@@ -10,6 +10,8 @@ const en = {
     "Every part of Mirage Browser on its own page: profiles, fingerprints, proxies, cores, synchronizer, scenarios, AI agents, SDK, CLI, webhooks, Telegram, Docker, cloud sync, teams and recordings.",
   featuresLead:
     "Every part of the app on its own page: what it does, how to use it, with examples you can copy.",
+  copy: "Copy",
+  copied: "Copied",
   tryIt: "Try it here",
   tryItNote: "A working model of the app's screen. Nothing is sent anywhere.",
   blogNav: "Blog",
@@ -60,6 +62,8 @@ const ru: typeof en = {
     "Каждая часть Mirage Browser на своей странице: профили, отпечатки, прокси, ядра, синхронизатор, сценарии, ИИ-агенты, SDK, CLI, вебхуки, Telegram, Docker, облачная синхронизация, команды и записи.",
   featuresLead:
     "Каждая часть приложения на своей странице: что она делает, как ей пользоваться, с примерами, которые можно скопировать.",
+  copy: "Копировать",
+  copied: "Скопировано",
   tryIt: "Попробуйте здесь",
   tryItNote: "Рабочая модель экрана приложения. Ничего никуда не отправляется.",
   blogNav: "Блог",
