@@ -173,3 +173,23 @@ describe("structured data of content pages", () => {
     expect(faq.mainEntity).toHaveLength(1);
   });
 });
+
+describe("IndexNow", () => {
+  it("finds the one key file and reads sitemap locations", async () => {
+    const { indexNowKey, sitemapLocs } = await import("../scripts/indexnow.mjs");
+    const key = "0123456789abcdef0123456789abcdef";
+    expect(indexNowKey(["robots.txt", `${key}.txt`, "llms.txt"])).toBe(key);
+    expect(() => indexNowKey(["robots.txt"])).toThrow();
+    expect(sitemapLocs("<url><loc>https://e.x/a/?b=1&amp;c=2</loc></url><loc>https://e.x/</loc>")).toEqual([
+      "https://e.x/a/?b=1&c=2",
+      "https://e.x/",
+    ]);
+  });
+
+  it("ships the key file at the site root", async () => {
+    const { indexNowKey } = await import("../scripts/indexnow.mjs");
+    expect(indexNowKey(readdirSync(fileURLToPath(new URL("../public/", import.meta.url))))).toMatch(
+      /^[0-9a-f]{32}$/,
+    );
+  });
+});

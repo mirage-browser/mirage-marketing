@@ -53,29 +53,38 @@ jobs:
       - name: Build the site
         if: steps.gate.outputs.ready == 'true'
         env:
-          # Unset variables give the preview build: placeholders in legal pages and noindex everywhere.
-          MIRAGE_SITE_PUBLISH: ${{ vars.MIRAGE_SITE_PUBLISH }}
+          # Public settings have their values here; a repository variable of the same name overrides one.
+          # MIRAGE_SITE_PUBLISH=0 gives the preview build: placeholders in legal pages and noindex everywhere.
+          MIRAGE_SITE_PUBLISH: ${{ vars.MIRAGE_SITE_PUBLISH || '1' }}
+          MIRAGE_SITE_URL: ${{ vars.MIRAGE_SITE_URL || 'https://mirage-browser.app' }}
           MIRAGE_PAYMENTS_OPEN: ${{ vars.MIRAGE_PAYMENTS_OPEN }}
           MIRAGE_OPERATOR_NAME: ${{ vars.MIRAGE_OPERATOR_NAME }}
-          MIRAGE_OPERATOR_COUNTRY_EN: ${{ vars.MIRAGE_OPERATOR_COUNTRY_EN }}
-          MIRAGE_OPERATOR_COUNTRY_RU: ${{ vars.MIRAGE_OPERATOR_COUNTRY_RU }}
-          MIRAGE_CONTACT_EMAIL: ${{ vars.MIRAGE_CONTACT_EMAIL }}
-          MIRAGE_PRIVACY_EMAIL: ${{ vars.MIRAGE_PRIVACY_EMAIL }}
-          MIRAGE_ABUSE_EMAIL: ${{ vars.MIRAGE_ABUSE_EMAIL }}
+          MIRAGE_OPERATOR_COUNTRY_EN: ${{ vars.MIRAGE_OPERATOR_COUNTRY_EN || 'Ukraine' }}
+          MIRAGE_OPERATOR_COUNTRY_RU: ${{ vars.MIRAGE_OPERATOR_COUNTRY_RU || 'Украина' }}
+          MIRAGE_CONTACT_EMAIL: ${{ vars.MIRAGE_CONTACT_EMAIL || 'hello@mirage-browser.app' }}
+          MIRAGE_PRIVACY_EMAIL: ${{ vars.MIRAGE_PRIVACY_EMAIL || 'privacy@mirage-browser.app' }}
+          MIRAGE_ABUSE_EMAIL: ${{ vars.MIRAGE_ABUSE_EMAIL || 'abuse@mirage-browser.app' }}
           MIRAGE_EU_REPRESENTATIVE_EN: ${{ vars.MIRAGE_EU_REPRESENTATIVE_EN }}
           MIRAGE_EU_REPRESENTATIVE_RU: ${{ vars.MIRAGE_EU_REPRESENTATIVE_RU }}
-          MIRAGE_TURNSTILE_SITE_KEY: ${{ vars.MIRAGE_TURNSTILE_SITE_KEY }}
+          MIRAGE_TURNSTILE_SITE_KEY: ${{ vars.MIRAGE_TURNSTILE_SITE_KEY || '0x4AAAAAAGhEDORf_iVWg6bV' }}
           MIRAGE_UMAMI_SRC: ${{ vars.MIRAGE_UMAMI_SRC }}
           MIRAGE_UMAMI_WEBSITE_ID: ${{ vars.MIRAGE_UMAMI_WEBSITE_ID }}
           MIRAGE_TELEGRAM_EN: ${{ vars.MIRAGE_TELEGRAM_EN }}
           MIRAGE_TELEGRAM_RU: ${{ vars.MIRAGE_TELEGRAM_RU }}
           # Origin of the Cloudflare deployment with the waitlist and roadmap functions.
-          MIRAGE_API_ORIGIN: ${{ vars.MIRAGE_API_ORIGIN }}
+          MIRAGE_API_ORIGIN: ${{ vars.MIRAGE_API_ORIGIN || 'https://mirage-site-7k0.pages.dev' }}
         run: |
           # An unset repository variable arrives as an empty string, which the site config rejects.
           for name in $(compgen -e MIRAGE_); do [ -n "${!name}" ] || unset "$name"; done
           pnpm build
           pnpm vercel:output
+      # IndexNow (Bing, Yandex, Seznam, Naver): before the deploy, compare every page of the new build with
+      # the live one; after it, tell the search engines which pages are new or changed.
+      - name: Find pages that changed
+        if: steps.gate.outputs.ready == 'true' && (vars.MIRAGE_SITE_PUBLISH || '1') == '1'
+        env:
+          MIRAGE_SITE_URL: ${{ vars.MIRAGE_SITE_URL || 'https://mirage-browser.app' }}
+        run: node scripts/indexnow.mjs diff
       - name: Deploy
         if: steps.gate.outputs.ready == 'true'
         run: |
@@ -88,3 +97,8 @@ jobs:
           # The first is the primary domain; the others redirect to it. Prints the DNS records Vercel wants.
           VERCEL_DOMAINS: ${{ vars.VERCEL_DOMAINS || 'mirage-browser.app www.mirage-browser.app' }}
         run: node scripts/vercel-domains.mjs
+      - name: Submit changed pages to IndexNow
+        if: steps.gate.outputs.ready == 'true' && (vars.MIRAGE_SITE_PUBLISH || '1') == '1'
+        env:
+          MIRAGE_SITE_URL: ${{ vars.MIRAGE_SITE_URL || 'https://mirage-browser.app' }}
+        run: node scripts/indexnow.mjs submit

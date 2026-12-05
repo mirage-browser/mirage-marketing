@@ -186,6 +186,15 @@ export function homeJsonLd(input: HomeLdInput): object[] {
     },
     {
       "@context": "https://schema.org",
+      "@type": "WebSite",
+      "@id": `${siteUrl}#website`,
+      name: "Mirage Browser",
+      url: siteUrl,
+      inLanguage: [...LOCALES],
+      publisher: { "@id": `${siteUrl}#org` },
+    },
+    {
+      "@context": "https://schema.org",
       "@type": "SoftwareApplication",
       name: "Mirage Browser",
       url: pageUrl,
