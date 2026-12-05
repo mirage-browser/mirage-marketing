@@ -15,10 +15,10 @@ import { LANDING } from "../i18n/landing.js";
 import { COMPETITOR_PRICES, assertFreshPrices } from "../lib/competitors.js";
 import { fill } from "../lib/pricing.js";
 import { siteConfig } from "../lib/site.js";
-import type { Locale } from "../lib/legal.js";
+import type { MainLocale } from "../lib/locales.js";
 
 interface Props {
-  locale: Locale;
+  locale: MainLocale;
 }
 const { locale } = Astro.props;
 const t = STRINGS[locale];

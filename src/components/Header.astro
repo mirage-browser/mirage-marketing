@@ -37,7 +37,7 @@ const links = [
       ))}
       {others.length > 1 && (
         <details class="langs">
-          <summary class="lang" aria-label={t.nav.language}>{locale.toUpperCase()}</summary>
+          <summary class="lang" aria-label={`${locale.toUpperCase()} — ${t.nav.language}`}>{locale.toUpperCase()}</summary>
           <ul class="lang-list">
             {others.map((alt) => (
               <li><a href={localized(alt, path)} hreflang={alt} lang={alt}><span class="mono">{alt.toUpperCase()}</span> {STRINGS[alt].nav.languageName}</a></li>

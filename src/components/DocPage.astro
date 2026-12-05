@@ -1,12 +1,11 @@
 ---
-import { pageHref } from "../lib/seo.js";
 import Base from "../layouts/Base.astro";
 import ContentCta from "./ContentCta.astro";
 import FeatureDemo from "./FeatureDemo.astro";
 import { CONTENT_UI } from "../i18n/content.js";
 import { doc } from "../lib/content/load.js";
 import { fill, formatDay, renderMarkdown } from "../lib/content/render.js";
-import { articleLd, breadcrumbLd, faqPageLd } from "../lib/seo.js";
+import { articleLd, breadcrumbLd, faqPageLd, localesOf, localized, pageHref } from "../lib/seo.js";
 import { siteConfig } from "../lib/site.js";
 import type { DocCollection } from "../lib/content/schema.js";
 import type { Locale } from "../lib/legal.js";
@@ -43,8 +42,9 @@ const jsonLd = [
     updated: meta.updated,
     author: meta.author,
   }),
+  // A language without a home page starts the trail at its hub, so the trail stays in one language.
   breadcrumbLd([
-    { name: "Mirage Browser", url: abs(pageHref(locale, "/")) },
+    ...(localesOf("/").includes(locale) ? [{ name: "Mirage Browser", url: abs(localized(locale, "/")) }] : []),
     { name: hub.label, url: abs(hub.href) },
     { name: meta.title, url },
   ]),

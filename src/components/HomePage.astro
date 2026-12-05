@@ -4,10 +4,10 @@ import Landing from "./Landing.astro";
 import { STRINGS, localePrefix } from "../i18n/strings.js";
 import { homeJsonLd } from "../lib/seo.js";
 import { siteConfig } from "../lib/site.js";
-import type { Locale } from "../lib/legal.js";
+import type { MainLocale } from "../lib/locales.js";
 
 interface Props {
-  locale: Locale;
+  locale: MainLocale;
 }
 const { locale } = Astro.props;
 const t = STRINGS[locale];
