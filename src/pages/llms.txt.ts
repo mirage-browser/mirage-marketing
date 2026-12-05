@@ -12,7 +12,7 @@ export function GET(): Response {
     `- [${title}](${new URL(path, siteUrl).href})${note ? `: ${note}` : ""}`;
   const english = <T extends { slug: string; locale: string }>(pages: T[]): T[] =>
     pages.filter((p) => p.locale === "en" && p.slug !== "index").sort((a, b) => a.slug.localeCompare(b.slug));
-  const docLinks = (collection: "use-cases" | "blog" | "compare"): string[] =>
+  const docLinks = (collection: "features" | "use-cases" | "blog" | "compare"): string[] =>
     english(docs(collection)).map((p) => {
       const { meta } = doc(collection, p.slug, "en");
       return link(meta.title, `/${collection}/${p.slug}/`, meta.description);
@@ -31,6 +31,9 @@ export function GET(): Response {
     link(t.nav.download, "/download/"),
     link(t.nav.roadmap, "/roadmap/"),
     link(ui.checkNav, "/check/", doc("check", "index", "en").meta.description),
+    "",
+    `## ${ui.featuresNav}`,
+    ...docLinks("features"),
     "",
     `## ${ui.compareNav}`,
     ...english(comparePages()).map((p) => {

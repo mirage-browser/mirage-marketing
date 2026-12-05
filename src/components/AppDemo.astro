@@ -7,12 +7,17 @@
 import { LANDING } from "../i18n/landing.js";
 import type { Locale } from "../lib/legal.js";
 
+type Section = "profiles" | "proxies" | "templates" | "sync" | "automation" | "agents" | "recordings" | "team";
 interface Props {
   locale: Locale;
+  /** The section shown first. */
+  initial?: Section;
+  /** Advance through the sections by themselves while on screen (the hero does). */
+  autoplay?: boolean;
 }
-const { locale } = Astro.props;
+const { locale, initial = "profiles", autoplay = true } = Astro.props;
 const t = LANDING[locale].demo;
-const sections = ["profiles", "proxies", "templates", "sync", "automation", "agents", "recordings", "team"] as const;
+const sections: readonly Section[] = ["profiles", "proxies", "templates", "sync", "automation", "agents", "recordings", "team"];
 const profiles = [
   { name: "Shop-DE-01", state: "running", geo: "DE", kind: "res", cloud: true },
   { name: "Shop-DE-02", state: "stopped", geo: "DE", kind: "res", cloud: true },
@@ -30,7 +35,7 @@ const proxies = [
 const roleRights = { admin: [0, 1, 2, 3], manager: [0, 1, 2], member: [0, 2], viewer: [] } as const;
 const roles = Object.keys(roleRights) as (keyof typeof roleRights)[];
 ---
-<div class="demo" data-demo data-approved={t.approved} data-denied={t.denied} data-done={t.scenario.done} data-failed={t.proxy.failed} data-checking={t.proxy.checking}>
+<div class="demo" data-demo data-autoplay={autoplay ? "on" : "off"} data-approved={t.approved} data-denied={t.denied} data-done={t.scenario.done} data-failed={t.proxy.failed} data-checking={t.proxy.checking}>
   <div class="window" role="group" aria-label={t.label}>
     <div class="chrome" aria-hidden="true">
       <span class="dots"><i></i><i></i><i></i></span>
@@ -40,13 +45,13 @@ const roles = Object.keys(roleRights) as (keyof typeof roleRights)[];
     <div class="body">
       <div class="sidebar" role="tablist" aria-orientation="vertical" aria-label={t.label}>
         {sections.map((id, i) => (
-          <button type="button" role="tab" id={`demo-tab-${id}`} aria-controls={`demo-${id}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>
+          <button type="button" role="tab" id={`demo-tab-${id}`} aria-controls={`demo-${id}`} aria-selected={id === initial ? "true" : "false"} tabindex={id === initial ? 0 : -1}>
             <i></i>{t.sidebar[i]}
           </button>
         ))}
       </div>
       <div class="views">
-        <div class="view on" id="demo-profiles" role="tabpanel" aria-labelledby="demo-tab-profiles">
+        <div class:list={["view", { on: initial === "profiles" }]} id="demo-profiles" role="tabpanel" aria-labelledby="demo-tab-profiles" hidden={initial !== "profiles"}>
           <div class="toolbar">
             <span class="search">{t.search}</span>
             <span class="create">+ {t.create}</span>
@@ -66,7 +71,7 @@ const roles = Object.keys(roleRights) as (keyof typeof roleRights)[];
           </div>
         </div>
 
-        <div class="view" id="demo-proxies" role="tabpanel" aria-labelledby="demo-tab-proxies" data-run="proxies" hidden>
+        <div class:list={["view", { on: initial === "proxies" }]} id="demo-proxies" role="tabpanel" aria-labelledby="demo-tab-proxies" data-run="proxies" hidden={initial !== "proxies"}>
           <button type="button" class="act" data-action="check">{t.proxy.check}</button>
           <div class="tbl proxies" role="table">
             <div class="head" role="row"><span role="columnheader">{t.proxy.columns.name}</span><span role="columnheader">{t.proxy.columns.exit}</span><span role="columnheader">{t.proxy.columns.ping}</span></div>
@@ -83,7 +88,7 @@ const roles = Object.keys(roleRights) as (keyof typeof roleRights)[];
           <p class="hint">{t.proxy.hint}</p>
         </div>
 
-        <div class="view" id="demo-templates" role="tabpanel" aria-labelledby="demo-tab-templates" data-run="templates" hidden>
+        <div class:list={["view", { on: initial === "templates" }]} id="demo-templates" role="tabpanel" aria-labelledby="demo-tab-templates" data-run="templates" hidden={initial !== "templates"}>
           <strong>{t.template.title}</strong>
           <dl class="fields">
             {t.template.fields.map(([name, value]) => (
@@ -98,7 +103,7 @@ const roles = Object.keys(roleRights) as (keyof typeof roleRights)[];
           </div>
         </div>
 
-        <div class="view" id="demo-sync" role="tabpanel" aria-labelledby="demo-tab-sync" data-run="sync" hidden>
+        <div class:list={["view", { on: initial === "sync" }]} id="demo-sync" role="tabpanel" aria-labelledby="demo-tab-sync" data-run="sync" hidden={initial !== "sync"}>
           <div class="srow leading">
             <span class="name">Storefront-EU</span><span class="tag ok">{t.syncLeadingTag}</span>
             <input class="typed" data-lead type="text" placeholder={t.syncPlaceholder} aria-label={t.syncType} autocomplete="off" />
@@ -116,7 +121,7 @@ const roles = Object.keys(roleRights) as (keyof typeof roleRights)[];
           <p class="hint">{t.syncType}</p>
         </div>
 
-        <div class="view" id="demo-automation" role="tabpanel" aria-labelledby="demo-tab-automation" data-run="automation" hidden>
+        <div class:list={["view", { on: initial === "automation" }]} id="demo-automation" role="tabpanel" aria-labelledby="demo-tab-automation" data-run="automation" hidden={initial !== "automation"}>
           <strong>{t.scenario.title}</strong>
           <ol class="steps">
             {t.scenario.steps.map((step) => <li>{step}</li>)}
@@ -125,7 +130,7 @@ const roles = Object.keys(roleRights) as (keyof typeof roleRights)[];
           <p class="hint" data-scenario-status role="status" aria-live="polite">{t.scenario.hint}</p>
         </div>
 
-        <div class="view" id="demo-agents" role="tabpanel" aria-labelledby="demo-tab-agents" hidden>
+        <div class:list={["view", { on: initial === "agents" }]} id="demo-agents" role="tabpanel" aria-labelledby="demo-tab-agents" hidden={initial !== "agents"}>
           <div class="approval">
             <strong>{t.agentTitle}</strong>
             <p>{t.agentRequest}</p>
@@ -144,7 +149,7 @@ const roles = Object.keys(roleRights) as (keyof typeof roleRights)[];
           </div>
         </div>
 
-        <div class="view" id="demo-recordings" role="tabpanel" aria-labelledby="demo-tab-recordings" hidden>
+        <div class:list={["view", { on: initial === "recordings" }]} id="demo-recordings" role="tabpanel" aria-labelledby="demo-tab-recordings" hidden={initial !== "recordings"}>
           <div class="boxhead">
             <strong>{t.boxTitle}: Shop-DE-01</strong>
             <span class="stored">{t.boxStored}</span>
@@ -157,7 +162,7 @@ const roles = Object.keys(roleRights) as (keyof typeof roleRights)[];
           </ol>
         </div>
 
-        <div class="view" id="demo-team" role="tabpanel" aria-labelledby="demo-tab-team" hidden>
+        <div class:list={["view", { on: initial === "team" }]} id="demo-team" role="tabpanel" aria-labelledby="demo-tab-team" hidden={initial !== "team"}>
           <strong>{t.team.title}</strong>
           <fieldset class="roles">
             <legend>{t.team.member}</legend>
@@ -200,9 +205,9 @@ const roles = Object.keys(roleRights) as (keyof typeof roleRights)[];
     const tabs = [...demo.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
     const views = [...demo.querySelectorAll<HTMLElement>('[role="tabpanel"]')];
     const text = demo.dataset;
-    let current = 0;
+    let current = Math.max(0, tabs.findIndex((tab) => tab.getAttribute("aria-selected") === "true"));
     let timer: number | undefined;
-    let auto = !calm;
+    let auto = !calm && demo.dataset.autoplay === "on";
     let made = 0;
 
     const actions: Record<string, (button?: HTMLButtonElement) => Promise<void>> = {
@@ -385,7 +390,7 @@ const roles = Object.keys(roleRights) as (keyof typeof roleRights)[];
     }
 
     if (auto) {
-      tabs[0]?.classList.add("auto");
+      tabs[current]?.classList.add("auto");
       // Only tick while the demo is visible: nothing changes behind the reader's back.
       new IntersectionObserver(
         ([entry]) => (entry?.isIntersecting ? play() : window.clearInterval(timer)),
