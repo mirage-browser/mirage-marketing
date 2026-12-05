@@ -2,9 +2,9 @@
 import "../styles/site.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import { STRINGS, localePrefix } from "../i18n/strings.js";
+import { STRINGS } from "../i18n/strings.js";
 import { siteConfig } from "../lib/site.js";
-import { jsonLdScript, localesOf, localized } from "../lib/seo.js";
+import { jsonLdScript, pageLocales, localized } from "../lib/seo.js";
 import type { Locale } from "../lib/legal.js";
 
 /** An indexed page must say what it is about in its own words: search results show it. */
@@ -28,9 +28,9 @@ const { locale, title, description, path, noindex = false, jsonLd = [] } = Astro
 const analytics = Astro.props.analytics ?? !noindex;
 const t = STRINGS[locale];
 const config = siteConfig();
-const canonical = new URL(`${localePrefix(locale)}${path}`, config.siteUrl).href;
+const canonical = new URL(localized(locale, path), config.siteUrl).href;
 // Every language this page exists in, this one included.
-const alternates = localesOf(path).map((alt) => ({ alt, href: new URL(localized(alt, path), config.siteUrl).href }));
+const alternates = pageLocales(path).map((alt) => ({ alt, href: new URL(localized(alt, path), config.siteUrl).href }));
 const fullTitle = title ? `${title} · Mirage Browser` : t.meta.title;
 ---
 <!doctype html>

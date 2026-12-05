@@ -31,6 +31,15 @@ export const INTL_TAG: Record<Locale, string> = {
   es: "es-ES",
 };
 
+/** Binary size units as each language writes them. */
+export const BYTE_UNITS: Record<Locale, { gb: string; mb: string }> = {
+  en: { gb: "GB", mb: "MB" },
+  ru: { gb: "ГБ", mb: "МБ" },
+  uk: { gb: "ГБ", mb: "МБ" },
+  pt: { gb: "GB", mb: "MB" },
+  es: { gb: "GB", mb: "MB" },
+};
+
 export function isFullLocale(locale: Locale): locale is FullLocale {
   return (FULL_LOCALES as readonly string[]).includes(locale);
 }
@@ -38,8 +47,4 @@ export function isFullLocale(locale: Locale): locale is FullLocale {
 /** The full language to fall back to: legal texts, emails and pages a partial language lacks. */
 export function fullLocale(locale: Locale): FullLocale {
   return isFullLocale(locale) ? locale : "en";
-}
-
-export function localePrefix(locale: Locale): string {
-  return locale === "en" ? "" : `/${locale}`;
 }

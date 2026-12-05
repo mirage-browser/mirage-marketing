@@ -1037,4 +1037,3 @@ export const STRINGS: Record<Locale, Strings> = {
 };
 
 /** Path prefix of a locale: English lives at the root. */
-export { localePrefix } from "../lib/locales.js";

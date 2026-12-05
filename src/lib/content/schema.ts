@@ -1,9 +1,10 @@
 // Shapes of the files under content. Content is plain data, so the site's framework
 // can change without touching it; these schemas are the contract between the two.
 import { z } from "zod";
+import { LOCALES } from "../locales.js";
 
 /** Languages a content page may exist in. A page exists in a language when its file does. */
-export const CONTENT_LOCALES = ["en", "ru", "uk", "pt", "es"] as const;
+export const CONTENT_LOCALES = LOCALES;
 export type ContentLocale = (typeof CONTENT_LOCALES)[number];
 
 const text = z.string().trim().min(1);

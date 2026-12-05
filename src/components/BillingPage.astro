@@ -3,7 +3,8 @@
 // BILLING_RETURN_URL points at /billing/; the checkout has no language, so both pages carry both
 // languages, the page's own first.
 import MessagePage from "./MessagePage.astro";
-import { STRINGS, localePrefix } from "../i18n/strings.js";
+import { STRINGS } from "../i18n/strings.js";
+import { localized } from "../lib/seo.js";
 import type { FullLocale } from "../lib/locales.js";
 
 interface Props {
@@ -17,12 +18,12 @@ const a = STRINGS[alt].pages.billing;
 <MessagePage locale={locale} path="/billing/" title={t.title}>
   <p>{t.paid}</p>
   <p>{t.cancelled}</p>
-  <p class="muted">{t.stuck} <a href={`${localePrefix(locale)}/support/`}>{t.support}</a></p>
+  <p class="muted">{t.stuck} <a href={localized(locale, "/support/")}>{t.support}</a></p>
   <hr />
   <div lang={alt}>
     <h2>{a.title}</h2>
     <p>{a.paid}</p>
     <p>{a.cancelled}</p>
-    <p class="muted">{a.stuck} <a href={`${localePrefix(alt)}/support/`}>{a.support}</a></p>
+    <p class="muted">{a.stuck} <a href={localized(alt, "/support/")}>{a.support}</a></p>
   </div>
 </MessagePage>

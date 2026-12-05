@@ -48,9 +48,11 @@ export const INDEXED_PATHS: readonly string[] = [
   "/check/",
 ];
 
+const FEATURE_DOCS = docs("features");
+
 /** Pages of each partial language: its static pages, and the feature hub with the features it has. */
 function partialPaths(locale: PartialLocale): readonly string[] {
-  const features = contentPaths("features", docs("features"), [locale]);
+  const features = contentPaths("features", FEATURE_DOCS, [locale]);
   return [...PARTIAL_PAGES[locale], ...(features.length > 0 ? ["/features/", ...features] : [])];
 }
 export const PARTIAL_PATHS: Record<PartialLocale, readonly string[]> = {
@@ -60,13 +62,13 @@ export const PARTIAL_PATHS: Record<PartialLocale, readonly string[]> = {
 };
 
 /** Languages a page exists in, English first. Paths outside the index exist in English and Russian. */
-export function localesOf(path: string): Locale[] {
+export function pageLocales(path: string): Locale[] {
   return LOCALES.filter((locale) => (isFullLocale(locale) ? true : PARTIAL_PATHS[locale].includes(path)));
 }
 
 /** Address of a page in a language, or of its English version when the language lacks it. */
 export function pageHref(locale: Locale, path: string): string {
-  return localized(localesOf(path).includes(locale) ? locale : "en", path);
+  return localized(pageLocales(path).includes(locale) ? locale : "en", path);
 }
 
 /** Pages that read a token from the URL or only confirm an action: never indexed. */
@@ -83,7 +85,7 @@ const xmlEscape = (s: string): string =>
 export function sitemapXml(siteUrl: string, paths: readonly string[] = INDEXED_PATHS): string {
   const abs = (p: string) => xmlEscape(new URL(p, siteUrl).href);
   const urls = paths.flatMap((path) =>
-    localesOf(path).map((locale, _i, locales) => {
+    pageLocales(path).map((locale, _i, locales) => {
       const alternates = [
         ...locales.map(
           (alt) => `    <xhtml:link rel="alternate" hreflang="${alt}" href="${abs(localized(alt, path))}"/>`,

@@ -2,7 +2,7 @@
 import Logo from "./Logo.astro";
 import { docsHref } from "../lib/docs.js";
 import { STRINGS } from "../i18n/strings.js";
-import { localesOf, localized, pageHref } from "../lib/seo.js";
+import { pageLocales, localized, pageHref } from "../lib/seo.js";
 import { LANDING } from "../i18n/landing.js";
 import type { Locale } from "../lib/legal.js";
 
@@ -14,7 +14,7 @@ const { locale, path } = Astro.props;
 const t = STRINGS[locale];
 const l = LANDING[locale];
 // Other languages of this page; a page missing in a language is not offered in it.
-const others = localesOf(path).filter((other) => other !== locale);
+const others = pageLocales(path).filter((other) => other !== locale);
 const home = pageHref(locale, "/");
 const docs = docsHref(locale);
 const links = [

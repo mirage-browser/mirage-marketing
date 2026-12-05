@@ -68,13 +68,14 @@ const help = docsHref(locale, "help/");
 </Base>
 
 <script>
+  import { MAIN_LOCALES } from "../lib/locales.js";
   import { supportMailto } from "../lib/support.js";
 
   // The app opens this page as /support/?app=<version>&os=<platform>; put them into the email.
   const params = new URLSearchParams(location.search);
   if (params.has("app") || params.has("os")) {
     for (const link of document.querySelectorAll<HTMLAnchorElement>("a.write")) {
-      const locale = link.dataset.locale === "ru" || link.dataset.locale === "uk" ? link.dataset.locale : "en";
+      const locale = MAIN_LOCALES.find((l) => l === link.dataset.locale) ?? "en";
       link.href = supportMailto(link.dataset.to ?? "", locale, { app: params.get("app"), os: params.get("os") });
     }
   }

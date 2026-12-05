@@ -10,9 +10,10 @@ import { z } from "zod";
 export const LEGAL_DOCS = ["privacy", "aup", "terms", "refunds", "open-source"] as const;
 export type LegalDoc = (typeof LEGAL_DOCS)[number];
 export { LOCALES, type Locale } from "./locales.js";
+import type { FullLocale } from "./locales.js";
 /** The legal texts exist in these languages; other languages show the English text. */
-export const LEGAL_LOCALES = ["en", "ru"] as const;
-export type LegalLocale = (typeof LEGAL_LOCALES)[number];
+/** Legal texts exist in the full languages only. */
+export type LegalLocale = FullLocale;
 
 export const legalVarsSchema = z.object({
   operator_name: z.string().min(1),
