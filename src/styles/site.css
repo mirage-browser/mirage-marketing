@@ -299,6 +299,26 @@ tbody tr:hover {
   padding: 1px 5px;
   border-radius: 5px;
 }
+/* Code samples wrap instead of scrolling sideways, so a 320 px screen reads them without a region the
+   keyboard cannot reach. */
+.prose pre {
+  margin: 20px 0;
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.prose pre code {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: inherit;
+}
 .prose hr {
   border: 0;
   border-top: 1px solid var(--border);

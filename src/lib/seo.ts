@@ -28,6 +28,8 @@ export const INDEXED_PATHS: readonly string[] = [
   ...contentPaths("compare", [...comparePages(), ...docs("compare")]),
   "/use-cases/",
   ...contentPaths("use-cases", docs("use-cases")),
+  "/blog/",
+  ...contentPaths("blog", docs("blog")),
 ];
 
 /** Pages that read a token from the URL or only confirm an action: never indexed. */

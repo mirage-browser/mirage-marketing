@@ -18,17 +18,19 @@ const ui = CONTENT_UI[locale];
 const prefix = localePrefix(locale);
 const { meta, markdown } = doc(collection, slug, locale);
 const html = await renderMarkdown(markdown, prefix);
-const hub =
-  collection === "compare"
-    ? { href: `${prefix}/compare/`, label: ui.compareNav }
-    : { href: `${prefix}/use-cases/`, label: ui.useCasesNav };
+const hubLabel = { compare: ui.compareNav, "use-cases": ui.useCasesNav, blog: ui.blogNav, check: ui.blogNav };
+const hub = { href: `${prefix}/${collection}/`, label: hubLabel[collection] };
 ---
 <Base locale={locale} title={meta.title} description={meta.description} path={`/${collection}/${slug}/`}>
   <section>
     <article class="wrap prose">
       <p class="crumb"><a href={hub.href}>{hub.label}</a></p>
       <h1>{meta.title}</h1>
-      <p class="muted small">{fill(ui.updated, { date: formatDay(meta.updated, locale) })}</p>
+      <p class="muted small">
+        {meta.published && <>{fill(ui.published, { date: formatDay(meta.published, locale) })} · </>}
+        {fill(ui.updated, { date: formatDay(meta.updated, locale) })}
+        {meta.author && <> · {meta.author}</>}
+      </p>
       <p class="lead">{meta.answer}</p>
       <Fragment set:html={html} />
       <ContentCta locale={locale} />
