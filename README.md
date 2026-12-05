@@ -54,4 +54,6 @@ On Vercel the `/api/*` routes answer 503 `not_configured` until the waitlist and
 
 The documentation under `/docs` is built elsewhere. Put a built bundle into `docs-dist/` before `pnpm build` and the site serves it and links to it; without the bundle the links are hidden. On Vercel the documentation can also be a separate deployment: set `MIRAGE_DOCS_ORIGIN` to its `https://` origin and the site serves `/docs/` from it and shows the links.
 
+`vercel.json` switches off Vercel's own builds from Git: only the Deploy workflow publishes, because only its output carries the security headers and the address function.
+
 © Mirage Browser. All rights reserved. Firefox is a trademark of the Mozilla Foundation.
