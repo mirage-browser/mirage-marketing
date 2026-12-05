@@ -25,6 +25,7 @@ mirage profiles start "Shop 1" --headless      # prints the Playwright wsEndpoin
 mirage profiles stop "Shop 1"
 mirage profiles create "Shop 2"
 mirage profiles create "Check" --temporary    # deleted when its browser stops
+mirage profiles create "Shop 4" --browser chrome
 mirage profiles update "Shop 2" --status Ready --proxy <proxy-id>
 ```
 
@@ -83,6 +84,6 @@ done
 
 `mirage mcp` connects AI agents: see [AI agents (MCP)](/docs/automation/agents/).
 
-## Mirage Cloud
+## Cloud access
 
-`mirage cloud …` works without the app: it connects the computer to Mirage Cloud as a script with its own keys and manages a workspace's cloud profiles. See [Cloud access for scripts](/docs/automation/cloud/).
+`mirage cloud …` works without the app: it connects the computer to the Mirage server as a script with its own keys and manages a workspace's cloud profiles. See [Cloud access for scripts](/docs/automation/cloud/).

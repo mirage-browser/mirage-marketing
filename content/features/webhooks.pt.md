@@ -37,6 +37,7 @@ Webhooks de equipe, enviados pelo servidor do Mirage mesmo com todos os apps fec
   "source": "device",
   "data": {
     "profile": { "id": "p_12", "name": "Client A", "status": "Ready", "folder": "Clients", "tags": ["eu"] },
+    "issue": "proxy_failed",
     "failure": "timeout",
     "host": "203.0.113.10"
   }

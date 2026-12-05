@@ -39,8 +39,9 @@ MIRAGE_API_KEY=mrg_… npx tsx script.ts
 | `profiles.list({ q, sort, dir, limit, offset })` | Страница профилей |
 | `profiles.iterate({ q, sort, dir, limit })` | Все профили через `for await` |
 | `profiles.get(id)`, `profiles.find(name)` | Профиль по id или точному имени |
-| `profiles.create({ name, os, coreKind, notes, proxyId, folderId, tagIds, templateId })` | Создать профиль с ОС устройства, браузером (`"camoufox"` для Firefox, `"chromium"` для Chrome), прокси, папкой и тегами |
-| `profiles.update(id, patch)` | Изменить имя, заметки, статус, `proxyId`, `folderId` или весь набор `tagIds` |
+| `profiles.create({ name, os, coreKind, notes, proxyId, folderId, tagIds, templateId, settings })` | Создать профиль с ОС устройства, браузером (`"camoufox"` для Firefox, `"chromium"` для Chrome), прокси, папкой, тегами и настройками запуска |
+| `profiles.update(id, patch)` | Изменить имя, заметки, статус, `proxyId`, `folderId`, весь набор `tagIds` или часть настроек запуска `settings` |
+| `profiles.settings(id)` | Настройки запуска: `proxyPool`, `timezone`, `locale`, `geolocation`, `startUrls`, `webrtc`, `deleteProtected` и значения устройства `device`, например `images: "off"` для экономии трафика. В изменении `device` меняет только переданные значения; снять `deleteProtected` нельзя |
 | `profiles.list({ scope: "trash" \| "running", folderId, tagId, status })` | Фильтры списка; `folderId: "none"` для профилей вне папок |
 | `profiles.delete(id)`, `profiles.restore(id)` | В корзину (30 дней) и обратно; запущенный профиль не удаляется |
 | `profiles.importCookies(id, { text, mode })`, `profiles.exportCookies(id, { format, domains })` | Cookies в JSON, Netscape или Base64 |
@@ -76,7 +77,7 @@ mirage.profiles.stop(profile["id"])
 
 С `async_playwright()` тот же вызов возвращает корутину: `session = await mirage.profiles.connect(profile["id"], pw)`.
 
-Методы повторяют TypeScript SDK в snake_case: `profiles.create(name, os=, folder_id=, tag_ids=)`, `profiles.update(id, name=, notes=, status=, proxy_id=, folder_id=, tag_ids=)`, `profiles.import_cookies(id, text)`, `profiles.export_cookies(id, format=)`, `profiles.delete(id)`, `proxies.import_list(text, ...)`, `proxies.change_ip(id)`. Ответы — словари с типами `TypedDict`.
+Методы повторяют TypeScript SDK в snake_case: `profiles.create(name, os=, folder_id=, tag_ids=)`, `profiles.update(id, name=, notes=, status=, proxy_id=, folder_id=, tag_ids=, settings=)`, `profiles.settings(id)`, `profiles.import_cookies(id, text)`, `profiles.export_cookies(id, format=)`, `profiles.delete(id)`, `proxies.import_list(text, ...)`, `proxies.change_ip(id)`. Ответы — словари с типами `TypedDict`.
 
 ## «Человеческий» ввод
 
