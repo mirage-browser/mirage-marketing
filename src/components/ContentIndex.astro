@@ -8,20 +8,25 @@ import type { Locale } from "../lib/legal.js";
 
 interface Props {
   locale: Locale;
-  collection: "use-cases" | "blog";
+  collection: "use-cases" | "blog" | "features";
 }
 const { locale, collection } = Astro.props;
 const ui = CONTENT_UI[locale];
 const prefix = localePrefix(locale);
-const head =
-  collection === "blog"
-    ? { title: ui.blogTitle, description: ui.blogDescription, lead: ui.blogLead }
-    : { title: ui.useCasesTitle, description: ui.useCasesDescription, lead: ui.useCasesLead };
-// Newest first; use cases have no publication date and keep their file order.
+const head = {
+  blog: { title: ui.blogTitle, description: ui.blogDescription, lead: ui.blogLead },
+  "use-cases": { title: ui.useCasesTitle, description: ui.useCasesDescription, lead: ui.useCasesLead },
+  features: { title: ui.featuresTitle, description: ui.featuresDescription, lead: ui.featuresLead },
+}[collection];
+// Blog: newest first. Features: by their hub order. Use cases keep their file order.
 const pages = docs(collection)
   .filter((p) => p.locale === locale)
   .map((p) => doc(collection, p.slug, locale).meta)
-  .sort((a, b) => (b.published ?? "").localeCompare(a.published ?? ""));
+  .sort((a, b) =>
+    collection === "features"
+      ? (a.order ?? 999) - (b.order ?? 999)
+      : (b.published ?? "").localeCompare(a.published ?? ""),
+  );
 ---
 <Base locale={locale} title={head.title} description={head.description} path={`/${collection}/`}>
   <section>

@@ -1,0 +1,45 @@
+---
+// The interactive block of a feature page, chosen by the page's `demo` front matter.
+// Demos without a block yet render nothing, so a content page never waits for the site.
+import AppDemo from "./AppDemo.astro";
+import { CONTENT_UI } from "../i18n/content.js";
+import type { DocMeta } from "../lib/content/schema.js";
+import type { Locale } from "../lib/legal.js";
+
+interface Props {
+  locale: Locale;
+  demo: NonNullable<DocMeta["demo"]>;
+}
+const { locale, demo } = Astro.props;
+const ui = CONTENT_UI[locale];
+const sections = {
+  fingerprint: "templates",
+  "proxy-check": "proxies",
+  sync: "sync",
+  scenario: "automation",
+  team: "team",
+  recording: "recordings",
+  mcp: "agents",
+} as const;
+const section = demo in sections ? sections[demo as keyof typeof sections] : undefined;
+---
+{
+  section && (
+    <aside class="try" aria-label={ui.tryIt}>
+      <p class="try-head">
+        <strong>{ui.tryIt}</strong> <span class="muted small">{ui.tryItNote}</span>
+      </p>
+      <AppDemo locale={locale} initial={section} autoplay={false} />
+    </aside>
+  )
+}
+
+<style>
+  .try {
+    margin: 32px 0 40px;
+    max-width: 680px;
+  }
+  .try-head {
+    margin: 0 0 12px;
+  }
+</style>

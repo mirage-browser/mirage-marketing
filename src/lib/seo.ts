@@ -26,6 +26,8 @@ export const INDEXED_PATHS: readonly string[] = [
   ...LEGAL_DOCS.map((doc) => `/legal/${doc}/`),
   "/compare/",
   ...contentPaths("compare", [...comparePages(), ...docs("compare")]),
+  "/features/",
+  ...contentPaths("features", docs("features")),
   "/use-cases/",
   ...contentPaths("use-cases", docs("use-cases")),
   "/blog/",

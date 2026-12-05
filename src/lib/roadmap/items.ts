@@ -198,12 +198,15 @@ export const ROADMAP_ITEMS: readonly RoadmapItem[] = [
   },
   {
     id: "chromium-core",
-    status: "considering",
-    stage: "later",
-    title: { en: "Chromium-based core", ru: "Ядро на Chromium" },
+    status: "in_progress",
+    stage: "alpha",
+    title: {
+      en: "Chromium-based core: rolling out gradually",
+      ru: "Ядро на Chromium: выкатываем постепенно",
+    },
     summary: {
-      en: "A second engine for sites that expect Chrome, with Chrome extensions and CDP for Puppeteer and Selenium.",
-      ru: "Второй движок для сайтов, которые ждут Chrome, с расширениями Chrome и CDP для Puppeteer и Selenium.",
+      en: "Chrome profiles for sites that expect Chrome, with Chrome extensions and CDP for Puppeteer and Selenium. They reach accounts in stages.",
+      ru: "Профили Chrome для сайтов, которые ждут Chrome, с расширениями Chrome и CDP для Puppeteer и Selenium. Открываем их аккаунтам поэтапно.",
     },
   },
   {

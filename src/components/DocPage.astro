@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import ContentCta from "./ContentCta.astro";
+import FeatureDemo from "./FeatureDemo.astro";
 import { CONTENT_UI } from "../i18n/content.js";
 import { localePrefix } from "../i18n/strings.js";
 import { doc } from "../lib/content/load.js";
@@ -20,7 +21,13 @@ const ui = CONTENT_UI[locale];
 const prefix = localePrefix(locale);
 const { meta, markdown } = doc(collection, slug, locale);
 const html = await renderMarkdown(markdown, prefix);
-const hubLabel = { compare: ui.compareNav, "use-cases": ui.useCasesNav, blog: ui.blogNav, check: ui.blogNav };
+const hubLabel = {
+  compare: ui.compareNav,
+  "use-cases": ui.useCasesNav,
+  blog: ui.blogNav,
+  check: ui.blogNav,
+  features: ui.featuresNav,
+};
 const hub = { href: `${prefix}/${collection}/`, label: hubLabel[collection] };
 const { siteUrl } = siteConfig();
 const abs = (path: string): string => new URL(path, siteUrl).href;
@@ -57,6 +64,7 @@ const jsonLd = [
         {meta.author && <> · {meta.author}</>}
       </p>
       <p class="lead">{meta.answer}</p>
+      {meta.demo && meta.demo !== "none" && <FeatureDemo locale={locale} demo={meta.demo} />}
       <Fragment set:html={html} />
       <ContentCta locale={locale} />
     </article>
