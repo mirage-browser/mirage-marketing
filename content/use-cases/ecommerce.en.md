@@ -25,7 +25,7 @@ A Mirage profile is a separate browser environment. Each store gets its own cook
 
 ## How does a team work in the same stores?
 
-Share the profiles of a store with the people who run it. They work in the same session without knowing the password, and the activity journal shows who opened the profile and when. Cloud profiles are end-to-end encrypted, so store sessions are readable only on your team's devices.
+Share the profiles of a store with the people who run it. They work in the same session without knowing the password. Cloud profiles are end-to-end encrypted, so store sessions are readable only on your team's devices.
 
 ## Can I repeat a routine across stores?
 

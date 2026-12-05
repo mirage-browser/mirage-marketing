@@ -33,7 +33,6 @@ const rows: Row[] = [
         // Blackbox recordings stay on the computer for now: the cloud limit is not shown until cloud
         // recordings exist and the server checks it.
         [t.rows.syncWindows, (p) => count(p.limits.syncWindows)],
-        [t.rows.audit, (p) => days(p.limits.auditRetentionDays)],
         [t.rows.trash, (p) => days(p.limits.trashDays)],
         [t.rows.roles, (p) => (p.limits.flexibleRoles ? t.yes : t.no)],
       ] satisfies Row[])

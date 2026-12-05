@@ -20,7 +20,6 @@ Profiles live in a team workspace. A teammate opens a shared profile and is alre
 |---|---|
 | Roles | Decide who can create, edit, launch and share profiles. Flexible roles start on the Team plan |
 | Folders and tags | Group profiles by client or project and give access by folder |
-| Activity journal | Shows who opened, changed or shared a profile, kept from 7 days on Free to a year on Agency |
 | Blackbox recorder | An encrypted record of pages, clicks and network errors in a session, if you turn it on |
 
 ## Can Mirage read our clients' sessions?
