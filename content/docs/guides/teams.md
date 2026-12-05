@@ -1,0 +1,57 @@
+---
+title: Teams
+description: Create a team, invite colleagues by link or email, give them roles, share profiles with the team and remove members.
+---
+
+A team shares profiles, proxies and extensions between several people. Team data is end-to-end encrypted like your own cloud profiles: the keys live on the members' devices, and the Mirage server cannot read profiles, names or settings.
+
+Teams need an account with cloud sync turned on (see [Cloud sync](/docs/guides/cloud/)) and the Team plan or higher (see [Plans and payment](/docs/guides/plans/)). Everything below happens on the **Team** page.
+
+## Create a team
+
+**New team** asks for a **Name**. The name is encrypted too: only members see it. You become the team's owner. If you are in several teams, pick one with the **Team** switch at the top of the page.
+
+## Invite someone
+
+On the **Invitations** tab, choose **Invite someone** and pick **How**:
+
+- **By link.** **Create link**, then **Copy link** and send it through a channel you trust. Whoever opens the link first joins; your app checks their keys and gives access by itself within a minute.
+- **By email.** Enter the **Email** and **Send invitation**. When the person accepts, choose **Compare number** next to the invitation and ask them to read the safety number in their app. Choose **The numbers match** and **Give access** only if it matches exactly. This step makes sure nobody in the middle got the team key.
+
+**Open invitations** lists invitations that are not used yet. **Revoke** cancels one.
+
+## Join a team
+
+Open the link you received, or choose **Join by link** on the **Team** page, paste the **Invitation link** and **Check**. Mirage shows who invites you and with which role; **Join** accepts. The team appears once the inviter's app gives you access. For an email invitation, compare the safety number with the inviter first.
+
+If you are not signed in or cloud sync is off, Mirage asks you to turn it on and then opens the join window by itself.
+
+## Roles
+
+Each member has a role. The **Roles** tab shows them:
+
+- **Owner**: full rights in every section, billing included.
+- **Admin**: manages profiles, proxies, extensions, automation, members and settings; sees billing and the journal.
+- **Manager**: manages all profiles, proxies and extensions, edits automation, sees members, the journal and settings.
+- **Member**: edits the profiles and folders given to them, edits automation, sees proxies, extensions and members.
+- **Viewer**: sees the profiles and folders given to them, extensions and members; no automation.
+
+On plans with roles of your own, **New role** sets the rights per section (profiles, proxies, extensions, automation, members, billing, journal, settings): **None**, **View**, **Edit** or **Manage**. The **Base role** decides which system role the member counts as, for example who may change the team's members. A role that someone still has cannot be deleted: give them another role first.
+
+To change a member's role, pick it next to their name on the members tab.
+
+## Share profiles with the team
+
+On the **Profiles** page, select the profiles, then **More › Share with team** and the team. The team's members see them according to their roles. A profile that was in the cloud before cannot move to another workspace: save a copy and share the copy.
+
+Depending on their role, a member may see a team profile without its saved passwords, or be allowed to launch it only by hand, not from scripts and agents. Mirage says so when such a limit applies.
+
+A cloud profile is open on one device at a time, for team profiles too: if a colleague has it open, Mirage asks to close it there first.
+
+## Remove a member
+
+Choose **Remove** next to the member. They lose access at once, and the team key changes, so they cannot read anything new. Whatever they already downloaded stays on their devices.
+
+## Events for your own systems
+
+The Mirage server can send the team's events (profiles added and deleted, members, who holds a profile) to your address. See [Webhooks](/docs/automation/webhooks/).

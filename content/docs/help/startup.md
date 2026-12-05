@@ -13,7 +13,7 @@ Mirage Browser keeps a device key in your operating system's keychain. The key p
 
 - **macOS:** if a keychain prompt appeared, choose **Always Allow**. If you selected **Deny**, open the app again and allow access.
 - **Windows:** the key is protected by your Windows account. This message usually means the app runs under a different user or a restricted account. Run it as your usual user.
-- **Linux:** the app needs a Secret Service keyring (GNOME Keyring) or KWallet that is installed and unlocked. Minimal desktops and window managers often have none.
+- **Linux:** the app uses a Secret Service keyring (GNOME Keyring) or KWallet. If the system has none, Mirage asks once to protect the data on this computer with a passphrase instead, and asks for it at each start. Mirage cannot recover a forgotten passphrase: without it, proxy passwords, the sign-in and recordings on this computer are lost, and cloud profiles come back with your recovery key. To use a keyring instead, install one:
   - Ubuntu, Debian: `sudo apt install gnome-keyring`, then sign out and back in.
   - Fedora: `sudo dnf install gnome-keyring`, then sign out and back in.
   - KDE: make sure KWallet is enabled in **System Settings → KWallet**.
