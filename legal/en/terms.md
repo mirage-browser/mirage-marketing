@@ -46,6 +46,8 @@ The app includes open source components, including a browser core based on Firef
 
 ## 5a. Mirage balance, bonuses, referrals and Founders
 
+> **Not available yet.** The Mirage balance and top-ups are not open in the app. This section describes how they will work and applies from the day they open; we will announce that day by email and in the app.
+
 - **What the balance is.** The balance is prepayment for the Service, counted in US dollars. It is not money, electronic money or a crypto token: it cannot be withdrawn, transferred to another account or exchanged, and earns no interest. It pays for plans, seats and add-ons.
 - **Top-ups.** The balance is topped up with crypto through the payment gateway, $10 to $500 at a time. We credit the dollar amount the gateway actually received, including an underpayment and a second transfer to the same invoice.
 - **Top-up bonus.** A top-up of $50 or more earns a 3% bonus, $200 or more 5%, of the amount actually received.
