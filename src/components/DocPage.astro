@@ -55,7 +55,7 @@ const jsonLd = [
 ---
 <Base locale={locale} title={meta.title} description={meta.description} path={`/${collection}/${slug}/`} jsonLd={jsonLd}>
   <section>
-    <article class="wrap prose">
+    <article class="wrap prose" data-copy-label={ui.copy} data-copied-label={ui.copied}>
       <p class="crumb"><a href={hub.href}>{hub.label}</a></p>
       <h1>{meta.title}</h1>
       <p class="muted small">
@@ -70,6 +70,32 @@ const jsonLd = [
     </article>
   </section>
 </Base>
+
+<script>
+  // Copy buttons of the code frames: shown only where the clipboard works.
+  if (navigator.clipboard) {
+    for (const article of document.querySelectorAll<HTMLElement>("[data-copy-label]")) {
+      const { copyLabel = "", copiedLabel = "" } = article.dataset;
+      for (const button of article.querySelectorAll<HTMLButtonElement>("button[data-copy]")) {
+        const code = button.closest("figure")?.querySelector("pre");
+        if (!code) continue;
+        button.textContent = copyLabel;
+        button.hidden = false;
+        let reset: number | undefined;
+        button.addEventListener("click", async () => {
+          await navigator.clipboard.writeText(code.textContent ?? "");
+          button.textContent = copiedLabel;
+          button.dataset.done = "";
+          window.clearTimeout(reset);
+          reset = window.setTimeout(() => {
+            button.textContent = copyLabel;
+            delete button.dataset.done;
+          }, 2000);
+        });
+      }
+    }
+  }
+</script>
 
 <style>
   .crumb {

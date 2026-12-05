@@ -319,6 +319,62 @@ tbody tr:hover {
   padding: 0;
   font-size: inherit;
 }
+/* Highlighted code: colours from the site palette (Shiki "css-variables" theme). */
+.prose {
+  --astro-code-foreground: var(--text);
+  --astro-code-background: var(--surface);
+  --astro-code-token-keyword: #ff9fb2;
+  --astro-code-token-string: #9fe2bf;
+  --astro-code-token-string-expression: #9fe2bf;
+  --astro-code-token-constant: #8fd3ff;
+  --astro-code-token-function: #ffd27a;
+  --astro-code-token-parameter: var(--text);
+  --astro-code-token-comment: var(--text-faint);
+  --astro-code-token-punctuation: var(--text-muted);
+  --astro-code-token-link: var(--accent);
+}
+.code-frame {
+  margin: 20px 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow: hidden;
+}
+.code-frame figcaption {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 36px;
+  padding: 0 8px 0 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-raised);
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+}
+.code-frame figcaption button {
+  margin-left: auto;
+  min-height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  cursor: pointer;
+}
+.code-frame figcaption button:hover {
+  color: var(--text);
+}
+.code-frame figcaption button[data-done] {
+  color: var(--ok);
+  border-color: color-mix(in srgb, var(--ok) 50%, var(--border));
+}
+.prose .code-frame pre {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
 .prose hr {
   border: 0;
   border-top: 1px solid var(--border);
