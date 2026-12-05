@@ -54,6 +54,7 @@ export function securityHeaders({ scripts, umamiSrc }) {
     "Referrer-Policy": "no-referrer",
     "X-Content-Type-Options": "nosniff",
     "X-Frame-Options": "DENY",
+    "Strict-Transport-Security": "max-age=63072000; includeSubDomains",
     "Permissions-Policy": "camera=(), microphone=(), geolocation=(), interest-cohort=()",
   };
 }
