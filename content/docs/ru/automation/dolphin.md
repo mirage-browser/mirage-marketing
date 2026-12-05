@@ -28,7 +28,7 @@ Mirage умеет отвечать на те немногие эндпоинты
 
 В ответе на запуск есть `automation.browser` — ядро, на котором работает профиль:
 
-- `chromium` (Chrome-профили): `automation.wsEndpoint` — адрес CDP, поэтому `chromium.connectOverCDP`, `puppeteer.connect({ browserWSEndpoint })` и другие CDP-клиенты работают как с Dolphin, с любой версией Playwright или Puppeteer. `automation.debuggerAddress` нужен для Selenium (см. [SDK](/docs/automation/sdk/#chrome-профили-puppeteer-selenium-и-cdp)).
+- `chromium` (Chrome-профили): `automation.wsEndpoint` — адрес CDP, поэтому `chromium.connectOverCDP`, `puppeteer.connect({ browserWSEndpoint })` и другие CDP-клиенты работают как с Dolphin, с любой версией Playwright или Puppeteer. `automation.debuggerAddress` (только с `&debugger=1` в адресе запуска) нужен для Selenium (см. [SDK](/docs/automation/sdk/#chrome-профили-puppeteer-selenium-и-cdp)).
 - `firefox` (Firefox-профили): `automation.wsEndpoint` — адрес Playwright. Подключайтесь через `firefox.connect`; минорная версия вашего Playwright должна совпадать с `automation.playwrightVersion`.
 
 `automation.wsUrl` в обоих случаях — адрес целиком.
