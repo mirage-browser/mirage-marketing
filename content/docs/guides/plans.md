@@ -24,7 +24,7 @@ The button to try Team for 14 days turns on the Team plan without a card. An ema
 **Choose a plan** opens the plan dialog. Pick the plan, the **Billing period** (yearly is cheaper) and the **Payment method**, then tick the agreement to the Terms of Service and the Refund Policy. Both texts open right in the dialog.
 
 - **Pay by card** opens the payment page in your browser. The payment provider charges the card. A card subscription renews every period until you turn renewal off.
-- **Pay with crypto**, where it is offered, opens an invoice in your browser (USDT, BTC and other coins). Crypto pays for one period and does **not** renew by itself: Mirage reminds you 7, 3 and 1 days before the period ends. If an invoice was paid only in part, it shows how much arrived and **Pay the rest**.
+- **Pay with crypto** opens an invoice in your browser (USDT, BTC and other coins, through NOWPayments). Crypto pays for one period and does **not** renew by itself: Mirage reminds you 7, 3 and 1 days before the period ends. If an invoice was paid only in part, it shows how much arrived and **Pay the rest**.
 
 The page says it is waiting for the payment until the provider confirms it; then the plan changes by itself.
 
