@@ -1,8 +1,10 @@
 ---
+import { fullLocale } from "../lib/locales.js";
+import { pageHref } from "../lib/seo.js";
 import { docsHref } from "../lib/docs.js";
 import Logo from "./Logo.astro";
 import { CONTENT_UI } from "../i18n/content.js";
-import { STRINGS, localePrefix } from "../i18n/strings.js";
+import { STRINGS } from "../i18n/strings.js";
 import { LEGAL_DOCS, type Locale } from "../lib/legal.js";
 import { siteConfig } from "../lib/site.js";
 
@@ -11,43 +13,42 @@ interface Props {
 }
 const { locale } = Astro.props;
 const t = STRINGS[locale];
-const prefix = localePrefix(locale);
-const contact = siteConfig().legal[locale].contact_email;
+const contact = siteConfig().legal[fullLocale(locale)].contact_email;
 const docs = docsHref(locale);
 const ui = CONTENT_UI[locale];
 ---
 <footer class="site-footer">
   <div class="wrap cols">
     <div class="about">
-      <a class="brand" href={`${prefix}/`}><Logo /> <span>Mirage Browser</span></a>
+      <a class="brand" href={pageHref(locale, "/")}><Logo /> <span>Mirage Browser</span></a>
       <p class="muted small">{t.footer.tagline}</p>
     </div>
     <div>
       <h2 class="h">{t.footer.product}</h2>
       <ul>
-        <li><a href={`${prefix}/features/`}>{t.nav.features}</a></li>
-        <li><a href={`${prefix}/pricing/`}>{t.nav.pricing}</a></li>
-        <li><a href={`${prefix}/download/`}>{t.nav.download}</a></li>
-        <li><a href={`${prefix}/roadmap/`}>{t.nav.roadmap}</a></li>
-        <li><a href={`${prefix}/security/`}>{t.nav.security}</a></li>
-        <li><a href={`${prefix}/telemetry/`}>{t.nav.telemetry}</a></li>
-        <li><a href={`${prefix}/compare/`}>{ui.compareNav}</a></li>
-        <li><a href={`${prefix}/use-cases/`}>{ui.useCasesNav}</a></li>
-        <li><a href={`${prefix}/blog/`}>{ui.blogNav}</a></li>
-        <li><a href={`${prefix}/check/`}>{ui.checkNav}</a></li>
+        <li><a href={pageHref(locale, "/features/")}>{t.nav.features}</a></li>
+        <li><a href={pageHref(locale, "/pricing/")}>{t.nav.pricing}</a></li>
+        <li><a href={pageHref(locale, "/download/")}>{t.nav.download}</a></li>
+        <li><a href={pageHref(locale, "/roadmap/")}>{t.nav.roadmap}</a></li>
+        <li><a href={pageHref(locale, "/security/")}>{t.nav.security}</a></li>
+        <li><a href={pageHref(locale, "/telemetry/")}>{t.nav.telemetry}</a></li>
+        <li><a href={pageHref(locale, "/compare/")}>{ui.compareNav}</a></li>
+        <li><a href={pageHref(locale, "/use-cases/")}>{ui.useCasesNav}</a></li>
+        <li><a href={pageHref(locale, "/blog/")}>{ui.blogNav}</a></li>
+        <li><a href={pageHref(locale, "/check/")}>{ui.checkNav}</a></li>
         {docs && <li><a href={docs}>{t.nav.docs}</a></li>}
       </ul>
     </div>
     <div>
       <h2 class="h">{t.footer.legal}</h2>
       <ul>
-        {LEGAL_DOCS.map((doc) => <li><a href={`${prefix}/legal/${doc}/`}>{t.legal[doc]}</a></li>)}
+        {LEGAL_DOCS.map((doc) => <li><a href={pageHref(locale, `/legal/${doc}/`)}>{t.legal[doc]}</a></li>)}
       </ul>
     </div>
     <div>
       <h2 class="h">{t.footer.contact}</h2>
       <ul>
-        <li><a href={`${prefix}/support/`}>{t.nav.support}</a></li>
+        <li><a href={pageHref(locale, "/support/")}>{t.nav.support}</a></li>
         <li><a href={`mailto:${contact}`}>{contact}</a></li>
       </ul>
     </div>

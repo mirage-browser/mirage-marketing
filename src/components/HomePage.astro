@@ -1,13 +1,14 @@
 ---
 import Base from "../layouts/Base.astro";
 import Landing from "./Landing.astro";
-import { STRINGS, localePrefix } from "../i18n/strings.js";
+import { STRINGS } from "../i18n/strings.js";
+import { localized } from "../lib/seo.js";
 import { homeJsonLd } from "../lib/seo.js";
 import { siteConfig } from "../lib/site.js";
-import type { Locale } from "../lib/legal.js";
+import type { MainLocale } from "../lib/locales.js";
 
 interface Props {
-  locale: Locale;
+  locale: MainLocale;
 }
 const { locale } = Astro.props;
 const t = STRINGS[locale];
@@ -15,7 +16,7 @@ const { siteUrl } = siteConfig();
 const jsonLd = homeJsonLd({
   locale,
   siteUrl: new URL("/", siteUrl).href,
-  pageUrl: new URL(`${localePrefix(locale)}/`, siteUrl).href,
+  pageUrl: new URL(localized(locale, "/"), siteUrl).href,
   description: t.meta.description,
   faq: t.faq.items,
 });

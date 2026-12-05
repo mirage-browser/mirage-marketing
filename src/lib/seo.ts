@@ -1,18 +1,31 @@
 // Search-engine files and structured data. Pure functions, so tests run without a build.
 import { PLAN_PRICES, type PlanId } from "./billing.js";
 import { comparePages, docs } from "./content/load.js";
-import { LEGAL_DOCS, LOCALES, type Locale } from "./legal.js";
+import { LEGAL_DOCS } from "./legal.js";
+import {
+  FULL_LOCALES,
+  LOCALES,
+  PARTIAL_PAGES,
+  isFullLocale,
+  type Locale,
+  type PartialLocale,
+} from "./locales.js";
 
-/** Content pages that exist in every language of the site; the hub "index" has its own path. */
-function contentPaths(dir: string, pages: readonly { slug: string; locale: string }[]): string[] {
+/** Content pages that exist in every given language; the hub "index" has its own path. */
+function contentPaths(
+  dir: string,
+  pages: readonly { slug: string; locale: string }[],
+  locales: readonly Locale[] = FULL_LOCALES,
+): string[] {
   const slugs = [...new Set(pages.map((p) => p.slug))].filter((slug) => slug !== "index").sort();
   return slugs
-    .filter((slug) => LOCALES.every((locale) => pages.some((p) => p.slug === slug && p.locale === locale)))
+    .filter((slug) => locales.every((locale) => pages.some((p) => p.slug === slug && p.locale === locale)))
     .map((slug) => `/${dir}/${slug}/`);
 }
 
 /**
- * Indexed pages, as paths without the locale prefix. Every one exists in every locale. A test walks
+ * Indexed pages, as paths without the locale prefix. Every one exists in English and Russian;
+ * PARTIAL_PATHS says which of them the other languages carry. A test walks
  * src/pages and fails when a page is added without being listed here or in NOINDEX_PREFIXES.
  */
 export const INDEXED_PATHS: readonly string[] = [
@@ -35,6 +48,29 @@ export const INDEXED_PATHS: readonly string[] = [
   "/check/",
 ];
 
+const FEATURE_DOCS = docs("features");
+
+/** Pages of each partial language: its static pages, and the feature hub with the features it has. */
+function partialPaths(locale: PartialLocale): readonly string[] {
+  const features = contentPaths("features", FEATURE_DOCS, [locale]);
+  return [...PARTIAL_PAGES[locale], ...(features.length > 0 ? ["/features/", ...features] : [])];
+}
+export const PARTIAL_PATHS: Record<PartialLocale, readonly string[]> = {
+  uk: partialPaths("uk"),
+  pt: partialPaths("pt"),
+  es: partialPaths("es"),
+};
+
+/** Languages a page exists in, English first. Paths outside the index exist in English and Russian. */
+export function pageLocales(path: string): Locale[] {
+  return LOCALES.filter((locale) => (isFullLocale(locale) ? true : PARTIAL_PATHS[locale].includes(path)));
+}
+
+/** Address of a page in a language, or of its English version when the language lacks it. */
+export function pageHref(locale: Locale, path: string): string {
+  return localized(pageLocales(path).includes(locale) ? locale : "en", path);
+}
+
 /** Pages that read a token from the URL or only confirm an action: never indexed. */
 export const NOINDEX_PREFIXES: readonly string[] = ["/waitlist/", "/billing/", "/404/"];
 
@@ -49,9 +85,9 @@ const xmlEscape = (s: string): string =>
 export function sitemapXml(siteUrl: string, paths: readonly string[] = INDEXED_PATHS): string {
   const abs = (p: string) => xmlEscape(new URL(p, siteUrl).href);
   const urls = paths.flatMap((path) =>
-    LOCALES.map((locale) => {
+    pageLocales(path).map((locale, _i, locales) => {
       const alternates = [
-        ...LOCALES.map(
+        ...locales.map(
           (alt) => `    <xhtml:link rel="alternate" hreflang="${alt}" href="${abs(localized(alt, path))}"/>`,
         ),
         `    <xhtml:link rel="alternate" hreflang="x-default" href="${abs(path)}"/>`,
@@ -99,7 +135,9 @@ export function robotsTxt(siteUrl: string, publish: boolean, docs = true): strin
   if (!publish) return "User-agent: *\nDisallow: /\n";
   const rules = [
     "Allow: /",
-    ...new Set(LOCALES.flatMap((locale) => NOINDEX_PREFIXES.map((p) => `Disallow: ${localized(locale, p)}`))),
+    ...new Set(
+      FULL_LOCALES.flatMap((locale) => NOINDEX_PREFIXES.map((p) => `Disallow: ${localized(locale, p)}`)),
+    ),
   ];
   const lines = [
     ...NAMED_CRAWLERS.map((c) => `User-agent: ${c.agent}`),

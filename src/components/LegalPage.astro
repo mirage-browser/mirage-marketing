@@ -1,16 +1,17 @@
 ---
 import Base from "../layouts/Base.astro";
-import { STRINGS, localePrefix } from "../i18n/strings.js";
-import { renderLegal, type LegalDoc, type Locale } from "../lib/legal.js";
+import { STRINGS } from "../i18n/strings.js";
+import { localized } from "../lib/seo.js";
+import { renderLegal, type LegalDoc, type LegalLocale } from "../lib/legal.js";
 import { siteConfig } from "../lib/site.js";
 
 interface Props {
-  locale: Locale;
+  locale: LegalLocale;
   doc: LegalDoc;
 }
 const { locale, doc } = Astro.props;
 const t = STRINGS[locale];
-const { meta, html } = await renderLegal(locale, doc, siteConfig().legal[locale], `${localePrefix(locale)}/legal/`);
+const { meta, html } = await renderLegal(locale, doc, siteConfig().legal[locale], localized(locale, "/legal/"));
 ---
 <Base locale={locale} title={meta.title} description={t.legalDescriptions[doc]} path={`/legal/${doc}/`}>
   <section>

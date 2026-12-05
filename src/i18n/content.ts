@@ -1,5 +1,8 @@
 // Chrome of the content pages (comparisons, use cases). The pages themselves are data in content/.
 import type { Locale } from "../lib/legal.js";
+import { ES_CONTENT } from "./es.js";
+import { PT_CONTENT } from "./pt.js";
+import { UK_CONTENT } from "./uk.js";
 
 const en = {
   compareNav: "Comparisons",
@@ -106,4 +109,12 @@ const ru: typeof en = {
   },
 };
 
-export const CONTENT_UI: Record<Locale, typeof en> = { en, ru };
+export type ContentUi = typeof en;
+
+export const CONTENT_UI: Record<Locale, ContentUi> = {
+  en,
+  ru,
+  uk: { ...en, ...UK_CONTENT },
+  pt: { ...en, ...PT_CONTENT },
+  es: { ...en, ...ES_CONTENT },
+};

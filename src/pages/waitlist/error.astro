@@ -1,11 +1,11 @@
 ---
 import MessagePage from "../../components/MessagePage.astro";
-import { STRINGS, localePrefix } from "../../i18n/strings.js";
+import { STRINGS } from "../../i18n/strings.js";
 const t = STRINGS["en"];
 ---
 <MessagePage locale="en" path="/waitlist/error/" title={t.pages.error.title}>
   <p class="status" data-kind="error" data-errors={JSON.stringify(t.waitlist.errors)} id="reason"></p>
-  <p><a class="btn btn-primary" href={`${localePrefix("en")}/#waitlist`}>{t.pages.error.back}</a></p>
+  <p><a class="btn btn-primary" href={"/#waitlist"}>{t.pages.error.back}</a></p>
 </MessagePage>
 <script>
   const el = document.getElementById("reason");

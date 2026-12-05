@@ -1,7 +1,8 @@
 ---
+import { pageHref } from "../lib/seo.js";
 import Base from "../layouts/Base.astro";
 import PricingTable from "./PricingTable.astro";
-import { STRINGS, localePrefix } from "../i18n/strings.js";
+import { STRINGS } from "../i18n/strings.js";
 import { OVERLIMIT_DAYS, TRIAL_DAYS, addons, fill, planName, yearlySavingPercent } from "../lib/pricing.js";
 import type { Locale } from "../lib/legal.js";
 
@@ -11,7 +12,6 @@ interface Props {
 const { locale } = Astro.props;
 const s = STRINGS[locale];
 const t = s.pricing;
-const prefix = localePrefix(locale);
 const list = addons();
 ---
 <Base locale={locale} title={t.title} description={t.metaDescription} path="/pricing/">
@@ -22,7 +22,7 @@ const list = addons();
       <p><span class="badge">{t.payStatus}</span></p>
       <PricingTable locale={locale} full />
       <p class="muted small">{fill(t.trial, { days: TRIAL_DAYS })}</p>
-      <p><a class="btn btn-primary" href={`${prefix}/#waitlist`}>{s.nav.join}</a></p>
+      <p><a class="btn btn-primary" href={`${pageHref(locale, "/")}#waitlist`}>{s.nav.join}</a></p>
     </div>
   </section>
 
@@ -61,7 +61,7 @@ const list = addons();
       <h2>{t.payTitle}</h2>
       <div class="prose">
         <ul>{t.pay.map((item) => <li>{fill(item, { days: OVERLIMIT_DAYS })}</li>)}</ul>
-        <p>{t.refundsText} <a href={`${prefix}/legal/refunds/`}>{t.refunds}</a>.</p>
+        <p>{t.refundsText} <a href={pageHref(locale, "/legal/refunds/")}>{t.refunds}</a>.</p>
       </div>
     </div>
   </section>

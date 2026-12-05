@@ -4,9 +4,11 @@ import { fileURLToPath } from "node:url";
 import { PLAN_PRICES } from "../src/lib/billing.js";
 import { describe, expect, it } from "vitest";
 import { LEGAL_DOCS } from "../src/lib/legal.js";
+import { LOCALES } from "../src/lib/locales.js";
 import {
   INDEXED_PATHS,
   NAMED_CRAWLERS,
+  PARTIAL_PATHS,
   NOINDEX_PREFIXES,
   homeJsonLd,
   jsonLdScript,
@@ -16,14 +18,17 @@ import {
 
 const pagesDir = fileURLToPath(new URL("../src/pages/", import.meta.url));
 
-/** Routes of the .astro pages under a folder, as "/path/" without the locale prefix. */
-function routes(dir: string): string[] {
+/**
+ * Routes of the .astro pages under a folder, as "/path/" without the locale prefix. A [slug] route
+ * stands for the content pages of its section among `paths`.
+ */
+function routes(dir: string, paths: readonly string[] = INDEXED_PATHS): string[] {
   const out: string[] = [];
   const walk = (d: string) => {
     for (const entry of readdirSync(d, { withFileTypes: true })) {
       const full = join(d, entry.name);
       if (entry.isDirectory()) {
-        if (d === pagesDir && entry.name === "ru") continue;
+        if (d === pagesDir && (LOCALES as readonly string[]).includes(entry.name)) continue;
         walk(full);
       } else if (entry.name.endsWith(".astro")) {
         const rel = relative(dir, full).replace(/\.astro$/, "");
@@ -32,7 +37,7 @@ function routes(dir: string): string[] {
         else if (route.includes("[slug]")) {
           // Content routes: one page per content file, the same set in every locale.
           const dirName = route.split("/")[1] ?? "";
-          out.push(...INDEXED_PATHS.filter((p) => p.startsWith(`/${dirName}/`) && p !== `/${dirName}/`));
+          out.push(...paths.filter((p) => p.startsWith(`/${dirName}/`) && p !== `/${dirName}/`));
         } else out.push(route);
       }
     }
@@ -50,9 +55,19 @@ describe("sitemap and robots", () => {
     expect(ru).toEqual([...INDEXED_PATHS].sort());
   });
 
-  it("gives each page both locales and x-default as alternates", () => {
+  it("builds exactly the pages each partial language lists", () => {
+    for (const [locale, paths] of Object.entries(PARTIAL_PATHS)) {
+      expect(paths.length, locale).toBeGreaterThan(0);
+      expect(routes(join(pagesDir, locale), paths), locale).toEqual([...paths].sort());
+      for (const path of paths) expect(INDEXED_PATHS, `${locale} ${path}`).toContain(path);
+    }
+  });
+
+  it("gives each page its locales and x-default as alternates", () => {
     const xml = sitemapXml("https://example.com", ["/download/"]);
-    expect(xml.match(/<url>/g)).toHaveLength(2);
+    expect(xml.match(/<url>/g)).toHaveLength(3);
+    expect(xml).toContain('hreflang="uk" href="https://example.com/uk/download/"');
+    expect(xml).not.toContain("/pt/download/");
     expect(xml).toContain("<loc>https://example.com/download/</loc>");
     expect(xml).toContain("<loc>https://example.com/ru/download/</loc>");
     expect(xml).toContain('hreflang="ru" href="https://example.com/ru/download/"');

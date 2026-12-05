@@ -1,6 +1,6 @@
 // Public roadmap. Edited by pull request; ids are stable because votes refer to them.
 // Keep it in step with ROADMAP.md, in words a user understands, without dates we cannot keep.
-import type { Locale } from "../legal.js";
+import type { FullLocale } from "../locales.js";
 
 export const ROADMAP_STATUSES = ["in_progress", "planned", "considering", "shipped"] as const;
 export type RoadmapStatus = (typeof ROADMAP_STATUSES)[number];
@@ -11,8 +11,8 @@ export interface RoadmapItem {
   id: string;
   status: RoadmapStatus;
   stage: RoadmapStage;
-  title: Record<Locale, string>;
-  summary: Record<Locale, string>;
+  title: Record<FullLocale, string>;
+  summary: Record<FullLocale, string>;
 }
 
 export const ROADMAP_ITEMS: readonly RoadmapItem[] = [

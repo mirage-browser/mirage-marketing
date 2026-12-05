@@ -2,7 +2,7 @@
 // was checked: comparative claims must be verifiable. A publish
 // build refuses prices older than PRICE_MAX_AGE_DAYS, so the monthly check in
 // docs/marketing/seo/calendar.md cannot be skipped silently; tests do not depend on today's date.
-import type { Locale } from "./legal.js";
+import type { MainLocale } from "./locales.js";
 
 export interface CompetitorPrice {
   product: string;
@@ -11,7 +11,7 @@ export interface CompetitorPrice {
   /** YYYY-MM-DD, the day the price was read from the source. */
   checkedOn: string;
   /** The landing example: 100 cloud profiles for a team of three, per month. */
-  teamOf3With100Profiles: Record<Locale, string>;
+  teamOf3With100Profiles: Record<MainLocale, string>;
 }
 
 export const PRICE_MAX_AGE_DAYS = 35;
@@ -21,25 +21,33 @@ export const COMPETITOR_PRICES: readonly CompetitorPrice[] = [
     product: "Dolphin Anty",
     source: "https://docs.dolphin-anty.com/en/personal-cabinet/plans-in-dolphin-anty",
     checkedOn: "2026-12-04",
-    teamOf3With100Profiles: { en: "~$89 + extra seats", ru: "~$89 + доплата за места" },
+    teamOf3With100Profiles: {
+      en: "~$89 + extra seats",
+      ru: "~$89 + доплата за места",
+      uk: "~$89 + доплата за місця",
+    },
   },
   {
     product: "GoLogin",
     source: "https://gologin.com/pricing/",
     checkedOn: "2026-12-04",
-    teamOf3With100Profiles: { en: "~$39, teams only on Business", ru: "~$39, команда только на Business" },
+    teamOf3With100Profiles: {
+      en: "~$39, teams only on Business",
+      ru: "~$39, команда только на Business",
+      uk: "~$39, команда лише на Business",
+    },
   },
   {
     product: "AdsPower",
     source: "https://www.adspower.com/pricing",
     checkedOn: "2026-12-04",
-    teamOf3With100Profiles: { en: "~$36 + seats", ru: "~$36 + места" },
+    teamOf3With100Profiles: { en: "~$36 + seats", ru: "~$36 + места", uk: "~$36 + місця" },
   },
   {
     product: "MoreLogin",
     source: "https://www.morelogin.com/pricing/",
     checkedOn: "2026-12-04",
-    teamOf3With100Profiles: { en: "~$35 + $5 per seat", ru: "~$35 + $5 за место" },
+    teamOf3With100Profiles: { en: "~$35 + $5 per seat", ru: "~$35 + $5 за место", uk: "~$35 + $5 за місце" },
   },
 ];
 

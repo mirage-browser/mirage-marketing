@@ -1,6 +1,9 @@
 // Copy of the interactive blocks on the home and feature pages: the fingerprint builder and the
 // agent policy editor. Russian must have exactly the same keys.
 import type { Locale } from "../lib/legal.js";
+import { ES_DEMOS } from "./es.js";
+import { PT_DEMOS } from "./pt.js";
+import { UK_DEMOS } from "./uk.js";
 
 const en = {
   fingerprint: {
@@ -106,4 +109,4 @@ const ru: DemoStrings = {
   },
 };
 
-export const DEMOS: Record<Locale, DemoStrings> = { en, ru };
+export const DEMOS: Record<Locale, DemoStrings> = { en, ru, uk: UK_DEMOS, pt: PT_DEMOS, es: ES_DEMOS };

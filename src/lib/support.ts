@@ -1,6 +1,6 @@
 // Support email template. The app opens /support/?app=<version>&os=<platform>,
 // and the page fills these into the email; nothing is sent anywhere by the page itself.
-import type { Locale } from "./legal.js";
+import type { MainLocale } from "./locales.js";
 
 /** Version and platform strings as the app reports them, e.g. "0.3.1-beta.2" and "win32-x64". */
 const SAFE = /^[\w.+-]{1,40}$/;
@@ -10,7 +10,7 @@ export function safeParam(value: string | null | undefined): string | undefined 
 }
 
 const TEMPLATE: Record<
-  Locale,
+  MainLocale,
   { subject: string; lines: (app: string, os: string) => string[]; unknown: string }
 > = {
   en: {
@@ -45,11 +45,27 @@ const TEMPLATE: Record<
       "Не присылайте пароли, cookies, логины прокси и ключ восстановления.",
     ],
   },
+  uk: {
+    subject: "Mirage Browser: повідомлення про проблему",
+    unknown: "(вкажіть, будь ласка)",
+    lines: (app, os) => [
+      `Версія застосунку: ${app}`,
+      `Операційна система: ${os}`,
+      "",
+      "Що я робив(ла):",
+      "",
+      "Що очікував(ла):",
+      "",
+      "Що сталося (точний текст помилки):",
+      "",
+      "Не надсилайте паролі, cookies, логіни проксі та ключ відновлення.",
+    ],
+  },
 };
 
 export function supportMailto(
   to: string,
-  locale: Locale,
+  locale: MainLocale,
   context: { app?: string | null; os?: string | null } = {},
 ): string {
   const t = TEMPLATE[locale];

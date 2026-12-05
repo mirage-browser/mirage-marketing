@@ -1,8 +1,8 @@
 ---
+import { pageHref } from "../lib/seo.js";
 import Base from "../layouts/Base.astro";
 import ContentCta from "./ContentCta.astro";
 import { CONTENT_UI } from "../i18n/content.js";
-import { localePrefix } from "../i18n/strings.js";
 import { doc, docs } from "../lib/content/load.js";
 import type { Locale } from "../lib/legal.js";
 
@@ -12,7 +12,6 @@ interface Props {
 }
 const { locale, collection } = Astro.props;
 const ui = CONTENT_UI[locale];
-const prefix = localePrefix(locale);
 const head = {
   blog: { title: ui.blogTitle, description: ui.blogDescription, lead: ui.blogLead },
   "use-cases": { title: ui.useCasesTitle, description: ui.useCasesDescription, lead: ui.useCasesLead },
@@ -37,7 +36,7 @@ const pages = docs(collection)
         {
           pages.map((page) => (
             <li class="card">
-              <h2><a href={`${prefix}/${collection}/${page.slug}/`}>{page.title}</a></h2>
+              <h2><a href={pageHref(locale, `/${collection}/${page.slug}/`)}>{page.title}</a></h2>
               <p class="muted">{page.description}</p>
             </li>
           ))

@@ -1,9 +1,13 @@
-// Site copy in English and Russian. Russian must have exactly the same keys.
+// Site copy. English and Russian carry every page and must have exactly the same keys; Ukrainian,
+// Portuguese and Spanish live in their own files and translate what their pages read.
 import type { AddonKind } from "../lib/billing.js";
 import type { TelemetryEventName } from "../lib/telemetry-catalogue.js";
 import type { LegalDoc, Locale } from "../lib/legal.js";
 import type { RoadmapStage, RoadmapStatus } from "../lib/roadmap/items.js";
 import type { Platform, UseCase } from "../lib/waitlist/types.js";
+import { ES_STRINGS } from "./es.js";
+import { PT_STRINGS } from "./pt.js";
+import { UK_STRINGS } from "./uk.js";
 
 const en = {
   meta: {
@@ -179,7 +183,7 @@ const en = {
       },
       {
         q: "Which browser engine does Mirage use?",
-        a: "A Firefox-based core built on the open-source Camoufox project, with fingerprint consistency checked on our own detection test bench before every core release. A Chromium core is on the roadmap.",
+        a: "The main core is Firefox-based, built on the open-source Camoufox project, with fingerprint consistency checked on our own detection test bench before every core release. Profiles on a Chromium core are rolling out gradually.",
       },
       {
         q: "Can you see what I do in profiles?",
@@ -191,7 +195,7 @@ const en = {
       },
       {
         q: "Can I move from Dolphin or another browser?",
-        a: "Migration from Dolphin is planned for the public beta, with an honest report of what transfers and what changes when the engine differs.",
+        a: "Yes. Mirage moves profiles from Dolphin Anty and AdsPower with their proxies, cookies, folders and tags, and shows beforehand what changes when the engine differs.",
       },
       {
         q: "When can I try it?",
@@ -689,7 +693,7 @@ const ru: Strings = {
       },
       {
         q: "На каком движке работает Mirage?",
-        a: "На ядре на базе Firefox из открытого проекта Camoufox. Согласованность отпечатков проверяется на нашем стенде детекта перед каждым выпуском ядра. Ядро на Chromium — в планах.",
+        a: "На ядре на базе Firefox из открытого проекта Camoufox. Согласованность отпечатков проверяется на нашем стенде детекта перед каждым выпуском ядра. Профили на ядре Chromium выкатываем постепенно.",
       },
       {
         q: "Вы видите, что я делаю в профилях?",
@@ -701,7 +705,7 @@ const ru: Strings = {
       },
       {
         q: "Можно ли переехать с Dolphin или другого браузера?",
-        a: "Миграция из Dolphin запланирована к публичной бете, с честным отчётом о том, что переносится и что меняется при смене движка.",
+        a: "Да. Mirage переносит профили из Dolphin Anty и AdsPower с прокси, cookies, папками и тегами и заранее показывает, что изменится, если движок другой.",
       },
       {
         q: "Когда можно попробовать?",
@@ -1023,13 +1027,13 @@ const ru: Strings = {
   },
 };
 
-export const STRINGS: Record<Locale, Strings> = { en, ru };
+// Partial languages translate what their pages read; the rest stays English.
+export const STRINGS: Record<Locale, Strings> = {
+  en,
+  ru,
+  uk: { ...en, ...UK_STRINGS },
+  pt: { ...en, ...PT_STRINGS },
+  es: { ...en, ...ES_STRINGS },
+};
 
 /** Path prefix of a locale: English lives at the root. */
-export function localePrefix(locale: Locale): string {
-  return locale === "en" ? "" : `/${locale}`;
-}
-
-export function otherLocale(locale: Locale): Locale {
-  return locale === "en" ? "ru" : "en";
-}

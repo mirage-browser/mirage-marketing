@@ -9,8 +9,11 @@ import { z } from "zod";
 
 export const LEGAL_DOCS = ["privacy", "aup", "terms", "refunds", "open-source"] as const;
 export type LegalDoc = (typeof LEGAL_DOCS)[number];
-export const LOCALES = ["en", "ru"] as const;
-export type Locale = (typeof LOCALES)[number];
+export { LOCALES, type Locale } from "./locales.js";
+import type { FullLocale } from "./locales.js";
+/** The legal texts exist in these languages; other languages show the English text. */
+/** Legal texts exist in the full languages only. */
+export type LegalLocale = FullLocale;
 
 export const legalVarsSchema = z.object({
   operator_name: z.string().min(1),
@@ -50,7 +53,7 @@ function repoRoot(from = process.cwd()): string {
 
 const legalRoot = join(repoRoot(), "legal") + "/";
 
-export function legalPath(locale: Locale, doc: LegalDoc): string {
+export function legalPath(locale: LegalLocale, doc: LegalDoc): string {
   return `${legalRoot}${locale}/${doc}.md`;
 }
 
@@ -85,7 +88,7 @@ export function parseLegal(source: string): LegalSource {
   return { meta: frontmatterSchema.parse(frontmatter), body: content };
 }
 
-export async function loadLegal(locale: Locale, doc: LegalDoc): Promise<LegalSource> {
+export async function loadLegal(locale: LegalLocale, doc: LegalDoc): Promise<LegalSource> {
   return parseLegal(await readFile(legalPath(locale, doc), "utf8"));
 }
 
@@ -97,7 +100,7 @@ export interface RenderedLegal {
 let processor: Awaited<ReturnType<typeof createMarkdownProcessor>> | undefined;
 
 export async function renderLegal(
-  locale: Locale,
+  locale: LegalLocale,
   doc: LegalDoc,
   vars: LegalVars,
   linkBase: string,

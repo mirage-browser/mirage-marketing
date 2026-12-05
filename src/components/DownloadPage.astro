@@ -1,6 +1,7 @@
 ---
+import { pageHref } from "../lib/seo.js";
 import Base from "../layouts/Base.astro";
-import { STRINGS, localePrefix } from "../i18n/strings.js";
+import { STRINGS } from "../i18n/strings.js";
 import type { Locale } from "../lib/legal.js";
 
 interface Props {
@@ -14,7 +15,7 @@ const t = STRINGS[locale];
     <div class="wrap prose">
       <h1>{t.download.title}</h1>
       <p class="lead">{t.download.lead}</p>
-      <p><a class="btn btn-primary" href={`${localePrefix(locale)}/#waitlist`}>{t.nav.join}</a></p>
+      <p><a class="btn btn-primary" href={`${pageHref(locale, "/")}#waitlist`}>{t.nav.join}</a></p>
       <h2>{t.download.systems}</h2>
       <ul>{t.download.systemsList.map((s) => <li>{s}</li>)}</ul>
       <h2>{t.download.warningsTitle}</h2>
