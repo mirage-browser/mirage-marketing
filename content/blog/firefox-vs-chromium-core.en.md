@@ -21,7 +21,7 @@ The core, or engine, is the part of the browser that loads and draws pages and r
 | Extensions | Chrome Web Store | Firefox add-ons |
 | Automation | Playwright, Puppeteer, Selenium | Playwright |
 | Source of changes | Chromium is open, most product patches are closed | Open projects such as Camoufox publish their patches |
-| Update pace | A new major version about every four weeks | A new major version about every four weeks |
+| Update pace | A new major version every two weeks | A new major version every two weeks |
 
 ## Does the engine have to match the fingerprint?
 
@@ -37,7 +37,7 @@ Most use a Chromium-based core. A few offer a Firefox-based one too. Multilogin 
 
 ## What does Mirage use?
 
-The first core of Mirage is Firefox-based and built on the open-source Camoufox project. A Chromium-based core is being rolled out computer by computer: once it is offered, you pick Firefox or Chrome when you create a profile. Until it reaches you, a workflow that depends on Chrome extensions or Puppeteer needs a Chromium-based product. See [browser cores](/features/browser-cores/).
+The first core of Mirage is Firefox-based and built on the open-source Camoufox project. A Chromium-based core is in development and not yet offered: once it ships, you pick Firefox or Chrome when you create a profile. Until then, a workflow that depends on Chrome extensions or Puppeteer needs a Chromium-based product. See [browser cores](/features/browser-cores/).
 
 ## How do I decide?
 

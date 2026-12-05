@@ -391,7 +391,7 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
       },
       {
         q: "Qual motor de navegador o Mirage usa?",
-        a: "O núcleo principal é baseado no Firefox, construído sobre o projeto open source Camoufox, com a consistência da impressão digital verificada na nossa própria bancada de testes de detecção antes de cada versão do núcleo. Perfis com núcleo Chromium estão sendo liberados aos poucos.",
+        a: "O núcleo principal é baseado no Firefox, construído sobre o projeto open source Camoufox, que altera os valores da impressão digital dentro do motor e não com scripts na página. Um núcleo Chromium construído do mesmo jeito está em desenvolvimento.",
       },
       {
         q: "Vocês veem o que eu faço nos perfis?",

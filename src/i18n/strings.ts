@@ -183,7 +183,7 @@ const en = {
       },
       {
         q: "Which browser engine does Mirage use?",
-        a: "The main core is Firefox-based, built on the open-source Camoufox project, with fingerprint consistency checked on our own detection test bench before every core release. Profiles on a Chromium core are rolling out gradually.",
+        a: "The main core is Firefox-based, built on the open-source Camoufox project, which changes fingerprint values inside the engine rather than with page scripts. A Chromium core built the same way is in development.",
       },
       {
         q: "Can you see what I do in profiles?",
@@ -693,7 +693,7 @@ const ru: Strings = {
       },
       {
         q: "На каком движке работает Mirage?",
-        a: "На ядре на базе Firefox из открытого проекта Camoufox. Согласованность отпечатков проверяется на нашем стенде детекта перед каждым выпуском ядра. Профили на ядре Chromium выкатываем постепенно.",
+        a: "На ядре на базе Firefox из открытого проекта Camoufox. Значения отпечатка меняются внутри движка, а не скриптами на странице. Ядро на Chromium, сделанное так же, в разработке.",
       },
       {
         q: "Вы видите, что я делаю в профилях?",
