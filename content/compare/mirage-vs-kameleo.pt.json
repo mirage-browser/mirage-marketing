@@ -8,7 +8,7 @@
   "chooseThem": [
     "Você roda automação em grande escala. O Kameleo cobra por navegadores abertos ao mesmo tempo, com perfis locais ilimitados e membros de equipe ilimitados nos planos pagos.",
     "Você precisa dos dois motores ou de emulação de navegador móvel hoje. A página de preços do Kameleo lista os dois. O Mirage tem um núcleo de desktop baseado no Firefox.",
-    "Você implanta em contêineres. A página de preços do Kameleo menciona imagens Docker oficiais. O Mirage ainda não tem versão para servidor.",
+    "Você implanta em contêineres. A página de preços do Kameleo menciona imagens Docker oficiais. O executor headless e a imagem Docker do Mirage chegam com o beta público.",
     "Você precisa de um navegador que possa baixar hoje. O Mirage está em alfa fechada e envia versões por convite."
   ],
   "chooseMirage": [

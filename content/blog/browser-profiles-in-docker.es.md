@@ -43,7 +43,7 @@ secrets:
     file: ./device.key
 ```
 
-En el ejecutor headless de Mirage la clave del dispositivo cifra las contraseñas de proxy y las grabaciones del volumen. Si pierdes la clave, esos datos no se pueden abrir, así que guarda una copia fuera del servidor.
+En el ejecutor headless de Mirage, que llega con la beta pública, la clave del dispositivo cifra las contraseñas de proxy y las grabaciones del volumen. Si pierdes la clave, esos datos no se pueden abrir, así que guarda una copia fuera del servidor.
 
 ## ¿Quién puede llegar al puerto de control?
 

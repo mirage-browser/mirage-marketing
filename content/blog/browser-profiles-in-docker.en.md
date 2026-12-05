@@ -43,7 +43,7 @@ secrets:
     file: ./device.key
 ```
 
-In the Mirage headless runner the device key seals proxy passwords and recordings in the volume. Lose the key and that data cannot be opened, so keep a copy off the server.
+In the Mirage headless runner, which comes with the public beta, the device key seals proxy passwords and recordings in the volume. Lose the key and that data cannot be opened, so keep a copy off the server.
 
 ## Who can reach the control port?
 

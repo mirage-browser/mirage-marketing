@@ -8,7 +8,7 @@
   "chooseThem": [
     "Automatizas a gran escala. Kameleo cobra por navegadores abiertos a la vez, con perfiles locales ilimitados y miembros de equipo ilimitados en los planes de pago.",
     "Necesitas los dos motores o emulación de navegador móvil hoy. La página de precios de Kameleo incluye ambos. Mirage tiene un núcleo de escritorio basado en Firefox.",
-    "Despliegas en contenedores. La página de precios de Kameleo menciona imágenes oficiales de Docker. Mirage todavía no tiene versión para servidor.",
+    "Despliegas en contenedores. La página de precios de Kameleo menciona imágenes oficiales de Docker. El ejecutor headless y la imagen Docker de Mirage llegan con la beta pública.",
     "Necesitas un navegador que puedas descargar hoy. Mirage está en alfa cerrada y envía las versiones por invitación."
   ],
   "chooseMirage": [

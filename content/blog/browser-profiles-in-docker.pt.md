@@ -43,7 +43,7 @@ secrets:
     file: ./device.key
 ```
 
-No executor headless do Mirage a chave do dispositivo protege as senhas de proxy e as gravações no volume. Se a chave se perder, esses dados não podem ser abertos, então guarde uma cópia fora do servidor.
+No executor headless do Mirage, que chega com o beta público, a chave do dispositivo protege as senhas de proxy e as gravações no volume. Se a chave se perder, esses dados não podem ser abertos, então guarde uma cópia fora do servidor.
 
 ## Quem pode acessar a porta de controle?
 

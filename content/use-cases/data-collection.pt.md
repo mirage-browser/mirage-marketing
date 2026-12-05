@@ -2,7 +2,7 @@
 slug: "data-collection"
 title: "Um navegador com perfis para coletar dados públicos da web"
 description: "Como coletar dados públicos da web com perfis de navegador reais controlados pelo Playwright, e as regras a seguir: robots.txt, termos de uso, limites de frequência e dados pessoais."
-answer: "Para dados públicos que exigem um navegador real, o Mirage roda perfis controlados com Playwright pela Local API, cada um com cookies, proxy e impressão digital coerente. Colete só o que é público e permitido: respeite o robots.txt e os termos, mantenha a frequência baixa e evite dados pessoais. O Mirage é um app de desktop, sem versão para servidor."
+answer: "Para dados públicos que exigem um navegador real, o Mirage roda perfis controlados com Playwright pela Local API, cada um com cookies, proxy e impressão digital coerente. Colete só o que é público e permitido: respeite o robots.txt e os termos, mantenha a frequência baixa e evite dados pessoais. Uma versão headless para servidor chega com o beta público."
 updated: "2026-12-05"
 ---
 
@@ -40,7 +40,7 @@ Perfis separados mantêm trabalhos separados: cada um tem seus cookies, sua regi
 
 ## Quais são os limites?
 
-O Mirage é um app de desktop. Ainda não há versão headless para servidor nem imagem de contêiner, então frotas grandes são mais bem atendidas por ferramentas feitas para isso. O plano gratuito permite 5 navegadores pela API ao mesmo tempo, o Pro 25 e o Team 100. O primeiro núcleo é baseado no Firefox e é controlado pelo Playwright.
+Hoje o Mirage é um app de desktop. Um executor headless e uma imagem Docker para servidores Linux chegam com o beta público; até lá, frotas grandes são mais bem atendidas por ferramentas feitas para isso. O plano gratuito permite 5 navegadores pela API ao mesmo tempo, o Pro 25 e o Team 100. O primeiro núcleo é baseado no Firefox e é controlado pelo Playwright.
 
 ## Como começo?
 
