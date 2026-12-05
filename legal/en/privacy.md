@@ -1,6 +1,6 @@
 ---
 title: Privacy Policy
-version: 0.3.0
+version: 0.4.0
 updated: 2026-12-05
 status: draft
 ---
@@ -25,7 +25,7 @@ We are established outside the European Union. The GDPR applies to us because we
 - **Product analytics only with your consent.** The list of events is public.
 - **The website sets no analytics cookies.**
 - **We do not sell data** or share it with advertising networks.
-- **No identity documents.** An account needs only a verified email address.
+- **Only an email address.** An account needs only an email address. Cloud features need it verified; you can sign in with Telegram and add the email later.
 
 ## 3. What data and why
 
@@ -74,7 +74,8 @@ The anonymous installation id is a random number created at install time. It is 
 | Device list: device name, OS, last activity time, device public key | Approve new devices and protect the account | Performance of contract | Until the device is removed |
 | Encrypted profile and workspace data | Sync between devices and with your team | Performance of contract | While you keep it; data above the plan limit is download-only for 60 days, then deleted |
 | Unencrypted service metadata: identifiers, sizes, revision numbers, change times | Sync, quotas, conflict resolution | Performance of contract | Together with the data |
-| Team activity log: event type, time, identifiers, IP truncated to /24 (IPv6 /48); event details are encrypted with the workspace key | Security and audit for team administrators | Performance of contract; legitimate interest | Log period of the plan (7 days to 1 year) |
+| Team activity log: event type, time, identifiers, IP truncated to /24 (IPv6 /48); event details are encrypted with the workspace key | Security and audit for team administrators | Performance of contract; legitimate interest | Log period of the plan (7 days to 2 years) |
+| Sign-in sessions: IP address and browser (user agent) at sign-in | Show your active sessions and spot a stolen sign-in | Performance of contract; legitimate interest | Until the session ends or is signed out |
 | Server logs: IP, time, requested address, status code, no request bodies | Security and diagnostics | Legitimate interest | 14 days |
 | Abuse signals: sign-ups per IP, chargebacks, complaints | Protection against fraud and spam | Legitimate interest | Up to 12 months after the case is closed |
 
@@ -82,15 +83,25 @@ Cloud data of inactive free accounts (no sign-in for 12 months) is deleted after
 
 ### 3.5. Payments
 
-Card payments are handled by a payment reseller (Merchant of Record), crypto payments by a payment gateway. Card numbers and payment details never reach us. We store the customer and subscription identifiers at the provider, the plan, amounts, payment statuses and the country for tax purposes, for as long as tax law requires (usually up to 7 years); everything else while the account exists.
+Card payments are handled by a payment provider. Where the provider sells the subscription to you as the seller of record (Merchant of Record), it is an independent controller of your payment data; otherwise it processes the payment for us. Crypto payments go through the NOWPayments gateway: we create an invoice there with the amount and our order number. Card numbers and payment details never reach us. Blockchain transactions are public and cannot be deleted. We store the customer and subscription identifiers at the provider, the plan, amounts, payment statuses and the country for tax purposes, for as long as tax law requires (usually up to 7 years); everything else while the account exists.
 
 ### 3.6. Support
 
-Support emails and messages in our chat are kept for 24 months after the last reply. Do not send passwords, cookies or proxy credentials: support never asks for them.
+Support emails are kept for 24 months after the last reply. Do not send passwords, cookies or proxy credentials: support never asks for them.
 
-### 3.7. AI agents
+### 3.7. AI agents and services you turn on
 
 If you connect an AI agent to a profile through MCP or the API, the page data the agent receives goes from your device directly to the model provider you chose. We do not proxy or store it; that provider's policy applies to it.
+
+Some features make the app contact other services from your device; we receive nothing from these requests:
+
+- checking a proxy asks an IP-echo service (api.ipify.org, icanhazip.com) through that proxy;
+- the extension library searches and downloads from Firefox Add-ons and the Chrome Web Store;
+- the app downloads the DB-IP country database from db-ip.com, which sees your device's IP address;
+- moving profiles from Dolphin Anty calls its API with the token you enter;
+- your own Telegram bot, webhook addresses and other services you connect with your own API key receive what you send them.
+
+The services' own policies apply to these requests.
 
 ## 4. What we do not do
 
@@ -106,13 +117,16 @@ We use processors that handle data on our behalf:
 
 | Processor | What it does | Data | Where |
 |---|---|---|---|
-| Cloudflare | DNS, CDN, attack protection, website hosting, R2 storage | IPs and requests; encrypted profile chunks; update files | USA and global network; EU Standard Contractual Clauses |
-| Hetzner Online | Servers for the API, database, error reports and website analytics | Account data, logs, crash reports | Germany, Finland |
-| Backup storage (Hetzner Storage Box or Backblaze B2) | Encrypted database backups | Encrypted copies | EU |
-| Email service | Confirmation and notification emails | Email address, message text | named when connected |
-| Payment reseller and crypto gateway | Payments, taxes, refunds | Payment data, email, country | named when connected |
+| Vercel | Website hosting | IPs and requests to the website | USA and global network; EU Standard Contractual Clauses |
+| Cloudflare | DNS and attack protection in front of the website and the API | IPs and requests | USA and global network; EU Standard Contractual Clauses |
+| Server provider | Servers for the API, database and error reports | Account data, encrypted profile data, logs, crash reports | named before the cloud opens |
+| Backup storage | Encrypted database backups | Encrypted copies | named before the cloud opens |
+| Resend | Sends confirmation and notification emails | Email address, message text | sent from the EU (Ireland); a US company, EU Standard Contractual Clauses |
+| Zoho Mail | Mailboxes of our support, privacy and abuse addresses | Your emails to us | EU |
+| Card payment provider | Card payments, taxes, refunds | Payment data, email, country, IP | named when connected |
+| NOWPayments | Crypto payment gateway | Invoice amount and order number; payment status, amount received, transaction id | named before crypto payments open |
 
-If you sign in with Google or Telegram, that service confirms who you are and sends us your email, name and account id. Google and Telegram act as independent controllers under their own privacy policies; we receive nothing else from them and send them nothing about your use of Mirage.
+If you sign in with Google or Telegram, that service confirms who you are. Google sends us your email, name, profile picture and account id; Telegram sends your Telegram id, name, username and profile picture, and no email. Google and Telegram act as independent controllers under their own privacy policies; we receive nothing else from them and send them nothing about your use of Mirage.
 
 This list is kept in this section and updated before any data is passed to a new processor. We disclose data to public authorities only under a legal demand that binds us, and only to the minimum extent. We cannot disclose encrypted profile contents: we do not have the keys.
 
@@ -128,7 +142,7 @@ Profile contents are encrypted on the device (end-to-end), connections use TLS. 
 
 You can: get a copy of your data, correct it, delete your account and data, restrict processing, object to processing based on legitimate interest, receive your data in a machine-readable format, withdraw consent (this does not affect processing before withdrawal), and complain to the supervisory authority of your country (in Ukraine, the Ukrainian Parliament Commissioner for Human Rights).
 
-Most of this is available in the app: export and delete profiles, delete the account, turn off crash reports and analytics. For anything else write to {{privacy_email}}; we reply within 30 days. After account deletion data is removed from the live database at once and from backups when they expire (30 days).
+Most of this is available in the app: export and delete profiles, delete the account, turn off crash reports and analytics. For anything else write to {{privacy_email}}; we reply within 30 days. Deletion is carried out 7 days after you ask, so you can cancel it. Then account data is removed from the live database, and from backups when they expire (30 days). Payment records, pseudonymous team log entries and public keys that your teammates' workspaces refer to stay as long as the law or those workspaces need them.
 
 ## 9. Age
 
@@ -136,7 +150,7 @@ Mirage Browser is intended for people aged 18 and over. We do not knowingly coll
 
 ## 10. Changes
 
-We announce material changes by email and in the app at least 14 days before they take effect. The version and date are at the top of this document; the change history is public.
+We announce material changes by email and in the app at least 14 days before they take effect. The version and date are at the top of this document.
 
 ## 11. Contact
 

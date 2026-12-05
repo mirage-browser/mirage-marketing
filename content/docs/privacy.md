@@ -26,6 +26,18 @@ Change your answer in the app settings at any time.
 
 To find updates, the app requests the update feed with its version, operating system and architecture. These requests are logged for up to 14 days.
 
+## Services a feature contacts
+
+Some features talk to other services directly from your computer. Mirage receives nothing from these requests.
+
+| Feature | Service | What it sees |
+|---|---|---|
+| Proxy check | api.ipify.org, icanhazip.com | A request through the proxy, so the proxy's IP |
+| Extension library | Firefox Add-ons, Chrome Web Store | Searches and downloads, your IP |
+| Country of an IP | db-ip.com (database download) | Your computer's IP |
+| Move from Dolphin Anty | Dolphin Anty API | The token you enter, your IP |
+| Telegram bot, webhooks, services with your own API key | The bot, address or service you set | What you send them |
+
 ## Cloud and account
 
 An account and cloud sync are optional. If you use them, see the [privacy policy](/legal/privacy/) for the data the account needs and how long it is kept.

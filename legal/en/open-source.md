@@ -11,7 +11,9 @@ Mirage Browser is built on open-source software. This page says which components
 
 ## The browser core
 
-Every Mirage profile runs in the Mirage Browser core: [Camoufox](https://github.com/daijro/camoufox), a fork of Mozilla Firefox, with our changes. Firefox, Camoufox and our changes to them are licensed under the [Mozilla Public License 2.0](https://www.mozilla.org/MPL/2.0/).
+A Firefox profile runs in the Mirage Browser Firefox core: [Camoufox](https://github.com/daijro/camoufox), a fork of Mozilla Firefox, with our changes. Firefox, Camoufox and our changes to them are licensed under the [Mozilla Public License 2.0](https://www.mozilla.org/MPL/2.0/).
+
+A Chrome profile, once that browser is offered, runs in the Mirage Browser Chrome core: [Camouwolf](https://github.com/CamouBrowser/camouwolf), a fork of Chromium, with our changes. Chromium and Camouwolf are licensed under the BSD 3-Clause licence; Chromium's components keep their own licences, listed at `chrome://credits` in a Chrome profile window.
 
 For every core version we publish a source archive next to the core download. It contains the upstream commit the core is built from, all our patches and JavaScript changes, the build scripts and the licence texts. The link to the archive of the core you have installed is in the app under **Settings → About**. The archives of released versions are listed below.
 
