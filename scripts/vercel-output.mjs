@@ -18,21 +18,25 @@ export const API_PLACEHOLDER = "/api-unavailable.json";
 /** Where the function from scripts/vercel-ip-function.mjs is mounted. */
 export const IP_FUNCTION = "/api/ip";
 
-/** `https://host` of the documentation deployment from MIRAGE_DOCS_ORIGIN, or undefined when unset. */
-export function docsOrigin(value) {
+/** `https://host` from a variable such as MIRAGE_DOCS_ORIGIN, or undefined when it is unset. */
+export function httpsOrigin(value, name = "MIRAGE_DOCS_ORIGIN") {
   if (!value) return undefined;
   const url = new URL(value);
   if (url.protocol !== "https:" || url.pathname !== "/" || url.search || url.hash)
-    throw new Error(`MIRAGE_DOCS_ORIGIN must be an https origin without a path, got ${value}`);
+    throw new Error(`${name} must be an https origin without a path, got ${value}`);
   return url.origin;
 }
+
+/** Kept under its first name for the documentation variable. */
+export const docsOrigin = httpsOrigin;
 
 /**
  * Routes of the Vercel config for a set of security headers. With `docs`, /docs/ is served from that
  * deployment under the site's own address; its pages carry their own headers, because the site's
- * Content-Security-Policy lists only the site's scripts.
+ * Content-Security-Policy lists only the site's scripts. With `api`, the waitlist and roadmap API is served
+ * from that deployment (the Cloudflare functions in functions/) under the site's own address.
  */
-export function vercelRoutes(headers, docs) {
+export function vercelRoutes(headers, docs, api) {
   return [
     { src: docs ? "^/(?!docs(?:/|$))(.*)$" : "/(.*)", headers, continue: true },
     ...(docs ? [{ src: "^/docs(/.*)?$", dest: `${docs}/docs$1` }] : []),
@@ -44,6 +48,7 @@ export function vercelRoutes(headers, docs) {
     },
     // The browser check asks for the visitor's own address; an Edge Function answers.
     { src: "^/api/ip/?$", dest: IP_FUNCTION },
+    ...(api ? [{ src: "^/api/((?:waitlist|roadmap)(?:/.*)?)$", dest: `${api}/api/$1` }] : []),
     { src: "/api/(.*)", dest: API_PLACEHOLDER, status: 503 },
     // One address per page: /pricing goes to /pricing/, as canonical and the sitemap say.
     { src: "^/((?:[^/]+/)*[^/.]+)$", headers: { Location: "/$1/" }, status: 308 },
@@ -73,7 +78,14 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   writeFileSync(
     join(out, "config.json"),
     JSON.stringify(
-      { version: 3, routes: vercelRoutes(headers, docsOrigin(process.env.MIRAGE_DOCS_ORIGIN)) },
+      {
+        version: 3,
+        routes: vercelRoutes(
+          headers,
+          httpsOrigin(process.env.MIRAGE_DOCS_ORIGIN),
+          httpsOrigin(process.env.MIRAGE_API_ORIGIN, "MIRAGE_API_ORIGIN"),
+        ),
+      },
       null,
       2,
     ),
