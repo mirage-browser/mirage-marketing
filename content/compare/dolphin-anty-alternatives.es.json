@@ -1,0 +1,40 @@
+{
+  "kind": "alternatives",
+  "competitor": "dolphin-anty",
+  "updated": "2026-12-05",
+  "options": [
+    {
+      "product": "mirage"
+    },
+    {
+      "product": "adspower",
+      "fits": "Quieres núcleos basados en Chromium y en Firefox en un solo producto y un precio por perfil que baja a medida que crece la flota"
+    },
+    {
+      "product": "gologin",
+      "fits": "Trabajas solo con Chromium y quieres el precio de entrada más bajo con descuento anual"
+    },
+    {
+      "product": "octo-browser",
+      "fits": "Quieres un producto basado en Chromium con planes en euros y la API desde un plan intermedio"
+    },
+    {
+      "product": "multilogin",
+      "fits": "Quieres tráfico de proxy en el plan y puestos ilimitados en el plan Business"
+    }
+  ],
+  "title": "Alternativas a Dolphin Anty",
+  "description": "Cinco alternativas a Dolphin Anty comparadas por motor, plan gratuito y precio de entrada, con cada precio fechado y enlazado a su fuente.",
+  "answer": "Las principales alternativas a Dolphin Anty son AdsPower, GoLogin, Octo Browser, Multilogin y Mirage Browser. AdsPower y GoLogin son los más cercanos en precio, Multilogin incluye proxies, y Mirage es una opción basada en Firefox, en alfa cerrada, con perfiles en la nube cifrados de extremo a extremo. La elección depende del motor, del equipo y de la automatización.",
+  "reasons": [
+    "El plan gratuito tiene 3 perfiles, así que el trabajo real empieza en un plan de pago.",
+    "Desde el plan Base, cada miembro extra del equipo cuesta de $10 a $25 al mes.",
+    "Dolphin Anty usa un núcleo basado en Chromium, y algunos equipos quieren uno basado en Firefox.",
+    "Algunos equipos quieren perfiles en la nube que el proveedor no pueda leer."
+  ],
+  "stay": [
+    "Tus scripts y escenarios están construidos en torno a Dolphin Anty y funcionan.",
+    "Tus perfiles son antiguos y los sitios conocen sus huellas de Chromium. Cualquier cambio a otro motor les da un dispositivo nuevo.",
+    "Tu plan actual encaja con el tamaño del equipo, así que el precio de los puestos no pesa."
+  ]
+}

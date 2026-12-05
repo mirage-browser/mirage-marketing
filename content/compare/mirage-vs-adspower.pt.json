@@ -1,0 +1,21 @@
+{
+  "kind": "vs",
+  "competitor": "adspower",
+  "updated": "2026-12-05",
+  "title": "Mirage vs AdsPower",
+  "description": "Mirage Browser e AdsPower comparados: motores, plano gratuito, assentos da equipe, Local API e preços lidos na página pública de preços numa data informada.",
+  "answer": "O AdsPower é um navegador antidetect estabelecido, com núcleos baseados no Chromium e no Firefox e uma escada de planos com calculadora. O Mirage é um recém-chegado baseado no Firefox, em alfa fechada, com perfis na nuvem criptografados de ponta a ponta e API no plano gratuito. AdsPower se precisa dos dois motores hoje, Mirage se quer chaves só suas.",
+  "chooseThem": [
+    "Você precisa de perfis baseados no Chromium e no Firefox lado a lado hoje. O Mirage lança primeiro um núcleo baseado no Firefox.",
+    "Você precisa de um navegador que possa baixar hoje. O Mirage está em alfa fechada e envia versões por convite.",
+    "Você quer o agente de IA embutido no produto. A página de preços do AdsPower lista créditos de AI Agent nos planos pagos. O Mirage conecta agentes externos via MCP e não tem agente próprio.",
+    "Você roda uma frota grande. O preço por perfil do AdsPower cai conforme o número de perfis cresce."
+  ],
+  "chooseMirage": [
+    "Você quer testar automação de graça. O Mirage Free tem 10 perfis com a Local API. O plano gratuito do AdsPower tem 2 perfis e não tem Local API.",
+    "Você quer assentos incluídos no preço do plano. O Mirage inclui 2 ou 3 assentos nos planos menores. O AdsPower cobra $5 por mês por membro além do administrador.",
+    "Você quer perfis na nuvem que o fornecedor não consegue ler. O Mirage os criptografa no seu dispositivo e seus servidores não guardam chaves.",
+    "Você conecta agentes de IA. O Mirage tem um servidor MCP com uma política por perfil: sites permitidos, ações que pedem sua aprovação, sem acesso a senhas."
+  ],
+  "migration": "Sim. Exporte os perfis no AdsPower para Excel com as colunas de cookies e proxy e escolha o arquivo no Mirage. XLSX, CSV e o modelo TXT do AdsPower são lidos. Nomes, notas, grupos, páginas iniciais, o sistema operacional, proxies e cookies são levados. Senhas e chaves 2FA não são armazenadas, e a prévia conta o que fica para trás."
+}

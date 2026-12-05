@@ -1,0 +1,40 @@
+{
+  "kind": "alternatives",
+  "competitor": "gologin",
+  "updated": "2026-12-05",
+  "options": [
+    {
+      "product": "mirage"
+    },
+    {
+      "product": "dolphin-anty",
+      "fits": "Sua equipe trabalha no Chromium e usa o construtor de cenários e os papéis de equipe do Dolphin Anty"
+    },
+    {
+      "product": "adspower",
+      "fits": "Você quer núcleos baseados no Chromium e no Firefox num só produto e um preço por perfil que cai conforme a frota cresce"
+    },
+    {
+      "product": "octo-browser",
+      "fits": "Você quer um produto baseado no Chromium com planos em euros e a API a partir de um plano intermediário"
+    },
+    {
+      "product": "kameleo",
+      "fits": "Você é desenvolvedor e paga por navegadores rodando ao mesmo tempo, não por perfis"
+    }
+  ],
+  "title": "Alternativas ao GoLogin",
+  "description": "Cinco alternativas ao GoLogin comparadas por motor, plano gratuito e preço de entrada, com cada preço datado e ligado à sua fonte.",
+  "answer": "As principais alternativas ao GoLogin são Dolphin Anty, AdsPower, Octo Browser, Kameleo e Mirage Browser. Dolphin Anty e AdsPower trazem ferramentas de equipe em planos menores, o Kameleo serve a desenvolvedores, e o Mirage é uma opção baseada no Firefox, em alfa fechada, com assentos e API no plano gratuito.",
+  "reasons": [
+    "O plano gratuito tem até 3 perfis e não tem REST API.",
+    "A tabela de preços lista membro de equipe a partir do plano Business, de $99 por mês.",
+    "O GoLogin roda um núcleo baseado no Chromium, e algumas equipes querem um baseado no Firefox.",
+    "Algumas equipes querem perfis na nuvem que o fornecedor não consegue ler."
+  ],
+  "stay": [
+    "Você trabalha sozinho, e o plano Professional com desconto anual cobre seus perfis.",
+    "Seus scripts já usam a REST API dele e os limites de requisições servem para você.",
+    "Você precisa de Chromium hoje."
+  ]
+}

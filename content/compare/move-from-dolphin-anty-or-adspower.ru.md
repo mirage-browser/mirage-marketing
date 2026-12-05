@@ -57,7 +57,7 @@ Mirage отправляет токен только в API Dolphin, исполь
 
 ## Продолжат ли работать скрипты автоматизации?
 
-Скрипты, написанные для локального API Dolphin Anty, могут работать с Mirage: меняются адрес, токен и одна строка подключения Playwright. Ядро на базе Firefox управляется через Playwright. Скриптам на Puppeteer или Selenium нужно ядро на Chromium, которое ещё не выпущено, либо их нужно переписать на Playwright. Подробности в справке [Перенос скрипта из Dolphin Anty](/docs/automation/dolphin/).
+Скрипты, написанные для локального API Dolphin Anty, могут работать с Mirage: меняются адрес, токен и одна строка подключения Playwright. Ядро на базе Firefox управляется через Playwright. Скриптам на Puppeteer или Selenium нужно ядро на базе Chrome, которое выкатывается постепенно, компьютер за компьютером, либо их нужно переписать на Playwright. Подробности в справке [Перенос скрипта из Dolphin Anty](/docs/automation/dolphin/).
 
 ## А GoLogin, Multilogin и Octo Browser?
 

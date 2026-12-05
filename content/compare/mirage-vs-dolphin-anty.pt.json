@@ -1,0 +1,21 @@
+{
+  "kind": "vs",
+  "competitor": "dolphin-anty",
+  "updated": "2026-12-05",
+  "title": "Mirage vs Dolphin Anty",
+  "description": "Mirage Browser e Dolphin Anty comparados: motor, plano gratuito, assentos da equipe, API e preços lidos na página pública de preços numa data informada.",
+  "answer": "O Dolphin Anty é um navegador antidetect estabelecido baseado no Chromium, que você pode baixar hoje. O Mirage é mais novo, baseado no Firefox, em alfa fechada, com perfis na nuvem criptografados de ponta a ponta e plano gratuito de 10 perfis com API e MCP. Dolphin Anty para Chromium agora, Mirage se chaves próprias e automação pesam mais.",
+  "chooseThem": [
+    "Seu trabalho depende de um navegador baseado no Chromium ou de extensões do Chrome. O primeiro núcleo do Mirage é baseado no Firefox.",
+    "Você precisa de um navegador que possa baixar hoje. O Mirage está em alfa fechada e envia versões por convite.",
+    "Você tem centenas de perfis que os sites já conhecem com impressões digitais do Chromium. Um perfil migrado recebe um novo dispositivo baseado no Firefox, e os sites podem pedir que você confirme que é você."
+  ],
+  "chooseMirage": [
+    "Três perfis gratuitos não bastam. O Mirage Free tem 10, com a API e o servidor MCP.",
+    "Você não quer pagar por cada colega. O Mirage inclui 2 assentos no Free e 3 no Pro e no Team.",
+    "Você quer perfis na nuvem que o fornecedor não consegue ler. O Mirage os criptografa no seu dispositivo e seus servidores não guardam chaves.",
+    "Você automatiza com scripts. O Mirage responde aos endpoints da API local do Dolphin Anty que os scripts usam, então um script existente precisa de um novo endereço, um novo token e uma linha alterada para o Playwright.",
+    "Você conecta agentes de IA. O Mirage tem um servidor MCP com uma política por perfil: sites permitidos, ações que pedem sua aprovação, sem acesso a senhas."
+  ],
+  "migration": "Sim. O Mirage lê os perfis do Dolphin Anty pela Dolphin API com um token que você cria, e mostra uma prévia antes de criar qualquer coisa. Nomes, tags, notas, status, o sistema operacional, páginas iniciais e proxies são levados. Os cookies são exportados no Dolphin Anty e importados à parte. Cada perfil recebe uma nova impressão digital de dispositivo porque os motores são diferentes."
+}

@@ -1,0 +1,40 @@
+{
+  "kind": "alternatives",
+  "competitor": "multilogin",
+  "updated": "2026-12-05",
+  "options": [
+    {
+      "product": "mirage"
+    },
+    {
+      "product": "adspower",
+      "fits": "Quieres núcleos basados en Chromium y en Firefox en un solo producto y un precio por perfil que baja a medida que crece la flota"
+    },
+    {
+      "product": "kameleo",
+      "fits": "Eres desarrollador y pagas por navegadores abiertos a la vez, no por perfiles"
+    },
+    {
+      "product": "dolphin-anty",
+      "fits": "Tu equipo trabaja con Chromium y usa el constructor de escenarios y los roles de equipo de Dolphin Anty"
+    },
+    {
+      "product": "octo-browser",
+      "fits": "Quieres un producto basado en Chromium con planes en euros y la API desde un plan intermedio"
+    }
+  ],
+  "title": "Alternativas a Multilogin",
+  "description": "Cinco alternativas a Multilogin comparadas por motor, plan gratuito y precio de entrada, con cada precio fechado y enlazado a su fuente.",
+  "answer": "Las principales alternativas a Multilogin son AdsPower, Kameleo, Dolphin Anty, Octo Browser y Mirage Browser. Si te vas porque desde la versión 12.19 ya no se pueden crear perfiles nuevos basados en Firefox, mira AdsPower, Kameleo y Mirage, que tienen núcleos basados en Firefox. Mirage está en alfa cerrada.",
+  "reasons": [
+    "Desde la versión 12.19 no se pueden crear ni clonar perfiles nuevos basados en Firefox (Stealthfox).",
+    "La página de precios mostraba precios anuales en la fecha de la comprobación, y algunos equipos prefieren pagar al mes.",
+    "El plan gratuito tiene 5 perfiles en la nube y no tiene acceso a la API.",
+    "Algunos equipos traen sus propios proxies y no necesitan tráfico incluido en el plan."
+  ],
+  "stay": [
+    "Trabajas con su núcleo basado en Chromium y usas el tráfico de proxy incluido.",
+    "Tienes un equipo grande, y los puestos ilimitados del plan Business te ahorran dinero.",
+    "Usas sus teléfonos en la nube."
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "kind": "vs",
+  "competitor": "adspower",
+  "updated": "2026-12-05",
+  "title": "Mirage vs AdsPower",
+  "description": "Mirage Browser y AdsPower comparados: motores, plan gratuito, puestos del equipo, Local API y precios leídos en la página pública de precios en una fecha indicada.",
+  "answer": "AdsPower es un navegador antidetect consolidado, con núcleos basados en Chromium y en Firefox y una escala de planes con calculadora. Mirage es un recién llegado basado en Firefox, en alfa cerrada, con perfiles en la nube cifrados de extremo a extremo y API en el plan gratuito. AdsPower si necesitas ambos motores hoy, Mirage si quieres claves solo tuyas.",
+  "chooseThem": [
+    "Necesitas perfiles basados en Chromium y en Firefox juntos hoy. Mirage lanza primero un núcleo basado en Firefox.",
+    "Necesitas un navegador que puedas descargar hoy. Mirage está en alfa cerrada y envía las versiones por invitación.",
+    "Quieres el agente de IA integrado en el producto. La página de precios de AdsPower incluye créditos de AI Agent en los planes de pago. Mirage conecta agentes externos por MCP y no tiene agente propio.",
+    "Gestionas una flota grande. El precio por perfil de AdsPower baja a medida que crece el número de perfiles."
+  ],
+  "chooseMirage": [
+    "Quieres probar la automatización gratis. Mirage Free tiene 10 perfiles con la Local API. El plan gratuito de AdsPower tiene 2 perfiles y no tiene Local API.",
+    "Quieres los puestos incluidos en el precio del plan. Mirage incluye 2 o 3 puestos en sus planes inferiores. AdsPower cobra $5 al mes por cada miembro además del administrador.",
+    "Quieres perfiles en la nube que el proveedor no pueda leer. Mirage los cifra en tu dispositivo y sus servidores no guardan claves.",
+    "Conectas agentes de IA. Mirage tiene un servidor MCP con una política por perfil: sitios permitidos, acciones que piden tu aprobación, sin acceso a contraseñas."
+  ],
+  "migration": "Sí. Exporta los perfiles en AdsPower a Excel con las columnas de cookies y proxy, y elige el archivo en Mirage. Se leen XLSX, CSV y la plantilla TXT de AdsPower. Pasan los nombres, notas, grupos, páginas de inicio, el sistema operativo, proxies y cookies. Las contraseñas y claves 2FA no se guardan, y la vista previa cuenta lo que se queda atrás."
+}

@@ -57,7 +57,7 @@ Yes. The whole import can be undone with one button, and nothing changes in Dolp
 
 ## Will my automation scripts keep working?
 
-Scripts written for the Dolphin Anty local API can run against Mirage: you change the address, the token and one line that connects Playwright. The Firefox-based core is driven through Playwright. Scripts that use Puppeteer or Selenium will need the Chromium core, which is not released yet, or a rewrite for Playwright. See [Move a script from Dolphin Anty](/docs/automation/dolphin/).
+Scripts written for the Dolphin Anty local API can run against Mirage: you change the address, the token and one line that connects Playwright. The Firefox-based core is driven through Playwright. Scripts that use Puppeteer or Selenium will need the Chrome-based core, which is being rolled out computer by computer, or a rewrite for Playwright. See [Move a script from Dolphin Anty](/docs/automation/dolphin/).
 
 ## What about GoLogin, Multilogin and Octo Browser?
 

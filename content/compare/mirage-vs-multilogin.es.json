@@ -1,0 +1,23 @@
+{
+  "kind": "vs",
+  "competitor": "multilogin",
+  "updated": "2026-12-05",
+  "title": "Mirage vs Multilogin",
+  "description": "Mirage Browser y Multilogin comparados: perfiles basados en Firefox, plan gratuito, puestos del equipo, API y precios leídos en la página pública de precios en una fecha indicada.",
+  "answer": "Multilogin es un navegador antidetect veterano con núcleo basado en Chromium y tráfico de proxy en sus planes. Desde la versión 12.19 ya no permite crear perfiles nuevos basados en Firefox. Mirage está basado en Firefox y en alfa cerrada, con perfiles en la nube cifrados de extremo a extremo. Multilogin para Chromium y proxies incluidos, Mirage para Firefox.",
+  "chooseThem": [
+    "Tu trabajo depende de un navegador basado en Chromium o de extensiones de Chrome. El primer núcleo de Mirage está basado en Firefox.",
+    "Necesitas un navegador que puedas descargar hoy. Mirage está en alfa cerrada y envía las versiones por invitación.",
+    "Quieres tráfico de proxy en el plan. Los planes de Multilogin incluyen de 1 a 5 GB. Mirage no vende proxies, traes los tuyos.",
+    "Tienes un equipo grande con unos 100 perfiles. Multilogin Business incluye puestos ilimitados y, al precio que mostraba su página en la fecha de la comprobación, puede costar menos que Mirage Team con puestos extra.",
+    "Necesitas teléfonos en la nube. Multilogin los vende. Mirage solo tiene perfiles de escritorio."
+  ],
+  "chooseMirage": [
+    "Necesitas perfiles nuevos basados en Firefox. Las notas de la versión 12.19 de Multilogin dicen que los perfiles Stealthfox ya no se pueden crear ni clonar. El núcleo de Mirage está basado en Firefox.",
+    "Quieres la API en el plan gratuito. Mirage Free incluye la Local API y el servidor MCP. La página de precios de Multilogin dice que su plan gratuito no tiene acceso a la API.",
+    "Quieres pagar al mes desde $9. La página de precios de Multilogin mostraba precios anuales en la fecha de la comprobación.",
+    "Quieres perfiles en la nube que el proveedor no pueda leer. Mirage los cifra en tu dispositivo y sus servidores no guardan claves.",
+    "Conectas agentes de IA. Mirage tiene un servidor MCP con una política por perfil: sitios permitidos, acciones que piden tu aprobación, sin acceso a contraseñas."
+  ],
+  "migration": "Todavía no con un importador. Mirage tiene importadores solo para Dolphin Anty y AdsPower. Desde Multilogin puedes recrear perfiles en bloque a partir de una lista CSV, TXT o XLSX con nombres, proxies y notas, e importar cookies exportadas como JSON o archivos Netscape. Cada perfil recibe una nueva huella de dispositivo, así que los sitios pueden pedirte que inicies sesión de nuevo."
+}
