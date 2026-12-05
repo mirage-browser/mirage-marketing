@@ -62,4 +62,4 @@ The free plan has 10 profiles and includes the API and the MCP server. Mirage is
 
 ## What should I not expect?
 
-Mirage has no agent of its own: you bring the model and the client. There is no server build yet, so the agent and the app run on the same desktop computer. An agent is still bound by the rules of the sites it visits, and you are responsible for what it does there.
+Mirage has no agent of its own: you bring the model and the client. Until the headless server build arrives with the public beta, the agent and the app run on the same desktop computer. An agent is still bound by the rules of the sites it visits, and you are responsible for what it does there.

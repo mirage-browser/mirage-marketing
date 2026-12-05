@@ -39,7 +39,7 @@ Coloque os perfis regionais num espaço de trabalho da equipe. Todo testador abr
 
 ## Quais são os limites?
 
-O Mirage tem só perfis de desktop, então dispositivos móveis não são cobertos. Fontes e gráficos são desenhados pelo seu computador, então um perfil com outro sistema operacional é uma aproximação. Ainda não há versão para servidor, então execuções automatizadas precisam de um computador de mesa. Teste seus próprios sites ou sites que você tem permissão para testar.
+O Mirage tem só perfis de desktop, então dispositivos móveis não são cobertos. Fontes e gráficos são desenhados pelo seu computador, então um perfil com outro sistema operacional é uma aproximação. Até a versão headless para servidor chegar com o beta público, execuções automatizadas precisam de um computador de mesa. Teste seus próprios sites ou sites que você tem permissão para testar.
 
 ## Como começo?
 

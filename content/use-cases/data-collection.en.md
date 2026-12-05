@@ -2,7 +2,7 @@
 slug: "data-collection"
 title: "A browser with profiles for collecting public web data"
 description: "How to collect public web data with real browser profiles driven by Playwright, and the rules to follow: robots.txt, terms of service, rate limits and personal data."
-answer: "For public data that needs a real browser, Mirage runs profiles you drive with Playwright through a Local API, each with its own cookies, proxy and consistent fingerprint. Collect only what is public and permitted: respect robots.txt and site terms, keep request rates low and avoid personal data. Mirage is a desktop app without a server build."
+answer: "For public data that needs a real browser, Mirage runs profiles you drive with Playwright through a Local API, each with its own cookies, proxy and consistent fingerprint. Collect only what is public and permitted: respect robots.txt and site terms, keep request rates low and avoid personal data. A headless build for servers comes with the public beta."
 updated: "2026-12-05"
 ---
 
@@ -40,7 +40,7 @@ Separate profiles keep separate jobs apart: each has its own cookies, proxy regi
 
 ## What are the limits?
 
-Mirage is a desktop app. There is no headless server build or container image yet, so large fleets are better served by tools built for that. The free plan allows 5 browsers through the API at once, Pro 25 and Team 100. The first core is Firefox-based and is driven through Playwright.
+Today Mirage is a desktop app. A headless runner and a Docker image for Linux servers are coming with the public beta; until then, large fleets are better served by tools built for that. The free plan allows 5 browsers through the API at once, Pro 25 and Team 100. The first core is Firefox-based and is driven through Playwright.
 
 ## How do I start?
 

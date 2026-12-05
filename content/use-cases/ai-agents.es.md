@@ -62,4 +62,4 @@ El plan gratuito tiene 10 perfiles e incluye la API y el servidor MCP. Mirage es
 
 ## ¿Qué no debo esperar?
 
-Mirage no tiene agente propio: tú aportas el modelo y el cliente. Todavía no hay versión para servidor, así que el agente y la app funcionan en el mismo ordenador de escritorio. El agente sigue sujeto a las reglas de los sitios que visita, y tú respondes de lo que hace allí.
+Mirage no tiene agente propio: tú aportas el modelo y el cliente. Hasta que la versión headless para servidor llegue con la beta pública, el agente y la app funcionan en el mismo ordenador de escritorio. El agente sigue sujeto a las reglas de los sitios que visita, y tú respondes de lo que hace allí.

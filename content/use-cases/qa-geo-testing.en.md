@@ -39,7 +39,7 @@ Put the regional profiles in a team workspace. Every tester opens the same profi
 
 ## What are the limits?
 
-Mirage has desktop profiles only, so mobile devices are not covered. Fonts and graphics are drawn by your computer, so a profile with another operating system is an approximation. There is no server build yet, so automated runs need a desktop machine. Test your own sites or sites you have permission to test.
+Mirage has desktop profiles only, so mobile devices are not covered. Fonts and graphics are drawn by your computer, so a profile with another operating system is an approximation. Until the headless server build arrives with the public beta, automated runs need a desktop machine. Test your own sites or sites you have permission to test.
 
 ## How do I start?
 

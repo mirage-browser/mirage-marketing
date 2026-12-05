@@ -8,7 +8,7 @@
   "chooseThem": [
     "You run automation at scale. Kameleo prices by browsers open at once, with unlimited local profiles and unlimited team members on paid plans.",
     "You need both engines or mobile browser emulation today. The Kameleo pricing page lists both. Mirage has a Firefox-based desktop core.",
-    "You deploy in containers. The Kameleo pricing page mentions official Docker images. Mirage has no server build yet.",
+    "You deploy in containers. The Kameleo pricing page mentions official Docker images. The Mirage headless runner and Docker image come with the public beta.",
     "You need a browser you can download today. Mirage is in closed alpha and sends builds by invitation."
   ],
   "chooseMirage": [
