@@ -1,6 +1,6 @@
 // Support email template. The app opens /support/?app=<version>&os=<platform>,
 // and the page fills these into the email; nothing is sent anywhere by the page itself.
-import type { MainLocale } from "./locales.js";
+import type { Locale } from "./locales.js";
 
 /** Version and platform strings as the app reports them, e.g. "0.3.1-beta.2" and "win32-x64". */
 const SAFE = /^[\w.+-]{1,40}$/;
@@ -10,7 +10,7 @@ export function safeParam(value: string | null | undefined): string | undefined 
 }
 
 const TEMPLATE: Record<
-  MainLocale,
+  Locale,
   { subject: string; lines: (app: string, os: string) => string[]; unknown: string }
 > = {
   en: {
@@ -61,11 +61,43 @@ const TEMPLATE: Record<
       "Не надсилайте паролі, cookies, логіни проксі та ключ відновлення.",
     ],
   },
+  pt: {
+    subject: "Mirage Browser: relato de problema",
+    unknown: "(preencha, por favor)",
+    lines: (app, os) => [
+      `Versão do app: ${app}`,
+      `Sistema operacional: ${os}`,
+      "",
+      "O que eu fiz:",
+      "",
+      "O que eu esperava:",
+      "",
+      "O que aconteceu (texto exato do erro):",
+      "",
+      "Não envie senhas, cookies, logins de proxy nem a sua chave de recuperação.",
+    ],
+  },
+  es: {
+    subject: "Mirage Browser: informe de un problema",
+    unknown: "(rellénalo, por favor)",
+    lines: (app, os) => [
+      `Versión de la app: ${app}`,
+      `Sistema operativo: ${os}`,
+      "",
+      "Qué hice:",
+      "",
+      "Qué esperaba:",
+      "",
+      "Qué pasó en su lugar (texto exacto del error):",
+      "",
+      "No envíes contraseñas, cookies, credenciales de proxy ni tu clave de recuperación.",
+    ],
+  },
 };
 
 export function supportMailto(
   to: string,
-  locale: MainLocale,
+  locale: Locale,
   context: { app?: string | null; os?: string | null } = {},
 ): string {
   const t = TEMPLATE[locale];

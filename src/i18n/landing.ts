@@ -3,8 +3,8 @@
 // Russian must have exactly the same keys; test/compliance-copy.test.ts reads this file too.
 import type { PlanId } from "../lib/billing.js";
 import type { Locale } from "../lib/legal.js";
-import { ES_LANDING } from "./es.js";
-import { PT_LANDING } from "./pt.js";
+import { ES_LANDING, ES_LANDING_MAIN } from "./es.js";
+import { PT_LANDING, PT_LANDING_MAIN } from "./pt.js";
 import { UK_LANDING } from "./uk.js";
 
 const en = {
@@ -436,6 +436,6 @@ export const LANDING: Record<Locale, LandingStrings> = {
   en,
   ru,
   uk: UK_LANDING,
-  pt: { ...en, ...PT_LANDING },
-  es: { ...en, ...ES_LANDING },
+  pt: { ...en, ...PT_LANDING, ...PT_LANDING_MAIN },
+  es: { ...en, ...ES_LANDING, ...ES_LANDING_MAIN },
 };

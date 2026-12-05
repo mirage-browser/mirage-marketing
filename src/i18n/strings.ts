@@ -5,9 +5,9 @@ import type { TelemetryEventName } from "../lib/telemetry-catalogue.js";
 import type { LegalDoc, Locale } from "../lib/legal.js";
 import type { RoadmapStage, RoadmapStatus } from "../lib/roadmap/items.js";
 import type { Platform, UseCase } from "../lib/waitlist/types.js";
-import { ES_STRINGS } from "./es.js";
-import { PT_STRINGS } from "./pt.js";
-import { UK_STRINGS } from "./uk.js";
+import { ES_MAIN, ES_STRINGS } from "./es.js";
+import { PT_MAIN, PT_STRINGS } from "./pt.js";
+import { UK_EXTRA, UK_STRINGS } from "./uk.js";
 
 const en = {
   meta: {
@@ -1031,9 +1031,9 @@ const ru: Strings = {
 export const STRINGS: Record<Locale, Strings> = {
   en,
   ru,
-  uk: { ...en, ...UK_STRINGS },
-  pt: { ...en, ...PT_STRINGS },
-  es: { ...en, ...ES_STRINGS },
+  uk: { ...en, ...UK_STRINGS, ...UK_EXTRA },
+  pt: { ...en, ...PT_STRINGS, ...PT_MAIN },
+  es: { ...en, ...ES_STRINGS, ...ES_MAIN },
 };
 
 /** Path prefix of a locale: English lives at the root. */

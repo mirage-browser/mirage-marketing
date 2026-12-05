@@ -65,9 +65,13 @@ describe("sitemap and robots", () => {
 
   it("gives each page its locales and x-default as alternates", () => {
     const xml = sitemapXml("https://example.com", ["/download/"]);
-    expect(xml.match(/<url>/g)).toHaveLength(3);
+    expect(xml.match(/<url>/g)).toHaveLength(5);
     expect(xml).toContain('hreflang="uk" href="https://example.com/uk/download/"');
-    expect(xml).not.toContain("/pt/download/");
+    expect(xml).toContain('hreflang="pt" href="https://example.com/pt/download/"');
+    // Legal texts exist only in the full languages, so only those are listed.
+    const legal = sitemapXml("https://example.com", ["/legal/terms/"]);
+    expect(legal.match(/<url>/g)).toHaveLength(2);
+    expect(legal).not.toContain("/uk/legal/");
     expect(xml).toContain("<loc>https://example.com/download/</loc>");
     expect(xml).toContain("<loc>https://example.com/ru/download/</loc>");
     expect(xml).toContain('hreflang="ru" href="https://example.com/ru/download/"');
