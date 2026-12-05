@@ -38,7 +38,11 @@ describe.each(stores)("waitlist on %s store", (_name, makeStore) => {
 
   it("normalises the address and sends a localised confirmation", async () => {
     await expect(
-      signUp({ email: "  Alice@Example.COM ", locale: "ru", useCase: "agency" }, undefined, deps),
+      signUp(
+        { email: "  Alice@Example.COM ", locale: "ru", useCase: "agency", platform: "macos" },
+        undefined,
+        deps,
+      ),
     ).resolves.toEqual({
       ok: true,
     });
@@ -51,6 +55,7 @@ describe.each(stores)("waitlist on %s store", (_name, makeStore) => {
     );
     const stored = await deps.store.findByEmail("alice@example.com");
     expect(stored?.useCase).toBe("agency");
+    expect(stored?.platform).toBe("macos");
     // Only the hash is stored.
     expect(stored?.confirmTokenHash).toMatch(/^[0-9a-f]{64}$/);
     expect(stored?.confirmTokenHash).not.toContain(mailer.token("confirmUrl"));
@@ -128,6 +133,11 @@ describe.each(stores)("waitlist on %s store", (_name, makeStore) => {
     });
     await expect(
       signUp({ email: "a@b.co", locale: "en", useCase: "carding" }, undefined, deps),
+    ).resolves.toMatchObject({
+      ok: false,
+    });
+    await expect(
+      signUp({ email: "a@b.co", locale: "en", platform: "amiga" }, undefined, deps),
     ).resolves.toMatchObject({
       ok: false,
     });

@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { hashToken, newId, newToken } from "./tokens.js";
 import {
+  PLATFORMS,
   USE_CASES,
   WAITLIST_LOCALES,
   type HumanCheck,
@@ -26,6 +27,7 @@ export const signUpSchema = z.object({
     .pipe(z.email({ pattern: z.regexes.html5Email })),
   locale: z.enum(WAITLIST_LOCALES),
   useCase: z.enum(USE_CASES).nullable().default(null),
+  platform: z.enum(PLATFORMS).nullable().default(null),
   // Honeypot: a field hidden from people. Bots fill it in.
   website: z.string().max(0).optional(),
   humanToken: z.string().max(4096).optional(),
@@ -97,6 +99,7 @@ export async function signUp(
     email: input.email,
     locale: input.locale,
     useCase: input.useCase,
+    platform: input.platform,
     createdAt: existing?.createdAt ?? now,
     confirmTokenHash: await hashToken(confirmToken),
     confirmSentAt: now,

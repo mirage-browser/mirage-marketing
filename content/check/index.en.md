@@ -38,7 +38,7 @@ The check lists the addresses WebRTC returned and marks whether the public one m
 
 ## Is anything stored or sent?
 
-The fingerprint values are read and shown in your browser and are not sent anywhere. To show your public IP address, country and time zone, the page makes one request to our server, because a browser cannot see its own public address. That request is not written to logs. The page sets no cookies and does not keep the result. Close the tab and it is gone.
+The fingerprint values are read and shown in your browser and are not sent anywhere. To show your public IP address, country and time zone, the page makes one request to our server, because a browser cannot see its own public address. Our code does not save the address or write it to a log. To find the public address WebRTC reveals, your browser also asks a public STUN server run by Cloudflare, as it would on any site that tests for this leak. The page sets no cookies and does not keep the result. Close the tab and it is gone.
 
 ## Why does my fingerprint matter?
 

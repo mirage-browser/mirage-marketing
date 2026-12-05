@@ -58,6 +58,7 @@ export async function readBody(request: Request): Promise<Record<string, unknown
     // Turnstile's widget posts its token under this name.
     if (typeof out["cf-turnstile-response"] === "string") out.humanToken = out["cf-turnstile-response"];
     if (out.useCase === "") out.useCase = null;
+    if (out.platform === "") out.platform = null;
     return out;
   }
   try {

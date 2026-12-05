@@ -1,6 +1,6 @@
 // WaitlistStore over Cloudflare D1. Only the subset of the D1 API we use is typed here, so the
 // site does not depend on @cloudflare/workers-types; tests run the same SQL on node:sqlite.
-import type { UseCase, WaitlistEntry, WaitlistLocale, WaitlistStore } from "./types.js";
+import type { Platform, UseCase, WaitlistEntry, WaitlistLocale, WaitlistStore } from "./types.js";
 
 export interface D1Result {
   meta: { changes: number };
@@ -20,6 +20,7 @@ interface Row {
   email: string;
   locale: string;
   use_case: string | null;
+  platform: string | null;
   created_at: number;
   confirm_token_hash: string | null;
   confirm_sent_at: number | null;
@@ -28,7 +29,7 @@ interface Row {
 }
 
 const COLUMNS =
-  "id, email, locale, use_case, created_at, confirm_token_hash, confirm_sent_at, confirmed_at, unsubscribe_token_hash";
+  "id, email, locale, use_case, created_at, confirm_token_hash, confirm_sent_at, confirmed_at, unsubscribe_token_hash, platform";
 
 function fromRow(row: Row): WaitlistEntry {
   return {
@@ -36,6 +37,7 @@ function fromRow(row: Row): WaitlistEntry {
     email: row.email,
     locale: row.locale as WaitlistLocale,
     useCase: row.use_case as UseCase | null,
+    platform: row.platform as Platform | null,
     createdAt: Number(row.created_at),
     confirmTokenHash: row.confirm_token_hash,
     confirmSentAt: row.confirm_sent_at === null ? null : Number(row.confirm_sent_at),
@@ -55,6 +57,7 @@ function values(e: WaitlistEntry): unknown[] {
     e.confirmSentAt,
     e.confirmedAt,
     e.unsubscribeTokenHash,
+    e.platform,
   ];
 }
 
@@ -81,7 +84,7 @@ export class D1WaitlistStore implements WaitlistStore {
 
   async insert(entry: WaitlistEntry): Promise<void> {
     await this.db
-      .prepare(`INSERT INTO waitlist (${COLUMNS}) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)`)
+      .prepare(`INSERT INTO waitlist (${COLUMNS}) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)`)
       .bind(...values(entry))
       .run();
   }
@@ -90,7 +93,7 @@ export class D1WaitlistStore implements WaitlistStore {
     await this.db
       .prepare(
         `UPDATE waitlist SET email = ?2, locale = ?3, use_case = ?4, created_at = ?5, confirm_token_hash = ?6,
-         confirm_sent_at = ?7, confirmed_at = ?8, unsubscribe_token_hash = ?9 WHERE id = ?1`,
+         confirm_sent_at = ?7, confirmed_at = ?8, unsubscribe_token_hash = ?9, platform = ?10 WHERE id = ?1`,
       )
       .bind(...values(entry))
       .run();
