@@ -18,8 +18,8 @@ export const API_PLACEHOLDER = "/api-unavailable.json";
 /** Where the function from scripts/vercel-ip-function.mjs is mounted. */
 export const IP_FUNCTION = "/api/ip";
 
-/** `https://host` from a variable such as MIRAGE_DOCS_ORIGIN, or undefined when it is unset. */
-export function httpsOrigin(value, name = "MIRAGE_DOCS_ORIGIN") {
+/** `https://host` from a variable such as MIRAGE_API_ORIGIN, or undefined when it is unset. */
+export function httpsOrigin(value, name = "MIRAGE_API_ORIGIN") {
   if (!value) return undefined;
   const url = new URL(value);
   if (url.protocol !== "https:" || url.pathname !== "/" || url.search || url.hash)
@@ -27,19 +27,17 @@ export function httpsOrigin(value, name = "MIRAGE_DOCS_ORIGIN") {
   return url.origin;
 }
 
-/** Kept under its first name for the documentation variable. */
-export const docsOrigin = httpsOrigin;
-
 /**
- * Routes of the Vercel config for a set of security headers. With `docs`, /docs/ is served from that
- * deployment under the site's own address; its pages carry their own headers, because the site's
- * Content-Security-Policy lists only the site's scripts. With `api`, the waitlist and roadmap API is served
+ * Routes of the Vercel config for a set of security headers. `docsCsp` is the Content-Security-Policy of
+ * the pages under /docs/: their search compiles WebAssembly, which the rest of the site does not allow. With `api`, the waitlist and roadmap API is served
  * from that deployment (the Cloudflare functions in functions/) under the site's own address.
  */
-export function vercelRoutes(headers, docs, api) {
+export function vercelRoutes(headers, docsCsp, api) {
   return [
-    { src: docs ? "^/(?!docs(?:/|$))(.*)$" : "/(.*)", headers, continue: true },
-    ...(docs ? [{ src: "^/docs(/.*)?$", dest: `${docs}/docs$1` }] : []),
+    { src: "/(.*)", headers, continue: true },
+    ...(docsCsp
+      ? [{ src: "^/docs(?:/.*)?$", headers: { "Content-Security-Policy": docsCsp }, continue: true }]
+      : []),
     // Fingerprinted assets never change under the same name.
     {
       src: "/(_astro|docs/_astro)/(.*)",
@@ -74,7 +72,11 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   mkdirSync(fn, { recursive: true });
   copyFileSync(fileURLToPath(new URL("./vercel-ip-function.mjs", import.meta.url)), join(fn, "index.js"));
   writeFileSync(join(fn, ".vc-config.json"), JSON.stringify({ runtime: "edge", entrypoint: "index.js" }));
-  const headers = securityHeaders({ scripts: inlineScriptsIn(dist), umamiSrc: process.env.MIRAGE_UMAMI_SRC });
+  const csp = { scripts: inlineScriptsIn(dist), umamiSrc: process.env.MIRAGE_UMAMI_SRC };
+  const headers = securityHeaders(csp);
+  const docsCsp = existsSync(join(dist, "docs"))
+    ? securityHeaders({ ...csp, wasm: true })["Content-Security-Policy"]
+    : undefined;
   writeFileSync(
     join(out, "config.json"),
     JSON.stringify(
@@ -82,7 +84,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
         version: 3,
         routes: vercelRoutes(
           headers,
-          httpsOrigin(process.env.MIRAGE_DOCS_ORIGIN),
+          docsCsp,
           httpsOrigin(process.env.MIRAGE_API_ORIGIN, "MIRAGE_API_ORIGIN"),
         ),
       },

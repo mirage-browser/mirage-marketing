@@ -68,8 +68,6 @@ jobs:
           MIRAGE_UMAMI_WEBSITE_ID: ${{ vars.MIRAGE_UMAMI_WEBSITE_ID }}
           MIRAGE_TELEGRAM_EN: ${{ vars.MIRAGE_TELEGRAM_EN }}
           MIRAGE_TELEGRAM_RU: ${{ vars.MIRAGE_TELEGRAM_RU }}
-          # Origin of the documentation deployment; /docs/ is rewritten to it and docs links appear.
-          MIRAGE_DOCS_ORIGIN: ${{ vars.MIRAGE_DOCS_ORIGIN }}
           # Origin of the Cloudflare deployment with the waitlist and roadmap functions.
           MIRAGE_API_ORIGIN: ${{ vars.MIRAGE_API_ORIGIN }}
         run: |

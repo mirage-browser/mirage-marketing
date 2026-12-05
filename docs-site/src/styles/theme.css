@@ -1,0 +1,27 @@
+/* Brand accent and fonts on top of Starlight's own greys. */
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
+
+:root {
+  --sl-font: "Inter Variable", system-ui, sans-serif;
+  --sl-font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --sl-color-accent-low: #123432;
+  --sl-color-accent: #2cc5bd;
+  --sl-color-accent-high: #c9f0ed;
+}
+
+:root[data-theme="light"] {
+  --sl-color-accent-low: #e2f4f3;
+  /* One step darker than the app accent: links over inline code (#edeef3) need 4.5:1. */
+  --sl-color-accent: #077572;
+  --sl-color-accent-high: #04211f;
+}
+
+/* Wide tables scroll inside their focusable wrapper (rehype-scrollable-tables), not on their own. */
+.sl-markdown-content .table-wrap {
+  overflow-x: auto;
+}
+.sl-markdown-content .table-wrap > table {
+  display: table;
+  overflow: visible;
+}

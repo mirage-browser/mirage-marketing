@@ -1,0 +1,41 @@
+---
+title: The app or a profile does not start
+description: Security warnings on first launch, a missing browser core, and the system keychain message on Linux.
+---
+
+## Windows or macOS blocks the first launch
+
+Early builds are not signed yet, so Windows SmartScreen and macOS Gatekeeper warn on the first launch. The steps to allow the app are in [Install Mirage Browser](/docs/install/).
+
+## "No access to the system keychain"
+
+Mirage Browser keeps a device key in your operating system's keychain. The key protects saved passwords and proxy credentials on this computer. Without it the app does not start its services, so nothing is stored unprotected.
+
+- **macOS:** if a keychain prompt appeared, choose **Always Allow**. If you selected **Deny**, open the app again and allow access.
+- **Windows:** the key is protected by your Windows account. This message usually means the app runs under a different user or a restricted account. Run it as your usual user.
+- **Linux:** the app needs a Secret Service keyring (GNOME Keyring) or KWallet that is installed and unlocked. Minimal desktops and window managers often have none.
+  - Ubuntu, Debian: `sudo apt install gnome-keyring`, then sign out and back in.
+  - Fedora: `sudo dnf install gnome-keyring`, then sign out and back in.
+  - KDE: make sure KWallet is enabled in **System Settings → KWallet**.
+
+Then restart Mirage Browser.
+
+## "Browser core is not installed"
+
+On first launch the app downloads the browser core (based on Firefox) once. If the download did not finish:
+
+1. Check the internet connection, and that a firewall or proxy on your computer lets the app reach the internet.
+2. Check that the disk with the app's [data folder](/docs/help/data/) has at least 1 GB free.
+3. Restart the app; the download starts again.
+
+If the core disappears after it was installed, your antivirus has most likely removed it. See [Antivirus removed or blocked a file](/docs/help/antivirus/).
+
+## "Mirage services stopped"
+
+The services that run your profiles stopped and could not restart on their own. Restart them from the message. If it happens again, [contact support](/docs/help/) with the code shown under the message.
+
+## A profile window does not open
+
+1. Check the profile's proxy in the proxy list. A proxy that does not answer can keep the profile from opening.
+2. Try the profile without a proxy, or another profile. If others open, the problem is in that profile's settings.
+3. If no profile opens, restart the app. If that does not help, [contact support](/docs/help/) and say which operating system you use.

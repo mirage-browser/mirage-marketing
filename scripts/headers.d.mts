@@ -5,5 +5,6 @@ export declare function buildHeaders(opts: { scripts: string[]; umamiSrc?: strin
 export declare function securityHeaders(opts: {
   scripts: string[];
   umamiSrc?: string | undefined;
+  wasm?: boolean;
 }): Record<string, string>;
 export declare function inlineScriptsIn(dir: string): string[];

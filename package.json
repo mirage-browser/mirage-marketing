@@ -10,9 +10,10 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/merge-docs.mjs && node scripts/headers.mjs",
+    "build": "pnpm build:docs && astro build && node scripts/merge-docs.mjs && node scripts/headers.mjs",
+    "build:docs": "pnpm --dir docs-site build",
     "preview": "astro preview",
-    "typecheck": "astro sync && tsc -p tsconfig.json --noEmit",
+    "typecheck": "astro sync && tsc -p tsconfig.json --noEmit && pnpm --dir docs-site typecheck",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",

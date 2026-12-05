@@ -27,12 +27,13 @@ export function inlineScripts(html) {
 export const sha256 = (text) => `'sha256-${createHash("sha256").update(text, "utf8").digest("base64")}'`;
 
 /** Security headers for a set of inline script bodies and an optional Umami script URL, as name → value. */
-export function securityHeaders({ scripts, umamiSrc }) {
+export function securityHeaders({ scripts, umamiSrc, wasm = false }) {
   const umami = umamiSrc ? new URL(umamiSrc).origin : undefined;
   const hashes = [...new Set(scripts.map(sha256))].sort();
   const csp = [
     "default-src 'self'",
-    `script-src 'self' ${[...hashes, TURNSTILE, ...(umami ? [umami] : [])].join(" ")}`,
+    // `wasm`: the documentation search (Pagefind) compiles a WebAssembly module.
+    `script-src 'self' ${[...(wasm ? ["'wasm-unsafe-eval'"] : []), ...hashes, TURNSTILE, ...(umami ? [umami] : [])].join(" ")}`,
     // Astro and Starlight put styles in attributes and <style> blocks.
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data:",

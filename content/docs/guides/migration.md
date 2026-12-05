@@ -1,0 +1,46 @@
+---
+title: Move from Dolphin Anty or AdsPower
+description: Bring your profiles over from Dolphin Anty or AdsPower with their proxies, cookies, folders, tags and notes, and see what changes before you import.
+---
+
+Mirage reads the profiles of Dolphin Anty and AdsPower and creates them in one step. Before anything is created you see how many profiles come across, what changes and what stays behind. The whole move can be undone with one button.
+
+Open it from **Profiles**: **Move from Dolphin Anty or AdsPower…** on the empty list, or the command palette (`Ctrl+K`, type "move"). You can also drop an export file on the window.
+
+## From AdsPower
+
+1. In AdsPower select the profiles, then **Export**, **Excel**. Tick cookies and the proxy columns.
+2. In Mirage open the move, choose **AdsPower** and pick the file. XLSX, CSV and AdsPower's TXT template are read.
+
+What comes across: the name, the remark as a note, the group as a folder, start pages (`tab`), the OS from the user agent, the proxy with its login, password and change-IP link (`proxyurl`), and cookies. The platform and login (`platform`, `username`) go into the note so you know which account a profile holds. Passwords and 2FA keys are not stored.
+
+## From Dolphin Anty
+
+Dolphin keeps profile settings on its server and has no export button for them, so Mirage reads them through Dolphin's API.
+
+1. In Dolphin Anty open your personal area, then **API**, and create a token.
+2. In Mirage open the move, choose **Dolphin Anty**, paste the token and press **Load profiles**.
+
+Mirage sends the token only to `dolphin-anty-api.com`, uses it once and does not keep it. It reads up to 1000 profiles in one go. Password-protected profiles are not read and are counted in the preview.
+
+What comes across: the name, tags, the main website as a tag, the note, the status, the OS, start pages and the proxy with its login, password and change-IP link.
+
+Cookies are not part of Dolphin's API. Export them in Dolphin (profile menu, **Export cookies**) and drop the files on the profiles in Mirage, see [Extensions and cookies](../extensions-cookies/).
+
+You can also give Mirage JSON files saved from Dolphin's API (`GET /browser_profiles/{id}`), one profile or a list per file.
+
+## What changes
+
+Mirage runs a Firefox-based core. A fingerprint from a Chromium browser would contradict it, so every moved profile gets a new consistent device of the same OS instead of a copy. Sites may notice the new browser and ask you to sign in again or confirm it is you. Move a few profiles first, run a self-check and check them in your accounts before you move the rest.
+
+## What stays behind
+
+The preview counts each of these:
+
+- account passwords and 2FA keys: import passwords into the running profile under **Saved passwords**;
+- provider-managed rotating proxies and SSH tunnels;
+- AdsPower proxies given only by their number in AdsPower's proxy list;
+- cookies cut off by Excel's cell limit: export cookies separately;
+- Android and iOS devices: they become Windows, Mirage has desktop devices only for now;
+- a fixed time zone or language: Mirage follows the proxy's exit; set them again in the profile editor if you need them;
+- Chrome extensions: install the Firefox versions from **Extensions**.
