@@ -37,7 +37,7 @@ Most use a Chromium-based core. A few offer a Firefox-based one too. Multilogin 
 
 ## What does Mirage use?
 
-The first core of Mirage is Firefox-based and built on the open-source Camoufox project. A Chromium core is on the roadmap. If your work depends on Chrome extensions or on Puppeteer today, a Chromium-based product is the better fit for now.
+The first core of Mirage is Firefox-based and built on the open-source Camoufox project. A Chromium-based core is being rolled out computer by computer: once it is offered, you pick Firefox or Chrome when you create a profile. Until it reaches you, a workflow that depends on Chrome extensions or Puppeteer needs a Chromium-based product. See [browser cores](/features/browser-cores/).
 
 ## How do I decide?
 
