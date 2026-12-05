@@ -1,7 +1,9 @@
 ---
-// The product demo in the hero: the app's main screens redrawn in HTML, so they stay sharp on
-// any screen, weigh almost nothing and follow the page language. Names are neutral on purpose
-//: no marketplaces, ad networks or social networks.
+// The product demo in the hero: the app's main sections redrawn in HTML, so they stay sharp on
+// any screen, weigh almost nothing and follow the page language. Every section can be tried:
+// check proxies, create profiles from a template, type into the synchronizer, run a scenario,
+// answer an agent and switch a team role. Names are neutral on purpose: no marketplaces,
+// ad networks or social networks.
 import { LANDING } from "../i18n/landing.js";
 import type { Locale } from "../lib/legal.js";
 
@@ -10,12 +12,7 @@ interface Props {
 }
 const { locale } = Astro.props;
 const t = LANDING[locale].demo;
-const tabs = [
-  { id: "profiles", label: t.tabs.profiles },
-  { id: "agents", label: t.tabs.agents },
-  { id: "sync", label: t.tabs.sync },
-  { id: "blackbox", label: t.tabs.blackbox },
-] as const;
+const sections = ["profiles", "proxies", "templates", "sync", "automation", "agents", "recordings", "team"] as const;
 const profiles = [
   { name: "Shop-DE-01", state: "running", geo: "DE", kind: "res", cloud: true },
   { name: "Shop-DE-02", state: "stopped", geo: "DE", kind: "res", cloud: true },
@@ -23,10 +20,17 @@ const profiles = [
   { name: "QA-Mobile-US", state: "syncing", geo: "US", kind: "mob", cloud: true },
   { name: "Storefront-EU", state: "stopped", geo: "NL", kind: "dc", cloud: false },
 ] as const;
-// Which sidebar entry each tab lights up.
-const sidebarOf = { profiles: 0, agents: 5, sync: 3, blackbox: 6 } as const;
+// Documentation ranges (RFC 5737), so no real address is shown.
+const proxies = [
+  { name: "res-de-01", ip: "192.0.2.41", geo: "DE", ms: 38 },
+  { name: "mob-uk-07", ip: "198.51.100.7", geo: "UK", ms: 112, mobile: true },
+  { name: "dc-nl-03", ip: "203.0.113.19", geo: "NL", ms: 21 },
+  { name: "res-us-12", ip: "", geo: "US", ms: 0 },
+] as const;
+const roleRights = { admin: [0, 1, 2, 3], manager: [0, 1, 2], member: [0, 2], viewer: [] } as const;
+const roles = Object.keys(roleRights) as (keyof typeof roleRights)[];
 ---
-<div class="demo" data-demo data-approved={t.approved} data-denied={t.denied}>
+<div class="demo" data-demo data-approved={t.approved} data-denied={t.denied} data-done={t.scenario.done} data-failed={t.proxy.failed} data-checking={t.proxy.checking}>
   <div class="window" role="group" aria-label={t.label}>
     <div class="chrome" aria-hidden="true">
       <span class="dots"><i></i><i></i><i></i></span>
@@ -34,15 +38,15 @@ const sidebarOf = { profiles: 0, agents: 5, sync: 3, blackbox: 6 } as const;
       <span class="e2e mono"><i></i>E2E</span>
     </div>
     <div class="body">
-      <ul class="sidebar" aria-hidden="true">
-        {t.sidebar.map((item, i) => (
-          <li data-side={i} class:list={{ on: i === sidebarOf.profiles }}>
-            <i></i>{item}
-          </li>
+      <div class="sidebar" role="tablist" aria-orientation="vertical" aria-label={t.label}>
+        {sections.map((id, i) => (
+          <button type="button" role="tab" id={`demo-tab-${id}`} aria-controls={`demo-${id}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>
+            <i></i>{t.sidebar[i]}
+          </button>
         ))}
-      </ul>
+      </div>
       <div class="views">
-        <div class="view on" id="demo-profiles" role="tabpanel" aria-labelledby="demo-tab-profiles" data-side={sidebarOf.profiles}>
+        <div class="view on" id="demo-profiles" role="tabpanel" aria-labelledby="demo-tab-profiles">
           <div class="toolbar">
             <span class="search">{t.search}</span>
             <span class="create">+ {t.create}</span>
@@ -62,7 +66,66 @@ const sidebarOf = { profiles: 0, agents: 5, sync: 3, blackbox: 6 } as const;
           </div>
         </div>
 
-        <div class="view" id="demo-agents" role="tabpanel" aria-labelledby="demo-tab-agents" data-side={sidebarOf.agents} hidden>
+        <div class="view" id="demo-proxies" role="tabpanel" aria-labelledby="demo-tab-proxies" data-run="proxies" hidden>
+          <button type="button" class="act" data-action="check">{t.proxy.check}</button>
+          <div class="tbl proxies" role="table">
+            <div class="head" role="row"><span role="columnheader">{t.proxy.columns.name}</span><span role="columnheader">{t.proxy.columns.exit}</span><span role="columnheader">{t.proxy.columns.ping}</span></div>
+            {proxies.map((p) => (
+              <div role="row" data-proxy={p.ip ? "ok" : "failed"}>
+                <span role="cell" class="name">{p.name}</span>
+                <span role="cell" class="mono ipcell"><span data-ip>{p.ip ? `${p.geo} · ${p.ip}` : "—"}</span>
+                  {"mobile" in p && <button type="button" class="act ghost" data-action="change-ip">{t.proxy.changeIp}</button>}
+                </span>
+                <span role="cell" class="mono ping" data-ms={p.ms} data-state={p.ip ? "ok" : "failed"}>{p.ip ? `${p.ms} ms` : t.proxy.failed}</span>
+              </div>
+            ))}
+          </div>
+          <p class="hint">{t.proxy.hint}</p>
+        </div>
+
+        <div class="view" id="demo-templates" role="tabpanel" aria-labelledby="demo-tab-templates" data-run="templates" hidden>
+          <strong>{t.template.title}</strong>
+          <dl class="fields">
+            {t.template.fields.map(([name, value]) => (
+              <><dt>{name}</dt><dd>{value}</dd></>
+            ))}
+          </dl>
+          <button type="button" class="act" data-action="create" data-again={t.template.again}>{t.template.create}</button>
+          <p class="hint" data-made-caption hidden>{t.template.created}</p>
+          <div class="tbl made" role="table" data-made hidden>
+            <template data-made-row><div role="row"><span role="cell"></span><span role="cell"></span><span role="cell"></span><span role="cell"></span></div></template>
+            <div class="head" role="row"><span role="columnheader">{t.template.columns.name}</span><span role="columnheader">{t.template.columns.screen}</span><span role="columnheader">{t.template.columns.zone}</span><span role="columnheader">{t.template.columns.gpu}</span></div>
+          </div>
+        </div>
+
+        <div class="view" id="demo-sync" role="tabpanel" aria-labelledby="demo-tab-sync" data-run="sync" hidden>
+          <div class="srow leading">
+            <span class="name">Storefront-EU</span><span class="tag ok">{t.syncLeadingTag}</span>
+            <input class="typed" data-lead type="text" placeholder={t.syncPlaceholder} aria-label={t.syncType} autocomplete="off" />
+          </div>
+          {["Storefront-US", "Client-Alpha"].map((name) => (
+            <div class="srow">
+              <span class="name">{name}</span><span class="tag ok">{t.syncOk}</span>
+              <span class="echo mono" data-echo aria-hidden="true"></span>
+            </div>
+          ))}
+          <div class="srow">
+            <span class="name">Support-QA</span><span class="tag warn">{t.syncPaused}</span>
+            <span class="meta acts"><em>{t.retry}</em><em>{t.skip}</em></span>
+          </div>
+          <p class="hint">{t.syncType}</p>
+        </div>
+
+        <div class="view" id="demo-automation" role="tabpanel" aria-labelledby="demo-tab-automation" data-run="automation" hidden>
+          <strong>{t.scenario.title}</strong>
+          <ol class="steps">
+            {t.scenario.steps.map((step) => <li>{step}</li>)}
+          </ol>
+          <button type="button" class="act" data-action="run">{t.scenario.run}</button>
+          <p class="hint" data-scenario-status role="status" aria-live="polite">{t.scenario.hint}</p>
+        </div>
+
+        <div class="view" id="demo-agents" role="tabpanel" aria-labelledby="demo-tab-agents" hidden>
           <div class="approval">
             <strong>{t.agentTitle}</strong>
             <p>{t.agentRequest}</p>
@@ -81,29 +144,7 @@ const sidebarOf = { profiles: 0, agents: 5, sync: 3, blackbox: 6 } as const;
           </div>
         </div>
 
-        <div class="view" id="demo-sync" role="tabpanel" aria-labelledby="demo-tab-sync" data-side={sidebarOf.sync} hidden>
-          <div class="srow lead">
-            <span class="name">Storefront-EU</span><span class="tag ok">{t.syncLeadingTag}</span>
-            <span class="meta mono">148</span>
-          </div>
-          <div class="srow">
-            <span class="name">Storefront-US</span><span class="tag ok">{t.syncOk}</span>
-            <span class="meta">{t.syncRepeated} <b class="mono">146</b></span>
-          </div>
-          <div class="srow">
-            <span class="name">Client-Alpha</span><span class="tag ok">{t.syncOk}</span>
-            <span class="meta">{t.syncRepeated} <b class="mono">148</b></span>
-          </div>
-          <div class="srow">
-            <span class="name">Support-QA</span><span class="tag warn">{t.syncPaused}</span>
-            <span class="meta acts"><em>{t.retry}</em><em>{t.skip}</em></span>
-          </div>
-          <div class="mirror" aria-hidden="true">
-            <i></i><i></i><i></i><i></i>
-          </div>
-        </div>
-
-        <div class="view" id="demo-blackbox" role="tabpanel" aria-labelledby="demo-tab-blackbox" data-side={sidebarOf.blackbox} hidden>
+        <div class="view" id="demo-recordings" role="tabpanel" aria-labelledby="demo-tab-recordings" hidden>
           <div class="boxhead">
             <strong>{t.boxTitle}: Shop-DE-01</strong>
             <span class="stored">{t.boxStored}</span>
@@ -115,33 +156,139 @@ const sidebarOf = { profiles: 0, agents: 5, sync: 3, blackbox: 6 } as const;
             ))}
           </ol>
         </div>
+
+        <div class="view" id="demo-team" role="tabpanel" aria-labelledby="demo-tab-team" hidden>
+          <strong>{t.team.title}</strong>
+          <fieldset class="roles">
+            <legend>{t.team.member}</legend>
+            {roles.map((role, i) => (
+              <label><input type="radio" name="demo-role" value={role} data-rights={roleRights[role].join(",")} checked={i === 1} />{t.team.roles[role]}</label>
+            ))}
+          </fieldset>
+          <ul class="rights" aria-live="polite">
+            {t.team.rights.map((right, i) => (
+              <li class:list={{ yes: (roleRights.manager as readonly number[]).includes(i) }}>
+                <span class="visually-hidden" data-yes={t.team.yes} data-no={t.team.no}>{(roleRights.manager as readonly number[]).includes(i) ? t.team.yes : t.team.no}: </span>{right}
+              </li>
+            ))}
+          </ul>
+          <p class="hint">{t.team.hint}</p>
+        </div>
       </div>
     </div>
     <div class="statusbar mono" aria-hidden="true"><i></i>{t.statusBar}<span>API 127.0.0.1:51752</span></div>
   </div>
-
-  <div class="tabs" role="tablist" aria-label={t.label}>
-    {tabs.map((tab, i) => (
-      <button type="button" role="tab" id={`demo-tab-${tab.id}`} aria-controls={`demo-${tab.id}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>
-        <span>{tab.label}</span>
-      </button>
-    ))}
-  </div>
 </div>
 
 <script>
-  // Tabs with arrow keys (WAI-ARIA tabs pattern). They also advance by themselves while the demo is on
-  // screen and untouched; the first click, key press or hover hands the control to the visitor for good.
-  const STEP_MS = 4800;
+  // Sections are WAI-ARIA tabs with arrow keys. They advance by themselves while the demo is on
+  // screen and untouched, playing each section's action once; the first click, key press or
+  // pointer down hands the control to the visitor for good.
+  const STEP_MS = 5200;
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const wait = (ms: number) => new Promise((done) => setTimeout(done, calm ? 0 : ms));
+
+  // Consistent devices per proxy country: screen, zone and graphics are picked together.
+  const DEVICES = {
+    screens: ["1920×1080", "1536×864", "1366×768", "2560×1440", "1440×900"],
+    zones: ["Europe/Berlin", "Europe/Amsterdam", "Europe/Vienna", "Europe/Brussels"],
+    gpus: ["Intel UHD 620", "Intel Iris Xe", "GTX 1650", "Radeon RX 6600", "RTX 3060"],
+  };
+  const pick = <T,>(list: readonly T[]): T => list[Math.floor(Math.random() * list.length)] as T;
 
   for (const demo of document.querySelectorAll<HTMLElement>("[data-demo]")) {
     const tabs = [...demo.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
     const views = [...demo.querySelectorAll<HTMLElement>('[role="tabpanel"]')];
-    const side = [...demo.querySelectorAll<HTMLElement>("[data-side]")].filter((el) => el.tagName === "LI");
+    const text = demo.dataset;
     let current = 0;
     let timer: number | undefined;
     let auto = !calm;
+    let made = 0;
+
+    const actions: Record<string, (button?: HTMLButtonElement) => Promise<void>> = {
+      async check() {
+        const rows = [...demo.querySelectorAll<HTMLElement>("[data-proxy]")];
+        for (const cell of demo.querySelectorAll<HTMLElement>(".ping")) {
+          cell.dataset.state = "checking";
+          cell.textContent = text.checking ?? "";
+        }
+        for (const row of rows) {
+          await wait(320);
+          const cell = row.querySelector<HTMLElement>(".ping");
+          if (!cell) continue;
+          const ok = row.dataset.proxy === "ok";
+          const ms = Number(cell.dataset.ms) + Math.round(Math.random() * 12 - 6);
+          cell.dataset.state = ok ? "ok" : "failed";
+          cell.textContent = ok ? `${ms} ms` : (text.failed ?? "");
+        }
+      },
+      async "change-ip"(button) {
+        const ip = button?.closest("[data-proxy]")?.querySelector<HTMLElement>("[data-ip]");
+        if (!ip) return;
+        await wait(400);
+        ip.textContent = `UK · 198.51.100.${10 + Math.floor(Math.random() * 240)}`;
+      },
+      async create(button) {
+        const table = demo.querySelector<HTMLElement>("[data-made]");
+        const caption = demo.querySelector<HTMLElement>("[data-made-caption]");
+        const template = demo.querySelector<HTMLTemplateElement>("[data-made-row]");
+        if (!table || !caption || !template) return;
+        for (const row of table.querySelectorAll("[data-row]")) row.remove();
+        table.hidden = caption.hidden = false;
+        for (let i = 0; i < 3; i++) {
+          await wait(260);
+          made += 1;
+          // A row cloned from the markup keeps the component's scoped styles.
+          const row = template.content.firstElementChild?.cloneNode(true) as HTMLElement | undefined;
+          if (!row) return;
+          row.dataset.row = "";
+          const values = [`EU-${String(made).padStart(3, "0")}`, pick(DEVICES.screens), pick(DEVICES.zones), pick(DEVICES.gpus)];
+          row.querySelectorAll("span").forEach((cell, j) => (cell.textContent = values[j] ?? ""));
+          table.append(row);
+        }
+        if (button?.dataset.again) button.textContent = button.dataset.again;
+      },
+      async run() {
+        const steps = [...demo.querySelectorAll<HTMLElement>(".steps li")];
+        const status = demo.querySelector<HTMLElement>("[data-scenario-status]");
+        for (const step of steps) delete step.dataset.state;
+        for (const step of steps) {
+          step.dataset.state = "now";
+          await wait(480);
+          step.dataset.state = "done";
+        }
+        if (status) status.textContent = text.done ?? "";
+      },
+      async type() {
+        const lead = demo.querySelector<HTMLInputElement>("[data-lead]");
+        if (!lead || lead.value) return;
+        for (const char of lead.placeholder.slice(0, 18)) {
+          if (!auto) return;
+          lead.value += char;
+          lead.dispatchEvent(new Event("input"));
+          await wait(90);
+        }
+      },
+    };
+    // What each section plays by itself when the demo advances on its own.
+    const autoplay: Record<string, string> = { proxies: "check", templates: "create", sync: "type", automation: "run" };
+
+    const busy = new WeakSet<HTMLButtonElement>();
+    const act = async (name: string, button?: HTMLButtonElement) => {
+      if (button) {
+        if (busy.has(button)) return;
+        busy.add(button);
+        button.disabled = true;
+      }
+      try {
+        await actions[name]?.(button);
+      } finally {
+        if (button) {
+          busy.delete(button);
+          button.disabled = false;
+        }
+      }
+    };
 
     const show = (index: number, focus = false) => {
       current = (index + tabs.length) % tabs.length;
@@ -155,9 +302,19 @@ const sidebarOf = { profiles: 0, agents: 5, sync: 3, blackbox: 6 } as const;
         view.hidden = i !== current;
         view.classList.toggle("on", i === current);
       });
-      const lit = views[current]?.dataset.side;
-      for (const item of side) item.classList.toggle("on", item.dataset.side === lit);
-      if (focus) tabs[current]?.focus();
+      // On narrow screens the sections are a scrolling strip: keep the active one in view
+      // without moving the page.
+      const strip = tabs[current]?.parentElement;
+      const tab = tabs[current];
+      if (strip && tab && strip.scrollWidth > strip.clientWidth) {
+        strip.scrollTo({ left: tab.offsetLeft - (strip.clientWidth - tab.offsetWidth) / 2, behavior: calm ? "auto" : "smooth" });
+      }
+      if (focus) tab?.focus();
+      const play = auto ? autoplay[views[current]?.dataset.run ?? ""] : undefined;
+      if (play) {
+        const button = views[current]?.querySelector<HTMLButtonElement>(`[data-action="${play}"]`) ?? undefined;
+        void act(play, button);
+      }
     };
 
     const stop = () => {
@@ -188,7 +345,32 @@ const sidebarOf = { profiles: 0, agents: 5, sync: 3, blackbox: 6 } as const;
         }
       });
     });
-    demo.querySelector(".window")?.addEventListener("pointerdown", stop);
+    demo.querySelector(".views")?.addEventListener("pointerdown", stop);
+    demo.querySelector(".views")?.addEventListener("keydown", stop);
+
+    for (const button of demo.querySelectorAll<HTMLButtonElement>("[data-action]")) {
+      button.addEventListener("click", () => {
+        stop();
+        void act(button.dataset.action ?? "", button);
+      });
+    }
+
+    const lead = demo.querySelector<HTMLInputElement>("[data-lead]");
+    lead?.addEventListener("input", () => {
+      for (const echo of demo.querySelectorAll<HTMLElement>("[data-echo]")) echo.textContent = lead.value;
+    });
+
+    for (const radio of demo.querySelectorAll<HTMLInputElement>('input[name="demo-role"]')) {
+      radio.addEventListener("change", () => {
+        const allowed = new Set((radio.dataset.rights ?? "").split(",").filter(Boolean).map(Number));
+        demo.querySelectorAll<HTMLElement>(".rights li").forEach((item, i) => {
+          const yes = allowed.has(i);
+          item.classList.toggle("yes", yes);
+          const label = item.querySelector<HTMLElement>(".visually-hidden");
+          if (label) label.textContent = `${(yes ? label.dataset.yes : label.dataset.no) ?? ""}: `;
+        });
+      });
+    }
 
     for (const button of demo.querySelectorAll<HTMLButtonElement>("[data-verdict]")) {
       button.addEventListener("click", () => {
@@ -216,6 +398,7 @@ const sidebarOf = { profiles: 0, agents: 5, sync: 3, blackbox: 6 } as const;
 <style>
   .demo {
     --row: 40px;
+    --step: 5.2s;
     display: grid;
     gap: 14px;
     min-width: 0;
@@ -278,9 +461,10 @@ const sidebarOf = { profiles: 0, agents: 5, sync: 3, blackbox: 6 } as const;
   .body {
     display: grid;
     grid-template-columns: 148px minmax(0, 1fr);
-    min-height: 318px;
+    min-height: 384px;
   }
   .sidebar {
+    position: relative;
     list-style: none;
     margin: 0;
     padding: 10px 8px;
@@ -290,7 +474,13 @@ const sidebarOf = { profiles: 0, agents: 5, sync: 3, blackbox: 6 } as const;
     align-content: start;
     gap: 2px;
   }
-  .sidebar li {
+  .sidebar button {
+    font: inherit;
+    text-align: left;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    position: relative;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -304,7 +494,7 @@ const sidebarOf = { profiles: 0, agents: 5, sync: 3, blackbox: 6 } as const;
       background-color 0.25s var(--ease),
       color 0.25s var(--ease);
   }
-  .sidebar li i {
+  .sidebar button i {
     flex: none;
     width: 6px;
     height: 6px;
@@ -312,11 +502,11 @@ const sidebarOf = { profiles: 0, agents: 5, sync: 3, blackbox: 6 } as const;
     background: var(--border-strong);
     transition: background-color 0.25s var(--ease);
   }
-  .sidebar li.on {
+  .sidebar button[aria-selected="true"] {
     background: var(--accent-weak);
     color: var(--text);
   }
-  .sidebar li.on i {
+  .sidebar button[aria-selected="true"] i {
     background: var(--accent);
   }
   .views {
@@ -551,7 +741,7 @@ const sidebarOf = { profiles: 0, agents: 5, sync: 3, blackbox: 6 } as const;
     border: 1px solid var(--border);
     border-radius: 8px;
   }
-  .srow.lead {
+  .srow.leading {
     border-color: color-mix(in srgb, var(--accent) 50%, var(--border));
     background: var(--accent-weak);
   }
@@ -589,70 +779,6 @@ const sidebarOf = { profiles: 0, agents: 5, sync: 3, blackbox: 6 } as const;
     border-radius: 6px;
     color: var(--text);
   }
-  /* Four windows repeating one pointer: what the synchronizer does, in one glance. */
-  .mirror {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
-  }
-  .mirror i {
-    position: relative;
-    height: 44px;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    background: var(--surface-sunken);
-    overflow: hidden;
-  }
-  .mirror i::after {
-    content: "";
-    position: absolute;
-    left: 18%;
-    top: 55%;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--accent);
-  }
-  .mirror i:last-child::after {
-    background: var(--warn);
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .mirror i::after {
-      animation: follow 3.2s var(--ease) infinite;
-    }
-    .mirror i:nth-child(2)::after {
-      animation-delay: 0.09s;
-    }
-    .mirror i:nth-child(3)::after {
-      animation-delay: 0.18s;
-    }
-    .mirror i:last-child::after {
-      animation: none;
-    }
-  }
-  @keyframes follow {
-    0%,
-    100% {
-      left: 18%;
-      top: 55%;
-    }
-    30% {
-      left: 62%;
-      top: 28%;
-    }
-    60% {
-      left: 74%;
-      top: 62%;
-      transform: scale(1);
-    }
-    66% {
-      transform: scale(1.7);
-    }
-    72% {
-      transform: scale(1);
-    }
-  }
-
   .boxhead {
     display: flex;
     flex-wrap: wrap;
@@ -726,63 +852,259 @@ const sidebarOf = { profiles: 0, agents: 5, sync: 3, blackbox: 6 } as const;
     margin-left: auto;
   }
 
-  .tabs {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 6px;
-  }
-  .tabs button {
-    position: relative;
-    min-height: 44px;
-    padding: 0 8px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: var(--surface);
-    color: var(--text-muted);
-    font: inherit;
-    font-size: 0.86rem;
-    font-weight: 600;
-    cursor: pointer;
-    overflow: hidden;
-    transition:
-      color 0.2s var(--ease),
-      border-color 0.2s var(--ease),
-      background-color 0.2s var(--ease);
-  }
-  .tabs button span {
-    display: block;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  .tabs button:hover {
+  .sidebar button:hover {
     color: var(--text);
-    border-color: var(--border-strong);
   }
-  .tabs button[aria-selected="true"] {
-    color: var(--text);
-    border-color: color-mix(in srgb, var(--accent) 60%, var(--border));
-    background: var(--accent-weak);
-  }
-  /* The bar under the active tab fills while the demo plays by itself. */
-  .tabs button::after {
+  /* The bar under the active section fills while the demo plays by itself. */
+  .sidebar button::after {
     content: "";
     position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
+    left: 8px;
+    right: 8px;
+    bottom: 1px;
     height: 2px;
     background: var(--accent);
     transform: scaleX(0);
     transform-origin: 0 50%;
   }
-  .tabs button.auto::after {
-    animation: tab-fill 4.8s linear forwards;
+  .sidebar button.auto::after {
+    animation: tab-fill var(--step) linear forwards;
   }
   @keyframes tab-fill {
     to {
       transform: scaleX(1);
     }
+  }
+  .act {
+    justify-self: start;
+    min-height: 32px;
+    padding: 0 12px;
+    border-radius: 7px;
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--accent-fg);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .act:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+  .act.ghost {
+    background: transparent;
+    color: var(--text);
+    border-color: var(--border-strong);
+    min-height: 26px;
+    padding: 0 8px;
+    font-size: 0.72rem;
+  }
+  .hint {
+    margin: 0;
+    color: var(--text-faint);
+    font-size: 0.74rem;
+  }
+  .tbl {
+    display: grid;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .tbl > div {
+    display: grid;
+    grid-template-columns: var(--cols);
+    gap: 8px;
+    align-items: center;
+    min-height: 34px;
+    padding: 0 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .tbl > div:last-child {
+    border-bottom: 0;
+  }
+  .tbl > div > * {
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .tbl .head {
+    min-height: 28px;
+    color: var(--text-faint);
+    font-size: 0.72rem;
+    background: var(--surface-raised);
+  }
+  .proxies {
+    --cols: minmax(0, 1fr) minmax(0, 1.7fr) 88px;
+  }
+  .tbl > div > .ipcell {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .ipcell [data-ip] {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ipcell .act {
+    flex: none;
+  }
+  .ping[data-state="ok"] {
+    color: var(--ok);
+  }
+  .ping[data-state="failed"] {
+    color: var(--danger);
+  }
+  .ping[data-state="checking"] {
+    color: var(--text-faint);
+  }
+  .fields {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 4px 14px;
+    margin: 0;
+  }
+  .fields dt {
+    color: var(--text-faint);
+  }
+  .fields dd {
+    margin: 0;
+    color: var(--text);
+  }
+  .made {
+    --cols: minmax(0, 0.8fr) 78px minmax(0, 1.3fr) minmax(0, 1.2fr);
+    font-size: 0.76rem;
+  }
+  .made[hidden] {
+    display: none;
+  }
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 4px;
+    counter-reset: step;
+  }
+  .steps li {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    color: var(--text-muted);
+    counter-increment: step;
+    transition:
+      border-color 0.2s var(--ease),
+      background-color 0.2s var(--ease);
+  }
+  .steps li::before {
+    content: counter(step);
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--surface-raised);
+    color: var(--text-faint);
+    font-size: 0.7rem;
+  }
+  .steps li[data-state="now"] {
+    border-color: var(--accent);
+    background: var(--accent-weak);
+    color: var(--text);
+  }
+  .steps li[data-state="done"]::before {
+    content: "✓";
+    background: rgb(70 196 127 / 0.16);
+    color: var(--ok);
+  }
+  .typed {
+    width: 100%;
+    min-height: 30px;
+    padding: 0 10px;
+    border: 1px solid var(--border-strong);
+    border-radius: 7px;
+    background: var(--surface-sunken);
+    color: var(--text);
+    font: inherit;
+  }
+  .echo {
+    flex: 1 1 120px;
+    min-width: 0;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--surface-sunken);
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-height: 1.6em;
+  }
+  .roles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    border: 0;
+    margin: 0;
+    padding: 0;
+  }
+  .roles legend {
+    width: 100%;
+    margin-bottom: 4px;
+    color: var(--text-faint);
+    font-size: 0.74rem;
+  }
+  .roles label {
+    padding: 4px 10px;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    color: var(--text-muted);
+    cursor: pointer;
+  }
+  .roles input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .roles label:has(input:checked) {
+    border-color: var(--accent);
+    background: var(--accent-weak);
+    color: var(--text);
+  }
+  .roles label:has(input:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .rights {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 4px;
+  }
+  .rights li {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    color: var(--text-faint);
+    text-decoration: line-through;
+  }
+  .rights li::before {
+    content: "–";
+    width: 16px;
+    text-align: center;
+  }
+  .rights li.yes {
+    color: var(--text);
+    text-decoration: none;
+  }
+  .rights li.yes::before {
+    content: "✓";
+    color: var(--ok);
   }
 
   @media (max-width: 560px) {
@@ -791,7 +1113,14 @@ const sidebarOf = { profiles: 0, agents: 5, sync: 3, blackbox: 6 } as const;
       min-height: 300px;
     }
     .sidebar {
-      display: none;
+      display: flex;
+      overflow-x: auto;
+      border-right: 0;
+      border-bottom: 1px solid var(--border);
+      scrollbar-width: none;
+    }
+    .sidebar button {
+      flex: none;
     }
     .row {
       grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.2fr) minmax(0, 1fr);
@@ -801,9 +1130,6 @@ const sidebarOf = { profiles: 0, agents: 5, sync: 3, blackbox: 6 } as const;
     }
     .statusbar span {
       display: none;
-    }
-    .tabs {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 </style>
