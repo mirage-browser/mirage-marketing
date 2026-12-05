@@ -10,7 +10,7 @@ export type ContentLocale = (typeof CONTENT_LOCALES)[number];
 const text = z.string().trim().min(1);
 const day = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 /** Text in every language the comparison pages are published in. */
-const localized = z.object({ en: text, ru: text, pt: text.optional(), es: text.optional() });
+const localized = z.object({ en: text, ru: text, uk: text, pt: text, es: text });
 
 export const competitorSlugSchema = z.enum([
   "dolphin-anty",

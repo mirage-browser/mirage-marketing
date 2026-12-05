@@ -137,6 +137,11 @@ export const PT_LANDING: Pick<LandingStrings, "nav" | "demo"> = {
 };
 
 export const PT_CONTENT: Partial<ContentUi> = {
+  useCasesTitle: "Para que as equipes usam o Mirage Browser?",
+  useCasesDescription:
+    "Como agências, lojas online, equipes de QA, equipes de dados e desenvolvedores de agentes de IA trabalham com perfis de navegador separados no Mirage Browser.",
+  useCasesLead:
+    "Cada página descreve um tipo de trabalho: o problema, como perfis separados o resolvem, o que o plano gratuito cobre e onde estão os limites.",
   blogTitle: "Blog do Mirage Browser",
   blogDescription:
     "Explicações claras sobre perfis de navegador, impressões digitais, proxies e as regras em volta deles, da equipe que faz o Mirage Browser.",

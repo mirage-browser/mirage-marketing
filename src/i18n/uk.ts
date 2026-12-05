@@ -622,6 +622,11 @@ export const UK_LANDING: LandingStrings = {
 };
 
 export const UK_CONTENT: Partial<ContentUi> = {
+  useCasesTitle: "Для чого команди використовують Mirage Browser?",
+  useCasesDescription:
+    "Як агенції, інтернет-магазини, QA-команди, команди даних і розробники ШІ-агентів працюють з окремими профілями браузера в Mirage Browser.",
+  useCasesLead:
+    "Кожна сторінка описує один вид роботи: проблему, як її розв’язують окремі профілі, що покриває безплатний тариф і де межі.",
   blogTitle: "Блог Mirage Browser",
   blogDescription:
     "Прості пояснення профілів браузера, відбитків, проксі та правил навколо них від команди, яка робить Mirage Browser.",

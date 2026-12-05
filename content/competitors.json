@@ -8,94 +8,151 @@
       "checkedOn": "2026-12-05",
       "engine": {
         "en": "Chromium-based",
-        "ru": "На базе Chromium"
+        "ru": "На базе Chromium",
+        "uk": "На базі Chromium",
+        "pt": "Baseado em Chromium",
+        "es": "Basado en Chromium"
       },
       "free": {
         "en": "3 profiles",
-        "ru": "3 профиля"
+        "ru": "3 профиля",
+        "uk": "3 профілі",
+        "pt": "3 perfis",
+        "es": "3 perfiles"
       },
       "entry": {
         "en": "Starter: $10 a month for 20 profiles",
-        "ru": "Starter: $10 в месяц за 20 профилей"
+        "ru": "Starter: $10 в месяц за 20 профилей",
+        "uk": "Starter: $10 на місяць за 20 профілів",
+        "pt": "Starter: US$ 10 por mês para 20 perfis",
+        "es": "Starter: 10 $ al mes por 20 perfiles"
       },
       "discount": {
         "en": "20% for 6 months, 40% for 12 months",
-        "ru": "20% за 6 месяцев, 40% за 12 месяцев"
+        "ru": "20% за 6 месяцев, 40% за 12 месяцев",
+        "uk": "20% за 6 місяців, 40% за 12 місяців",
+        "pt": "20% por 6 meses, 40% por 12 meses",
+        "es": "20 % por 6 meses, 40 % por 12 meses"
       },
       "plans": [
         {
           "name": "Free",
           "price": {
             "en": "$0",
-            "ru": "$0"
+            "ru": "$0",
+            "uk": "$0",
+            "pt": "$0",
+            "es": "$0"
           },
           "profiles": {
             "en": "3",
-            "ru": "3"
+            "ru": "3",
+            "uk": "3",
+            "pt": "3",
+            "es": "3"
           },
           "notes": {
             "en": "Up to 3 profiles open at once, 20 profile creations a month",
-            "ru": "До 3 открытых профилей сразу, 20 созданий профиля в месяц"
+            "ru": "До 3 открытых профилей сразу, 20 созданий профиля в месяц",
+            "uk": "До 3 відкритих профілів одночасно, 20 створень профілю на місяць",
+            "pt": "Até 3 perfis abertos ao mesmo tempo, 20 criações de perfil por mês",
+            "es": "Hasta 3 perfiles abiertos a la vez, 20 creaciones de perfil al mes"
           }
         },
         {
           "name": "Starter",
           "price": {
             "en": "from $10 a month",
-            "ru": "от $10 в месяц"
+            "ru": "от $10 в месяц",
+            "uk": "від $10 на місяць",
+            "pt": "a partir de US$ 10 por mês",
+            "es": "desde 10 $ al mes"
           },
           "profiles": {
             "en": "20–60",
-            "ru": "20–60"
+            "ru": "20–60",
+            "uk": "20–60",
+            "pt": "20–60",
+            "es": "20–60"
           },
           "notes": {
             "en": "2 devices at once",
-            "ru": "2 устройства одновременно"
+            "ru": "2 устройства одновременно",
+            "uk": "2 пристрої одночасно",
+            "pt": "2 dispositivos ao mesmo tempo",
+            "es": "2 dispositivos a la vez"
           }
         },
         {
           "name": "Base",
           "price": {
             "en": "$89 a month",
-            "ru": "$89 в месяц"
+            "ru": "$89 в месяц",
+            "uk": "$89 на місяць",
+            "pt": "US$ 89 por mês",
+            "es": "89 $ al mes"
           },
           "profiles": {
             "en": "100",
-            "ru": "100"
+            "ru": "100",
+            "uk": "100",
+            "pt": "100",
+            "es": "100"
           },
           "notes": {
             "en": "Extra team member $10 a month",
-            "ru": "Дополнительный участник $10 в месяц"
+            "ru": "Дополнительный участник $10 в месяц",
+            "uk": "Додатковий учасник команди $10 на місяць",
+            "pt": "Membro extra da equipe por US$ 10 por mês",
+            "es": "Miembro adicional del equipo por 10 $ al mes"
           }
         },
         {
           "name": "Team",
           "price": {
             "en": "$159 a month",
-            "ru": "$159 в месяц"
+            "ru": "$159 в месяц",
+            "uk": "$159 на місяць",
+            "pt": "US$ 159 por mês",
+            "es": "159 $ al mes"
           },
           "profiles": {
             "en": "300",
-            "ru": "300"
+            "ru": "300",
+            "uk": "300",
+            "pt": "300",
+            "es": "300"
           },
           "notes": {
             "en": "Extra team member $20 a month",
-            "ru": "Дополнительный участник $20 в месяц"
+            "ru": "Дополнительный участник $20 в месяц",
+            "uk": "Додатковий учасник команди $20 на місяць",
+            "pt": "Membro extra da equipe por US$ 20 por mês",
+            "es": "Miembro adicional del equipo por 20 $ al mes"
           }
         },
         {
           "name": "Enterprise",
           "price": {
             "en": "from $299 a month",
-            "ru": "от $299 в месяц"
+            "ru": "от $299 в месяц",
+            "uk": "від $299 на місяць",
+            "pt": "a partir de US$ 299 por mês",
+            "es": "desde 299 $ al mes"
           },
           "profiles": {
             "en": "1,000+",
-            "ru": "1,000+"
+            "ru": "1,000+",
+            "uk": "1000+",
+            "pt": "1.000+",
+            "es": "1000+"
           },
           "notes": {
             "en": "Extra team member $25 a month",
-            "ru": "Дополнительный участник $25 в месяц"
+            "ru": "Дополнительный участник $25 в месяц",
+            "uk": "Додатковий учасник команди $25 на місяць",
+            "pt": "Membro extra da equipe por US$ 25 por mês",
+            "es": "Miembro adicional del equipo por 25 $ al mes"
           }
         }
       ],
@@ -108,79 +165,127 @@
       "checkedOn": "2026-12-05",
       "engine": {
         "en": "Chromium-based and Firefox-based cores",
-        "ru": "Ядра на базе Chromium и на базе Firefox"
+        "ru": "Ядра на базе Chromium и на базе Firefox",
+        "uk": "Ядра на базі Chromium і Firefox",
+        "pt": "Núcleos baseados em Chromium e Firefox",
+        "es": "Núcleos basados en Chromium y Firefox"
       },
       "free": {
         "en": "2 profiles, no Local API, no team members",
-        "ru": "2 профиля, без Local API и без участников"
+        "ru": "2 профиля, без Local API и без участников",
+        "uk": "2 профілі, без Local API, без учасників команди",
+        "pt": "2 perfis, sem Local API, sem membros de equipe",
+        "es": "2 perfiles, sin Local API, sin miembros de equipo"
       },
       "entry": {
         "en": "Professional: 10 to 100 profiles, price set by a calculator",
-        "ru": "Professional: от 10 до 100 профилей, цену считает калькулятор"
+        "ru": "Professional: от 10 до 100 профилей, цену считает калькулятор",
+        "uk": "Professional: від 10 до 100 профілів, ціну рахує калькулятор",
+        "pt": "Professional: de 10 a 100 perfis, preço definido por uma calculadora",
+        "es": "Professional: de 10 a 100 perfiles, precio según una calculadora"
       },
       "discount": {
         "en": "15% for 90 days, 50% for 360 days",
-        "ru": "15% за 90 дней, 50% за 360 дней"
+        "ru": "15% за 90 дней, 50% за 360 дней",
+        "uk": "15% за 90 днів, 50% за 360 днів",
+        "pt": "15% por 90 dias, 50% por 360 dias",
+        "es": "15 % por 90 días, 50 % por 360 días"
       },
       "plans": [
         {
           "name": "Free",
           "price": {
             "en": "$0",
-            "ru": "$0"
+            "ru": "$0",
+            "uk": "$0",
+            "pt": "$0",
+            "es": "$0"
           },
           "profiles": {
             "en": "2",
-            "ru": "2"
+            "ru": "2",
+            "uk": "2",
+            "pt": "2",
+            "es": "2"
           },
           "notes": {
             "en": "No Local API, no team members",
-            "ru": "Без Local API и без участников"
+            "ru": "Без Local API и без участников",
+            "uk": "Без Local API, без учасників команди",
+            "pt": "Sem Local API, sem membros de equipe",
+            "es": "Sin Local API, sin miembros de equipo"
           }
         },
         {
           "name": "Professional",
           "price": {
             "en": "by calculator",
-            "ru": "по калькулятору"
+            "ru": "по калькулятору",
+            "uk": "за калькулятором",
+            "pt": "pela calculadora",
+            "es": "según calculadora"
           },
           "profiles": {
             "en": "10–100",
-            "ru": "10–100"
+            "ru": "10–100",
+            "uk": "10–100",
+            "pt": "10–100",
+            "es": "10–100"
           },
           "notes": {
             "en": "Team member $5 a month each; Local API, 120 requests a minute",
-            "ru": "Участник $5 в месяц; Local API, 120 запросов в минуту"
+            "ru": "Участник $5 в месяц; Local API, 120 запросов в минуту",
+            "uk": "Учасник команди $5 на місяць кожен; Local API, 120 запитів на хвилину",
+            "pt": "Membro da equipe US$ 5 por mês cada; Local API, 120 requisições por minuto",
+            "es": "Cada miembro del equipo 5 $ al mes; Local API, 120 solicitudes por minuto"
           }
         },
         {
           "name": "Business",
           "price": {
             "en": "$61 a month for 200 profiles",
-            "ru": "$61 в месяц за 200 профилей"
+            "ru": "$61 в месяц за 200 профилей",
+            "uk": "$61 на місяць за 200 профілів",
+            "pt": "US$ 61 por mês para 200 perfis",
+            "es": "61 $ al mes por 200 perfiles"
           },
           "profiles": {
             "en": "200–5,000",
-            "ru": "200–5,000"
+            "ru": "200–5,000",
+            "uk": "200–5000",
+            "pt": "200–5.000",
+            "es": "200–5000"
           },
           "notes": {
             "en": "Team member $5 a month each; Local API, 300 requests a minute",
-            "ru": "Участник $5 в месяц; Local API, 300 запросов в минуту"
+            "ru": "Участник $5 в месяц; Local API, 300 запросов в минуту",
+            "uk": "Учасник команди $5 на місяць кожен; Local API, 300 запитів на хвилину",
+            "pt": "Membro da equipe US$ 5 por mês cada; Local API, 300 requisições por minuto",
+            "es": "Cada miembro del equipo 5 $ al mes; Local API, 300 solicitudes por minuto"
           }
         },
         {
           "name": "Enterprise",
           "price": {
             "en": "on request",
-            "ru": "по запросу"
+            "ru": "по запросу",
+            "uk": "за запитом",
+            "pt": "sob consulta",
+            "es": "bajo pedido"
           },
           "profiles": {
             "en": "5,000+",
-            "ru": "5,000+"
+            "ru": "5,000+",
+            "uk": "5000+",
+            "pt": "5.000+",
+            "es": "5000+"
           },
           "notes": {
             "en": "Local API, 600 requests a minute",
-            "ru": "Local API, 600 запросов в минуту"
+            "ru": "Local API, 600 запросов в минуту",
+            "uk": "Local API, 600 запитів на хвилину",
+            "pt": "Local API, 600 requisições por minuto",
+            "es": "Local API, 600 solicitudes por minuto"
           }
         }
       ],
@@ -193,79 +298,127 @@
       "checkedOn": "2026-12-05",
       "engine": {
         "en": "Chromium-based (Orbita)",
-        "ru": "На базе Chromium (Orbita)"
+        "ru": "На базе Chromium (Orbita)",
+        "uk": "На базі Chromium (Orbita)",
+        "pt": "Baseado em Chromium (Orbita)",
+        "es": "Basado en Chromium (Orbita)"
       },
       "free": {
         "en": "Up to 3 profiles, no REST API",
-        "ru": "До 3 профилей, без REST API"
+        "ru": "До 3 профилей, без REST API",
+        "uk": "До 3 профілів, без REST API",
+        "pt": "Até 3 perfis, sem REST API",
+        "es": "Hasta 3 perfiles, sin REST API"
       },
       "entry": {
         "en": "Professional: from $9 a month",
-        "ru": "Professional: от $9 в месяц"
+        "ru": "Professional: от $9 в месяц",
+        "uk": "Professional: від $9 на місяць",
+        "pt": "Professional: a partir de US$ 9 por mês",
+        "es": "Professional: desde 9 $ al mes"
       },
       "discount": {
         "en": "50% when paid yearly",
-        "ru": "50% при оплате за год"
+        "ru": "50% при оплате за год",
+        "uk": "50% при оплаті за рік",
+        "pt": "50% no pagamento anual",
+        "es": "50 % con pago anual"
       },
       "plans": [
         {
           "name": "Free",
           "price": {
             "en": "$0",
-            "ru": "$0"
+            "ru": "$0",
+            "uk": "$0",
+            "pt": "$0",
+            "es": "$0"
           },
           "profiles": {
             "en": "up to 3",
-            "ru": "до 3"
+            "ru": "до 3",
+            "uk": "до 3",
+            "pt": "até 3",
+            "es": "hasta 3"
           },
           "notes": {
             "en": "No REST API, no team members",
-            "ru": "Без REST API и без участников"
+            "ru": "Без REST API и без участников",
+            "uk": "Без REST API, без учасників команди",
+            "pt": "Sem REST API, sem membros de equipe",
+            "es": "Sin REST API, sin miembros de equipo"
           }
         },
         {
           "name": "Professional",
           "price": {
             "en": "from $9 a month",
-            "ru": "от $9 в месяц"
+            "ru": "от $9 в месяц",
+            "uk": "від $9 на місяць",
+            "pt": "a partir de US$ 9 por mês",
+            "es": "desde 9 $ al mes"
           },
           "profiles": {
             "en": "10–100",
-            "ru": "10–100"
+            "ru": "10–100",
+            "uk": "10–100",
+            "pt": "10–100",
+            "es": "10–100"
           },
           "notes": {
             "en": "REST API, 300 requests a minute",
-            "ru": "REST API, 300 запросов в минуту"
+            "ru": "REST API, 300 запросов в минуту",
+            "uk": "REST API, 300 запитів на хвилину",
+            "pt": "REST API, 300 requisições por minuto",
+            "es": "REST API, 300 solicitudes por minuto"
           }
         },
         {
           "name": "Business",
           "price": {
             "en": "$99 a month",
-            "ru": "$99 в месяц"
+            "ru": "$99 в месяц",
+            "uk": "$99 на місяць",
+            "pt": "US$ 99 por mês",
+            "es": "99 $ al mes"
           },
           "profiles": {
             "en": "300 or 500",
-            "ru": "300 или 500"
+            "ru": "300 или 500",
+            "uk": "300 або 500",
+            "pt": "300 ou 500",
+            "es": "300 o 500"
           },
           "notes": {
             "en": "1 team member included; REST API, 500 requests a minute",
-            "ru": "1 участник включён; REST API, 500 запросов в минуту"
+            "ru": "1 участник включён; REST API, 500 запросов в минуту",
+            "uk": "1 учасник команди включено; REST API, 500 запитів на хвилину",
+            "pt": "1 membro da equipe incluído; REST API, 500 requisições por minuto",
+            "es": "1 miembro del equipo incluido; REST API, 500 solicitudes por minuto"
           }
         },
         {
           "name": "Enterprise",
           "price": {
             "en": "$179 a month",
-            "ru": "$179 в месяц"
+            "ru": "$179 в месяц",
+            "uk": "$179 на місяць",
+            "pt": "US$ 179 por mês",
+            "es": "179 $ al mes"
           },
           "profiles": {
             "en": "1,000",
-            "ru": "1,000"
+            "ru": "1,000",
+            "uk": "1000",
+            "pt": "1.000",
+            "es": "1000"
           },
           "notes": {
             "en": "1 team member included; REST API, 800 requests a minute",
-            "ru": "1 участник включён; REST API, 800 запросов в минуту"
+            "ru": "1 участник включён; REST API, 800 запросов в минуту",
+            "uk": "1 учасник команди включено; REST API, 800 запитів на хвилину",
+            "pt": "1 membro da equipe incluído; REST API, 800 requisições por minuto",
+            "es": "1 miembro del equipo incluido; REST API, 800 solicitudes por minuto"
           }
         }
       ],
@@ -278,64 +431,103 @@
       "checkedOn": "2026-12-05",
       "engine": {
         "en": "Chromium-based (Mimic). New Firefox-based (Stealthfox) profiles can no longer be created since version 12.19",
-        "ru": "На базе Chromium (Mimic). Новые профили на базе Firefox (Stealthfox) нельзя создавать с версии 12.19"
+        "ru": "На базе Chromium (Mimic). Новые профили на базе Firefox (Stealthfox) нельзя создавать с версии 12.19",
+        "uk": "На базі Chromium (Mimic). Нові профілі на базі Firefox (Stealthfox) з версії 12.19 створити вже не можна",
+        "pt": "Baseado em Chromium (Mimic). Desde a versão 12.19 não é mais possível criar novos perfis baseados em Firefox (Stealthfox)",
+        "es": "Basado en Chromium (Mimic). Desde la versión 12.19 ya no se pueden crear perfiles nuevos basados en Firefox (Stealthfox)"
       },
       "free": {
         "en": "5 cloud profiles, no API access",
-        "ru": "5 облачных профилей, без доступа к API"
+        "ru": "5 облачных профилей, без доступа к API",
+        "uk": "5 хмарних профілів, без доступу до API",
+        "pt": "5 perfis na nuvem, sem acesso à API",
+        "es": "5 perfiles en la nube, sin acceso a la API"
       },
       "entry": {
         "en": "Pro: $159 a year, shown as $13.25 a month, for 10 profiles",
-        "ru": "Pro: $159 в год, на странице показано как $13,25 в месяц, за 10 профилей"
+        "ru": "Pro: $159 в год, на странице показано как $13,25 в месяц, за 10 профилей",
+        "uk": "Pro: $159 на рік, показано як $13.25 на місяць, за 10 профілів",
+        "pt": "Pro: US$ 159 por ano, exibido como US$ 13,25 por mês, para 10 perfis",
+        "es": "Pro: 159 $ al año, mostrado como 13,25 $ al mes, por 10 perfiles"
       },
       "discount": {
         "en": "The page shows yearly prices; ask the vendor about monthly billing",
-        "ru": "На странице показаны годовые цены; про помесячную оплату уточняйте у вендора"
+        "ru": "На странице показаны годовые цены; про помесячную оплату уточняйте у вендора",
+        "uk": "На сторінці вказано річні ціни; про помісячну оплату питайте постачальника",
+        "pt": "A página mostra preços anuais; pergunte ao fornecedor sobre cobrança mensal",
+        "es": "La página muestra precios anuales; consulte al proveedor por la facturación mensual"
       },
       "plans": [
         {
           "name": "Free",
           "price": {
             "en": "$0",
-            "ru": "$0"
+            "ru": "$0",
+            "uk": "$0",
+            "pt": "$0",
+            "es": "$0"
           },
           "profiles": {
             "en": "5",
-            "ru": "5"
+            "ru": "5",
+            "uk": "5",
+            "pt": "5",
+            "es": "5"
           },
           "notes": {
             "en": "Cloud profiles only, no API access",
-            "ru": "Только облачные профили, без доступа к API"
+            "ru": "Только облачные профили, без доступа к API",
+            "uk": "Лише хмарні профілі, без доступу до API",
+            "pt": "Só perfis na nuvem, sem acesso à API",
+            "es": "Solo perfiles en la nube, sin acceso a la API"
           }
         },
         {
           "name": "Pro",
           "price": {
             "en": "from $159 a year",
-            "ru": "от $159 в год"
+            "ru": "от $159 в год",
+            "uk": "від $159 на рік",
+            "pt": "a partir de US$ 159 por ano",
+            "es": "desde 159 $ al año"
           },
           "profiles": {
             "en": "10–50",
-            "ru": "10–50"
+            "ru": "10–50",
+            "uk": "10–50",
+            "pt": "10–50",
+            "es": "10–50"
           },
           "notes": {
             "en": "Up to 2 team seats; API; 1 to 3 GB of proxy traffic",
-            "ru": "До 2 мест в команде; API; от 1 до 3 ГБ прокси-трафика"
+            "ru": "До 2 мест в команде; API; от 1 до 3 ГБ прокси-трафика",
+            "uk": "До 2 місць у команді; API; від 1 до 3 ГБ проксі-трафіку",
+            "pt": "Até 2 lugares na equipe; API; de 1 a 3 GB de tráfego de proxy",
+            "es": "Hasta 2 puestos de equipo; API; de 1 a 3 GB de tráfico de proxy"
           }
         },
         {
           "name": "Business",
           "price": {
             "en": "from $336 a year",
-            "ru": "от $336 в год"
+            "ru": "от $336 в год",
+            "uk": "від $336 на рік",
+            "pt": "a partir de US$ 336 por ano",
+            "es": "desde 336 $ al año"
           },
           "profiles": {
             "en": "100–10,000",
-            "ru": "100–10,000"
+            "ru": "100–10,000",
+            "uk": "100–10 000",
+            "pt": "100–10.000",
+            "es": "100–10 000"
           },
           "notes": {
             "en": "Unlimited team seats; API; 5 GB of proxy traffic",
-            "ru": "Без ограничения мест в команде; API; 5 ГБ прокси-трафика"
+            "ru": "Без ограничения мест в команде; API; 5 ГБ прокси-трафика",
+            "uk": "Необмежена кількість місць у команді; API; 5 ГБ проксі-трафіку",
+            "pt": "Lugares ilimitados na equipe; API; 5 GB de tráfego de proxy",
+            "es": "Puestos de equipo ilimitados; API; 5 GB de tráfico de proxy"
           }
         }
       ],
@@ -343,7 +535,10 @@
         {
           "label": {
             "en": "Multilogin release notes, version 12.19",
-            "ru": "Заметки к выпуску Multilogin 12.19"
+            "ru": "Заметки к выпуску Multilogin 12.19",
+            "uk": "Примітки до випуску Multilogin, версія 12.19",
+            "pt": "Notas de versão do Multilogin, versão 12.19",
+            "es": "Notas de la versión de Multilogin, versión 12.19"
           },
           "url": "https://multilogin.com/release-notes/"
         }
@@ -356,94 +551,151 @@
       "checkedOn": "2026-12-05",
       "engine": {
         "en": "Chromium-based",
-        "ru": "На базе Chromium"
+        "ru": "На базе Chromium",
+        "uk": "На базі Chromium",
+        "pt": "Baseado em Chromium",
+        "es": "Basado en Chromium"
       },
       "free": {
         "en": "No free plan on the pricing page",
-        "ru": "Бесплатного тарифа на странице цен нет"
+        "ru": "Бесплатного тарифа на странице цен нет",
+        "uk": "На сторінці цін безплатного тарифу немає",
+        "pt": "Não há plano gratuito na página de preços",
+        "es": "No hay plan gratuito en la página de precios"
       },
       "entry": {
         "en": "Lite: €10 a month, before VAT",
-        "ru": "Lite: €10 в месяц без НДС"
+        "ru": "Lite: €10 в месяц без НДС",
+        "uk": "Lite: €10 на місяць, без ПДВ",
+        "pt": "Lite: € 10 por mês, sem IVA",
+        "es": "Lite: 10 € al mes, sin IVA"
       },
       "discount": {
         "en": "Lower monthly price when billed for 3, 6 or 12 months",
-        "ru": "Цена за месяц ниже при оплате за 3, 6 или 12 месяцев"
+        "ru": "Цена за месяц ниже при оплате за 3, 6 или 12 месяцев",
+        "uk": "Нижча ціна за місяць при оплаті за 3, 6 або 12 місяців",
+        "pt": "Preço mensal menor na cobrança de 3, 6 ou 12 meses",
+        "es": "Precio mensual menor al facturar 3, 6 o 12 meses"
       },
       "plans": [
         {
           "name": "Lite",
           "price": {
             "en": "€10 a month",
-            "ru": "€10 в месяц"
+            "ru": "€10 в месяц",
+            "uk": "€10 на місяць",
+            "pt": "€ 10 por mês",
+            "es": "10 € al mes"
           },
           "profiles": {
             "en": "3",
-            "ru": "3"
+            "ru": "3",
+            "uk": "3",
+            "pt": "3",
+            "es": "3"
           },
           "notes": {
             "en": "No API",
-            "ru": "Без API"
+            "ru": "Без API",
+            "uk": "Без API",
+            "pt": "Sem API",
+            "es": "Sin API"
           }
         },
         {
           "name": "Starter",
           "price": {
             "en": "€29 a month",
-            "ru": "€29 в месяц"
+            "ru": "€29 в месяц",
+            "uk": "€29 на місяць",
+            "pt": "€ 29 por mês",
+            "es": "29 € al mes"
           },
           "profiles": {
             "en": "see the source",
-            "ru": "см. источник"
+            "ru": "см. источник",
+            "uk": "див. джерело",
+            "pt": "veja a fonte",
+            "es": "ver la fuente"
           },
           "notes": {
             "en": "No API",
-            "ru": "Без API"
+            "ru": "Без API",
+            "uk": "Без API",
+            "pt": "Sem API",
+            "es": "Sin API"
           }
         },
         {
           "name": "Base",
           "price": {
             "en": "€79 a month",
-            "ru": "€79 в месяц"
+            "ru": "€79 в месяц",
+            "uk": "€79 на місяць",
+            "pt": "€ 79 por mês",
+            "es": "79 € al mes"
           },
           "profiles": {
             "en": "see the source",
-            "ru": "см. источник"
+            "ru": "см. источник",
+            "uk": "див. джерело",
+            "pt": "veja a fonte",
+            "es": "ver la fuente"
           },
           "notes": {
             "en": "API included",
-            "ru": "API включён"
+            "ru": "API включён",
+            "uk": "API включено",
+            "pt": "API incluída",
+            "es": "API incluida"
           }
         },
         {
           "name": "Team",
           "price": {
             "en": "€169 a month",
-            "ru": "€169 в месяц"
+            "ru": "€169 в месяц",
+            "uk": "€169 на місяць",
+            "pt": "€ 169 por mês",
+            "es": "169 € al mes"
           },
           "profiles": {
             "en": "see the source",
-            "ru": "см. источник"
+            "ru": "см. источник",
+            "uk": "див. джерело",
+            "pt": "veja a fonte",
+            "es": "ver la fuente"
           },
           "notes": {
             "en": "Team members included; API included",
-            "ru": "Участники включены; API включён"
+            "ru": "Участники включены; API включён",
+            "uk": "Учасники команди включені; API включено",
+            "pt": "Membros da equipe incluídos; API incluída",
+            "es": "Miembros del equipo incluidos; API incluida"
           }
         },
         {
           "name": "Advanced",
           "price": {
             "en": "€329 a month",
-            "ru": "€329 в месяц"
+            "ru": "€329 в месяц",
+            "uk": "€329 на місяць",
+            "pt": "€ 329 por mês",
+            "es": "329 € al mes"
           },
           "profiles": {
             "en": "see the source",
-            "ru": "см. источник"
+            "ru": "см. источник",
+            "uk": "див. джерело",
+            "pt": "veja a fonte",
+            "es": "ver la fuente"
           },
           "notes": {
             "en": "API included",
-            "ru": "API включён"
+            "ru": "API включён",
+            "uk": "API включено",
+            "pt": "API incluída",
+            "es": "API incluida"
           }
         }
       ],
@@ -456,79 +708,127 @@
       "checkedOn": "2026-12-05",
       "engine": {
         "en": "Chromium-based (Chroma) and Firefox-based (Junglefox) cores",
-        "ru": "Ядра на базе Chromium (Chroma) и на базе Firefox (Junglefox)"
+        "ru": "Ядра на базе Chromium (Chroma) и на базе Firefox (Junglefox)",
+        "uk": "Ядра на базі Chromium (Chroma) і Firefox (Junglefox)",
+        "pt": "Núcleos baseados em Chromium (Chroma) e Firefox (Junglefox)",
+        "es": "Núcleos basados en Chromium (Chroma) y Firefox (Junglefox)"
       },
       "free": {
         "en": "2 browsers at once, 300 minutes of use, 100 cloud profiles, 3 team members, API included",
-        "ru": "2 браузера одновременно, 300 минут работы, 100 облачных профилей, 3 участника, API включён"
+        "ru": "2 браузера одновременно, 300 минут работы, 100 облачных профилей, 3 участника, API включён",
+        "uk": "2 браузери одночасно, 300 хвилин використання, 100 хмарних профілів, 3 учасники команди, API включено",
+        "pt": "2 navegadores ao mesmo tempo, 300 minutos de uso, 100 perfis na nuvem, 3 membros de equipe, API incluída",
+        "es": "2 navegadores a la vez, 300 minutos de uso, 100 perfiles en la nube, 3 miembros de equipo, API incluida"
       },
       "entry": {
         "en": "Startup: €59 a month for 10 browsers at once",
-        "ru": "Startup: €59 в месяц за 10 браузеров одновременно"
+        "ru": "Startup: €59 в месяц за 10 браузеров одновременно",
+        "uk": "Startup: €59 на місяць за 10 браузерів одночасно",
+        "pt": "Startup: € 59 por mês para 10 navegadores ao mesmo tempo",
+        "es": "Startup: 59 € al mes por 10 navegadores a la vez"
       },
       "discount": {
         "en": "Lower price when billed yearly: Startup €45 a month",
-        "ru": "При оплате за год дешевле: Startup €45 в месяц"
+        "ru": "При оплате за год дешевле: Startup €45 в месяц",
+        "uk": "Нижча ціна при оплаті за рік: Startup €45 на місяць",
+        "pt": "Preço menor na cobrança anual: Startup € 45 por mês",
+        "es": "Precio menor con facturación anual: Startup 45 € al mes"
       },
       "plans": [
         {
           "name": "Free",
           "price": {
             "en": "€0",
-            "ru": "€0"
+            "ru": "€0",
+            "uk": "€0",
+            "pt": "€0",
+            "es": "€0"
           },
           "profiles": {
             "en": "2 browsers at once",
-            "ru": "2 браузера одновременно"
+            "ru": "2 браузера одновременно",
+            "uk": "2 браузери одночасно",
+            "pt": "2 navegadores ao mesmo tempo",
+            "es": "2 navegadores a la vez"
           },
           "notes": {
             "en": "300 minutes of browser use; 3 team members; API, 60 requests a minute",
-            "ru": "300 минут работы браузера; 3 участника; API, 60 запросов в минуту"
+            "ru": "300 минут работы браузера; 3 участника; API, 60 запросов в минуту",
+            "uk": "300 хвилин роботи браузера; 3 учасники команди; API, 60 запитів на хвилину",
+            "pt": "300 minutos de uso do navegador; 3 membros de equipe; API, 60 requisições por minuto",
+            "es": "300 minutos de uso del navegador; 3 miembros de equipo; API, 60 solicitudes por minuto"
           }
         },
         {
           "name": "Startup",
           "price": {
             "en": "€59 a month",
-            "ru": "€59 в месяц"
+            "ru": "€59 в месяц",
+            "uk": "€59 на місяць",
+            "pt": "€ 59 por mês",
+            "es": "59 € al mes"
           },
           "profiles": {
             "en": "10 browsers at once",
-            "ru": "10 браузеров одновременно"
+            "ru": "10 браузеров одновременно",
+            "uk": "10 браузерів одночасно",
+            "pt": "10 navegadores ao mesmo tempo",
+            "es": "10 navegadores a la vez"
           },
           "notes": {
             "en": "Unlimited team members; API, 120 requests a minute",
-            "ru": "Без ограничения участников; API, 120 запросов в минуту"
+            "ru": "Без ограничения участников; API, 120 запросов в минуту",
+            "uk": "Необмежена кількість учасників команди; API, 120 запитів на хвилину",
+            "pt": "Membros de equipe ilimitados; API, 120 requisições por minuto",
+            "es": "Miembros de equipo ilimitados; API, 120 solicitudes por minuto"
           }
         },
         {
           "name": "Business",
           "price": {
             "en": "€299 a month",
-            "ru": "€299 в месяц"
+            "ru": "€299 в месяц",
+            "uk": "€299 на місяць",
+            "pt": "€ 299 por mês",
+            "es": "299 € al mes"
           },
           "profiles": {
             "en": "100 browsers at once",
-            "ru": "100 браузеров одновременно"
+            "ru": "100 браузеров одновременно",
+            "uk": "100 браузерів одночасно",
+            "pt": "100 navegadores ao mesmo tempo",
+            "es": "100 navegadores a la vez"
           },
           "notes": {
             "en": "Unlimited team members; API, 600 requests a minute",
-            "ru": "Без ограничения участников; API, 600 запросов в минуту"
+            "ru": "Без ограничения участников; API, 600 запросов в минуту",
+            "uk": "Необмежена кількість учасників команди; API, 600 запитів на хвилину",
+            "pt": "Membros de equipe ilimitados; API, 600 requisições por minuto",
+            "es": "Miembros de equipo ilimitados; API, 600 solicitudes por minuto"
           }
         },
         {
           "name": "Enterprise",
           "price": {
             "en": "€1,499 a month",
-            "ru": "€1499 в месяц"
+            "ru": "€1499 в месяц",
+            "uk": "€1 499 на місяць",
+            "pt": "€ 1.499 por mês",
+            "es": "1499 € al mes"
           },
           "profiles": {
             "en": "1,000 browsers at once",
-            "ru": "1000 браузеров одновременно"
+            "ru": "1000 браузеров одновременно",
+            "uk": "1000 браузерів одночасно",
+            "pt": "1.000 navegadores ao mesmo tempo",
+            "es": "1000 navegadores a la vez"
           },
           "notes": {
             "en": "Unlimited team members; API, 1,200 requests a minute",
-            "ru": "Без ограничения участников; API, 1200 запросов в минуту"
+            "ru": "Без ограничения участников; API, 1200 запросов в минуту",
+            "uk": "Необмежена кількість учасників команди; API, 1200 запитів на хвилину",
+            "pt": "Membros de equipe ilimitados; API, 1.200 requisições por minuto",
+            "es": "Miembros de equipo ilimitados; API, 1200 solicitudes por minuto"
           }
         }
       ],
