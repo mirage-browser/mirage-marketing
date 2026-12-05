@@ -1,6 +1,6 @@
 ---
 title: Cloud sync
-description: Sign in, turn on end-to-end encrypted cloud sync, approve new devices and keep profiles on several computers.
+description: Sign in, turn on end-to-end encrypted cloud sync, approve and remove devices, see your sign-ins, download your data or delete the account.
 ---
 
 Without an account, Mirage keeps everything on this computer. With an account and cloud sync, you can open the same profiles on several computers. Their cookies, storage, fingerprint and settings go with them.
@@ -41,3 +41,26 @@ The account page shows when profiles last synced and whether changes are waiting
 If a cloud profile was opened on another device while this computer was offline, the run here is not saved to the cloud. The account page says so, and the next launch brings the other device's data.
 
 A profile last opened with a newer browser core asks you to update the core first, so its data is never opened by an older browser.
+
+## Where you're signed in
+
+**Where you're signed in** on the account page lists every sign-in to your account: this app, the app on other computers and browsers, with the time it was last active and its network. **End session** signs that place out. End any session you don't recognise, then change the password of the email or the Google or Telegram account you sign in with.
+
+**Sign out** signs out only this computer. Profiles on this computer stay.
+
+## Remove a device
+
+**Devices** lists the computers that hold the keys to your cloud data. **Remove** a computer you lost or no longer use and confirm with **Remove device**: it signs out of the cloud and its keys stop working. Your other devices and the recovery key get new keys, so the removed computer cannot read anything new. Whatever it already downloaded stays on it.
+
+## Download your data
+
+Under **Your data**, **Download my data** saves what the Mirage server holds about your account: devices, sign-ins, plan, invoices and the activity journal. Profile contents are end-to-end encrypted and are not in this file. To take profiles with you, export them from the **Profiles** page (see [Profiles](/docs/guides/profiles/)).
+
+## Delete your account
+
+Under **Your data**, choose **Delete account**, type the word the dialog asks for and choose **Schedule deletion**. The account is deleted 7 days later, and you get an email with the date. Until then, **Keep my account** cancels the deletion.
+
+- Cloud copies of profiles, the plan and team memberships are deleted with the account. Profiles on this computer stay.
+- A running card subscription stops renewing. Payment records are kept as long as the law requires.
+- If you own a team with other members, hand it over or remove the members first.
+- For safety, deletion works within 15 minutes after signing in. If the app asks, sign out, sign in again and ask once more.
