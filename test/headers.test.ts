@@ -86,3 +86,21 @@ describe("documentation from a separate deployment", () => {
     expect(() => docsOrigin("https://docs.example.test/docs/")).toThrow(/https origin/);
   });
 });
+
+describe("waitlist and roadmap API from a separate deployment", () => {
+  it("sends only those paths there and keeps the address function and the placeholder", () => {
+    const routes = vercelRoutes({}, undefined, "https://api.example.test") as {
+      src: string;
+      dest?: string;
+    }[];
+    const api = routes.find((r) => r.dest?.startsWith("https://api.example.test"));
+    expect(api?.dest).toBe("https://api.example.test/api/$1");
+    const re = new RegExp(api!.src);
+    expect(re.test("/api/waitlist")).toBe(true);
+    expect(re.test("/api/waitlist/confirm")).toBe(true);
+    expect(re.test("/api/roadmap/votes")).toBe(true);
+    expect(re.test("/api/ip")).toBe(false);
+    expect(re.test("/api/waitlists")).toBe(false);
+    expect(routes.indexOf(api!)).toBeLessThan(routes.findIndex((r) => r.dest === API_PLACEHOLDER));
+  });
+});

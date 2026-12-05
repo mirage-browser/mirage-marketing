@@ -70,6 +70,8 @@ jobs:
           MIRAGE_TELEGRAM_RU: ${{ vars.MIRAGE_TELEGRAM_RU }}
           # Origin of the documentation deployment; /docs/ is rewritten to it and docs links appear.
           MIRAGE_DOCS_ORIGIN: ${{ vars.MIRAGE_DOCS_ORIGIN }}
+          # Origin of the Cloudflare deployment with the waitlist and roadmap functions.
+          MIRAGE_API_ORIGIN: ${{ vars.MIRAGE_API_ORIGIN }}
         run: |
           # An unset repository variable arrives as an empty string, which the site config rejects.
           for name in $(compgen -e MIRAGE_); do [ -n "${!name}" ] || unset "$name"; done

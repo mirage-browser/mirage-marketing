@@ -1,0 +1,80 @@
+name: Deploy API
+
+# Deploys the waitlist and roadmap functions (functions/) to Cloudflare Pages with a D1 database.
+# The site itself is on Vercel and forwards /api/waitlist and /api/roadmap here (MIRAGE_API_ORIGIN).
+# In the `production` environment:
+#   secret   CLOUDFLARE_API_TOKEN   token with Pages: Edit and D1: Edit on the account
+#   variable CLOUDFLARE_ACCOUNT_ID
+#   variable CLOUDFLARE_D1_ID       id of the D1 database `mirage-site`
+# Function secrets (RESEND_API_KEY, TURNSTILE_SECRET, ROADMAP_SECRET) are set in the Cloudflare dashboard.
+# Without the token the job stops early.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "functions/**"
+      - "migrations/**"
+      - "src/lib/waitlist/**"
+      - "src/lib/roadmap/**"
+      - "wrangler.toml"
+      - ".github/workflows/api-deploy.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: api-deploy
+  cancel-in-progress: false
+
+env:
+  WRANGLER: wrangler@4.170.0
+  WRANGLER_SEND_METRICS: "false"
+
+jobs:
+  deploy:
+    name: migrate · deploy functions to Cloudflare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: production
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+      D1_ID: ${{ vars.CLOUDFLARE_D1_ID }}
+    steps:
+      - name: Stop when Cloudflare is not set up
+        id: gate
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ] || [ -z "$D1_ID" ]; then
+            echo "::warning::CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID or CLOUDFLARE_D1_ID is not set in the 'production' environment, skipping"
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.gate.outputs.ready == 'true'
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        if: steps.gate.outputs.ready == 'true'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: steps.gate.outputs.ready == 'true'
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+        if: steps.gate.outputs.ready == 'true'
+      - name: Point the config at the database
+        if: steps.gate.outputs.ready == 'true'
+        run: |
+          case "$D1_ID" in
+            *[!0-9a-f-]*) echo "::error::CLOUDFLARE_D1_ID is not a database id"; exit 1 ;;
+          esac
+          sed -i "s/^database_id = .*/database_id = \"$D1_ID\"/" wrangler.toml
+          # Pages needs a folder of static files; the pages themselves are served by Vercel.
+          mkdir -p dist
+          printf 'User-agent: *\nDisallow: /\n' > dist/robots.txt
+      - name: Apply database migrations
+        if: steps.gate.outputs.ready == 'true'
+        run: pnpm dlx "$WRANGLER" d1 migrations apply mirage-site --remote
+      - name: Deploy the functions
+        if: steps.gate.outputs.ready == 'true'
+        run: pnpm dlx "$WRANGLER" pages deploy dist --project-name mirage-site --branch main --commit-dirty=true
