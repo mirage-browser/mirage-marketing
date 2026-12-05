@@ -1,0 +1,36 @@
+---
+import { CONTENT_UI } from "../i18n/content.js";
+import { localePrefix } from "../i18n/strings.js";
+import type { Locale } from "../lib/legal.js";
+
+interface Props {
+  locale: Locale;
+  label?: string;
+}
+const { locale, label } = Astro.props;
+const ui = CONTENT_UI[locale];
+---
+<aside class="content-cta">
+  <p>{ui.ctaNote}</p>
+  <a class="btn btn-primary" href={`${localePrefix(locale)}/#waitlist`}>{label ?? ui.cta}</a>
+</aside>
+
+<style>
+  .content-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 24px;
+    margin-top: 56px;
+    padding: 24px 28px;
+    border: 1px solid rgb(44 197 189 / 0.3);
+    border-radius: var(--radius-lg);
+    background: linear-gradient(135deg, rgb(44 197 189 / 0.1), transparent 60%), var(--surface);
+  }
+  .content-cta p {
+    margin: 0;
+    color: var(--text-muted);
+    max-width: 46ch;
+  }
+</style>

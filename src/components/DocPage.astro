@@ -1,0 +1,45 @@
+---
+import Base from "../layouts/Base.astro";
+import ContentCta from "./ContentCta.astro";
+import { CONTENT_UI } from "../i18n/content.js";
+import { localePrefix } from "../i18n/strings.js";
+import { doc } from "../lib/content/load.js";
+import { fill, formatDay, renderMarkdown } from "../lib/content/render.js";
+import type { DocCollection } from "../lib/content/schema.js";
+import type { Locale } from "../lib/legal.js";
+
+interface Props {
+  locale: Locale;
+  collection: DocCollection;
+  slug: string;
+}
+const { locale, collection, slug } = Astro.props;
+const ui = CONTENT_UI[locale];
+const prefix = localePrefix(locale);
+const { meta, markdown } = doc(collection, slug, locale);
+const html = await renderMarkdown(markdown, prefix);
+const hub =
+  collection === "compare"
+    ? { href: `${prefix}/compare/`, label: ui.compareNav }
+    : { href: `${prefix}/use-cases/`, label: ui.useCasesNav };
+---
+<Base locale={locale} title={meta.title} description={meta.description} path={`/${collection}/${slug}/`}>
+  <section>
+    <article class="wrap prose">
+      <p class="crumb"><a href={hub.href}>{hub.label}</a></p>
+      <h1>{meta.title}</h1>
+      <p class="muted small">{fill(ui.updated, { date: formatDay(meta.updated, locale) })}</p>
+      <p class="lead">{meta.answer}</p>
+      <Fragment set:html={html} />
+      <ContentCta locale={locale} />
+    </article>
+  </section>
+</Base>
+
+<style>
+  .crumb {
+    margin: 0 0 12px;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+  }
+</style>

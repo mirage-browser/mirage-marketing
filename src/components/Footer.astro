@@ -1,6 +1,7 @@
 ---
 import { docsHref } from "../lib/docs.js";
 import Logo from "./Logo.astro";
+import { CONTENT_UI } from "../i18n/content.js";
 import { STRINGS, localePrefix } from "../i18n/strings.js";
 import { LEGAL_DOCS, type Locale } from "../lib/legal.js";
 import { siteConfig } from "../lib/site.js";
@@ -13,6 +14,7 @@ const t = STRINGS[locale];
 const prefix = localePrefix(locale);
 const contact = siteConfig().legal[locale].contact_email;
 const docs = docsHref(locale);
+const ui = CONTENT_UI[locale];
 ---
 <footer class="site-footer">
   <div class="wrap cols">
@@ -29,6 +31,8 @@ const docs = docsHref(locale);
         <li><a href={`${prefix}/roadmap/`}>{t.nav.roadmap}</a></li>
         <li><a href={`${prefix}/security/`}>{t.nav.security}</a></li>
         <li><a href={`${prefix}/telemetry/`}>{t.nav.telemetry}</a></li>
+        <li><a href={`${prefix}/compare/`}>{ui.compareNav}</a></li>
+        <li><a href={`${prefix}/use-cases/`}>{ui.useCasesNav}</a></li>
         {docs && <li><a href={docs}>{t.nav.docs}</a></li>}
       </ul>
     </div>

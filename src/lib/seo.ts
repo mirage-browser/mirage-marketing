@@ -1,6 +1,15 @@
 // Search-engine files and structured data. Pure functions, so tests run without a build.
 import { PLAN_PRICES, type PlanId } from "./billing.js";
+import { comparePages, docs } from "./content/load.js";
 import { LEGAL_DOCS, LOCALES, type Locale } from "./legal.js";
+
+/** Content pages that exist in every language of the site; the hub "index" has its own path. */
+function contentPaths(dir: string, pages: readonly { slug: string; locale: string }[]): string[] {
+  const slugs = [...new Set(pages.map((p) => p.slug))].filter((slug) => slug !== "index").sort();
+  return slugs
+    .filter((slug) => LOCALES.every((locale) => pages.some((p) => p.slug === slug && p.locale === locale)))
+    .map((slug) => `/${dir}/${slug}/`);
+}
 
 /**
  * Indexed pages, as paths without the locale prefix. Every one exists in every locale. A test walks
@@ -15,6 +24,10 @@ export const INDEXED_PATHS: readonly string[] = [
   "/support/",
   "/telemetry/",
   ...LEGAL_DOCS.map((doc) => `/legal/${doc}/`),
+  "/compare/",
+  ...contentPaths("compare", [...comparePages(), ...docs("compare")]),
+  "/use-cases/",
+  ...contentPaths("use-cases", docs("use-cases")),
 ];
 
 /** Pages that read a token from the URL or only confirm an action: never indexed. */

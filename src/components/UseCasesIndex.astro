@@ -1,0 +1,62 @@
+---
+import Base from "../layouts/Base.astro";
+import ContentCta from "./ContentCta.astro";
+import { CONTENT_UI } from "../i18n/content.js";
+import { localePrefix } from "../i18n/strings.js";
+import { doc, docs } from "../lib/content/load.js";
+import type { Locale } from "../lib/legal.js";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const ui = CONTENT_UI[locale];
+const prefix = localePrefix(locale);
+const pages = docs("use-cases")
+  .filter((p) => p.locale === locale)
+  .map((p) => doc("use-cases", p.slug, locale).meta);
+---
+<Base locale={locale} title={ui.useCasesTitle} description={ui.useCasesDescription} path="/use-cases/">
+  <section>
+    <div class="wrap">
+      <h1>{ui.useCasesTitle}</h1>
+      <p class="lead">{ui.useCasesLead}</p>
+      <ul class="cases">
+        {
+          pages.map((page) => (
+            <li class="card">
+              <h2><a href={`${prefix}/use-cases/${page.slug}/`}>{page.title}</a></h2>
+              <p class="muted">{page.description}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <ContentCta locale={locale} />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .cases {
+    list-style: none;
+    padding: 0;
+    margin: 40px 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+  }
+  .cases h2 {
+    font-size: 1.15rem;
+    margin: 0 0 8px;
+  }
+  .cases h2 a {
+    color: var(--text);
+    text-decoration: none;
+  }
+  .cases h2 a:hover {
+    color: var(--accent);
+  }
+  .cases p {
+    margin: 0;
+  }
+</style>

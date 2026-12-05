@@ -1,0 +1,17 @@
+---
+import ComparePage from "../../components/ComparePage.astro";
+import DocPage from "../../components/DocPage.astro";
+import { comparePages, docs } from "../../lib/content/load.js";
+
+export function getStaticPaths() {
+  const data = comparePages().filter((p) => p.locale === "en" && p.slug !== "index");
+  const guides = docs("compare").filter((p) => p.locale === "en");
+  return [
+    ...data.map((p) => ({ params: { slug: p.slug }, props: { guide: false } })),
+    ...guides.map((p) => ({ params: { slug: p.slug }, props: { guide: true } })),
+  ];
+}
+const { slug } = Astro.params;
+const { guide } = Astro.props;
+---
+{guide ? <DocPage locale="en" collection="compare" slug={slug} /> : <ComparePage locale="en" slug={slug} />}

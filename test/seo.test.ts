@@ -29,7 +29,11 @@ function routes(dir: string): string[] {
         const rel = relative(dir, full).replace(/\.astro$/, "");
         const route = `/${rel.replace(/(^|\/)index$/, "")}/`.replace(/\/+/g, "/");
         if (route.includes("[doc]")) out.push(...LEGAL_DOCS.map((doc) => route.replace("[doc]", doc)));
-        else out.push(route);
+        else if (route.includes("[slug]")) {
+          // Content routes: one page per content file, the same set in every locale.
+          const dirName = route.split("/")[1] ?? "";
+          out.push(...INDEXED_PATHS.filter((p) => p.startsWith(`/${dirName}/`) && p !== `/${dirName}/`));
+        } else out.push(route);
       }
     }
   };

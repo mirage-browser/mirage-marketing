@@ -1,0 +1,353 @@
+---
+import Base from "../layouts/Base.astro";
+import ContentCta from "./ContentCta.astro";
+import { localePrefix } from "../i18n/strings.js";
+import { comparePage, comparePages, compareShared, competitor, competitors, doc, docs } from "../lib/content/load.js";
+import { fill, formatDay } from "../lib/content/render.js";
+import type { Competitor } from "../lib/content/schema.js";
+import type { Locale } from "../lib/legal.js";
+
+interface Props {
+  locale: Locale;
+  /** File name without the language: "index" is the hub at /compare/. */
+  slug: string;
+}
+const { locale, slug } = Astro.props;
+const prefix = localePrefix(locale);
+const page = comparePage(slug, locale);
+const shared = compareShared(locale);
+const path = slug === "index" ? "/compare/" : `/compare/${slug}/`;
+
+const labels = shared.labels;
+/** A label by key; "rows.engine" reads the nested group. */
+function label(key: string, values: Record<string, string> = {}): string {
+  const [group, inner] = key.split(".");
+  const found = labels[group ?? ""];
+  const value = typeof found === "string" ? found : inner ? found?.[inner] : undefined;
+  if (value === undefined) throw new Error(`content/compare/_shared.${locale}.json: no label "${key}"`);
+  return fill(value, values);
+}
+
+const others = comparePages()
+  .filter((p) => p.locale === locale && p.slug !== "index")
+  .map((p) => ({ slug: p.slug, page: comparePage(p.slug, locale) }));
+const vsPages = others.filter((o) => o.page.kind === "vs");
+const altPages = others.filter((o) => o.page.kind === "alternatives");
+const guides = docs("compare").filter((d) => d.locale === locale);
+const href = (s: string) => `${prefix}/compare/${s}/`;
+
+const them: Competitor | undefined = page.kind === "hub" ? undefined : competitor(page.competitor);
+const product = them?.product ?? "";
+const sourceNote = (c: Competitor) =>
+  label("sourceNote", { product: c.product, date: formatDay(c.checkedOn, locale) });
+const rows = ["engine", "availability", "free", "entry", "discount", "sync"] as const;
+function theirs(c: Competitor, row: (typeof rows)[number]): string {
+  if (row === "availability") return label("themAvailability");
+  if (row === "sync") return label("themSync");
+  return c[row][locale];
+}
+const related =
+  page.kind === "hub"
+    ? []
+    : [
+        ...others
+          .filter((o) => o.slug !== slug && o.page.kind !== "hub" && o.page.competitor === page.competitor)
+          .map((o) => ({ href: href(o.slug), text: o.page.title })),
+        ...(page.kind === "vs" ? vsPages : altPages)
+          .filter((o) => o.slug !== slug)
+          .map((o) => ({ href: href(o.slug), text: o.page.title })),
+      ];
+---
+<Base locale={locale} title={page.title} description={page.description} path={path}>
+  <section>
+    <article class="wrap compare-page">
+      {page.kind !== "hub" && <p class="crumb"><a href={`${prefix}/compare/`}>{label("hub")}</a></p>}
+      <h1>{page.title}</h1>
+      <p class="muted small">{label("updated", { date: formatDay(page.updated, locale) })}</p>
+      <p class="lead">{page.answer}</p>
+
+      {
+        page.kind === "vs" && them && (
+          <>
+            <h2>{label("differences", { product })}</h2>
+            <div class="table-wrap" tabindex="0" role="region" aria-label={label("differences", { product })}>
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">{label("feature")}</th>
+                    <th scope="col">{label("mirage")}</th>
+                    <th scope="col">{product}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {rows.map((row) => (
+                    <tr>
+                      <th scope="row">{label(`rows.${row}`)}</th>
+                      <td>{shared.mirage[row]}</td>
+                      <td>{theirs(them, row)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <h2>{label("theirPrice", { product })}</h2>
+            <div class="table-wrap" tabindex="0" role="region" aria-label={label("theirPrice", { product })}>
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">{label("plan")}</th>
+                    <th scope="col">{label("price")}</th>
+                    <th scope="col">{label("profiles")}</th>
+                    <th scope="col">{label("notes")}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {them.plans.map((plan) => (
+                    <tr>
+                      <th scope="row">{plan.name}</th>
+                      <td>{plan.price[locale]}</td>
+                      <td>{plan.profiles[locale]}</td>
+                      <td>{plan.notes[locale]}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p class="muted small">
+              {sourceNote(them)} {label("source")}:{" "}
+              <a href={them.source} rel="noopener nofollow">{new URL(them.source).hostname}</a>
+              {them.moreSources.map((s) => (
+                <>
+                  , <a href={s.url} rel="noopener nofollow">{s.label[locale]}</a>
+                </>
+              ))}
+            </p>
+
+            <h2>{label("ourPrice")}</h2>
+            <div class="table-wrap" tabindex="0" role="region" aria-label={label("ourPrice")}>
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">{label("plan")}</th>
+                    <th scope="col">{label("price")}</th>
+                    <th scope="col">{label("profiles")}</th>
+                    <th scope="col">{label("notes")}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {shared.mirage.plans.map((plan) => (
+                    <tr>
+                      <th scope="row">{plan.name}</th>
+                      <td>{plan.price}</td>
+                      <td>{plan.profiles}</td>
+                      <td>{plan.notes}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p class="muted small">
+              {label("oursNote")} <a href={`${prefix}/pricing/`}>{label("allPlans")}</a>
+            </p>
+
+            <div class="choose">
+              <div class="card">
+                <h2>{label("chooseThem", { product })}</h2>
+                <ul>{page.chooseThem.map((item) => <li>{item}</li>)}</ul>
+              </div>
+              <div class="card ours">
+                <h2>{label("chooseMirage")}</h2>
+                <ul>{page.chooseMirage.map((item) => <li>{item}</li>)}</ul>
+              </div>
+            </div>
+
+            <h2>{label("migration", { product })}</h2>
+            <p>{page.migration}</p>
+          </>
+        )
+      }
+
+      {
+        page.kind === "alternatives" && them && (
+          <>
+            <h2>{label("reasons", { product })}</h2>
+            <ul>{page.reasons.map((item) => <li>{item}</li>)}</ul>
+
+            <h2>{label("options")}</h2>
+            <div class="table-wrap" tabindex="0" role="region" aria-label={label("options")}>
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">{label("option")}</th>
+                    <th scope="col">{label("fits")}</th>
+                    <th scope="col">{label("rows.entry")}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {page.options.map((option) =>
+                    option.product === "mirage" ? (
+                      <tr>
+                        <th scope="row">{label("mirage")}</th>
+                        <td>{shared.mirage.fits}</td>
+                        <td>{shared.mirage.entry}</td>
+                      </tr>
+                    ) : (
+                      <tr>
+                        <th scope="row">{competitor(option.product).product}</th>
+                        <td>{option.fits}</td>
+                        <td>{competitor(option.product).entry[locale]}</td>
+                      </tr>
+                    ),
+                  )}
+                </tbody>
+              </table>
+            </div>
+            <ul class="sources muted small">
+              {page.options.map((option) => {
+                if (option.product === "mirage") return null;
+                const c = competitor(option.product);
+                return (
+                  <li>
+                    {sourceNote(c)} {label("source")}:{" "}
+                    <a href={c.source} rel="noopener nofollow">{new URL(c.source).hostname}</a>
+                  </li>
+                );
+              })}
+            </ul>
+
+            <h2>{label("criteria")}</h2>
+            <ul>{shared.criteria.map((item) => <li>{item}</li>)}</ul>
+
+            <h2>{label("stay", { product })}</h2>
+            <ul>{page.stay.map((item) => <li>{item}</li>)}</ul>
+          </>
+        )
+      }
+
+      {
+        page.kind === "hub" && (
+          <>
+            <h2>{page.tableTitle}</h2>
+            <div class="table-wrap" tabindex="0" role="region" aria-label={page.tableTitle}>
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">{label("option")}</th>
+                    <th scope="col">{label("rows.engine")}</th>
+                    <th scope="col">{label("rows.free")}</th>
+                    <th scope="col">{label("rows.entry")}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">{label("mirage")}</th>
+                    <td>{shared.mirage.engine}</td>
+                    <td>{shared.mirage.free}</td>
+                    <td>{shared.mirage.entry}</td>
+                  </tr>
+                  {competitors().map((c) => (
+                    <tr>
+                      <th scope="row">{c.product}</th>
+                      <td>{c.engine[locale]}</td>
+                      <td>{c.free[locale]}</td>
+                      <td>{c.entry[locale]}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <ul class="sources muted small">
+              {competitors().map((c) => (
+                <li>
+                  {sourceNote(c)} {label("source")}:{" "}
+                  <a href={c.source} rel="noopener nofollow">{new URL(c.source).hostname}</a>
+                </li>
+              ))}
+            </ul>
+
+            <h2>{page.vsTitle}</h2>
+            <ul class="links">{vsPages.map((o) => <li><a href={href(o.slug)}>{o.page.title}</a></li>)}</ul>
+
+            <h2>{page.altTitle}</h2>
+            <ul class="links">{altPages.map((o) => <li><a href={href(o.slug)}>{o.page.title}</a></li>)}</ul>
+
+            <h2>{page.switchTitle}</h2>
+            <p>{page.switchText}</p>
+            <ul class="links">
+              {guides.map((g) => <li><a href={href(g.slug)}>{doc("compare", g.slug, locale).meta.title}</a></li>)}
+            </ul>
+          </>
+        )
+      }
+
+      {
+        related.length > 0 && (
+          <>
+            <h2>{label("related")}</h2>
+            <ul class="links">{related.map((r) => <li><a href={r.href}>{r.text}</a></li>)}</ul>
+          </>
+        )
+      }
+
+      <ContentCta locale={locale} label={label("cta")} />
+    </article>
+  </section>
+</Base>
+
+<style>
+  .compare-page {
+    max-width: 980px;
+  }
+  .compare-page h2 {
+    font-size: 1.5rem;
+    margin-top: 48px;
+  }
+  .compare-page .lead {
+    max-width: 70ch;
+  }
+  .compare-page li {
+    margin: 8px 0;
+    max-width: 76ch;
+  }
+  .compare-page table {
+    min-width: 640px;
+  }
+  .compare-page td {
+    vertical-align: top;
+  }
+  .crumb {
+    margin: 0 0 12px;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+  }
+  .choose {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 48px;
+  }
+  .choose h2 {
+    margin-top: 0;
+    font-size: 1.2rem;
+  }
+  .choose .ours {
+    border-color: rgb(44 197 189 / 0.4);
+  }
+  .sources {
+    list-style: none;
+    padding: 0;
+    margin-top: 12px;
+  }
+  .links {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 4px 24px;
+    padding-left: 1.1em;
+  }
+  @media (max-width: 720px) {
+    .choose {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
