@@ -1,0 +1,347 @@
+---
+import Base from "../layouts/Base.astro";
+import ContentCta from "./ContentCta.astro";
+import { CONTENT_UI } from "../i18n/content.js";
+import { localePrefix } from "../i18n/strings.js";
+import { checkSignals, doc } from "../lib/content/load.js";
+import { fill, formatDay, renderMarkdown } from "../lib/content/render.js";
+import { faqPageLd } from "../lib/seo.js";
+import type { Locale } from "../lib/legal.js";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const ui = CONTENT_UI[locale];
+const t = ui.check;
+const prefix = localePrefix(locale);
+const { meta, markdown } = doc("check", "index", locale);
+const html = await renderMarkdown(markdown, prefix);
+const signals = checkSignals(locale);
+const jsonLd = [faqPageLd([{ question: meta.title, answer: meta.answer }])];
+---
+<Base locale={locale} title={meta.title} description={meta.description} path="/check/" jsonLd={jsonLd}>
+  <section class="check-top">
+    <div class="wrap">
+      <h1>{meta.title}</h1>
+      <p class="lead">{meta.answer}</p>
+
+      <div class="report" data-check data-labels={JSON.stringify(t)} data-locale={locale}>
+        <noscript><p class="notice">{t.noscript}</p></noscript>
+        <div class="verdicts" aria-live="polite">
+          <h2>{t.summaryTitle}</h2>
+          <ul>
+            <li data-verdict="timezone" data-state="pending">
+              <span class="dot" aria-hidden="true"></span>
+              <span class="pair">{t.tzRow}</span>
+              <strong class="state">{t.reading}</strong>
+            </li>
+            <li data-verdict="webrtc" data-state="pending">
+              <span class="dot" aria-hidden="true"></span>
+              <span class="pair">{t.rtcRow}</span>
+              <strong class="state">{t.reading}</strong>
+            </li>
+          </ul>
+          <button class="btn btn-ghost" type="button" data-again hidden>{t.runAgain}</button>
+        </div>
+
+        <div class="signals">
+          {
+            signals.map((s) => (
+              <article class="signal" data-signal={s.id}>
+                <h3>{s.name}</h3>
+                <p class="value" data-value>
+                  {t.reading}
+                </p>
+                <p class="what">{s.what}</p>
+                <p class="why">
+                  {s.why} <a href={`${prefix}${s.learnMore}`}>{t.learnMore}</a>
+                </p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <article class="wrap prose">
+      <p class="muted small">{fill(ui.updated, { date: formatDay(meta.updated, locale) })}</p>
+      <Fragment set:html={html} />
+      <ContentCta locale={locale} />
+    </article>
+  </section>
+</Base>
+
+<script>
+  import {
+    canvasHash,
+    fonts,
+    hardware,
+    languages,
+    screenInfo,
+    timeZone,
+    userAgent,
+    webgl,
+    webrtcAddresses,
+  } from "../lib/check/collect.js";
+  import { compareTimeZones, compareWebrtc, isPublicAddress, type Verdict } from "../lib/check/consistency.js";
+
+  type Labels = Record<string, string>;
+  interface IpAnswer {
+    ip: string | null;
+    country: string | null;
+    timeZone: string | null;
+  }
+  const STUN = "stun:stun.cloudflare.com:3478";
+  const fillIn = (label: string, values: Record<string, string | number>): string =>
+    label.replace(/\{(\w+)\}/g, (whole, key: string) => String(values[key] ?? whole));
+
+  async function run(root: HTMLElement): Promise<void> {
+    const labels = JSON.parse(root.dataset.labels ?? "{}") as Labels;
+    const locale = root.dataset.locale ?? "en";
+    const label = (key: string): string => labels[key] ?? "";
+
+    const show = (id: string, lines: (string | null | undefined)[], state = "ready"): void => {
+      const card = root.querySelector<HTMLElement>(`[data-signal="${id}"]`);
+      const target = card?.querySelector<HTMLElement>("[data-value]");
+      if (!card || !target) return;
+      const text = lines.filter((line): line is string => Boolean(line));
+      card.dataset.state = text.length ? state : "missing";
+      // textContent only: values come from the browser and from the network.
+      target.replaceChildren(
+        ...(text.length ? text : [label("unavailable")]).map((line) => {
+          const span = document.createElement("span");
+          span.textContent = line;
+          return span;
+        }),
+      );
+    };
+    const verdict = (id: string, state: Verdict | "pending"): void => {
+      const row = root.querySelector<HTMLElement>(`[data-verdict="${id}"]`);
+      const text = row?.querySelector<HTMLElement>(".state");
+      if (!row || !text) return;
+      row.dataset.state = state;
+      text.textContent = state === "pending" ? label("reading") : label(state);
+    };
+
+    verdict("timezone", "pending");
+    verdict("webrtc", "pending");
+
+    const zone = timeZone();
+    show("user-agent", userAgent());
+    show("languages", languages());
+    show("timezone", [zone.label]);
+    show("screen", screenInfo());
+    const found = fonts();
+    show("fonts", [found.length ? fillIn(label("fontsFound"), { n: found.length }) : null, found.join(", ")]);
+    const hw = hardware();
+    show("hardware", [
+      hw.cores ? fillIn(label("cores"), { n: hw.cores }) : null,
+      hw.memoryGb ? fillIn(label("memory"), { n: hw.memoryGb }) : null,
+    ]);
+    void canvasHash().then((hash) => show("canvas", [hash && `${label("hash")} ${hash}`]));
+    void webgl().then((gl) => show("webgl", gl ? [gl.renderer, `${label("hash")} ${gl.hash}`] : []));
+
+    const ipRequest: Promise<IpAnswer | null> = fetch("/api/ip", { cache: "no-store" })
+      .then((res) => (res.ok ? (res.json() as Promise<IpAnswer>) : null))
+      .then((answer) => (answer && typeof answer.ip === "string" ? answer : null))
+      .catch(() => null);
+    const rtcRequest = webrtcAddresses(STUN);
+
+    const ip = await ipRequest;
+    if (ip?.ip) {
+      let country = ip.country;
+      try {
+        country = (ip.country && new Intl.DisplayNames([locale], { type: "region" }).of(ip.country)) || country;
+      } catch {
+        // An unknown region code stays as it came.
+      }
+      show("ip", [
+        ip.ip,
+        [country, ip.timeZone && fillIn(label("ipZone"), { zone: ip.timeZone })].filter(Boolean).join(" · "),
+      ]);
+    } else {
+      show("ip", [label("ipUnavailable")], "missing");
+    }
+    verdict("timezone", compareTimeZones(zone.zone, ip?.timeZone));
+
+    const rtc = await rtcRequest;
+    if (rtc === null) {
+      show("webrtc", []);
+    } else if (rtc.length === 0) {
+      show("webrtc", [label("rtcNone")]);
+    } else {
+      show(
+        "webrtc",
+        rtc.map((a) => `${a.address} · ${label(isPublicAddress(a.address) ? "rtcPublic" : "rtcLocal")}`),
+      );
+    }
+    const rtcVerdict = compareWebrtc(rtc?.map((a) => a.address) ?? [], ip?.ip);
+    verdict("webrtc", rtcVerdict);
+    const rtcCard = root.querySelector<HTMLElement>('[data-signal="webrtc"]');
+    if (rtcCard && rtcVerdict === "mismatch") rtcCard.dataset.state = "warn";
+
+    const again = root.querySelector<HTMLButtonElement>("[data-again]");
+    if (again) again.hidden = false;
+  }
+
+  for (const root of document.querySelectorAll<HTMLElement>("[data-check]")) {
+    let running = run(root);
+    root.querySelector("[data-again]")?.addEventListener("click", () => {
+      running = running.then(() => run(root));
+    });
+  }
+</script>
+
+<style>
+  .check-top {
+    padding-bottom: 24px;
+  }
+  .check-top h1 {
+    max-width: 22ch;
+  }
+  .check-top .lead {
+    max-width: 70ch;
+  }
+  .report {
+    display: grid;
+    gap: 20px;
+    margin-top: 36px;
+  }
+  .notice {
+    margin: 0;
+    padding: 14px 18px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+  }
+  .verdicts {
+    display: grid;
+    gap: 14px;
+    padding: 22px 24px;
+    border: 1px solid rgb(44 197 189 / 0.3);
+    border-radius: var(--radius-lg);
+    background: linear-gradient(135deg, rgb(44 197 189 / 0.1), transparent 55%), var(--surface);
+  }
+  .verdicts h2 {
+    margin: 0;
+    font-size: 1.15rem;
+  }
+  .verdicts ul {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .verdicts li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+  }
+  .verdicts .btn {
+    justify-self: start;
+  }
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--text-muted);
+  }
+  li[data-state="pending"] .dot {
+    animation: pulse 1.2s ease-in-out infinite;
+  }
+  li[data-state="match"] .dot {
+    background: var(--success, #3ecf8e);
+  }
+  li[data-state="mismatch"] .dot {
+    background: var(--danger, #f0635a);
+  }
+  li[data-state="match"] .state {
+    color: var(--success, #3ecf8e);
+  }
+  li[data-state="mismatch"] .state {
+    color: var(--danger, #f0635a);
+  }
+  .state {
+    font-family: var(--font-mono);
+    font-size: 0.86rem;
+    font-weight: 500;
+    text-align: right;
+  }
+  .signals {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .signal {
+    display: grid;
+    align-content: start;
+    gap: 8px;
+    min-width: 0;
+    padding: 20px 22px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+  }
+  .signal[data-state="warn"] {
+    border-color: var(--danger, #f0635a);
+  }
+  .signal h3 {
+    margin: 0;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+  .value {
+    display: grid;
+    gap: 2px;
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+  .signal:not([data-state]) .value,
+  .signal[data-state="missing"] .value {
+    color: var(--text-muted);
+  }
+  .value :global(span + span) {
+    color: var(--text-muted);
+    font-size: 0.84rem;
+  }
+  .what,
+  .why {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+  }
+  .what {
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+  }
+  @keyframes pulse {
+    50% {
+      opacity: 0.25;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    li[data-state="pending"] .dot {
+      animation: none;
+    }
+  }
+  @media (max-width: 760px) {
+    .signals {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .verdicts li {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+    .state {
+      grid-column: 2;
+      text-align: left;
+    }
+  }
+</style>

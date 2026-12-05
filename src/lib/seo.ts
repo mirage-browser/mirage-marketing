@@ -30,6 +30,7 @@ export const INDEXED_PATHS: readonly string[] = [
   ...contentPaths("use-cases", docs("use-cases")),
   "/blog/",
   ...contentPaths("blog", docs("blog")),
+  "/check/",
 ];
 
 /** Pages that read a token from the URL or only confirm an action: never indexed. */
@@ -164,6 +165,19 @@ export function homeJsonLd(input: HomeLdInput): object[] {
 }
 
 /** JSON for a <script type="application/ld+json">: "<" is escaped so text can never close the tag. */
+/** schema.org FAQPage for questions a page answers in its visible text. */
+export function faqPageLd(items: readonly { question: string; answer: string }[]): object {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
+  };
+}
+
 export function jsonLdScript(data: object): string {
   return JSON.stringify(data).replace(/</g, "\\u003c");
 }

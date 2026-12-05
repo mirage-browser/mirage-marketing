@@ -3,7 +3,7 @@
 // The Content-Security-Policy needs the hashes of the inline scripts in the built pages, so it cannot live
 // in a hand-written vercel.json. Run after `pnpm build`:
 //   pnpm vercel:output
-import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { inlineScriptsIn, securityHeaders } from "./headers.mjs";
@@ -15,6 +15,9 @@ import { inlineScriptsIn, securityHeaders } from "./headers.mjs";
  */
 export const API_PLACEHOLDER = "/api-unavailable.json";
 
+/** Where the function from scripts/vercel-ip-function.mjs is mounted. */
+export const IP_FUNCTION = "/api/ip";
+
 /** Routes of the Vercel config for a set of security headers. */
 export function vercelRoutes(headers) {
   return [
@@ -25,6 +28,8 @@ export function vercelRoutes(headers) {
       headers: { "Cache-Control": "public, max-age=31536000, immutable" },
       continue: true,
     },
+    // The browser check asks for the visitor's own address; an Edge Function answers.
+    { src: "^/api/ip/?$", dest: IP_FUNCTION },
     { src: "/api/(.*)", dest: API_PLACEHOLDER, status: 503 },
     // One address per page: /pricing goes to /pricing/, as canonical and the sitemap say.
     { src: "^/((?:[^/]+/)*[^/.]+)$", headers: { Location: "/$1/" }, status: 308 },
@@ -46,6 +51,10 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   // Cloudflare's header file means nothing to Vercel and must not be served as a page.
   rmSync(join(out, "static", "_headers"), { force: true });
   writeFileSync(join(out, "static", API_PLACEHOLDER), JSON.stringify({ ok: false, error: "not_configured" }));
+  const fn = join(out, "functions", `${IP_FUNCTION.slice(1)}.func`);
+  mkdirSync(fn, { recursive: true });
+  copyFileSync(fileURLToPath(new URL("./vercel-ip-function.mjs", import.meta.url)), join(fn, "index.js"));
+  writeFileSync(join(fn, ".vc-config.json"), JSON.stringify({ runtime: "edge", entrypoint: "index.js" }));
   const headers = securityHeaders({ scripts: inlineScriptsIn(dist), umamiSrc: process.env.MIRAGE_UMAMI_SRC });
   writeFileSync(
     join(out, "config.json"),
