@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildHeaders, inlineScripts, securityHeaders, sha256 } from "../scripts/headers.mjs";
-import { API_PLACEHOLDER, vercelRoutes } from "../scripts/vercel-output.mjs";
+import { API_PLACEHOLDER, docsOrigin, vercelRoutes } from "../scripts/vercel-output.mjs";
 
 describe("_headers", () => {
   it("hashes only executable inline scripts", () => {
@@ -59,5 +59,30 @@ describe("Vercel output", () => {
     expect(re.test("/pricing/")).toBe(false);
     expect(re.test("/robots.txt")).toBe(false);
     expect(re.test("/")).toBe(false);
+  });
+});
+
+describe("documentation from a separate deployment", () => {
+  const routes = vercelRoutes({ "X-Frame-Options": "DENY" }, "https://docs.example.test") as {
+    src: string;
+    dest?: string;
+  }[];
+
+  it("serves /docs/ from that deployment and leaves its headers alone", () => {
+    const [first, docs] = routes;
+    expect(new RegExp(first!.src).test("/pricing/")).toBe(true);
+    expect(new RegExp(first!.src).test("/docs/ru/start/")).toBe(false);
+    expect(new RegExp(first!.src).test("/docsearch/")).toBe(true);
+    expect(docs!.dest).toBe("https://docs.example.test/docs$1");
+    expect(new RegExp(docs!.src).test("/docs")).toBe(true);
+    expect(new RegExp(docs!.src).test("/docs/_astro/a.js")).toBe(true);
+  });
+
+  it("accepts only an https origin without a path", () => {
+    expect(docsOrigin(undefined)).toBeUndefined();
+    expect(docsOrigin("")).toBeUndefined();
+    expect(docsOrigin("https://docs.example.test/")).toBe("https://docs.example.test");
+    expect(() => docsOrigin("http://docs.example.test")).toThrow(/https origin/);
+    expect(() => docsOrigin("https://docs.example.test/docs/")).toThrow(/https origin/);
   });
 });
