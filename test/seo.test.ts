@@ -126,3 +126,31 @@ describe("structured data", () => {
     }
   });
 });
+
+describe("structured data of content pages", () => {
+  it("describes an article with its dates and the site as publisher", async () => {
+    const { articleLd, breadcrumbLd, faqPageLd } = await import("../src/lib/seo.js");
+    const article = articleLd({
+      type: "BlogPosting",
+      url: "https://example.com/blog/a/",
+      siteUrl: "https://example.com",
+      locale: "en",
+      title: "What is a profile?",
+      description: "Short.",
+      updated: "2026-12-05",
+    }) as Record<string, unknown>;
+    expect(article["@type"]).toBe("BlogPosting");
+    expect(article.datePublished).toBe("2026-12-05");
+    expect(article.image).toBe("https://example.com/og.png");
+    expect(article.publisher).toMatchObject({ name: "Mirage Browser" });
+
+    const crumbs = breadcrumbLd([
+      { name: "Home", url: "https://example.com/" },
+      { name: "Blog", url: "https://example.com/blog/" },
+    ]) as { itemListElement: { position: number }[] };
+    expect(crumbs.itemListElement.map((i) => i.position)).toEqual([1, 2]);
+
+    const faq = faqPageLd([{ question: "Q?", answer: "A." }]) as { mainEntity: unknown[] };
+    expect(faq.mainEntity).toHaveLength(1);
+  });
+});

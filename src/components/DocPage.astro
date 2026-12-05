@@ -5,6 +5,8 @@ import { CONTENT_UI } from "../i18n/content.js";
 import { localePrefix } from "../i18n/strings.js";
 import { doc } from "../lib/content/load.js";
 import { fill, formatDay, renderMarkdown } from "../lib/content/render.js";
+import { articleLd, breadcrumbLd, faqPageLd } from "../lib/seo.js";
+import { siteConfig } from "../lib/site.js";
 import type { DocCollection } from "../lib/content/schema.js";
 import type { Locale } from "../lib/legal.js";
 
@@ -20,8 +22,31 @@ const { meta, markdown } = doc(collection, slug, locale);
 const html = await renderMarkdown(markdown, prefix);
 const hubLabel = { compare: ui.compareNav, "use-cases": ui.useCasesNav, blog: ui.blogNav, check: ui.blogNav };
 const hub = { href: `${prefix}/${collection}/`, label: hubLabel[collection] };
+const { siteUrl } = siteConfig();
+const abs = (path: string): string => new URL(path, siteUrl).href;
+const url = abs(`${prefix}/${collection}/${slug}/`);
+const jsonLd = [
+  articleLd({
+    type: collection === "blog" ? "BlogPosting" : "Article",
+    url,
+    siteUrl,
+    locale,
+    title: meta.title,
+    description: meta.description,
+    published: meta.published,
+    updated: meta.updated,
+    author: meta.author,
+  }),
+  breadcrumbLd([
+    { name: "Mirage Browser", url: abs(`${prefix}/`) },
+    { name: hub.label, url: abs(hub.href) },
+    { name: meta.title, url },
+  ]),
+  // The page opens with its title as a question and a short answer in visible text.
+  ...(meta.title.trim().endsWith("?") ? [faqPageLd([{ question: meta.title, answer: meta.answer }])] : []),
+];
 ---
-<Base locale={locale} title={meta.title} description={meta.description} path={`/${collection}/${slug}/`}>
+<Base locale={locale} title={meta.title} description={meta.description} path={`/${collection}/${slug}/`} jsonLd={jsonLd}>
   <section>
     <article class="wrap prose">
       <p class="crumb"><a href={hub.href}>{hub.label}</a></p>

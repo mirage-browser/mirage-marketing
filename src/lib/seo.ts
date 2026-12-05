@@ -165,6 +165,51 @@ export function homeJsonLd(input: HomeLdInput): object[] {
 }
 
 /** JSON for a <script type="application/ld+json">: "<" is escaped so text can never close the tag. */
+/** schema.org BreadcrumbList: the path from the home page to this one, as absolute URLs. */
+export function breadcrumbLd(trail: readonly { name: string; url: string }[]): object {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: trail.map((item, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: item.name,
+      item: item.url,
+    })),
+  };
+}
+
+export interface ArticleLdInput {
+  /** "BlogPosting" for the blog, "Article" for the other content pages. */
+  type: "Article" | "BlogPosting";
+  url: string;
+  siteUrl: string;
+  locale: string;
+  title: string;
+  description: string;
+  published?: string | undefined;
+  updated: string;
+  author?: string | undefined;
+}
+
+/** schema.org Article with the dates the page shows; the publisher is the site itself. */
+export function articleLd(input: ArticleLdInput): object {
+  const org = { "@type": "Organization", name: "Mirage Browser", url: input.siteUrl };
+  return {
+    "@context": "https://schema.org",
+    "@type": input.type,
+    headline: input.title,
+    description: input.description,
+    inLanguage: input.locale,
+    mainEntityOfPage: input.url,
+    datePublished: input.published ?? input.updated,
+    dateModified: input.updated,
+    image: new URL("/og.png", input.siteUrl).href,
+    author: input.author ? { "@type": "Organization", name: input.author } : org,
+    publisher: org,
+  };
+}
+
 /** schema.org FAQPage for questions a page answers in its visible text. */
 export function faqPageLd(items: readonly { question: string; answer: string }[]): object {
   return {
