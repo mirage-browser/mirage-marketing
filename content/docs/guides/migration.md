@@ -12,7 +12,7 @@ Open it from **Profiles**: **Move from Dolphin Anty or AdsPower…** on the empt
 1. In AdsPower select the profiles, then **Export**, **Excel**. Tick cookies and the proxy columns.
 2. In Mirage open the move, choose **AdsPower** and pick the file. XLSX, CSV and AdsPower's TXT template are read.
 
-What comes across: the name, the remark as a note, the group as a folder, start pages (`tab`), the OS from the user agent, the proxy with its login, password and change-IP link (`proxyurl`), and cookies. The platform and login (`platform`, `username`) go into the note so you know which account a profile holds. Passwords and 2FA keys are not stored.
+What comes across: the name, the remark as a note, the group as a folder, start pages (`tab`), the OS from the user agent, the proxy with its login, password and change-IP link (`proxyurl`), and cookies. The account (`platform`, `username`, `password`, `fakey`) comes across too, see [Accounts](#accounts); the platform and login also go into the note.
 
 ## From Dolphin Anty
 
@@ -23,24 +23,30 @@ Dolphin keeps profile settings on its server and has no export button for them, 
 
 Mirage sends the token only to `dolphin-anty-api.com`, uses it once and does not keep it. It reads up to 1000 profiles in one go. Password-protected profiles are not read and are counted in the preview.
 
-What comes across: the name, tags, the main website as a tag, the note, the status, the OS, start pages and the proxy with its login, password and change-IP link.
+What comes across: the name, tags, the main website as a tag, the note, the status, the OS, start pages, the proxy with its login, password and change-IP link, and the account login and password (see [Accounts](#accounts)).
 
 Cookies are not part of Dolphin's API. Export them in Dolphin (profile menu, **Export cookies**) and drop the files on the profiles in Mirage, see [Extensions and cookies](../extensions-cookies/).
 
 You can also give Mirage JSON files saved from Dolphin's API (`GET /browser_profiles/{id}`), one profile or a list per file.
 
+## Accounts
+
+The site login of a moved profile, its password and its 2FA key are kept encrypted on this computer with the profile. In the profile editor, **Advanced → Accounts** shows the site and the login, copies the password and shows the current 2FA code. The HUD over the profile window shows the 2FA code too; a click copies it.
+
+At the first launch on the Firefox core the password goes into the browser's saved passwords, so the site's sign-in form fills itself. The Chrome core does not take saved passwords from Mirage yet: copy the password from the editor. **Forget these accounts** removes them from Mirage; passwords the browser already saved stay there. Accounts are not part of a cloud profile or a `.mirage` file yet.
+
 ## What changes
 
-Mirage runs a Firefox-based core. A fingerprint from a Chromium browser would contradict it, so every moved profile gets a new consistent device of the same OS instead of a copy. Sites may notice the new browser and ask you to sign in again or confirm it is you. Move a few profiles first, run a self-check and check them in your accounts before you move the rest.
+Mirage does not copy the fingerprint from the file. A profile moved into Firefox gets a new consistent device of the same OS. Once the Chrome core is offered for this computer, the preview can keep Chrome profiles in Chrome: each gets a recorded real device of the same OS, the nearest to the original. In both cases it is not a copy. Sites may notice the new browser and ask you to sign in again or confirm it is you. Move a few profiles first, run a self-check and check them in your accounts before you move the rest.
 
 ## What stays behind
 
 The preview counts each of these:
 
-- account passwords and 2FA keys: import passwords into the running profile under **Saved passwords**;
+- 2FA keys that are not a base32 secret: keep them in your authenticator app;
 - provider-managed rotating proxies and SSH tunnels;
 - AdsPower proxies given only by their number in AdsPower's proxy list;
 - cookies cut off by Excel's cell limit: export cookies separately;
 - Android and iOS devices: they become Windows, Mirage has desktop devices only for now;
 - a fixed time zone or language: Mirage follows the proxy's exit; set them again in the profile editor if you need them;
-- Chrome extensions: install the Firefox versions from **Extensions**.
+- extensions: Mirage does not move them; install them again from **Extensions** (Chrome versions for Chrome profiles, Firefox versions for Firefox profiles).
