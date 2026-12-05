@@ -53,6 +53,8 @@ export default defineConfig({
             "guides/cloud",
             "guides/synchronizer",
             "guides/recordings",
+            "guides/teams",
+            "guides/plans",
           ],
         },
         {

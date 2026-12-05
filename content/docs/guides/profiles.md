@@ -55,6 +55,16 @@ The **Risk** column sums up the last self-check of each profile.
 - Select several profiles to act on them together. You can launch or stop them, open links in them, or change their folder, tags, status, color or proxy. You can also give them new devices or move them to the trash. Long actions show progress and the profiles that failed.
 - **Action history** lists the bulk changes of the last 7 days. **Undo** puts the previous values back.
 
+## Tasks
+
+The **Tasks** tab in a profile's editor keeps notes of what to do in that profile. Type a **New task**, set **Remind at (optional)** if you want a reminder, and **Add**. A task with a time sends a notification when it is due, even while the profile is closed; **Remind tomorrow** moves it a day. A profile holds up to 200 tasks; **Show done tasks** brings back finished ones.
+
+**Tasks** at the top of the **Profiles** page lists open tasks of every profile, grouped into **Overdue**, **Today**, **Later** and **No time**. The button shows how many are due today or overdue.
+
+## Saved passwords
+
+To bring logins from another browser or a password manager into a profile, start the profile, open its editor, and under **Advanced › Saved passwords** choose **Import from CSV…**. Mirage reads exports of Firefox, Chrome, Edge, Bitwarden, 1Password, KeePass and other managers, puts the logins straight into the profile's browser and keeps no copy of the file. The result says how many logins were added, updated or already there, and which rows were skipped. Files up to 20 MB are accepted.
+
 ## Trash
 
 **Move to trash** keeps a profile for 30 days, then deletes it with its data. Running profiles are not moved: stop them first. In the **Trash** filter you can **Restore** a profile or **Delete forever**. **Empty trash** removes everything in it at once.
