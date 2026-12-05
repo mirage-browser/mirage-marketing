@@ -3,7 +3,7 @@
 import { z } from "zod";
 
 /** Languages a content page may exist in. A page exists in a language when its file does. */
-export const CONTENT_LOCALES = ["en", "ru", "pt", "es"] as const;
+export const CONTENT_LOCALES = ["en", "ru", "uk", "pt", "es"] as const;
 export type ContentLocale = (typeof CONTENT_LOCALES)[number];
 
 const text = z.string().trim().min(1);
@@ -114,7 +114,7 @@ export const compareSharedSchema = z.object({
 });
 export type CompareShared = z.infer<typeof compareSharedSchema>;
 
-/** Front matter of a Markdown page: a use case, a blog article or a guide page. */
+/** Front matter of a Markdown page: a use case, a blog article, a feature or a guide page. */
 export const docSchema = z.object({
   slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
   title: text,
@@ -126,10 +126,31 @@ export const docSchema = z.object({
   tags: z.array(text).optional(),
   /** Blog only: who wrote the article, shown next to the date. */
   author: text.optional(),
+  /** Features only: position on the /features/ hub, from 1. */
+  order: z.number().int().positive().optional(),
+  /** Features only: the interactive block the site shows on the page. */
+  demo: z
+    .enum([
+      "fingerprint",
+      "proxy-check",
+      "sync",
+      "scenario",
+      "sdk",
+      "cli",
+      "mcp",
+      "webhooks",
+      "telegram",
+      "docker",
+      "team",
+      "recording",
+      "import",
+      "none",
+    ])
+    .optional(),
 });
 export type DocMeta = z.infer<typeof docSchema>;
 
-export const DOC_COLLECTIONS = ["compare", "use-cases", "blog", "check"] as const;
+export const DOC_COLLECTIONS = ["compare", "use-cases", "blog", "check", "features"] as const;
 export type DocCollection = (typeof DOC_COLLECTIONS)[number];
 
 /** One value the browser check shows: what it is, why a site reads it, and the article that explains it. */

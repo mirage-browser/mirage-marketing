@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { ADDONS, PLAN_LIMITS, PLAN_PRICES } from "../src/lib/billing.js";
 import { describe, expect, it } from "vitest";
@@ -14,7 +14,7 @@ import {
   localesOf,
   staleCompetitorFacts,
 } from "../src/lib/content/load.js";
-import { DOC_COLLECTIONS, type ContentLocale } from "../src/lib/content/schema.js";
+import { DOC_COLLECTIONS, type ContentLocale, type DocCollection } from "../src/lib/content/schema.js";
 
 const root = fileURLToPath(new URL("../content/", import.meta.url));
 /** Languages every content page must exist in today; pt and es join later. */
@@ -146,10 +146,44 @@ describe("Markdown pages", () => {
       expect(d.markdown.replace(/`[^`\n]*`/g, ""), where).not.toMatch(/<[a-z/!]/i);
       for (const [, href = ""] of d.markdown.matchAll(/\]\(([^)]+)\)/g)) {
         if (href.startsWith("https://")) continue;
-        expect(href, where).toMatch(/^\/(?!ru\/|pt\/|es\/)[a-z0-9/-]*\/$/);
+        expect(href, where).toMatch(/^\/(?!ru\/|uk\/|pt\/|es\/)[a-z0-9/-]*\/$/);
         const compare = /^\/compare\/([a-z0-9-]+)\/$/.exec(href);
         if (compare) expect(compareSlugs.has(compare[1] ?? ""), `${where} links to ${href}`).toBe(true);
+        const page = /^\/(features|use-cases|blog)\/([a-z0-9-]+)\/$/.exec(href);
+        if (page) {
+          const [, collection = "", slug = ""] = page;
+          expect(
+            docs(collection as DocCollection).some((p) => p.slug === slug),
+            `${where} links to ${href}`,
+          ).toBe(true);
+        }
+        const guide = /^\/docs\/([a-z0-9/-]+)\/$/.exec(href);
+        if (guide) {
+          const path = `${root}docs/${guide[1]}`;
+          expect(
+            existsSync(`${path}.md`) || existsSync(`${path}/index.md`),
+            `${where} links to ${href}`,
+          ).toBe(true);
+        }
       }
+    }
+  });
+
+  it("gives every feature page a hub position, a demo block and the same questions in every language", () => {
+    const features = allDocs.filter((x) => x.collection === "features");
+    const english = features.filter((d) => d.locale === "en");
+    const orders = english.map((d) => d.meta.order);
+    expect(orders.every((o) => o !== undefined)).toBe(true);
+    expect(new Set(orders).size).toBe(orders.length);
+    const h2 = (markdown: string) => markdown.split("\n").filter((line) => line.startsWith("## ")).length;
+    for (const d of features) {
+      const where = `features/${d.slug}.${d.locale}`;
+      const en = english.find((e) => e.slug === d.slug);
+      expect(d.meta.demo, where).toBeDefined();
+      expect(d.meta.demo, where).toBe(en?.meta.demo);
+      expect(d.meta.order, where).toBe(en?.meta.order);
+      expect(h2(d.markdown), where).toBe(h2(en?.markdown ?? ""));
+      expect(d.markdown, `${where} has an example`).toMatch(/```|^\d+\. /m);
     }
   });
 
