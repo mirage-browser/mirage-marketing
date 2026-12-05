@@ -6,9 +6,9 @@ pages_build_output_dir = "dist"
 compatibility_date = "2026-11-01"
 
 [vars]
-# Set to the production origin once the domain is bought.
+# The address people open the site at: links in emails point here.
 SITE_ORIGIN = "https://mirage-browser.app"
-MAIL_FROM = "Mirage Browser <hello@example.invalid>"
+MAIL_FROM = "Mirage <no-reply@mail.mirage-browser.app>"
 
 [[d1_databases]]
 binding = "DB"
