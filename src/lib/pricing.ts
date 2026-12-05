@@ -11,7 +11,7 @@ import {
   type PlanId,
   type PlanLimits,
 } from "./billing.js";
-import type { Locale } from "./legal.js";
+import { INTL_TAG, type Locale } from "./locales.js";
 
 export { OVERLIMIT_DAYS, TRIAL_DAYS };
 
@@ -99,8 +99,8 @@ export function addons(): AddonView[] {
 /** "1 GB", "512 MB", "1,5 ГБ": binary units, as the server counts them. */
 export function formatBytes(bytes: number, locale: Locale): string {
   const gb = bytes / 1024 ** 3;
-  const units = locale === "ru" ? { gb: "ГБ", mb: "МБ" } : { gb: "GB", mb: "MB" };
-  const nf = new Intl.NumberFormat(locale === "ru" ? "ru-RU" : "en-US", { maximumFractionDigits: 1 });
+  const units = locale === "ru" || locale === "uk" ? { gb: "ГБ", mb: "МБ" } : { gb: "GB", mb: "MB" };
+  const nf = new Intl.NumberFormat(INTL_TAG[locale], { maximumFractionDigits: 1 });
   return gb >= 1 ? `${nf.format(gb)} ${units.gb}` : `${nf.format(bytes / 1024 ** 2)} ${units.mb}`;
 }
 

@@ -3,14 +3,14 @@
 // BILLING_RETURN_URL points at /billing/; the checkout has no language, so both pages carry both
 // languages, the page's own first.
 import MessagePage from "./MessagePage.astro";
-import { STRINGS, localePrefix, otherLocale } from "../i18n/strings.js";
-import type { Locale } from "../lib/legal.js";
+import { STRINGS, localePrefix } from "../i18n/strings.js";
+import type { FullLocale } from "../lib/locales.js";
 
 interface Props {
-  locale: Locale;
+  locale: FullLocale;
 }
 const { locale } = Astro.props;
-const alt = otherLocale(locale);
+const alt: FullLocale = locale === "en" ? "ru" : "en";
 const t = STRINGS[locale].pages.billing;
 const a = STRINGS[alt].pages.billing;
 ---

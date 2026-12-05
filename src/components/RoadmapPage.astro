@@ -1,15 +1,16 @@
 ---
+import { pageHref } from "../lib/seo.js";
 // Public roadmap with voting. The list is static; counts and voting are
 // progressive enhancement over /api/roadmap/*. The voter token from the email link lives in
 // localStorage on this device only; no cookies.
 import Base from "../layouts/Base.astro";
-import { STRINGS, localePrefix } from "../i18n/strings.js";
-import type { Locale } from "../lib/legal.js";
+import { STRINGS } from "../i18n/strings.js";
+import type { FullLocale } from "../lib/locales.js";
 import { ROADMAP_ITEMS, ROADMAP_STATUSES } from "../lib/roadmap/items.js";
 import { siteConfig } from "../lib/site.js";
 
 interface Props {
-  locale: Locale;
+  locale: FullLocale;
 }
 const { locale } = Astro.props;
 const t = STRINGS[locale].roadmap;
@@ -45,7 +46,7 @@ const messages = { ...t.errors, success: t.signInSuccess, forgotten: t.forgotten
               <button class="btn btn-primary" type="submit">{t.signInSubmit}</button>
             </div>
             {siteKey && <div class="cf-turnstile" data-sitekey={siteKey} data-language={locale}></div>}
-            <p class="muted small"><a href={`${localePrefix(locale)}/legal/privacy/`}>{STRINGS[locale].legal.privacy}</a></p>
+            <p class="muted small"><a href={pageHref(locale, "/legal/privacy/")}>{STRINGS[locale].legal.privacy}</a></p>
           </form>
           <p class="status" role="status" aria-live="polite"></p>
         </div>

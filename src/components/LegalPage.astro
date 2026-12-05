@@ -1,11 +1,11 @@
 ---
 import Base from "../layouts/Base.astro";
 import { STRINGS, localePrefix } from "../i18n/strings.js";
-import { renderLegal, type LegalDoc, type Locale } from "../lib/legal.js";
+import { renderLegal, type LegalDoc, type LegalLocale } from "../lib/legal.js";
 import { siteConfig } from "../lib/site.js";
 
 interface Props {
-  locale: Locale;
+  locale: LegalLocale;
   doc: LegalDoc;
 }
 const { locale, doc } = Astro.props;

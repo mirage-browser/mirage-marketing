@@ -1,9 +1,9 @@
 ---
+import { pageHref } from "../lib/seo.js";
 import Base from "../layouts/Base.astro";
 import ContentCta from "./ContentCta.astro";
 import FeatureDemo from "./FeatureDemo.astro";
 import { CONTENT_UI } from "../i18n/content.js";
-import { localePrefix } from "../i18n/strings.js";
 import { doc } from "../lib/content/load.js";
 import { fill, formatDay, renderMarkdown } from "../lib/content/render.js";
 import { articleLd, breadcrumbLd, faqPageLd } from "../lib/seo.js";
@@ -18,9 +18,8 @@ interface Props {
 }
 const { locale, collection, slug } = Astro.props;
 const ui = CONTENT_UI[locale];
-const prefix = localePrefix(locale);
 const { meta, markdown } = doc(collection, slug, locale);
-const html = await renderMarkdown(markdown, prefix);
+const html = await renderMarkdown(markdown, locale);
 const hubLabel = {
   compare: ui.compareNav,
   "use-cases": ui.useCasesNav,
@@ -28,10 +27,10 @@ const hubLabel = {
   check: ui.blogNav,
   features: ui.featuresNav,
 };
-const hub = { href: `${prefix}/${collection}/`, label: hubLabel[collection] };
+const hub = { href: pageHref(locale, `/${collection}/`), label: hubLabel[collection] };
 const { siteUrl } = siteConfig();
 const abs = (path: string): string => new URL(path, siteUrl).href;
-const url = abs(`${prefix}/${collection}/${slug}/`);
+const url = abs(pageHref(locale, `/${collection}/${slug}/`));
 const jsonLd = [
   articleLd({
     type: collection === "blog" ? "BlogPosting" : "Article",
@@ -45,7 +44,7 @@ const jsonLd = [
     author: meta.author,
   }),
   breadcrumbLd([
-    { name: "Mirage Browser", url: abs(`${prefix}/`) },
+    { name: "Mirage Browser", url: abs(pageHref(locale, "/")) },
     { name: hub.label, url: abs(hub.href) },
     { name: meta.title, url },
   ]),

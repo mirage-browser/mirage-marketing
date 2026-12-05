@@ -1,6 +1,6 @@
 ---
+import { pageHref } from "../lib/seo.js";
 import { CONTENT_UI } from "../i18n/content.js";
-import { localePrefix } from "../i18n/strings.js";
 import type { Locale } from "../lib/legal.js";
 
 interface Props {
@@ -12,7 +12,7 @@ const ui = CONTENT_UI[locale];
 ---
 <aside class="content-cta">
   <p>{ui.ctaNote}</p>
-  <a class="btn btn-primary" href={`${localePrefix(locale)}/#waitlist`}>{label ?? ui.cta}</a>
+  <a class="btn btn-primary" href={`${pageHref(locale, "/")}#waitlist`}>{label ?? ui.cta}</a>
 </aside>
 
 <style>

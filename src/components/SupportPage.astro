@@ -4,18 +4,18 @@ import { docsHref } from "../lib/docs.js";
 // visible placeholders and a publish build refuses to build without them.
 import Base from "../layouts/Base.astro";
 import { STRINGS } from "../i18n/strings.js";
-import type { Locale } from "../lib/legal.js";
+import { fullLocale, type MainLocale } from "../lib/locales.js";
 import { siteConfig } from "../lib/site.js";
 import { supportMailto } from "../lib/support.js";
 
 interface Props {
-  locale: Locale;
+  locale: MainLocale;
 }
 const { locale } = Astro.props;
 const t = STRINGS[locale].support;
 const config = siteConfig();
-const vars = config.legal[locale];
-const telegram = config.telegram[locale];
+const vars = config.legal[fullLocale(locale)];
+const telegram = config.telegram[fullLocale(locale)];
 const help = docsHref(locale, "help/");
 ---
 <Base locale={locale} title={t.title} description={t.metaDescription} path="/support/">
@@ -74,7 +74,7 @@ const help = docsHref(locale, "help/");
   const params = new URLSearchParams(location.search);
   if (params.has("app") || params.has("os")) {
     for (const link of document.querySelectorAll<HTMLAnchorElement>("a.write")) {
-      const locale = link.dataset.locale === "ru" ? "ru" : "en";
+      const locale = link.dataset.locale === "ru" || link.dataset.locale === "uk" ? link.dataset.locale : "en";
       link.href = supportMailto(link.dataset.to ?? "", locale, { app: params.get("app"), os: params.get("os") });
     }
   }

@@ -1,4 +1,5 @@
 ---
+import { INTL_TAG } from "../lib/locales.js";
 import { STRINGS } from "../i18n/strings.js";
 import { fill, formatBytes, plans } from "../lib/pricing.js";
 import type { Locale } from "../lib/legal.js";
@@ -11,7 +12,7 @@ interface Props {
 const { locale, full = false } = Astro.props;
 const t = STRINGS[locale].pricing;
 const all = plans();
-const nf = new Intl.NumberFormat(locale === "ru" ? "ru-RU" : "en-US");
+const nf = new Intl.NumberFormat(INTL_TAG[locale]);
 const count = (n: number | null) => (n === null ? t.unlimited : nf.format(n));
 const bytes = (n: number | null) => (n === null ? t.unlimited : formatBytes(n, locale));
 const days = (n: number) => fill(t.days, { n });

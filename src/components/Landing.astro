@@ -1,4 +1,6 @@
 ---
+import { INTL_TAG } from "../lib/locales.js";
+import { pageHref } from "../lib/seo.js";
 import { docsHref } from "../lib/docs.js";
 // The landing: the page design carried over from the mirage-marketing prototype, with the
 // copy, prices and limits of the real site. Sections are separate components so each keeps its own styles.
@@ -8,7 +10,7 @@ import FingerprintDemo from "./FingerprintDemo.astro";
 import PolicyDemo from "./PolicyDemo.astro";
 import PlanCards from "./PlanCards.astro";
 import WaitlistForm from "./WaitlistForm.astro";
-import { STRINGS, localePrefix } from "../i18n/strings.js";
+import { STRINGS } from "../i18n/strings.js";
 import { LANDING } from "../i18n/landing.js";
 import { COMPETITOR_PRICES, assertFreshPrices } from "../lib/competitors.js";
 import { fill } from "../lib/pricing.js";
@@ -21,10 +23,9 @@ interface Props {
 const { locale } = Astro.props;
 const t = STRINGS[locale];
 const l = LANDING[locale];
-const prefix = localePrefix(locale);
 assertFreshPrices(siteConfig().publish);
 
-const dateFormat = new Intl.DateTimeFormat(locale === "ru" ? "ru-RU" : "en-GB", {
+const dateFormat = new Intl.DateTimeFormat(locale === "en" ? "en-GB" : INTL_TAG[locale], {
   day: "numeric",
   month: "long",
   year: "numeric",
@@ -44,7 +45,7 @@ const ICONS = [
 const sdkDocs = docsHref(locale, "automation/sdk/");
 // The feature page behind each tile of the features grid, in the same order.
 const TILE_PAGES = ["cloud-sync", "", "automation-sdk", "ai-agents-mcp", "synchronizer", "session-recordings"];
-const tileHref = (i: number) => (TILE_PAGES[i] ? `${prefix}/features/${TILE_PAGES[i]}/` : `${prefix}/pricing/`);
+const tileHref = (i: number) => (TILE_PAGES[i] ? pageHref(locale, `/features/${TILE_PAGES[i]}/`) : pageHref(locale, "/pricing/"));
 ---
 <section class="hero">
   <div class="backdrop" aria-hidden="true"></div>
@@ -108,7 +109,7 @@ const tileHref = (i: number) => (TILE_PAGES[i] ? `${prefix}/features/${TILE_PAGE
         </article>
       ))}
     </div>
-    <p class="more"><a href={`${prefix}/features/`}>{l.features.all}</a></p>
+    <p class="more"><a href={pageHref(locale, "/features/")}>{l.features.all}</a></p>
   </div>
 </section>
 
@@ -168,7 +169,7 @@ const tileHref = (i: number) => (TILE_PAGES[i] ? `${prefix}/features/${TILE_PAGE
         ))}
       </ul>
     </div>
-    <p class="more"><a href={`${prefix}/security/`}>{l.security.more}</a></p>
+    <p class="more"><a href={pageHref(locale, "/security/")}>{l.security.more}</a></p>
   </div>
 </section>
 
@@ -219,7 +220,7 @@ const tileHref = (i: number) => (TILE_PAGES[i] ? `${prefix}/features/${TILE_PAGE
 <section id="pricing" class="tinted">
   <div class="wrap">
     <PlanCards locale={locale} />
-    <p class="more"><a href={`${prefix}/pricing/`}>{t.pricing.allLimits}</a></p>
+    <p class="more"><a href={pageHref(locale, "/pricing/")}>{t.pricing.allLimits}</a></p>
   </div>
 </section>
 

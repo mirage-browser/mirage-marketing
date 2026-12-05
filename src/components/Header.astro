@@ -1,7 +1,8 @@
 ---
 import Logo from "./Logo.astro";
 import { docsHref } from "../lib/docs.js";
-import { STRINGS, localePrefix, otherLocale } from "../i18n/strings.js";
+import { STRINGS } from "../i18n/strings.js";
+import { localesOf, localized, pageHref } from "../lib/seo.js";
 import { LANDING } from "../i18n/landing.js";
 import type { Locale } from "../lib/legal.js";
 
@@ -12,15 +13,15 @@ interface Props {
 const { locale, path } = Astro.props;
 const t = STRINGS[locale];
 const l = LANDING[locale];
-const prefix = localePrefix(locale);
-const home = `${prefix}/`;
-const alt = otherLocale(locale);
+// Other languages of this page; a page missing in a language is not offered in it.
+const others = localesOf(path).filter((other) => other !== locale);
+const home = pageHref(locale, "/");
 const docs = docsHref(locale);
 const links = [
-  { href: `${prefix}/features/`, label: t.nav.features },
-  { href: `${prefix}/security/`, label: t.nav.security },
-  { href: `${prefix}/pricing/`, label: t.nav.pricing },
-  { href: `${prefix}/download/`, label: t.nav.download },
+  { href: pageHref(locale, "/features/"), label: t.nav.features },
+  { href: pageHref(locale, "/security/"), label: t.nav.security },
+  { href: pageHref(locale, "/pricing/"), label: t.nav.pricing },
+  { href: pageHref(locale, "/download/"), label: t.nav.download },
   ...(docs ? [{ href: docs, label: t.nav.docsShort }] : []),
 ];
 ---
@@ -31,7 +32,19 @@ const links = [
       {links.map((link) => <a href={link.href}>{link.label}</a>)}
     </nav>
     <div class="side">
-      <a class="lang" href={`${localePrefix(alt)}${path}`} hreflang={alt} lang={alt} aria-label={`${alt.toUpperCase()} — ${STRINGS[alt].nav.languageName}`}>{alt.toUpperCase()}</a>
+      {others.length === 1 && others.map((alt) => (
+        <a class="lang" href={localized(alt, path)} hreflang={alt} lang={alt} aria-label={`${alt.toUpperCase()} — ${STRINGS[alt].nav.languageName}`}>{alt.toUpperCase()}</a>
+      ))}
+      {others.length > 1 && (
+        <details class="langs">
+          <summary class="lang" aria-label={t.nav.language}>{locale.toUpperCase()}</summary>
+          <ul class="lang-list">
+            {others.map((alt) => (
+              <li><a href={localized(alt, path)} hreflang={alt} lang={alt}><span class="mono">{alt.toUpperCase()}</span> {STRINGS[alt].nav.languageName}</a></li>
+            ))}
+          </ul>
+        </details>
+      )}
       <a class="btn btn-primary cta" href={`${home}#waitlist`}>{t.nav.join}</a>
       <details class="menu">
         <summary aria-label={l.nav.menu}>
@@ -40,8 +53,8 @@ const links = [
         <nav class="sheet" aria-label={l.nav.menu}>
           {links.map((link) => <a href={link.href}>{link.label}</a>)}
           <a href={`${home}#faq`}>{t.nav.faq}</a>
-          <a href={`${prefix}/roadmap/`}>{t.nav.roadmap}</a>
-          <a href={`${prefix}/support/`}>{t.nav.support}</a>
+          <a href={pageHref(locale, "/roadmap/")}>{t.nav.roadmap}</a>
+          <a href={pageHref(locale, "/support/")}>{t.nav.support}</a>
         </nav>
       </details>
     </div>
@@ -50,11 +63,11 @@ const links = [
 </header>
 
 <script>
-  // The menu is a <details>, so it opens without this script. The script only closes it again: on a link
-  // inside it, on Escape, and on a tap outside.
-  for (const menu of document.querySelectorAll<HTMLDetailsElement>("details.menu")) {
+  // The menu and the language list are <details>, so they open without this script. The script only
+  // closes them again: on a link inside, on Escape, and on a tap outside.
+  for (const menu of document.querySelectorAll<HTMLDetailsElement>("details.menu, details.langs")) {
     menu.addEventListener("click", (event) => {
-      if (event.target instanceof Element && event.target.closest(".sheet a")) menu.open = false;
+      if (event.target instanceof Element && event.target.closest("a")) menu.open = false;
     });
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && menu.open) {
@@ -134,6 +147,55 @@ const links = [
   .lang:hover {
     color: var(--text);
     border-color: var(--control-border);
+  }
+  .langs {
+    position: relative;
+  }
+  .langs summary {
+    list-style: none;
+    cursor: pointer;
+  }
+  .langs summary::-webkit-details-marker {
+    display: none;
+  }
+  .langs[open] summary {
+    color: var(--text);
+    border-color: var(--control-border);
+  }
+  .lang-list {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 6px);
+    z-index: 30;
+    min-width: 168px;
+    margin: 0;
+    padding: 6px;
+    list-style: none;
+    background: var(--bg);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    box-shadow: 0 12px 32px rgb(0 0 0 / 0.4);
+  }
+  .lang-list a {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    min-height: 36px;
+    padding: 0 10px;
+    border-radius: 6px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+  }
+  .lang-list a:hover,
+  .lang-list a:focus-visible {
+    color: var(--text);
+    background: rgb(230 238 240 / 0.06);
+  }
+  .lang-list .mono {
+    min-width: 22px;
+    font-size: 0.78rem;
+    font-weight: 600;
   }
   .cta {
     min-height: 38px;
@@ -241,6 +303,15 @@ const links = [
     }
     .menu {
       display: block;
+    }
+    /* Under the header across its width, like the menu sheet, so it never runs off the screen. */
+    .langs {
+      position: static;
+    }
+    .lang-list {
+      left: var(--gutter);
+      right: var(--gutter);
+      top: calc(100% - 4px);
     }
   }
   @media (max-width: 420px) {

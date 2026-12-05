@@ -5,7 +5,7 @@ import {
   assertFreshPrices,
   stalePrices,
 } from "../src/lib/competitors.js";
-import { LOCALES } from "../src/lib/legal.js";
+import { MAIN_LOCALES as LOCALES } from "../src/lib/locales.js";
 
 describe("competitor prices carry a source and a check date", () => {
   it("links each price to the competitor's own site over https", () => {

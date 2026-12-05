@@ -1,8 +1,10 @@
 ---
+import { fullLocale } from "../lib/locales.js";
+import { pageHref } from "../lib/seo.js";
 import { docsHref } from "../lib/docs.js";
 // What Mirage can and cannot see. Every claim follows the product architecture; change them together.
 import Base from "../layouts/Base.astro";
-import { STRINGS, localePrefix } from "../i18n/strings.js";
+import { STRINGS } from "../i18n/strings.js";
 import type { Locale } from "../lib/legal.js";
 import { siteConfig } from "../lib/site.js";
 
@@ -11,8 +13,7 @@ interface Props {
 }
 const { locale } = Astro.props;
 const t = STRINGS[locale].security;
-const prefix = localePrefix(locale);
-const contact = siteConfig().legal[locale].contact_email;
+const contact = siteConfig().legal[fullLocale(locale)].contact_email;
 const cloudGuide = docsHref(locale, "guides/cloud/");
 ---
 <Base locale={locale} title={t.title} description={t.metaDescription} path="/security/">
@@ -60,8 +61,8 @@ const cloudGuide = docsHref(locale, "guides/cloud/");
     <div class="wrap">
       <h2>{t.moreTitle}</h2>
       <ul>
-        <li><a href={`${prefix}/legal/privacy/`}>{t.privacy}</a></li>
-        <li><a href={`${prefix}/telemetry/`}>{t.telemetry}</a></li>
+        <li><a href={pageHref(locale, "/legal/privacy/")}>{t.privacy}</a></li>
+        <li><a href={pageHref(locale, "/telemetry/")}>{t.telemetry}</a></li>
         {cloudGuide && <li><a href={cloudGuide}>{t.cloudGuide}</a></li>}
       </ul>
       <p>{t.report} <a href={`mailto:${contact}`}>{contact}</a>.</p>

@@ -1,7 +1,7 @@
 ---
+import { pageHref } from "../lib/seo.js";
 import Base from "../layouts/Base.astro";
 import ContentCta from "./ContentCta.astro";
-import { localePrefix } from "../i18n/strings.js";
 import { comparePage, comparePages, compareShared, competitor, competitors, doc, docs } from "../lib/content/load.js";
 import { fill, formatDay } from "../lib/content/render.js";
 import type { Competitor } from "../lib/content/schema.js";
@@ -13,7 +13,6 @@ interface Props {
   slug: string;
 }
 const { locale, slug } = Astro.props;
-const prefix = localePrefix(locale);
 const page = comparePage(slug, locale);
 const shared = compareShared(locale);
 const path = slug === "index" ? "/compare/" : `/compare/${slug}/`;
@@ -34,7 +33,7 @@ const others = comparePages()
 const vsPages = others.filter((o) => o.page.kind === "vs");
 const altPages = others.filter((o) => o.page.kind === "alternatives");
 const guides = docs("compare").filter((d) => d.locale === locale);
-const href = (s: string) => `${prefix}/compare/${s}/`;
+const href = (s: string) => pageHref(locale, `/compare/${s}/`);
 
 const them: Competitor | undefined = page.kind === "hub" ? undefined : competitor(page.competitor);
 const product = them?.product ?? "";
@@ -61,7 +60,7 @@ const related =
 <Base locale={locale} title={page.title} description={page.description} path={path}>
   <section>
     <article class="wrap compare-page">
-      {page.kind !== "hub" && <p class="crumb"><a href={`${prefix}/compare/`}>{label("hub")}</a></p>}
+      {page.kind !== "hub" && <p class="crumb"><a href={pageHref(locale, "/compare/")}>{label("hub")}</a></p>}
       <h1>{page.title}</h1>
       <p class="muted small">{label("updated", { date: formatDay(page.updated, locale) })}</p>
       <p class="lead">{page.answer}</p>
@@ -148,7 +147,7 @@ const related =
               </table>
             </div>
             <p class="muted small">
-              {label("oursNote")} <a href={`${prefix}/pricing/`}>{label("allPlans")}</a>
+              {label("oursNote")} <a href={pageHref(locale, "/pricing/")}>{label("allPlans")}</a>
             </p>
 
             <div class="choose">

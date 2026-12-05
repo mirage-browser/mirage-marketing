@@ -1,8 +1,8 @@
 ---
+import { pageHref } from "../lib/seo.js";
 import Base from "../layouts/Base.astro";
 import ContentCta from "./ContentCta.astro";
 import { CONTENT_UI } from "../i18n/content.js";
-import { localePrefix } from "../i18n/strings.js";
 import { checkSignals, doc } from "../lib/content/load.js";
 import { fill, formatDay, renderMarkdown } from "../lib/content/render.js";
 import { faqPageLd } from "../lib/seo.js";
@@ -14,9 +14,8 @@ interface Props {
 const { locale } = Astro.props;
 const ui = CONTENT_UI[locale];
 const t = ui.check;
-const prefix = localePrefix(locale);
 const { meta, markdown } = doc("check", "index", locale);
-const html = await renderMarkdown(markdown, prefix);
+const html = await renderMarkdown(markdown, locale);
 const signals = checkSignals(locale);
 const jsonLd = [faqPageLd([{ question: meta.title, answer: meta.answer }])];
 ---
@@ -55,7 +54,7 @@ const jsonLd = [faqPageLd([{ question: meta.title, answer: meta.answer }])];
                 </p>
                 <p class="what">{s.what}</p>
                 <p class="why">
-                  {s.why} <a href={`${prefix}${s.learnMore}`}>{t.learnMore}</a>
+                  {s.why} <a href={pageHref(locale, s.learnMore)}>{t.learnMore}</a>
                 </p>
               </article>
             ))
