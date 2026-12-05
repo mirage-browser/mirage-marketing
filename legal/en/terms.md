@@ -1,6 +1,6 @@
 ---
 title: Terms of Service
-version: 0.4.0
+version: 0.5.0
 updated: 2026-12-05
 status: draft
 ---
@@ -38,7 +38,7 @@ The app includes open source components, including a browser core based on Firef
 ## 5. Plans, payment, trial
 
 - Plans, limits and prices are published on the website. The free plan requires no payment and has no time limit for as long as we offer it.
-- Card payments go through a payment reseller (Merchant of Record) that acts as the seller and charges taxes; crypto payments go through a payment gateway. Their terms apply to the payment itself.
+- Card payments go through a payment provider. If the provider is the seller of record (Merchant of Record), you buy the subscription from it: it charges applicable taxes, issues your receipt, appears on your card statement, and its buyer terms apply to the payment. Otherwise we sell the subscription and the provider only processes the payment. The checkout page names the provider and its role. Crypto payments and balance top-ups are sold by us and collected through NOWPayments; the network fee and the exchange rate at the moment of payment are shown on the invoice.
 - Card subscriptions renew automatically until you cancel; you can cancel at any time and keep access until the end of the paid period. A period paid with crypto does not renew by itself: we remind you 7, 3 and 1 days before it ends, and you extend it by paying again. Renewal from the Mirage balance is described in section 5a and applies once the balance opens.
 - A new account receives a trial whose terms are shown at sign-up. One trial per person.
 - We may change prices. A new price applies from the next billing period; we announce increases at least 30 days in advance.
@@ -49,7 +49,7 @@ The app includes open source components, including a browser core based on Firef
 > **Not available yet.** The Mirage balance and top-ups are not open in the app. This section describes how they will work and applies from the day they open; we will announce that day by email and in the app.
 
 - **What the balance is.** The balance is prepayment for the Service, counted in US dollars. It is not money, electronic money or a crypto token: it cannot be withdrawn, transferred to another account or exchanged, and earns no interest. It pays for plans, seats and add-ons.
-- **Top-ups.** The balance is topped up with crypto through the payment gateway, $10 to $500 at a time. We credit the dollar amount the gateway actually received, including an underpayment and a second transfer to the same invoice.
+- **Top-ups.** The balance is topped up with crypto through NOWPayments, $10 to $500 at a time. We credit the dollar amount the gateway actually received, including an underpayment and a second transfer to the same invoice.
 - **Top-up bonus.** A top-up of $50 or more earns a 3% bonus, $200 or more 5%, of the amount actually received.
 - **Expiry.** Bought credit does not expire. Bonuses, referral rewards, promo credit and compensation are valid for 12 months from when they are granted and then expire; we remind you 30 and 7 days ahead. Payments use the credit that expires soonest first and bought credit last. Credit reserved for an unpaid invoice does not expire while the invoice is open.
 - **Auto-renewal from the balance.** When it is on (it is on by default) and the balance covers it, the period renews from the balance when it ends, with the same plan, seats and add-ons. You can turn auto-renewal off under Plan at any time. We announce an annual renewal from the balance 7 days ahead with the amount. If the balance falls short, we remind you 7, 3 and 1 days ahead and try to renew until the grace period (3 days) ends. Card subscriptions are never charged to the balance.
@@ -74,7 +74,7 @@ Alpha and beta versions and features marked "beta" are provided for evaluation. 
 
 ## 9. Availability and changes
 
-We aim to keep the cloud running without interruption but do not guarantee it on plans without a separate service level agreement. We announce planned maintenance in advance; service status is published on the status page. We may change features of the Service. If a change materially degrades a paid plan, you may cancel and receive a refund for the unused period.
+We aim to keep the cloud running without interruption but do not guarantee it on plans without a separate service level agreement. We announce planned maintenance in advance. We may change features of the Service. If a change materially degrades a paid plan, you may cancel and receive a refund for the unused period.
 
 Local profiles, the local API and automation run on your device and do not depend on cloud availability.
 

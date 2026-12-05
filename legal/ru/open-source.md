@@ -11,7 +11,9 @@ Mirage Browser построен на открытом программном о�
 
 ## Ядро браузера
 
-Каждый профиль Mirage работает в ядре Mirage Browser: это [Camoufox](https://github.com/daijro/camoufox), форк Mozilla Firefox, с нашими изменениями. Firefox, Camoufox и наши изменения в них распространяются по [Mozilla Public License 2.0](https://www.mozilla.org/MPL/2.0/).
+Профиль Firefox работает в ядре Firefox от Mirage Browser: это [Camoufox](https://github.com/daijro/camoufox), форк Mozilla Firefox, с нашими изменениями. Firefox, Camoufox и наши изменения в них распространяются по [Mozilla Public License 2.0](https://www.mozilla.org/MPL/2.0/).
+
+Профиль Chrome, когда этот браузер будет предложен, работает в ядре Chrome от Mirage Browser: это [Camouwolf](https://github.com/CamouBrowser/camouwolf), форк Chromium, с нашими изменениями. Chromium и Camouwolf распространяются по лицензии BSD 3-Clause; компоненты Chromium сохраняют свои лицензии, их список открывается по адресу `chrome://credits` в окне профиля Chrome.
 
 Для каждой версии ядра мы публикуем архив исходников рядом с загрузкой ядра. В нём коммит upstream, из которого собрано ядро, все наши патчи и изменения JavaScript, скрипты сборки и тексты лицензий. Ссылка на архив установленного у вас ядра — в приложении, **Настройки → О программе**. Архивы выпущенных версий перечислены ниже.
 
