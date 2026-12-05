@@ -112,6 +112,8 @@ const en = {
   features: {
     kicker: "What is inside",
     tags: ["Encryption", "Free plan", "Automation", "AI agents", "Synchronizer", "Blackbox"],
+    all: "Every feature on its own page",
+    tryKicker: "Try it here",
   },
   how: {
     kicker: "How it works",
@@ -332,6 +334,8 @@ const ru: LandingStrings = {
   features: {
     kicker: "Что внутри",
     tags: ["Шифрование", "Бесплатный тариф", "Автоматизация", "ИИ-агенты", "Синхронизатор", "Blackbox"],
+    all: "Каждая возможность на своей странице",
+    tryKicker: "Попробуйте здесь",
   },
   how: {
     kicker: "Как это работает",

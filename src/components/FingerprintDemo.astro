@@ -1,0 +1,298 @@
+---
+// Builds a consistent device for a proxy country and a system, next to the visitor's own browser.
+// The visitor's values are read in the page and never leave it.
+import { DEMOS } from "../i18n/demos.js";
+import type { Locale } from "../lib/legal.js";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = DEMOS[locale].fingerprint;
+const countries = {
+  DE: { zone: "Europe/Berlin", languages: "de-DE, de, en" },
+  GB: { zone: "Europe/London", languages: "en-GB, en" },
+  US: { zone: "America/New_York", languages: "en-US, en" },
+  BR: { zone: "America/Sao_Paulo", languages: "pt-BR, pt, en" },
+  JP: { zone: "Asia/Tokyo", languages: "ja-JP, ja, en" },
+  UA: { zone: "Europe/Kyiv", languages: "uk-UA, uk, en" },
+} as const;
+const systems = {
+  windows: {
+    name: "Windows",
+    platform: "Win32",
+    screens: ["1920×1080", "1536×864", "1366×768", "2560×1440"],
+    gpus: ["Intel UHD Graphics 620", "Intel Iris Xe Graphics", "NVIDIA GeForce GTX 1650", "AMD Radeon RX 6600"],
+    fonts: "Segoe UI, Calibri, Cambria, Consolas",
+  },
+  macos: {
+    name: "macOS",
+    platform: "MacIntel",
+    screens: ["1440×900", "1512×982", "1728×1117", "2560×1440"],
+    gpus: ["Apple M1", "Apple M2", "Apple M3 Pro", "Intel Iris Plus Graphics"],
+    fonts: "Helvetica Neue, Avenir, Menlo, Apple Color Emoji",
+  },
+  linux: {
+    name: "Linux",
+    platform: "Linux x86_64",
+    screens: ["1920×1080", "2560×1440", "1366×768"],
+    gpus: ["Mesa Intel UHD Graphics 620", "AMD Radeon RX 6600 (radeonsi)", "Mesa Intel Iris Xe"],
+    fonts: "DejaVu Sans, Liberation Sans, Noto Sans, Ubuntu",
+  },
+} as const;
+type Country = keyof typeof countries;
+type System = keyof typeof systems;
+const rows = ["zone", "language", "platform", "screen", "gpu", "fonts"] as const;
+const first = { zone: countries.DE.zone, language: countries.DE.languages, platform: systems.windows.platform, screen: systems.windows.screens[0], gpu: systems.windows.gpus[0], fonts: systems.windows.fonts };
+---
+<section class="fp card" data-fingerprint data-countries={JSON.stringify(countries)} data-systems={JSON.stringify(systems)} data-differs={t.differs}>
+  <h2>{t.title}</h2>
+  <p class="muted">{t.lead}</p>
+  <div class="controls">
+    <fieldset>
+      <legend>{t.country}</legend>
+      {(Object.keys(countries) as Country[]).map((code, i) => (
+        <label><input type="radio" name="fp-country" value={code} checked={i === 0} />{t.countries[code]}</label>
+      ))}
+    </fieldset>
+    <fieldset>
+      <legend>{t.os}</legend>
+      {(Object.keys(systems) as System[]).map((id, i) => (
+        <label><input type="radio" name="fp-os" value={id} checked={i === 0} />{systems[id].name}</label>
+      ))}
+    </fieldset>
+  </div>
+  <div class="table-wrap" role="region" aria-label={t.title} tabindex="0">
+    <table>
+      <thead>
+        <tr><th scope="col">{t.columns.value}</th><th scope="col">{t.columns.profile}</th><th scope="col">{t.columns.yours}</th></tr>
+      </thead>
+      <tbody aria-live="polite">
+        {rows.map((row) => (
+          <tr>
+            <th scope="row">{t.rows[row]}</th>
+            <td class="mono" data-profile={row} data-label={t.columns.profile}>{first[row]}</td>
+            <td class="mono" data-yours={row} data-label={t.columns.yours}>—</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <div class="foot">
+    <button type="button" class="btn btn-ghost" data-another>{t.another}</button>
+    <p class="muted small">{t.note}</p>
+  </div>
+</section>
+
+<script>
+  type Country = { zone: string; languages: string };
+  type System = { platform: string; screens: string[]; gpus: string[]; fonts: string };
+  const pick = <T,>(list: readonly T[]): T => list[Math.floor(Math.random() * list.length)] as T;
+
+  function gpu(): string {
+    try {
+      const gl = document.createElement("canvas").getContext("webgl");
+      const info = gl?.getExtension("WEBGL_debug_renderer_info");
+      return (gl && info && String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL))) || "—";
+    } catch {
+      return "—";
+    }
+  }
+
+  for (const box of document.querySelectorAll<HTMLElement>("[data-fingerprint]")) {
+    const countries = JSON.parse(box.dataset.countries ?? "{}") as Record<string, Country>;
+    const systems = JSON.parse(box.dataset.systems ?? "{}") as Record<string, System>;
+    const cell = (kind: "profile" | "yours", row: string) =>
+      box.querySelector<HTMLElement>(`[data-${kind}="${row}"]`);
+    const chosen = (name: string) => box.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`)?.value ?? "";
+
+    const yours = {
+      zone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+      language: navigator.languages.join(", "),
+      platform: navigator.platform || "—",
+      screen: `${screen.width}×${screen.height}`,
+      gpu: gpu(),
+    };
+    for (const [row, value] of Object.entries(yours)) {
+      const el = cell("yours", row);
+      if (el) el.textContent = value;
+    }
+
+    const render = (fresh: boolean) => {
+      const country = countries[chosen("fp-country")];
+      const system = systems[chosen("fp-os")];
+      if (!country || !system) return;
+      const values: Record<string, string> = {
+        zone: country.zone,
+        language: country.languages,
+        platform: system.platform,
+        fonts: system.fonts,
+      };
+      if (fresh) {
+        values.screen = pick(system.screens);
+        values.gpu = pick(system.gpus);
+      }
+      for (const [row, value] of Object.entries(values)) {
+        const el = cell("profile", row);
+        if (el) el.textContent = value;
+      }
+      // Mark the visitor's values a site would find at odds with the proxy country.
+      const primary = (list: string) => list.split(",")[0]?.trim().toLowerCase() ?? "";
+      // Browsers still report some zones by their old names.
+      const zone = (name: string) => ({ "Europe/Kiev": "Europe/Kyiv" })[name] ?? name;
+      const checks: Record<string, boolean> = {
+        zone: zone(yours.zone) !== zone(country.zone),
+        language: primary(yours.language) !== primary(country.languages),
+      };
+      for (const [row, differs] of Object.entries(checks)) {
+        const el = cell("yours", row);
+        if (!el) continue;
+        el.textContent = yours[row as keyof typeof yours];
+        el.classList.toggle("differs", differs);
+        if (differs) {
+          const note = document.createElement("span");
+          note.className = "visually-hidden";
+          note.textContent = ` (${box.dataset.differs ?? ""})`;
+          el.append(note);
+        }
+      }
+    };
+
+    box.addEventListener("change", () => render(true));
+    box.querySelector("[data-another]")?.addEventListener("click", () => render(true));
+    render(false);
+  }
+</script>
+
+<style>
+  .fp {
+    display: grid;
+    gap: 16px;
+    padding: 24px;
+  }
+  .fp h2 {
+    margin: 0;
+    font-size: 1.3rem;
+  }
+  .fp > p {
+    margin: 0;
+  }
+  .controls {
+    display: grid;
+    gap: 12px;
+  }
+  fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  legend {
+    width: 100%;
+    margin-bottom: 6px;
+    color: var(--text-faint);
+    font-size: 0.82rem;
+  }
+  fieldset label {
+    padding: 5px 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+  fieldset input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  fieldset label:has(input:checked) {
+    border-color: var(--accent);
+    background: var(--accent-weak);
+    color: var(--text);
+  }
+  fieldset label:has(input:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+  th,
+  td {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+  thead th:first-child {
+    width: 28%;
+  }
+  thead th {
+    color: var(--text-faint);
+    font-weight: 500;
+    font-size: 0.8rem;
+  }
+  tbody th {
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+  td {
+    overflow-wrap: break-word;
+  }
+  td[data-profile] {
+    color: var(--accent);
+  }
+  td.differs {
+    color: var(--warn);
+  }
+  td.differs::after {
+    content: " ≠";
+  }
+  /* Phones: the value's name on its own line, then the two columns with their labels. */
+  @media (max-width: 560px) {
+    .fp {
+      padding: 18px;
+    }
+    thead {
+      display: none;
+    }
+    tr {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      border-bottom: 1px solid var(--border);
+    }
+    tbody th {
+      grid-column: 1 / -1;
+      padding-bottom: 0;
+      border: 0;
+    }
+    td {
+      border: 0;
+      overflow-wrap: anywhere;
+    }
+    td::before {
+      content: attr(data-label);
+      display: block;
+      margin-bottom: 2px;
+      color: var(--text-faint);
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+    }
+  }
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+  }
+  .foot p {
+    flex: 1 1 260px;
+    margin: 0;
+  }
+</style>

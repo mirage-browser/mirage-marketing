@@ -4,6 +4,8 @@ import { docsHref } from "../lib/docs.js";
 // copy, prices and limits of the real site. Sections are separate components so each keeps its own styles.
 import AppDemo from "./AppDemo.astro";
 import EncryptionFlow from "./EncryptionFlow.astro";
+import FingerprintDemo from "./FingerprintDemo.astro";
+import PolicyDemo from "./PolicyDemo.astro";
 import PlanCards from "./PlanCards.astro";
 import WaitlistForm from "./WaitlistForm.astro";
 import { STRINGS, localePrefix } from "../i18n/strings.js";
@@ -40,6 +42,9 @@ const ICONS = [
   "M4 6h16v12H4zM9 10l5 2-5 2z",
 ];
 const sdkDocs = docsHref(locale, "automation/sdk/");
+// The feature page behind each tile of the features grid, in the same order.
+const TILE_PAGES = ["cloud-sync", "", "automation-sdk", "ai-agents-mcp", "synchronizer", "session-recordings"];
+const tileHref = (i: number) => (TILE_PAGES[i] ? `${prefix}/features/${TILE_PAGES[i]}/` : `${prefix}/pricing/`);
 ---
 <section class="hero">
   <div class="backdrop" aria-hidden="true"></div>
@@ -98,10 +103,21 @@ const sdkDocs = docsHref(locale, "automation/sdk/");
             <svg viewBox="0 0 24 24" width="22" height="22"><path d={ICONS[i]} /></svg>
           </span>
           <span class="tag mono">{l.features.tags[i]}</span>
-          <h3>{f.title}</h3>
+          <h3><a href={tileHref(i)}>{f.title}</a></h3>
           <p>{f.text}</p>
         </article>
       ))}
+    </div>
+    <p class="more"><a href={`${prefix}/features/`}>{l.features.all}</a></p>
+  </div>
+</section>
+
+<section id="try">
+  <div class="wrap">
+    <span class="kicker">{l.features.tryKicker}</span>
+    <div class="try-grid">
+      <FingerprintDemo locale={locale} />
+      <PolicyDemo locale={locale} />
     </div>
   </div>
 </section>
@@ -507,6 +523,21 @@ const sdkDocs = docsHref(locale, "automation/sdk/");
   }
 
   /* ---------- features ---------- */
+  .tile h3 a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .tile h3 a:hover,
+  .tile h3 a:focus-visible {
+    color: var(--accent);
+  }
+  .try-grid {
+    margin-top: 16px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr));
+    gap: 20px;
+    align-items: start;
+  }
   .bento {
     margin-top: clamp(28px, 4vw, 48px);
     display: grid;

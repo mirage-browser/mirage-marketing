@@ -1,0 +1,233 @@
+---
+// A model of an AI agent's profile policy: the same six steps, decided live by the policy the
+// visitor sets. It follows the app's rules: domains first, then the action's class; payments,
+// saved passwords and granting access always ask.
+import { DEMOS } from "../i18n/demos.js";
+import type { Locale } from "../lib/legal.js";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = DEMOS[locale].policy;
+const domains = ["shop.example", "mail.example"] as const;
+// domain, needs click-and-type, action class (if any)
+const steps = [
+  { domain: "shop.example", interact: false },
+  { domain: "shop.example", interact: true },
+  { domain: "news.example", interact: false },
+  { domain: "mail.example", interact: true, cls: "SEND" },
+  { domain: "shop.example", interact: true, cls: "DOWNLOAD" },
+  { domain: "shop.example", interact: true, cls: "SPEND" },
+] as const;
+const classes = ["SEND", "DOWNLOAD"] as const;
+const decisions = ["allow", "ask", "deny"] as const;
+---
+<section class="policy card" data-policy data-outcomes={JSON.stringify(t.outcome)}>
+  <h2>{t.title}</h2>
+  <p class="muted">{t.lead}</p>
+  <div class="cols">
+    <form class="rules" aria-label={t.title}>
+      <label class="switch"><input type="checkbox" name="interact" checked />{t.interact}</label>
+      <fieldset>
+        <legend>{t.domains}</legend>
+        {domains.map((d) => (
+          <label class="chip"><input type="checkbox" name="domain" value={d} checked />{d}</label>
+        ))}
+      </fieldset>
+      <fieldset>
+        <legend>{t.otherwise}</legend>
+        {(["ask", "deny"] as const).map((d, i) => (
+          <label class="chip"><input type="radio" name="otherwise" value={d} checked={i === 0} />{t.decisions[d]}</label>
+        ))}
+      </fieldset>
+      <fieldset>
+        <legend>{t.classes}</legend>
+        {classes.map((cls) => (
+          <div class="cls">
+            <span>{t.classNames[cls]}</span>
+            <select name={cls} aria-label={t.classNames[cls]}>
+              {decisions.map((d) => <option value={d} selected={d === "ask"}>{t.decisions[d]}</option>)}
+            </select>
+          </div>
+        ))}
+        <div class="cls">
+          <span>{t.classNames.SPEND}</span>
+          <span class="muted small">{t.always}</span>
+        </div>
+      </fieldset>
+    </form>
+    <div class="steps">
+      <h3 class="small muted">{t.result}</h3>
+      <ol aria-live="polite">
+        {steps.map((step, i) => (
+          <li data-step data-domain={step.domain} data-interact={String(step.interact)} data-cls={"cls" in step ? step.cls : ""}>
+            <span>{t.steps[i]}</span>
+            <b data-outcome></b>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+  <p class="muted small">{t.note}</p>
+</section>
+
+<script>
+  type Decision = "allow" | "ask" | "deny";
+  const rank: Record<Decision, number> = { allow: 0, ask: 1, deny: 2 };
+  const worst = (a: Decision, b: Decision): Decision => (rank[a] >= rank[b] ? a : b);
+  const ALWAYS_ASK = new Set(["SPEND", "CREDENTIALS", "GRANT_ACCESS"]);
+
+  for (const box of document.querySelectorAll<HTMLElement>("[data-policy]")) {
+    const form = box.querySelector("form");
+    const outcomes = JSON.parse(box.dataset.outcomes ?? "{}") as Record<Decision, string>;
+    if (!form) continue;
+
+    const render = () => {
+      const data = new FormData(form);
+      const allowed = new Set(data.getAll("domain").map(String));
+      const interact = data.get("interact") === "on";
+      const otherwise = (data.get("otherwise") ?? "ask") as Decision;
+      for (const step of box.querySelectorAll<HTMLElement>("[data-step]")) {
+        const { domain = "", cls = "" } = step.dataset;
+        let decision: Decision = allowed.has(domain) ? "allow" : otherwise;
+        if (step.dataset.interact === "true" && !interact) decision = "deny";
+        if (cls) decision = worst(decision, ALWAYS_ASK.has(cls) ? "ask" : ((data.get(cls) ?? "ask") as Decision));
+        step.dataset.decision = decision;
+        const label = step.querySelector<HTMLElement>("[data-outcome]");
+        if (label) label.textContent = outcomes[decision] ?? "";
+      }
+    };
+    form.addEventListener("change", render);
+    form.addEventListener("submit", (event) => event.preventDefault());
+    render();
+  }
+</script>
+
+<style>
+  .policy {
+    display: grid;
+    gap: 16px;
+    padding: 24px;
+  }
+  .policy h2 {
+    margin: 0;
+    font-size: 1.3rem;
+  }
+  .policy > p {
+    margin: 0;
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 20px;
+  }
+  .rules {
+    display: grid;
+    gap: 14px;
+    align-content: start;
+  }
+  fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  legend {
+    width: 100%;
+    margin-bottom: 6px;
+    color: var(--text-faint);
+    font-size: 0.82rem;
+  }
+  .switch {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    cursor: pointer;
+  }
+  .switch input {
+    accent-color: var(--accent);
+    width: 18px;
+    height: 18px;
+  }
+  .chip {
+    padding: 5px 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+  .chip input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .chip:has(input:checked) {
+    border-color: var(--accent);
+    background: var(--accent-weak);
+    color: var(--text);
+  }
+  .chip:has(input:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .cls {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 36px;
+  }
+  select {
+    min-height: 32px;
+    padding: 0 8px;
+    border: 1px solid var(--border-strong);
+    border-radius: 7px;
+    background: var(--surface-sunken);
+    color: var(--text);
+    font: inherit;
+  }
+  .steps h3 {
+    margin: 0 0 8px;
+    font-weight: 500;
+  }
+  .steps ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 6px;
+  }
+  .steps li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.9rem;
+    transition:
+      border-color 0.2s var(--ease),
+      background-color 0.2s var(--ease);
+  }
+  .steps li b {
+    flex: none;
+    font-weight: 600;
+  }
+  li[data-decision="allow"] b {
+    color: var(--ok);
+  }
+  li[data-decision="ask"] {
+    border-color: color-mix(in srgb, var(--agent) 50%, var(--border));
+  }
+  li[data-decision="ask"] b {
+    color: var(--agent);
+  }
+  li[data-decision="deny"] b {
+    color: var(--danger);
+  }
+</style>
