@@ -622,6 +622,11 @@ export const UK_LANDING: LandingStrings = {
 };
 
 export const UK_CONTENT: Partial<ContentUi> = {
+  blogTitle: "Блог Mirage Browser",
+  blogDescription:
+    "Прості пояснення профілів браузера, відбитків, проксі та правил навколо них від команди, яка робить Mirage Browser.",
+  blogLead: "Прості пояснення профілів браузера, відбитків і проксі, а також правил навколо них.",
+  published: "Опубліковано {date}",
   compareNav: "Порівняння",
   useCasesNav: "Сценарії",
   blogNav: "Блог",

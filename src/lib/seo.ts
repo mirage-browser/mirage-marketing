@@ -48,12 +48,21 @@ export const INDEXED_PATHS: readonly string[] = [
   "/check/",
 ];
 
-const FEATURE_DOCS = docs("features");
+/** Content sections a partial language carries once it has pages in them. */
+const PARTIAL_SECTIONS = [
+  { dir: "features", pages: docs("features") },
+  { dir: "blog", pages: docs("blog") },
+] as const;
 
-/** Pages of each partial language: its static pages, and the feature hub with the features it has. */
+/** Pages of each partial language: its static pages, and each section hub with the pages it has. */
 function partialPaths(locale: PartialLocale): readonly string[] {
-  const features = contentPaths("features", FEATURE_DOCS, [locale]);
-  return [...PARTIAL_PAGES[locale], ...(features.length > 0 ? ["/features/", ...features] : [])];
+  return [
+    ...PARTIAL_PAGES[locale],
+    ...PARTIAL_SECTIONS.flatMap(({ dir, pages }) => {
+      const paths = contentPaths(dir, pages, [locale]);
+      return paths.length > 0 ? [`/${dir}/`, ...paths] : [];
+    }),
+  ];
 }
 export const PARTIAL_PATHS: Record<PartialLocale, readonly string[]> = {
   uk: partialPaths("uk"),
