@@ -1,0 +1,74 @@
+{
+  "signals": [
+    {
+      "id": "user-agent",
+      "name": "User agent e client hints",
+      "what": "O nome do navegador, sua versão e o sistema operacional, enviados em toda requisição.",
+      "why": "Uma versão de anos atrás, ou uma que não combina com os outros valores, chama atenção.",
+      "learnMore": "/blog/what-is-browser-fingerprinting/"
+    },
+    {
+      "id": "languages",
+      "name": "Idiomas",
+      "what": "Os idiomas em que o navegador pede as páginas, em ordem de preferência.",
+      "why": "Uma lista de idiomas que não combina com o país do endereço IP é uma divergência comum.",
+      "learnMore": "/blog/what-is-browser-fingerprinting/"
+    },
+    {
+      "id": "timezone",
+      "name": "Fuso horário",
+      "what": "O fuso horário do relógio do sistema, que qualquer página pode ler.",
+      "why": "Os sites o comparam com o fuso horário do endereço IP. Uma diferença sugere proxy ou VPN.",
+      "learnMore": "/blog/proxy-in-browser-profile/"
+    },
+    {
+      "id": "screen",
+      "name": "Tela",
+      "what": "Resolução, área disponível, profundidade de cor e proporção de pixels.",
+      "why": "Tamanhos raros estreitam o grupo de navegadores com que você pode ser confundido.",
+      "learnMore": "/blog/what-is-browser-fingerprinting/"
+    },
+    {
+      "id": "fonts",
+      "name": "Fontes",
+      "what": "Quais fontes de uma lista de teste estão instaladas, descobertas medindo como o texto é desenhado.",
+      "why": "O conjunto de fontes instaladas muda entre sistemas e revela o sistema operacional.",
+      "learnMore": "/blog/what-is-browser-fingerprinting/"
+    },
+    {
+      "id": "canvas",
+      "name": "Canvas",
+      "what": "Um hash de uma imagem de teste que o navegador desenha. Hardware gráfico e drivers mudam levemente o resultado.",
+      "why": "O mesmo hash em toda visita permite a um site reconhecer o navegador sem cookies.",
+      "learnMore": "/blog/what-is-browser-fingerprinting/"
+    },
+    {
+      "id": "webgl",
+      "name": "WebGL",
+      "what": "O fabricante e o modelo da placa de vídeo, e um hash de uma cena 3D renderizada.",
+      "why": "A placa de vídeo precisa combinar com o sistema operacional e o dispositivo que o navegador diz ser.",
+      "learnMore": "/blog/what-is-browser-fingerprinting/"
+    },
+    {
+      "id": "hardware",
+      "name": "Processador e memória",
+      "what": "O número de núcleos do processador e uma quantidade aproximada de memória.",
+      "why": "Mais dois valores que se somam à combinação e precisam combinar com o dispositivo.",
+      "learnMore": "/blog/what-is-browser-fingerprinting/"
+    },
+    {
+      "id": "ip",
+      "name": "Endereço IP",
+      "what": "O endereço público de onde vêm suas requisições, com país e fuso horário.",
+      "why": "É a primeira coisa que um site vê. Com proxy, é o endereço do proxy.",
+      "learnMore": "/blog/proxy-in-browser-profile/"
+    },
+    {
+      "id": "webrtc",
+      "name": "Endereços WebRTC",
+      "what": "Endereços que o navegador revela ao preparar uma conexão direta de áudio ou vídeo.",
+      "why": "Se um endereço público aqui difere do seu endereço IP, a página vê o endereço por trás do proxy.",
+      "learnMore": "/blog/proxy-in-browser-profile/"
+    }
+  ]
+}
