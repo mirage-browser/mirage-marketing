@@ -430,6 +430,8 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
     },
     submit: "Entrar",
     sending: "Enviando…",
+    share: "Enviar o link a um amigo",
+    shareCopied: "Link copiado",
     consent: "Ao se inscrever, você concorda em receber emails sobre o Mirage Browser. Veja a",
     privacyLink: "Política de Privacidade",
     platform: "Para qual sistema você precisa da versão?",

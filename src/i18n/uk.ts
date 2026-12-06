@@ -217,6 +217,8 @@ export const UK_STRINGS: Omit<Strings, "roadmap" | "pages" | "telemetry"> = {
     } satisfies Record<UseCase, string>,
     submit: "Записатися",
     sending: "Надсилаємо…",
+    share: "Надіслати посилання другові",
+    shareCopied: "Посилання скопійовано",
     consent: "Записуючись, ви погоджуєтеся отримувати листи про Mirage Browser. Див.",
     privacyLink: "Політику конфіденційності",
     platform: "Для якої системи потрібна збірка?",
