@@ -73,8 +73,8 @@ jobs:
           MIRAGE_EU_REPRESENTATIVE_EN: ${{ vars.MIRAGE_EU_REPRESENTATIVE_EN }}
           MIRAGE_EU_REPRESENTATIVE_RU: ${{ vars.MIRAGE_EU_REPRESENTATIVE_RU }}
           MIRAGE_TURNSTILE_SITE_KEY: ${{ vars.MIRAGE_TURNSTILE_SITE_KEY || '0x4AAAAAAGhEDORf_iVWg6bV' }}
-          MIRAGE_UMAMI_SRC: ${{ vars.MIRAGE_UMAMI_SRC }}
-          MIRAGE_UMAMI_WEBSITE_ID: ${{ vars.MIRAGE_UMAMI_WEBSITE_ID }}
+          MIRAGE_UMAMI_SRC: ${{ vars.MIRAGE_UMAMI_SRC || 'https://stats.mirage-browser.app/stats.js' }}
+          MIRAGE_UMAMI_WEBSITE_ID: ${{ vars.MIRAGE_UMAMI_WEBSITE_ID || '2b4e1664-617e-4683-8be0-70a41727054d' }}
           MIRAGE_TELEGRAM_EN: ${{ vars.MIRAGE_TELEGRAM_EN }}
           MIRAGE_TELEGRAM_RU: ${{ vars.MIRAGE_TELEGRAM_RU }}
           # Origin of the Cloudflare deployment with the waitlist and roadmap functions.
