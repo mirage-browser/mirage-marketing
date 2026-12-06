@@ -333,8 +333,8 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
   pricing: {
     title: "Preços",
     metaDescription:
-      "Planos e limites do Mirage Browser: plano gratuito com 10 perfis, Pro com perfis ilimitados, Team e Agency, lugares, complementos, pagamento com cartão e cripto.",
-    lead: "Preços preliminares; serão fixados antes do beta público. O pagamento anual economiza até {saving}%. Cripto é aceita em todos os planos.",
+      "Planos e limites do Mirage Browser: plano gratuito com 10 perfis, Pro com perfis ilimitados, Team e Agency, lugares, complementos, pagamento em cripto.",
+    lead: "Preços preliminares; serão fixados antes do beta público. O pagamento anual economiza até {saving}%. Os planos são pagos em cripto.",
     perMonth: "/ mês",
     yearly: "cobrança anual",
     onRequest: "Sob consulta",
@@ -373,13 +373,14 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
     payTitle: "Como funciona o pagamento",
     pay: [
       "Você escolhe um plano e paga no app, conectado à sua conta Mirage com email confirmado.",
-      "Cartão: por meio do nosso parceiro de pagamentos (merchant of record), que cuida de impostos e recibos. O plano renova automaticamente; cancele quando quiser e ele fica ativo até o fim do período pago.",
-      "Cripto: paga um mês ou um ano adiantado e não renova sozinha. Pague de novo para estender: o novo período começa onde o atual termina.",
+      "Pagamento com cartão ainda não está disponível; vamos adicioná-lo depois. Até lá, todos os planos são pagos em cripto.",
+      "Cripto, via NOWPayments: paga um mês ou um ano adiantado e não renova sozinha. Pague de novo para estender: o novo período começa onde o atual termina.",
       "Depois de um downgrade nada é apagado de imediato: os perfis na nuvem acima do novo limite ficam disponíveis para download por {days} dias.",
     ],
     payStatus: "Os pagamentos abrem com o beta público. Até lá nada é cobrado.",
     refunds: "Política de Reembolso",
-    refundsText: "O primeiro pagamento é reembolsado integralmente em até 14 dias. Detalhes na",
+    refundsText:
+      "O primeiro pagamento é reembolsado em até 14 dias, em USDT menos a taxa da rede. Detalhes na",
   },
   faq: {
     title: "Perguntas",

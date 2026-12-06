@@ -334,8 +334,8 @@ export const ES_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
   pricing: {
     title: "Precios",
     metaDescription:
-      "Planes y límites de Mirage Browser: plan gratuito con 10 perfiles, Pro con perfiles ilimitados, Team y Agency, puestos, complementos, pago con tarjeta y cripto.",
-    lead: "Precios preliminares; se fijan antes de la beta pública. El pago anual ahorra hasta un {saving} %. Se acepta cripto en todos los planes.",
+      "Planes y límites de Mirage Browser: plan gratuito con 10 perfiles, Pro con perfiles ilimitados, Team y Agency, puestos, complementos, pago en cripto.",
+    lead: "Precios preliminares; se fijan antes de la beta pública. El pago anual ahorra hasta un {saving} %. Los planes se pagan en cripto.",
     perMonth: "/ mes",
     yearly: "facturación anual",
     onRequest: "Bajo pedido",
@@ -374,13 +374,14 @@ export const ES_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
     payTitle: "Cómo funciona el pago",
     pay: [
       "Eliges un plan y pagas en la app, con la sesión iniciada en tu cuenta de Mirage y el email confirmado.",
-      "Tarjeta: a través de nuestro socio de pagos (merchant of record), que gestiona impuestos y recibos. El plan se renueva solo; cancélalo cuando quieras y sigue activo hasta el final del periodo pagado.",
-      "Cripto: paga un mes o un año por adelantado y no se renueva sola. Paga otra vez para ampliar: el nuevo periodo empieza donde termina el actual.",
+      "El pago con tarjeta aún no está disponible; lo añadiremos más adelante. Hasta entonces, todos los planes se pagan en cripto.",
+      "Cripto, a través de NOWPayments: paga un mes o un año por adelantado y no se renueva sola. Paga otra vez para ampliar: el nuevo periodo empieza donde termina el actual.",
       "Tras bajar de plan no se borra nada de inmediato: los perfiles en la nube por encima del nuevo límite se pueden descargar durante {days} días.",
     ],
     payStatus: "Los pagos se abren con la beta pública. Hasta entonces no se cobra nada.",
     refunds: "Política de Reembolsos",
-    refundsText: "El primer pago se reembolsa por completo en un plazo de 14 días. Detalles en la",
+    refundsText:
+      "El primer pago se reembolsa en un plazo de 14 días, en USDT menos la comisión de la red. Detalles en la",
   },
   faq: {
     title: "Preguntas",

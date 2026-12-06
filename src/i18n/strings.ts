@@ -126,8 +126,8 @@ const en = {
   pricing: {
     title: "Pricing",
     metaDescription:
-      "Mirage Browser plans and limits: a free plan with 10 profiles, Pro with unlimited profiles, Team and Agency, seats, add-ons, card and crypto payments.",
-    lead: "Preliminary prices; they are fixed before the public beta. Annual billing saves up to {saving}%. Crypto is accepted on every plan.",
+      "Mirage Browser plans and limits: a free plan with 10 profiles, Pro with unlimited profiles, Team and Agency, seats, add-ons, payment in crypto.",
+    lead: "Preliminary prices; they are fixed before the public beta. Annual billing saves up to {saving}%. Plans are paid in crypto.",
     perMonth: "/ month",
     yearly: "billed yearly",
     onRequest: "On request",
@@ -166,13 +166,14 @@ const en = {
     payTitle: "How payment works",
     pay: [
       "You choose a plan and pay in the app, signed in to your Mirage account with a confirmed email.",
-      "Card: through our merchant-of-record payment partner, which handles taxes and receipts. The plan renews automatically; cancel any time and it stays active until the end of the paid period.",
-      "Crypto: pays one month or one year ahead and does not renew by itself. Pay again to extend: the new period starts where the current one ends.",
+      "Card payments are not available yet; we will add them later. Until then every plan is paid in crypto.",
+      "Crypto, through NOWPayments: pays one month or one year ahead and does not renew by itself. Pay again to extend: the new period starts where the current one ends.",
       "After a downgrade nothing is deleted at once: cloud profiles over the new limit stay downloadable for {days} days.",
     ],
     payStatus: "Payments open with the public beta. Until then nothing is charged.",
     refunds: "Refund Policy",
-    refundsText: "A first payment is refunded in full within 14 days. Details are in the",
+    refundsText:
+      "A first payment is refunded within 14 days, in USDT minus the network fee. Details are in the",
   },
   faq: {
     title: "Questions",
@@ -635,8 +636,8 @@ const ru: Strings = {
   pricing: {
     title: "Тарифы",
     metaDescription:
-      "Тарифы и лимиты Mirage Browser: бесплатный тариф на 10 профилей, Pro с профилями без лимита, Team и Agency, места, аддоны, оплата картой и криптой.",
-    lead: "Цены предварительные и фиксируются перед публичной бетой. Годовая оплата — скидка до {saving}%. Криптовалюта принимается на всех тарифах.",
+      "Тарифы и лимиты Mirage Browser: бесплатный тариф на 10 профилей, Pro с профилями без лимита, Team и Agency, места, аддоны, оплата криптовалютой.",
+    lead: "Цены предварительные и фиксируются перед публичной бетой. Годовая оплата — скидка до {saving}%. Тарифы оплачиваются криптовалютой.",
     perMonth: "/ мес",
     yearly: "при оплате за год",
     onRequest: "По запросу",
@@ -675,13 +676,13 @@ const ru: Strings = {
     payTitle: "Как устроена оплата",
     pay: [
       "Тариф выбирается и оплачивается в приложении, под вашим аккаунтом Mirage с подтверждённой почтой.",
-      "Картой: через платёжного партнёра, который выступает продавцом (merchant of record) и сам занимается налогами и чеками. Тариф продлевается автоматически; отменить можно в любой момент, он действует до конца оплаченного периода.",
-      "Криптой: оплата на месяц или год вперёд, без автопродления. Чтобы продлить, оплатите ещё раз: новый период начнётся там, где заканчивается текущий.",
+      "Оплаты картой пока нет, она появится позже. До этого любой тариф оплачивается криптовалютой.",
+      "Криптовалютой, через NOWPayments: оплата на месяц или год вперёд, без автопродления. Чтобы продлить, оплатите ещё раз: новый период начнётся там, где заканчивается текущий.",
       "После понижения тарифа ничего не удаляется сразу: облачные профили сверх нового лимита можно скачать ещё {days} дней.",
     ],
     payStatus: "Оплата откроется с публичной бетой. До этого ничего не списывается.",
     refunds: "Политике возвратов",
-    refundsText: "Первый платёж возвращаем полностью в течение 14 дней. Подробнее — в",
+    refundsText: "Первый платёж возвращаем в течение 14 дней, в USDT за вычетом комиссии сети. Подробнее — в",
   },
   faq: {
     title: "Вопросы",
