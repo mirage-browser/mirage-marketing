@@ -1,0 +1,23 @@
+{
+  "$comment": "High/critical advisories accepted by the vulnerability gate (scripts/audit.mjs). Each entry needs a reason and an expiry date; `via` limits it to paths through one package, so the same package reaching the site another way still fails.",
+  "accepted": [
+    {
+      "package": "tar",
+      "via": "@vercel/cli-support",
+      "reason": "Deploy-only: the Vercel CLI (68.x, latest) pins tar 7 in @vercel/cli-support, which has no release on tar 8. The deploy runs only `vercel link` and `vercel deploy --prebuilt` on our own build output; neither extracts archives. Nothing from the CLI reaches the site.",
+      "until": "2027-01-06"
+    },
+    {
+      "package": "undici",
+      "via": "@vercel/cli-support",
+      "reason": "Deploy-only: undici 5/6 comes with the framework builders bundled into @vercel/cli-support (vercel 68.x, latest), which `deploy --prebuilt` does not run. Nothing from the CLI reaches the site.",
+      "until": "2027-01-06"
+    },
+    {
+      "package": "@fastify/busboy",
+      "via": "@vercel/cli-support",
+      "reason": "Deploy-only: a dependency of undici 5 in the Vercel CLI's builders (see undici); it parses multipart bodies, which `deploy --prebuilt` never receives.",
+      "until": "2027-01-06"
+    }
+  ]
+}

@@ -22,7 +22,6 @@ concurrency:
 
 env:
   VERCEL_TELEMETRY_DISABLED: "1"
-  VERCEL_CLI: vercel@68.6.0
 
 jobs:
   deploy:
@@ -30,13 +29,15 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     environment: production
+    # The token reaches only the steps that call Vercel, never `pnpm install` or the build.
     env:
-      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
       VERCEL_SCOPE: ${{ vars.VERCEL_SCOPE || 'outliner' }}
       VERCEL_PROJECT: ${{ vars.VERCEL_PROJECT || 'mirage-site' }}
     steps:
       - name: Stop when the token is not set
         id: gate
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
         run: |
           if [ -z "$VERCEL_TOKEN" ]; then
             echo "::warning::VERCEL_TOKEN is not set in the 'production' environment, skipping the deploy"
@@ -93,13 +94,16 @@ jobs:
         run: node scripts/indexnow.mjs diff
       - name: Deploy
         if: steps.gate.outputs.ready == 'true'
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
         run: |
           # `link` creates the project on the first run and writes .vercel/project.json next to the output.
-          pnpm dlx "$VERCEL_CLI" link --yes --project "$VERCEL_PROJECT" --scope "$VERCEL_SCOPE" --token "$VERCEL_TOKEN"
-          pnpm dlx "$VERCEL_CLI" deploy --prebuilt --prod --yes --scope "$VERCEL_SCOPE" --token "$VERCEL_TOKEN"
+          pnpm exec vercel link --yes --project "$VERCEL_PROJECT" --scope "$VERCEL_SCOPE" --token "$VERCEL_TOKEN"
+          pnpm exec vercel deploy --prebuilt --prod --yes --scope "$VERCEL_SCOPE" --token "$VERCEL_TOKEN"
       - name: Attach the domains
         if: steps.gate.outputs.ready == 'true'
         env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           # The first is the primary domain; the others redirect to it. Prints the DNS records Vercel wants.
           VERCEL_DOMAINS: ${{ vars.VERCEL_DOMAINS || 'mirage-browser.app www.mirage-browser.app' }}
         run: node scripts/vercel-domains.mjs

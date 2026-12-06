@@ -18,10 +18,11 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "vitest run",
-    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build",
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm audit:check && pnpm build",
     "a11y": "node scripts/a11y.mjs",
     "cwv": "node scripts/cwv.mjs",
-    "vercel:output": "node scripts/vercel-output.mjs"
+    "vercel:output": "node scripts/vercel-output.mjs",
+    "audit:check": "node scripts/audit.mjs"
   },
   "devDependencies": {
     "@astrojs/markdown-remark": "^7.3.10",
@@ -40,7 +41,9 @@
     "satori": "^0.64.3",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.74.0",
+    "vercel": "68.4.0",
     "vitest": "^5.1.2",
+    "wrangler": "4.170.0",
     "zod": "^4.6.7"
   }
 }
