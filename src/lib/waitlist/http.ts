@@ -1,5 +1,5 @@
 // HTTP layer of the waitlist, shared by Cloudflare Pages Functions and tests.
-import { confirm, pagePrefix, signUp, unsubscribe, type WaitlistDeps } from "./core.js";
+import { confirm, pagePrefix, publicCount, signUp, unsubscribe, type WaitlistDeps } from "./core.js";
 import { D1WaitlistStore, type D1Database } from "./d1-store.js";
 import { ResendMailer } from "./mail.js";
 import { turnstileCheck } from "./turnstile.js";
@@ -114,4 +114,13 @@ export async function handleUnsubscribe(request: Request, deps: WaitlistDeps | n
   const token = fromQuery ?? (typeof body.token === "string" ? body.token : "");
   const removed = await unsubscribe(token, deps);
   return json(200, { ok: true, removed });
+}
+
+/** GET /api/waitlist/count: the public count, which needs only the database. Cached for five minutes. */
+export async function handleCount(env: Pick<WaitlistEnv, "DB">): Promise<Response> {
+  if (!env.DB) return json(503, { ok: false, error: "not_configured" });
+  const count = await publicCount(new D1WaitlistStore(env.DB));
+  return new Response(JSON.stringify({ ok: true, count }), {
+    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=300" },
+  });
 }

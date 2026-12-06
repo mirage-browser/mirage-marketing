@@ -606,7 +606,14 @@ export const UK_LANDING: LandingStrings = {
       enterprise: "Enterprise: напишіть нам, порахуємо",
     },
   },
-  cta: { kicker: "Закрита альфа" },
+  cta: { kicker: "Закрита альфа", waiting: "Уже в листі очікування: {count}." },
+  news: {
+    title: "Що нового",
+    building: "Зараз у роботі",
+    posts: "Нове в блозі",
+    roadmap: "Уся дорожня карта",
+    blog: "Усі статті",
+  },
 };
 
 export const UK_CONTENT: Partial<ContentUi> = {

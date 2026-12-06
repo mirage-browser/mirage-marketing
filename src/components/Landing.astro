@@ -11,6 +11,7 @@ import FingerprintDemo from "./FingerprintDemo.astro";
 import PolicyDemo from "./PolicyDemo.astro";
 import PlanCards from "./PlanCards.astro";
 import WaitlistForm from "./WaitlistForm.astro";
+import WhatsNew from "./WhatsNew.astro";
 import { STRINGS } from "../i18n/strings.js";
 import { LANDING } from "../i18n/landing.js";
 import { TOUR_ROWS } from "../lib/app-shots.js";
@@ -249,6 +250,8 @@ const tileHref = (i: number) => (TILE_PAGES[i] ? pageHref(locale, `/features/${T
   </div>
 </section>
 
+<WhatsNew locale={locale} />
+
 <section id="faq">
   <div class="wrap faq-grid">
     <h2>{t.faq.title}</h2>
@@ -270,6 +273,7 @@ const tileHref = (i: number) => (TILE_PAGES[i] ? pageHref(locale, `/features/${T
         <span class="kicker">{l.cta.kicker}</span>
         <h2>{t.waitlist.title}</h2>
         <p class="lead">{t.waitlist.lead}</p>
+        <p class="muted" data-waiting={l.cta.waiting} data-intl={INTL_TAG[locale]} hidden></p>
       </div>
       <WaitlistForm locale={locale} />
     </div>
@@ -277,6 +281,20 @@ const tileHref = (i: number) => (TILE_PAGES[i] ? pageHref(locale, `/features/${T
 </section>
 
 <script>
+  // The waitlist size, once it is worth showing: the API answers null below its threshold.
+  const waiting = document.querySelector<HTMLElement>("[data-waiting]");
+  if (waiting) {
+    fetch("/api/waitlist/count")
+      .then((res) => (res.ok ? (res.json() as Promise<{ count?: number | null }>) : null))
+      .then((body) => {
+        if (typeof body?.count !== "number") return;
+        const count = new Intl.NumberFormat(waiting.dataset.intl).format(body.count);
+        waiting.textContent = (waiting.dataset.waiting ?? "").replace("{count}", count);
+        waiting.hidden = false;
+      })
+      .catch(() => undefined);
+  }
+
   // Feature tiles follow the pointer with a soft light. Mouse only; touch and keyboard see the plain tile.
   if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
     for (const tile of document.querySelectorAll<HTMLElement>("[data-spot]")) {

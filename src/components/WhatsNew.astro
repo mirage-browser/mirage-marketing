@@ -1,0 +1,84 @@
+---
+// What changes on the project: the roadmap items being built now and the newest blog articles.
+import { LANDING } from "../i18n/landing.js";
+import { doc, docs } from "../lib/content/load.js";
+import { ROADMAP_ITEMS } from "../lib/roadmap/items.js";
+import { pageHref } from "../lib/seo.js";
+import type { Locale } from "../lib/locales.js";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = LANDING[locale].news;
+const building = ROADMAP_ITEMS.filter((item) => item.status === "in_progress");
+const posts = docs("blog")
+  .filter((p) => p.locale === locale)
+  .map((p) => doc("blog", p.slug, locale).meta)
+  .sort((a, b) => (b.published ?? "").localeCompare(a.published ?? ""))
+  .slice(0, 3);
+---
+<section id="news">
+  <div class="wrap">
+    <h2>{t.title}</h2>
+    <div class="news">
+      <div>
+        <h3>{t.building}</h3>
+        <ul>
+          {building.map((item) => (
+            <li>
+              <strong>{item.title[locale]}</strong>
+              <span class="muted">{item.summary[locale]}</span>
+            </li>
+          ))}
+        </ul>
+        <p><a href={pageHref(locale, "/roadmap/")}>{t.roadmap}</a></p>
+      </div>
+      <div>
+        <h3>{t.posts}</h3>
+        <ul>
+          {posts.map((post) => (
+            <li>
+              <a href={pageHref(locale, `/blog/${post.slug}/`)}><strong>{post.title}</strong></a>
+              <span class="muted">{post.description}</span>
+            </li>
+          ))}
+        </ul>
+        <p><a href={pageHref(locale, "/blog/")}>{t.blog}</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .news {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+    gap: clamp(32px, 5vw, 64px);
+    margin-top: 32px;
+  }
+  h3 {
+    font-size: 1.1rem;
+    margin: 0 0 16px;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 16px;
+    display: grid;
+    gap: 16px;
+  }
+  li {
+    display: grid;
+    gap: 4px;
+    padding-left: 16px;
+    border-left: 2px solid var(--border);
+  }
+  li a {
+    color: var(--text);
+    text-decoration: none;
+  }
+  li a:hover {
+    color: var(--accent);
+  }
+</style>
