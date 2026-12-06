@@ -21,6 +21,7 @@ const en = {
   tour: {
     label: "Screens of the Mirage Browser app",
     note: "Screens of the current build with demo data, not a mock-up.",
+    theme: { label: "App theme", dark: "Dark", light: "Light" },
     kicker: "Inside the app",
     title: "This is what you will work in",
     lead: "Real screens of the current build. The names, proxies and addresses are demo data.",
@@ -238,6 +239,7 @@ const ru: LandingStrings = {
   tour: {
     label: "Экраны приложения Mirage Browser",
     note: "Экраны текущей сборки с демо-данными, не макет.",
+    theme: { label: "Тема приложения", dark: "Тёмная", light: "Светлая" },
     kicker: "Внутри приложения",
     title: "Вот в чём вы будете работать",
     lead: "Настоящие экраны текущей сборки. Имена, прокси и адреса здесь демонстрационные.",

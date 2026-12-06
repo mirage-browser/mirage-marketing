@@ -11,9 +11,12 @@ interface Props {
   sizes: string;
   /** The first screen of the page loads it at once. */
   eager?: boolean;
+  /** Carries the light shot's sources too, for a theme switch to swap in (whole windows only). */
+  themed?: boolean;
 }
-const { locale, name, crop = false, alt, sizes, eager = false } = Astro.props;
+const { locale, name, crop = false, alt, sizes, eager = false, themed = false } = Astro.props;
 const image = shotImage(locale, name, crop);
+const light = themed ? shotImage(locale, name, crop, "light") : undefined;
 ---
 <img
   class="shot"
@@ -26,6 +29,10 @@ const image = shotImage(locale, name, crop);
   loading={eager ? "eager" : "lazy"}
   fetchpriority={eager ? "high" : "auto"}
   decoding="async"
+  data-dark-src={light && image.src}
+  data-dark-srcset={light && image.srcset}
+  data-light-src={light?.src}
+  data-light-srcset={light?.srcset}
 />
 
 <style>

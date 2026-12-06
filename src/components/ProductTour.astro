@@ -14,6 +14,7 @@ const t = LANDING[locale].tour;
 const sizes = "(min-width: 1244px) 1180px, (max-width: 700px) 760px, calc(100vw - 2 * var(--gutter))";
 ---
 <div class="tour" data-tour>
+  <div class="bar">
   <div class="tabs" role="tablist" aria-label={t.label}>
     {WINDOWS.map((id, i) => (
       <button type="button" role="tab" id={`tour-tab-${id}`} aria-controls={`tour-${id}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>
@@ -21,10 +22,17 @@ const sizes = "(min-width: 1244px) 1180px, (max-width: 700px) 760px, calc(100vw 
       </button>
     ))}
   </div>
+  <!-- The app follows the system theme, so most people first see it light: both are here. -->
+  <div class="theme" role="group" aria-label={t.theme.label}>
+    <button type="button" data-theme-shot="dark" aria-pressed="true">{t.theme.dark}</button>
+    <button type="button" data-theme-shot="light" aria-pressed="false">{t.theme.light}</button>
+  </div>
+  </div>
   {WINDOWS.map((id, i) => (
     <figure class="screen" id={`tour-${id}`} role="tabpanel" aria-labelledby={`tour-tab-${id}`} hidden={i !== 0}>
-      <div class="frame">
-        <AppShot locale={locale} name={id} alt={t.alt[id]} sizes={sizes} eager={i === 0} />
+      <!-- On a phone the window scrolls sideways: the keyboard reaches it too. -->
+      <div class="frame" tabindex="0">
+        <AppShot locale={locale} name={id} alt={t.alt[id]} sizes={sizes} eager={i === 0} themed />
       </div>
       <figcaption>
         <span>{t.screens[id].text}</span>
@@ -48,6 +56,17 @@ const sizes = "(min-width: 1244px) 1180px, (max-width: 700px) 760px, calc(100vw 
       tabs[index]!.scrollIntoView({ block: "nearest", inline: "nearest" });
       if (focus) tabs[index]!.focus();
     };
+    const themes = [...tour.querySelectorAll<HTMLButtonElement>("[data-theme-shot]")];
+    for (const button of themes) {
+      button.addEventListener("click", () => {
+        const theme = button.dataset["themeShot"];
+        for (const other of themes) other.setAttribute("aria-pressed", String(other === button));
+        for (const img of tour.querySelectorAll<HTMLImageElement>("img[data-light-src]")) {
+          img.srcset = img.getAttribute(`data-${theme}-srcset`) ?? img.srcset;
+          img.src = img.getAttribute(`data-${theme}-src`) ?? img.src;
+        }
+      });
+    }
     tabs.forEach((tab, i) => {
       tab.addEventListener("click", () => select(i, false));
       tab.addEventListener("keydown", (event) => {
@@ -65,9 +84,48 @@ const sizes = "(min-width: 1244px) 1180px, (max-width: 700px) 760px, calc(100vw 
 <style>
   .tour {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 16px;
   }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-width: 0;
+  }
+  .theme {
+    flex: none;
+    display: flex;
+    padding: 3px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+  }
+  .theme button {
+    font: inherit;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    background: transparent;
+    border: 0;
+    border-radius: 999px;
+    padding: 4px 12px;
+    cursor: pointer;
+  }
+  .theme button:hover {
+    color: var(--text);
+  }
+  .theme button[aria-pressed="true"] {
+    color: var(--text);
+    background: var(--surface-raised);
+  }
+  .theme button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
   .tabs {
+    flex: 1 1 0;
+    min-width: 0;
     display: flex;
     gap: 6px;
     overflow-x: auto;
@@ -109,6 +167,11 @@ const sizes = "(min-width: 1244px) 1180px, (max-width: 700px) 760px, calc(100vw 
   }
   .screen {
     margin: 0;
+  }
+  .frame:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 10px;
   }
   /* On a phone a whole window is too small to read: show it larger and let it scroll sideways. */
   @media (max-width: 700px) {
