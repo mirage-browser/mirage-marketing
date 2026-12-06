@@ -314,6 +314,18 @@ const links = [
       top: calc(100% - 4px);
     }
   }
+  /* Long labels (pt, es) wrap on two lines instead of pushing the menu off a 320 px screen. */
+  @media (max-width: 400px) {
+    .cta {
+      white-space: normal;
+      max-width: 9.5em;
+      min-height: 38px;
+      padding-block: 4px;
+      line-height: 1.15;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+  }
   @media (max-width: 420px) {
     /* Hidden from the eye only: the logo link keeps its name for screen readers. */
     .brand span {
