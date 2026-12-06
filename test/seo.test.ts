@@ -10,6 +10,7 @@ import {
   NAMED_CRAWLERS,
   PARTIAL_PATHS,
   NOINDEX_PREFIXES,
+  pageLocales,
   homeJsonLd,
   jsonLdScript,
   ogImagePath,
@@ -48,12 +49,13 @@ function routes(dir: string, paths: readonly string[] = INDEXED_PATHS): string[]
 }
 
 describe("sitemap and robots", () => {
-  it("lists every indexable page, and every listed page exists in both locales", () => {
+  it("lists every indexable page, and Russian has every one but the English-only pages", () => {
     const indexable = (r: string) => !NOINDEX_PREFIXES.some((p) => r.startsWith(p));
     const en = routes(pagesDir).filter(indexable);
     const ru = routes(join(pagesDir, "ru")).filter(indexable);
     expect(en).toEqual([...INDEXED_PATHS].sort());
-    expect(ru).toEqual([...INDEXED_PATHS].sort());
+    expect(ru).toEqual(INDEXED_PATHS.filter((p) => pageLocales(p).includes("ru")).sort());
+    expect(ru.some((p) => p.startsWith("/legal/"))).toBe(false);
   });
 
   it("builds exactly the pages each partial language lists", () => {
@@ -88,9 +90,10 @@ describe("sitemap and robots", () => {
     expect(xml.match(/<url>/g)).toHaveLength(5);
     expect(xml).toContain('hreflang="uk" href="https://example.com/uk/download/"');
     expect(xml).toContain('hreflang="pt" href="https://example.com/pt/download/"');
-    // Legal texts exist only in the full languages, so only those are listed.
+    // Legal texts exist only in English.
     const legal = sitemapXml("https://example.com", ["/legal/terms/"]);
-    expect(legal.match(/<url>/g)).toHaveLength(2);
+    expect(legal.match(/<url>/g)).toHaveLength(1);
+    expect(legal).not.toContain("/ru/legal/");
     expect(legal).not.toContain("/uk/legal/");
     expect(xml).toContain("<loc>https://example.com/download/</loc>");
     expect(xml).toContain("<loc>https://example.com/ru/download/</loc>");

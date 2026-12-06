@@ -1,5 +1,6 @@
-// Legal texts live in legal/{ru,en}. The site renders them at build time and
-// fills the {{placeholders}} from the site config, so the same source serves the site and the app.
+// Legal texts live in legal/en, byte-identical to the app's docs/legal/en: English is the only binding
+// version, and every language of the site links to it. The site renders them at build time and fills the
+// {{placeholders}} from the site config.
 import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
@@ -10,10 +11,8 @@ import { z } from "zod";
 export const LEGAL_DOCS = ["privacy", "aup", "terms", "refunds", "open-source"] as const;
 export type LegalDoc = (typeof LEGAL_DOCS)[number];
 export { LOCALES, type Locale } from "./locales.js";
-import type { FullLocale } from "./locales.js";
-/** The legal texts exist in these languages; other languages show the English text. */
-/** Legal texts exist in the full languages only. */
-export type LegalLocale = FullLocale;
+/** Legal texts exist in English only. */
+export type LegalLocale = "en";
 
 export const legalVarsSchema = z.object({
   operator_name: z.string().min(1),

@@ -48,6 +48,8 @@ export function vercelRoutes(headers, docsCsp, api) {
     { src: "^/api/ip/?$", dest: IP_FUNCTION },
     ...(api ? [{ src: "^/api/((?:waitlist|roadmap)(?:/.*)?)$", dest: `${api}/api/$1` }] : []),
     { src: "/api/(.*)", dest: API_PLACEHOLDER, status: 503 },
+    // The legal texts are English only; old Russian addresses go to them.
+    { src: "^/ru/legal/([^/]+)/?$", headers: { Location: "/legal/$1/" }, status: 308 },
     // One address per page: /pricing goes to /pricing/, as canonical and the sitemap say.
     { src: "^/((?:[^/]+/)*[^/.]+)$", headers: { Location: "/$1/" }, status: 308 },
     { handle: "filesystem" },
