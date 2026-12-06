@@ -11,6 +11,7 @@ interface Props {
 const { locale } = Astro.props;
 const t = STRINGS[locale].waitlist;
 const siteKey = siteConfig().turnstileSiteKey;
+import TelegramLink from "./TelegramLink.astro";
 ---
 <form class="waitlist card" method="post" action="/api/waitlist" data-errors={JSON.stringify(t.errors)} data-success={t.success} data-sending={t.sending}>
   <input type="hidden" name="locale" value={locale} />
@@ -45,6 +46,7 @@ const siteKey = siteConfig().turnstileSiteKey;
   {siteKey && <div class="cf-turnstile" data-sitekey={siteKey} data-language={locale}></div>}
   <p class="muted small">{t.consent} <a href={pageHref(locale, "/legal/privacy/")}>{t.privacyLink}</a>.</p>
   <p class="status" role="status" aria-live="polite"></p>
+  <TelegramLink locale={locale} place="waitlist-success" class="after-success" hidden />
 </form>
 
 <script>
@@ -107,6 +109,7 @@ const siteKey = siteConfig().turnstileSiteKey;
         if (result.ok) {
           status.dataset.kind = "ok";
           status.textContent = form.dataset.success ?? "";
+          form.querySelector<HTMLElement>(".after-success")?.removeAttribute("hidden");
           form.reset();
         } else {
           status.dataset.kind = "error";

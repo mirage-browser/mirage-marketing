@@ -17,12 +17,14 @@ const messages =
     ? { confirmed: p.confirm.confirmed, already: p.confirm.already, expired: p.confirm.expired, invalid: p.confirm.invalid }
     : { done: p.unsubscribe.done, invalid: p.unsubscribe.invalid };
 const network = STRINGS[locale].waitlist.errors.network;
+import TelegramLink from "./TelegramLink.astro";
 ---
 <MessagePage locale={locale} path={`/waitlist/${action}/`} title={text.title}>
   <div class="token-action" data-action={action} data-messages={JSON.stringify({ ...messages, network })}>
     <p>{text.text}</p>
     <button class="btn btn-primary" type="button">{text.button}</button>
     <p class="status" role="status" aria-live="polite"></p>
+    {action === "confirm" && <TelegramLink wrap="p" locale={locale} place="waitlist-confirm" />}
   </div>
 </MessagePage>
 
