@@ -237,6 +237,7 @@ const tileHref = (i: number) => (TILE_PAGES[i] ? pageHref(locale, `/features/${T
       </table>
     </div>
     <p class="muted small">{t.compare.note}</p>
+    <p class="again"><a class="btn btn-primary" href="#waitlist" data-umami-event="cta" data-umami-event-place="compare">{t.hero.primary}</a></p>
   </div>
 </section>
 
@@ -244,6 +245,7 @@ const tileHref = (i: number) => (TILE_PAGES[i] ? pageHref(locale, `/features/${T
   <div class="wrap">
     <PlanCards locale={locale} />
     <p class="more"><a href={pageHref(locale, "/pricing/")}>{t.pricing.allLimits}</a></p>
+    <p class="again"><a class="btn btn-primary" href="#waitlist" data-umami-event="cta" data-umami-event-place="pricing-section">{t.hero.primary}</a></p>
   </div>
 </section>
 
@@ -946,6 +948,11 @@ const tileHref = (i: number) => (TILE_PAGES[i] ? pageHref(locale, `/features/${T
   }
   .cta-panel .lead {
     margin-bottom: 0;
+  }
+
+  /* A second way to the waitlist after the long middle of the page. */
+  .again {
+    margin: 28px 0 0;
   }
 
   /* ---------- inside the app ---------- */
