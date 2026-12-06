@@ -9,8 +9,8 @@ export const USE_CASES = [
   "other",
 ] as const;
 export type UseCase = (typeof USE_CASES)[number];
-/** The system a person wants the alpha build for. */
-export const PLATFORMS = ["windows", "macos", "linux"] as const;
+/** The system a person wants the alpha build for, in release order: Windows comes last. */
+export const PLATFORMS = ["macos", "linux", "windows"] as const;
 export type Platform = (typeof PLATFORMS)[number];
 export const WAITLIST_LOCALES = ["en", "ru"] as const;
 export type WaitlistLocale = (typeof WAITLIST_LOCALES)[number];

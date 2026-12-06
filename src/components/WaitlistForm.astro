@@ -3,7 +3,6 @@ import { fullLocale } from "../lib/locales.js";
 import { pageHref } from "../lib/seo.js";
 import { STRINGS } from "../i18n/strings.js";
 import { PLATFORMS, USE_CASES } from "../lib/waitlist/types.js";
-import { fill } from "../lib/content/render.js";
 import type { Locale } from "../lib/legal.js";
 import { siteConfig } from "../lib/site.js";
 
@@ -25,7 +24,7 @@ const siteKey = siteConfig().turnstileSiteKey;
       {
         PLATFORMS.map((os, i) => (
           <label class="os-card">
-            <input type="radio" name="platform" value={os} checked={i === 0} data-label={fill(t.submitFor, { os: t.platforms[os].name })} />
+            <input type="radio" name="platform" value={os} checked={i === 0} />
             <strong>{t.platforms[os].name}</strong>
             <span>{t.platforms[os].requirement}</span>
           </label>
@@ -56,14 +55,11 @@ const siteKey = siteConfig().turnstileSiteKey;
     const status = form.querySelector<HTMLElement>(".status");
     const button = form.querySelector<HTMLButtonElement>("button[type=submit]");
     const errors = JSON.parse(form.dataset.errors ?? "{}") as Record<string, string>;
-    // The button names the build the person asked for.
-    const relabel = () => {
-      const picked = form.querySelector<HTMLInputElement>("input[name=platform]:checked");
-      if (button && picked?.dataset.label) button.textContent = picked.dataset.label;
-    };
-    form.addEventListener("change", relabel);
-    form.addEventListener("reset", () => setTimeout(relabel));
-    relabel();
+    // macOS is checked in the markup; a Linux visitor gets Linux. Windows is never preselected: it ships last.
+    if (/Linux/.test(navigator.userAgent) && !/Android/.test(navigator.userAgent)) {
+      const linux = form.querySelector<HTMLInputElement>("input[name=platform][value=linux]");
+      if (linux) linux.checked = true;
+    }
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
       if (!status || !button) return;
