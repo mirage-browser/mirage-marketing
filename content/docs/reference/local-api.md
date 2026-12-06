@@ -3,7 +3,7 @@ title: "Local API reference"
 description: "REST endpoints of the Mirage Browser desktop app for automation: profiles, start and stop."
 ---
 
-<!-- Generated from packages/runtime/openapi/local.v1.json by apps/docs/scripts/api-reference.mjs. Do not edit by hand. -->
+<!-- Generated. Do not edit by hand: the private source is the truth. -->
 
 REST API of the Mirage desktop app on 127.0.0.1. Authenticate with `Authorization: Bearer <key>`; the port is random unless fixed in settings and is published in `<dataDir>/automation/local-api.json`. Errors follow RFC 9457 with a machine `code`.
 
