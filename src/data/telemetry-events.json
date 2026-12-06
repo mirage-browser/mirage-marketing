@@ -82,6 +82,15 @@
     ]
   },
   {
+    "name": "onboarding.source",
+    "props": [
+      {
+        "name": "source",
+        "values": ["dolphin", "adspower", "gologin", "octo", "multilogin", "other", "scratch"]
+      }
+    ]
+  },
+  {
     "name": "update.installed",
     "props": [
       {
