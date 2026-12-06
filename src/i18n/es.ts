@@ -790,7 +790,14 @@ export const ES_LANDING_MAIN: Omit<LandingStrings, "nav" | "tour"> = {
       enterprise: "Enterprise: escríbenos para pedir presupuesto",
     },
   },
-  cta: { kicker: "Alfa cerrada" },
+  cta: { kicker: "Alfa cerrada", waiting: "Ya en la lista de espera: {count}." },
+  news: {
+    title: "Novedades",
+    building: "En desarrollo ahora",
+    posts: "Nuevo en el blog",
+    roadmap: "Hoja de ruta completa",
+    blog: "Todos los artículos",
+  },
 };
 
 /** The waitlist pages: check your inbox, confirm, unsubscribe and the error page. */

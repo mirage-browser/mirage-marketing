@@ -113,4 +113,11 @@ export class D1WaitlistStore implements WaitlistStore {
       .run();
     return result.meta.changes;
   }
+
+  async countConfirmed(): Promise<number> {
+    const row = await this.db
+      .prepare("SELECT COUNT(*) AS n FROM waitlist WHERE confirmed_at IS NOT NULL")
+      .first<{ n: number }>();
+    return row?.n ?? 0;
+  }
 }

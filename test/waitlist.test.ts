@@ -2,6 +2,8 @@ import { beforeEach, describe, expect, it } from "vitest";
 import {
   confirm,
   DAY,
+  PUBLIC_COUNT_MIN,
+  publicCount,
   RESEND_INTERVAL,
   signUp,
   unsubscribe,
@@ -71,6 +73,17 @@ describe.each(stores)("waitlist on %s store", (_name, makeStore) => {
       );
       await expect(deps.store.findByEmail(`${locale}@b.co`)).resolves.toMatchObject({ locale });
     }
+  });
+
+  it("shows the public count only from its threshold, rounded down to tens", async () => {
+    await expect(publicCount(deps.store)).resolves.toBeNull();
+    for (let i = 0; i < PUBLIC_COUNT_MIN + 7; i += 1) {
+      await signUp({ email: `p${i}@b.co`, locale: "en" }, undefined, deps);
+      if (i === 0) await expect(publicCount(deps.store)).resolves.toBeNull();
+      await confirm(mailer.token("confirmUrl"), deps);
+    }
+    await signUp({ email: "pending@b.co", locale: "en" }, undefined, deps);
+    await expect(publicCount(deps.store)).resolves.toBe(PUBLIC_COUNT_MIN);
   });
 
   it("confirms once, then reports already confirmed", async () => {

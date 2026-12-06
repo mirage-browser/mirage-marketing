@@ -40,6 +40,8 @@ export interface WaitlistStore {
   /** Deletes entries never confirmed and created before `before` (privacy policy: 30 days). */
   /** Unconfirmed sign-ups whose last link (or creation, if none was sent) is older than `before`. */
   purgeUnconfirmed(before: number): Promise<number>;
+  /** How many addresses are confirmed. */
+  countConfirmed(): Promise<number>;
 }
 
 export interface ConfirmationMail {

@@ -211,6 +211,14 @@ const en = {
   },
   cta: {
     kicker: "Closed alpha",
+    waiting: "Already on the waitlist: {count}.",
+  },
+  news: {
+    title: "What's new",
+    building: "Being built now",
+    posts: "New on the blog",
+    roadmap: "Full roadmap",
+    blog: "All articles",
   },
 };
 
@@ -414,6 +422,14 @@ const ru: LandingStrings = {
   },
   cta: {
     kicker: "Закрытая альфа",
+    waiting: "Уже в листе ожидания: {count}.",
+  },
+  news: {
+    title: "Что нового",
+    building: "Сейчас в работе",
+    posts: "Новое в блоге",
+    roadmap: "Вся дорожная карта",
+    blog: "Все статьи",
   },
 };
 

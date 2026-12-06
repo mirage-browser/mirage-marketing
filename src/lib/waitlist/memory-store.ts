@@ -32,6 +32,10 @@ export class MemoryWaitlistStore implements WaitlistStore {
     this.entries.delete(id);
     return Promise.resolve();
   }
+  countConfirmed() {
+    return Promise.resolve([...this.entries.values()].filter((e) => e.confirmedAt !== null).length);
+  }
+
   purgeUnconfirmed(before: number) {
     let n = 0;
     for (const [id, e] of this.entries) {
