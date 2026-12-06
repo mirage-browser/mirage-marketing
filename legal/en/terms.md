@@ -1,6 +1,6 @@
 ---
 title: Terms of Service
-version: 0.5.1
+version: 0.5.2
 updated: 2026-12-06
 status: draft
 ---
@@ -9,7 +9,7 @@ status: draft
 
 These terms are an agreement between you and the operator of Mirage ("we") about using the Mirage Browser app, cloud, API, SDK and the website {{site_url}} (together, the "Service"). By installing the app, creating an account or paying for a plan you accept these terms, the [Acceptable Use Policy](aup.md) and the [Privacy Policy](privacy.md). The operator is {{operator}}.
 
-This English version is the authoritative one. Translations are provided for convenience.
+These terms are published in English only.
 
 ## 1. Eligibility
 
