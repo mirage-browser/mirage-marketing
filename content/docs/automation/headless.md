@@ -162,6 +162,7 @@ Only one runner can use a data volume at a time. A second one refuses to start.
 | `MIRAGE_ALLOW_PLAINTEXT` | `1` allows plain HTTP on a non-loopback address | `1`, because the published port decides who reaches it |
 | `MIRAGE_CORE_PATH` | Browser core for Firefox profiles | the core in the image |
 | `MIRAGE_API_URL` | The Mirage server to sign in to. `https://` only | set when the image is built |
+| `MIRAGE_REMOTE_COMMANDS` | `1`: start and stop profiles on commands that other devices of the account sign; `0`: do not take them, they expire on the server | off |
 | `MIRAGE_XVFB` | `0` turns the virtual display off; profiles then start only with `headless: true` | on |
 
 If you publish the port under another number, for example `-p 127.0.0.1:8080:35000`, set `MIRAGE_PUBLIC_URL=http://127.0.0.1:8080`: the runner refuses requests that name an address it does not know.
