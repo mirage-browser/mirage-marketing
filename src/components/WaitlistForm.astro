@@ -10,7 +10,9 @@ interface Props {
 }
 const { locale } = Astro.props;
 const t = STRINGS[locale].waitlist;
-const siteKey = siteConfig().turnstileSiteKey;
+const { turnstileSiteKey: siteKey, siteUrl } = siteConfig();
+// The page a friend gets: the home page in this language, marked so analytics counts invitations.
+const inviteUrl = new URL(`${pageHref(locale, "/")}?utm_source=invite&utm_medium=waitlist`, siteUrl).href;
 import TelegramLink from "./TelegramLink.astro";
 ---
 <form class="waitlist card" method="post" action="/api/waitlist" data-errors={JSON.stringify(t.errors)} data-success={t.success} data-sending={t.sending}>
@@ -46,6 +48,9 @@ import TelegramLink from "./TelegramLink.astro";
   {siteKey && <div class="cf-turnstile" data-sitekey={siteKey} data-language={locale}></div>}
   <p class="muted small">{t.consent} <a href={pageHref(locale, "/legal/privacy/")}>{t.privacyLink}</a>.</p>
   <p class="status" role="status" aria-live="polite"></p>
+  <p class="after-success" hidden>
+    <button class="btn btn-ghost share" type="button" data-url={inviteUrl} data-copied={t.shareCopied}>{t.share}</button>
+  </p>
   <TelegramLink locale={locale} place="waitlist-success" class="after-success" hidden />
 </form>
 
@@ -79,6 +84,27 @@ import TelegramLink from "./TelegramLink.astro";
       observer.observe(form);
       form.addEventListener("focusin", load, { once: true });
     }
+    // Invite a friend: the system share sheet where there is one, otherwise the link goes to the clipboard.
+    const share = form.querySelector<HTMLButtonElement>("button.share");
+    share?.addEventListener("click", async () => {
+      const url = share.dataset.url ?? location.origin;
+      if (navigator.share) {
+        try {
+          await navigator.share({ url });
+          track("invite", { method: "share" });
+        } catch {
+          // Closed the share sheet: nothing to do.
+        }
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+        share.textContent = share.dataset.copied ?? url;
+        track("invite", { method: "copy" });
+      } catch {
+        share.textContent = url;
+      }
+    });
     form.addEventListener("change", (event) => {
       const input = event.target;
       if (input instanceof HTMLInputElement && input.name === "platform") track("waitlist-platform", { os: input.value });
@@ -109,7 +135,7 @@ import TelegramLink from "./TelegramLink.astro";
         if (result.ok) {
           status.dataset.kind = "ok";
           status.textContent = form.dataset.success ?? "";
-          form.querySelector<HTMLElement>(".after-success")?.removeAttribute("hidden");
+          for (const el of form.querySelectorAll<HTMLElement>(".after-success")) el.removeAttribute("hidden");
           form.reset();
         } else {
           status.dataset.kind = "error";
