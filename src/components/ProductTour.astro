@@ -1,0 +1,157 @@
+---
+// The hero's product view: real screens of the desktop app, one per tab. Nothing is redrawn,
+// so the site shows exactly what the app looks like today.
+import AppShot from "./AppShot.astro";
+import { LANDING } from "../i18n/landing.js";
+import { WINDOWS } from "../lib/app-shots.js";
+import type { Locale } from "../lib/locales.js";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = LANDING[locale].tour;
+const sizes = "(min-width: 1244px) 1180px, (max-width: 700px) 760px, calc(100vw - 2 * var(--gutter))";
+---
+<div class="tour" data-tour>
+  <div class="tabs" role="tablist" aria-label={t.label}>
+    {WINDOWS.map((id, i) => (
+      <button type="button" role="tab" id={`tour-tab-${id}`} aria-controls={`tour-${id}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>
+        {t.screens[id].title}
+      </button>
+    ))}
+  </div>
+  {WINDOWS.map((id, i) => (
+    <figure class="screen" id={`tour-${id}`} role="tabpanel" aria-labelledby={`tour-tab-${id}`} hidden={i !== 0}>
+      <div class="frame">
+        <AppShot locale={locale} name={id} alt={t.alt[id]} sizes={sizes} eager={i === 0} />
+      </div>
+      <figcaption>
+        <span>{t.screens[id].text}</span>
+        <span class="note">{t.note}</span>
+      </figcaption>
+    </figure>
+  ))}
+</div>
+
+<script>
+  for (const tour of document.querySelectorAll<HTMLElement>("[data-tour]")) {
+    const tabs = [...tour.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const panels = [...tour.querySelectorAll<HTMLElement>('[role="tabpanel"]')];
+    const select = (index: number, focus: boolean) => {
+      tabs.forEach((tab, i) => {
+        const on = i === index;
+        tab.setAttribute("aria-selected", String(on));
+        tab.tabIndex = on ? 0 : -1;
+        panels[i]!.hidden = !on;
+      });
+      tabs[index]!.scrollIntoView({ block: "nearest", inline: "nearest" });
+      if (focus) tabs[index]!.focus();
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener("click", () => select(i, false));
+      tab.addEventListener("keydown", (event) => {
+        const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+        if (event.key === "Home") select(0, true);
+        else if (event.key === "End") select(tabs.length - 1, true);
+        else if (step) select((i + step + tabs.length) % tabs.length, true);
+        else return;
+        event.preventDefault();
+      });
+    });
+  }
+</script>
+
+<style>
+  .tour {
+    display: grid;
+    gap: 16px;
+  }
+  .tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 4px;
+    margin: 0 -4px;
+  }
+  .tabs::-webkit-scrollbar {
+    display: none;
+  }
+  [role="tab"] {
+    flex: none;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 7px 14px;
+    cursor: pointer;
+    transition:
+      color 0.15s var(--ease),
+      border-color 0.15s var(--ease),
+      background 0.15s var(--ease);
+  }
+  [role="tab"]:hover {
+    color: var(--text);
+    border-color: var(--border-strong);
+  }
+  [role="tab"][aria-selected="true"] {
+    color: var(--accent-fg, #04201e);
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  [role="tab"]:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .screen {
+    margin: 0;
+  }
+  /* On a phone a whole window is too small to read: show it larger and let it scroll sideways. */
+  @media (max-width: 700px) {
+    .frame {
+      overflow-x: auto;
+      margin-inline: calc(-1 * var(--gutter));
+      padding-inline: var(--gutter);
+      scrollbar-width: thin;
+    }
+    .frame > :global(.shot) {
+      width: 760px;
+      max-width: none;
+    }
+  }
+  .screen:not([hidden]) {
+    animation: show 0.35s var(--ease-out);
+  }
+  figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 24px;
+    margin-top: 14px;
+    font-size: 0.9375rem;
+    color: var(--text-muted);
+  }
+  figcaption > span:first-child {
+    max-width: 68ch;
+    color: var(--text);
+  }
+  .note {
+    font-size: 0.8125rem;
+    color: var(--text-faint);
+  }
+  @keyframes show {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .screen:not([hidden]) {
+      animation: none;
+    }
+  }
+</style>

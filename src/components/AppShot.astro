@@ -1,0 +1,43 @@
+---
+// One screenshot of the app in a window frame. `sizes` tells the browser how wide it shows.
+import { shotImage, type CropShot, type WindowShot } from "../lib/app-shots.js";
+import type { Locale } from "../lib/locales.js";
+
+interface Props {
+  locale: Locale;
+  name: WindowShot | CropShot;
+  crop?: boolean;
+  alt: string;
+  sizes: string;
+  /** The first screen of the page loads it at once. */
+  eager?: boolean;
+}
+const { locale, name, crop = false, alt, sizes, eager = false } = Astro.props;
+const image = shotImage(locale, name, crop);
+---
+<img
+  class="shot"
+  src={image.src}
+  srcset={image.srcset}
+  sizes={sizes}
+  width={image.width}
+  height={image.height}
+  alt={alt}
+  loading={eager ? "eager" : "lazy"}
+  fetchpriority={eager ? "high" : "auto"}
+  decoding="async"
+/>
+
+<style>
+  .shot {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    border: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
+    background: #11161a;
+    box-shadow:
+      0 1px 0 color-mix(in srgb, var(--text) 8%, transparent) inset,
+      0 30px 80px -30px rgb(0 0 0 / 0.8);
+  }
+</style>
