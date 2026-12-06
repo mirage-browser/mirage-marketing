@@ -587,6 +587,8 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
       "automation.used": "A automação foi usada: Local API, SDK, CLI ou MCP.",
       "app.recovered":
         "Depois de uma falha do app inteiro, o usuário respondeu à janela de recuperação: quantos perfis estavam abertos (uma faixa) e se nenhum, alguns ou todos foram reabertos.",
+      "onboarding.source":
+        "A resposta na primeira execução sobre de qual navegador você está vindo, ou se está começando do zero: uma das opções da lista, nunca texto livre.",
       "update.installed": "Uma atualização do app foi instalada pelo canal estável ou beta.",
     },
   },

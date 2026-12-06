@@ -420,6 +420,8 @@ const en = {
       "automation.used": "Automation was used: local API, SDK, CLI or MCP.",
       "app.recovered":
         "After a crash of the whole app, the user answered the Recovery window: how many profiles were open (a range) and whether none, some or all were opened again.",
+      "onboarding.source":
+        "The first-run answer to which browser you are moving from, or starting from scratch: one of the listed choices, never free text.",
       "update.installed": "An app update was installed from the stable or beta channel.",
     } satisfies Record<TelemetryEventName, string>,
   },
@@ -933,6 +935,8 @@ const ru: Strings = {
       "automation.used": "Использована автоматизация: локальный API, SDK, CLI или MCP.",
       "app.recovered":
         "После падения всего приложения пользователь ответил в окне «Восстановление»: сколько профилей было открыто (диапазон) и открыты ли снова ни один, часть или все.",
+      "onboarding.source":
+        "Ответ на первом запуске, с какого браузера вы переходите или начинаете с нуля: один из вариантов списка, без свободного текста.",
       "update.installed": "Установлено обновление приложения из канала stable или beta.",
     },
   },
