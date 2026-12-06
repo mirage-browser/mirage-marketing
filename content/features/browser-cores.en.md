@@ -1,8 +1,8 @@
 ---
 slug: "browser-cores"
 title: "Firefox or Chrome profiles in Mirage: which core to pick?"
-description: "Mirage profiles run on a Firefox-based core built on Camoufox, and a Chrome-based core is being rolled out. What each core supports and how to choose."
-answer: "Mirage profiles run on a Firefox-based core built on the open Camoufox project. A Chrome-based core is being rolled out computer by computer: once it is offered, the Browser field lets you pick it for new profiles. Choose Chrome for Chrome extensions, Puppeteer or Selenium; choose Firefox for a different engine than most of your niche."
+description: "Mirage profiles run on a Firefox-based core built on Camoufox, and a Chrome-based core is in development. What each core supports and how to choose."
+answer: "Mirage profiles run on a Firefox-based core built on the open Camoufox project. A Chrome-based core is in development and not yet offered: once it ships, the Browser field lets you pick it for new profiles. Choose Chrome for Chrome extensions, Puppeteer or Selenium; choose Firefox for a different engine than most of your niche."
 updated: "2026-12-05"
 order: 4
 demo: "none"
@@ -12,7 +12,7 @@ demo: "none"
 
 | | Firefox-based core | Chrome-based core |
 |---|---|---|
-| Status | Default for every profile | Rolled out gradually, appears in the Browser field when offered |
+| Status | Default for every profile | In development, appears in the Browser field once released |
 | Built on | Camoufox, an open-source project | Chromium |
 | Extensions | Firefox add-ons | Chrome extensions |
 | Playwright | Yes | Yes |

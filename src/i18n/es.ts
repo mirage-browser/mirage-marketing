@@ -51,106 +51,87 @@ export const ES_STRINGS: Pick<Strings, "meta" | "nav" | "footer" | "legal"> = {
   } satisfies Record<LegalDoc, string>,
 };
 
-export const ES_LANDING: Pick<LandingStrings, "nav" | "demo"> = {
+export const ES_LANDING: Pick<LandingStrings, "nav" | "tour"> = {
   nav: { main: "Principal", menu: "Menú" },
-  demo: {
-    label: "Interfaz de Mirage Browser, mostrada como ilustración",
-    sidebar: [
-      "Perfiles",
-      "Proxies",
-      "Plantillas",
-      "Sincronizador",
-      "Automatización",
-      "Agentes",
-      "Grabaciones",
-      "Equipo",
+  tour: {
+    label: "Pantallas de la aplicación Mirage Browser",
+    note: "Pantallas de la versión actual con datos de demostración, no una maqueta.",
+    kicker: "Dentro de la aplicación",
+    title: "Aquí es donde vas a trabajar",
+    lead: "Pantallas reales de la versión actual. Nombres, proxies y direcciones son datos de demostración. La aplicación aún no está en español, por eso las pantallas están en inglés.",
+    screens: {
+      profiles: {
+        title: "Perfiles",
+        text: "Cada perfil es un navegador aparte: carpetas, etiquetas, estado, su proxy con el país de salida y una nota de coherencia.",
+      },
+      editor: {
+        title: "Editor de perfil",
+        text: "Todo sobre el perfil en una pantalla: nombre, carpeta, estado, etiquetas, notas y páginas de inicio, junto a lo que verán los sitios.",
+      },
+      fingerprint: {
+        title: "Huella digital",
+        text: "El dispositivo sale de una base de dispositivos reales, así que user agent, plataforma, pantalla, hilos de CPU y gráficos encajan entre sí.",
+      },
+      proxies: {
+        title: "Proxies",
+        text: "Pega una lista en cualquier formato habitual: Mirage comprueba cada proxy y muestra la ciudad de salida, el tipo de IP y la latencia.",
+      },
+      bulk: {
+        title: "Acciones en bloque",
+        text: "Selecciona perfiles y actúa sobre todos a la vez: abrir, detener, mover, cambiar el proxy, etiquetar o eliminar.",
+      },
+      scenarios: {
+        title: "Escenarios",
+        text: "Los escenarios sin código abren páginas, rellenan campos, leen valores y repiten pasos en cualquier perfil.",
+      },
+      agents: {
+        title: "Agentes de IA",
+        text: "Los agentes de IA solo usan perfiles con una política, y los pagos, las contraseñas y la concesión de acceso siempre te esperan.",
+      },
+    },
+    rows: [
+      {
+        title: "Cientos de perfiles en una tabla",
+        text: "Carpetas, etiquetas, estados y favoritos separan clientes y proyectos. La columna de proxy muestra el país de salida, y la nota de coherencia avisa antes de que un sitio note una incoherencia.",
+      },
+      {
+        title: "Huella de un dispositivo real",
+        text: "Mirage usa un dispositivo grabado, así que user agent, plataforma, pantalla y gráficos concuerdan. Zona horaria e idioma siguen la salida del proxy, y el resumen de la derecha muestra lo que verá un sitio.",
+      },
+      {
+        title: "Proxies comprobados antes de abrir",
+        text: "Pega proxies HTTP o SOCKS5 una vez. Cada uno se comprueba en latencia, IP de salida, ciudad y tipo, y la lista muestra cuántos perfiles lo usan.",
+      },
+      {
+        title: "La rutina, en escenarios",
+        text: "Graba los pasos o créalos sin código, ejecútalos en un perfil o en muchos, y también desde la API, la CLI o el SDK.",
+      },
+      {
+        title: "Agentes de IA con tus reglas",
+        text: "Claude, Cursor y otros clientes MCP solo trabajan en los perfiles que permitiste. Gastar dinero, escribir contraseñas y conceder acceso siempre esperan tu respuesta.",
+      },
+      {
+        title: "Una acción para muchos perfiles",
+        text: "Selecciona tantos perfiles como quieras para abrir, detener, mover a una carpeta, cambiar el proxy o etiquetarlos en un paso.",
+      },
     ],
-    search: "Buscar perfiles",
-    create: "Crear perfil",
-    columns: { state: "Estado", name: "Nombre", proxy: "Proxy", sync: "Nube" },
-    states: { running: "En marcha", stopped: "Detenido", syncing: "Sincronizando" },
-    encrypted: "Cifrado",
-    local: "Solo local",
-    statusBar: "Los servicios de Mirage están en marcha",
-    agentTitle: "Se necesita aprobación",
-    agentRequest: "El agente quiere enviar el formulario de compra en shop.example",
-    agentPolicy: "Política “Prudente”: 3 sitios permitidos, sin acceso a contraseñas",
-    allow: "Permitir una vez",
-    deny: "Rechazar",
-    approved: "Permitido una vez y anotado en el registro del agente",
-    denied: "Rechazado y anotado en el registro del agente",
-    journal: "Registro",
-    journalRows: [
-      "Abrió shop.example/cart",
-      "Leyó la página: 14 elementos",
-      "Rellenó el formulario de envío",
-    ],
-    syncLeading: "Ventana principal",
-    syncLeadingTag: "Principal",
-    syncOk: "Sincronizado",
-    syncPaused: "En pausa: elemento no encontrado",
-    syncRepeated: "repetido",
-    retry: "Reintentar",
-    skip: "Saltar paso",
-    boxTitle: "Grabación de la sesión",
-    boxStored: "Cifrada, guardada en este ordenador",
-    proxy: {
-      check: "Comprobar todos",
-      checking: "Comprobando",
-      changeIp: "Cambiar IP",
-      columns: { name: "Proxy", exit: "IP de salida", ping: "Latencia" },
-      failed: "Sin respuesta",
-      hint: "Los proxies móviles cambian de IP con un enlace, sin salir de la app.",
+    alt: {
+      profiles: "Mirage Browser: la lista de perfiles con carpetas, etiquetas, proxies y notas de coherencia",
+      editor: "Mirage Browser: el editor de perfil",
+      fingerprint: "Mirage Browser: la pestaña de huella digital de un perfil",
+      editorProxy:
+        "Mirage Browser: la pestaña de proxy de un perfil con el lugar que el perfil va a declarar",
+      proxies: "Mirage Browser: la lista de proxies con ubicación, tipo de IP y estado",
+      bulk: "Mirage Browser: tres perfiles seleccionados y la barra de acciones en bloque",
+      scenarios: "Mirage Browser: la lista de escenarios",
+      api: "Mirage Browser: la API local y las claves de API",
+      agents: "Mirage Browser: políticas de agentes para cada perfil",
+      templates: "Mirage Browser: plantillas de perfil",
+      palette: "Mirage Browser: la paleta de comandos",
+      integrations: "Mirage Browser: webhooks y el bot de Telegram",
+      quickstart: "Mirage Browser: el inicio rápido para la CLI, TypeScript y Python",
+      recordings: "Mirage Browser: ajustes de grabación",
     },
-    template: {
-      title: "Plantilla “Tiendas UE”",
-      fields: [
-        ["Sistema", "Windows 11"],
-        ["Proxy", "El menos usado con la etiqueta “eu-res”"],
-        ["Extensiones", "2"],
-        ["Carpeta", "Tiendas"],
-      ],
-      create: "Crear 3 perfiles",
-      again: "Crear 3 más",
-      created: "Cada perfil nuevo recibió su propio dispositivo:",
-      columns: { name: "Perfil", screen: "Pantalla", zone: "Zona horaria", gpu: "Gráficos" },
-    },
-    scenario: {
-      title: "Escenario “Comprobar el estado del pedido”",
-      steps: [
-        "Abrir shop.example/orders",
-        "Esperar la lista de pedidos",
-        "Leer el estado del primer pedido",
-        "Si es “Retrasado”, enviar un webhook",
-        "Cerrar la página",
-      ],
-      run: "Ejecutar en 3 perfiles",
-      done: "Hecho: 3 de 3 perfiles, sin errores",
-      hint: "Se monta con bloques o se escribe en JSON. La entrada se mueve como la de una persona.",
-    },
-    syncType: "Escriba en la ventana principal",
-    syncPlaceholder: "Buscar en el catálogo",
-    team: {
-      title: "Equipo “Tiendas”",
-      member: "Rol de Ana",
-      roles: { admin: "Admin", manager: "Gestor", member: "Miembro", viewer: "Lector" },
-      rights: [
-        "Abrir perfiles",
-        "Editar perfiles y proxies",
-        "Usar contraseñas guardadas",
-        "Invitar a personas",
-      ],
-      hint: "El acceso se da con claves, no con una contraseña compartida. El rol decide qué puede hacer cada uno.",
-      yes: "permitido",
-      no: "no permitido",
-    },
-    boxEvents: [
-      "Página abierta",
-      "Clic: “Añadir al carrito”",
-      "Error de red 502",
-      "Página abierta",
-      "Formulario enviado",
-    ],
   },
 };
 
@@ -198,8 +179,9 @@ export const ES_CONTENT: Partial<ContentUi> = {
   featuresLead: "Cada parte de la app en su propia página: qué hace, cómo usarla, con ejemplos para copiar.",
   copy: "Copiar",
   copied: "Copiado",
-  tryIt: "Pruébelo aquí",
-  tryItNote: "Un modelo funcional de la pantalla de la app. No se envía nada.",
+  inApp: "En la app",
+  inAppNote:
+    "Pantallas de la versión actual con datos de demostración, no una maqueta. La app aún no está en español.",
   updated: "Actualizado el {date}",
   cta: "Unirse a la lista de espera",
   ctaNote: "Mirage Browser está en alfa cerrada. Las versiones se envían por invitación.",
@@ -409,7 +391,7 @@ export const ES_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
       },
       {
         q: "¿Qué motor de navegador usa Mirage?",
-        a: "El núcleo principal está basado en Firefox, construido sobre el proyecto de código abierto Camoufox, y comprobamos la coherencia de la huella en nuestro propio banco de pruebas de detección antes de cada versión del núcleo. Los perfiles con núcleo Chromium se están desplegando poco a poco.",
+        a: "El núcleo principal está basado en Firefox, construido sobre el proyecto de código abierto Camoufox, que cambia los valores de la huella dentro del motor y no con scripts en la página. Un núcleo Chromium construido igual está en desarrollo.",
       },
       {
         q: "¿Podéis ver lo que hago en los perfiles?",
@@ -687,7 +669,7 @@ export const ES_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
 };
 
 /** The landing blocks besides the header and the app demo. */
-export const ES_LANDING_MAIN: Omit<LandingStrings, "nav" | "demo"> = {
+export const ES_LANDING_MAIN: Omit<LandingStrings, "nav" | "tour"> = {
   stats: [
     { title: "Cifrado en tu dispositivo", text: "Nuestros servidores solo guardan texto cifrado" },
     { title: "10 perfiles gratis", text: "Con todas las funciones, la API y el MCP" },

@@ -39,7 +39,7 @@ MIRAGE_API_KEY=mrg_… npx tsx script.ts
 | `profiles.list({ q, sort, dir, limit, offset })` | Страница профилей |
 | `profiles.iterate({ q, sort, dir, limit })` | Все профили через `for await` |
 | `profiles.get(id)`, `profiles.find(name)` | Профиль по id или точному имени |
-| `profiles.create({ name, os, notes, proxyId, folderId, tagIds, templateId })` | Создать профиль с ОС устройства, прокси, папкой и тегами |
+| `profiles.create({ name, os, coreKind, notes, proxyId, folderId, tagIds, templateId })` | Создать профиль с ОС устройства, браузером (`"camoufox"` для Firefox, `"chromium"` для Chrome), прокси, папкой и тегами |
 | `profiles.update(id, patch)` | Изменить имя, заметки, статус, `proxyId`, `folderId` или весь набор `tagIds` |
 | `profiles.list({ scope: "trash" \| "running", folderId, tagId, status })` | Фильтры списка; `folderId: "none"` для профилей вне папок |
 | `profiles.delete(id)`, `profiles.restore(id)` | В корзину (30 дней) и обратно; запущенный профиль не удаляется |
@@ -48,7 +48,9 @@ MIRAGE_API_KEY=mrg_… npx tsx script.ts
 | `profiles.start(id, { headless, automation })` | Запуск; с `automation` в ответе одноразовый `wsEndpoint` |
 | `profiles.stop(id)` | Остановка |
 | `profiles.connect(id, { headless })` | Запустить при необходимости и подключить Playwright (Firefox или Chromium, по профилю): `{ browser, context, profile }` |
+| `profiles.mark(id, text)` | Поставить отметку с заметкой в [записи](/docs/ru/guides/recordings/) профиля |
 | `proxies.list`, `get`, `create`, `import`, `update`, `delete`, `check`, `changeIp` | Менеджер прокси |
+| `extensions.list`, `get`, `search`, `add`, `setAutoUpdate`, `update`, `delete`, `install(id, profileIds)`, `uninstall(id, profileIds)`, `ofProfile(profileId)` | [Библиотека расширений](/docs/ru/guides/extensions-cookies/) |
 
 ## Python
 
@@ -100,6 +102,10 @@ human.type("me@example.com", page.get_by_label("Email"))
 
 Параметры: `speed` (2 — вдвое быстрее), `seed`, чтобы повторить те же движения, и `typeLimit` (`type_limit`): из текста длиннее этого порога (80 символов по умолчанию) печатаются первые 20 символов, остальное вставляется, как человек вставляет длинный текст. ИИ-агенты, подключённые через MCP, используют этот же ввод для каждого клика и заполнения поля.
 
+## Читать страницу как человек
+
+`browse(page, human, { seconds, maxSeconds, links, acceptCookies })` остаётся на странице `seconds` секунд (или случайное время до `maxSeconds`), прокручивает её на разную длину с паузами, двигает мышь, переходит максимум по `links` ссылкам того же сайта и с `acceptCookies` принимает баннеры cookie. В ответе — пройденные ссылки, число принятых баннеров и прокруток. Прогрев профилей в приложении работает на том же коде. В Python: `browse(page, human, seconds=30, links=2, accept_cookies=True)` или `async_browse` для `async_playwright`.
+
 ## Playwright без SDK
 
 Запустите профиль с автоматизацией и подключитесь клиентом Firefox из Playwright: Firefox-профили не говорят по CDP, поэтому `connectOverCDP` для них не подходит. Chrome-профили принимают `chromium.connect` и CDP-клиенты (см. ниже).
@@ -124,7 +130,7 @@ const context = browser.contexts()[0]!;
 |---|---|---|
 | `wsEndpoint` | Playwright `chromium.connect` | Минорная версия Playwright должна совпадать с `playwrightVersion` |
 | `cdpEndpoint` | Puppeteer `browserWSEndpoint`, Playwright `connectOverCDP`, другие CDP-клиенты | Любая версия: Mirage проверяет версию протокола браузера, а не клиента |
-| `debuggerAddress` | Selenium ChromeDriver `debuggerAddress` | `127.0.0.1:<порт>`, пока профиль работает |
+| `debuggerAddress` | Selenium ChromeDriver `debuggerAddress` | Только при запуске с `debugger: true`; `127.0.0.1:<порт>`, пока жива сессия |
 
 ```ts
 import puppeteer from "puppeteer-core";
@@ -139,7 +145,7 @@ await browser.disconnect(); // профиль остаётся открытым
 ```python
 from selenium import webdriver
 
-endpoint = mirage.profiles.start(profile["id"], automation=True)["automation"]
+endpoint = mirage.profiles.start(profile["id"], automation=True, debugger=True)["automation"]
 options = webdriver.ChromeOptions()
 options.debugger_address = endpoint["debuggerAddress"]
 driver = webdriver.Chrome(options=options)  # ChromeDriver для Chrome 158
@@ -152,7 +158,7 @@ driver.service.stop()  # отключается, профиль остаётся
 Что важно знать:
 
 - Ответ на запуск рассчитан на одного клиента: у `wsEndpoint` и `cdpEndpoint` общий одноразовый токен, его забирает тот адрес, который открыли первым. Для другого клиента запустите профиль ещё раз.
-- Порт отладки закрывается, когда профиль останавливается, или через 10 секунд после ухода последнего клиента.
+- Порт отладки открывается только при запуске с `debugger: true` (`debugger=True` в Python). Ключа он не требует: любая программа на компьютере, которая его найдёт, управляет профилем, пока жива сессия. Он закрывается, когда профиль останавливается, через 10 секунд после ухода последнего клиента или сразу, когда сессию забрал `wsEndpoint` или `cdpEndpoint`.
 - Отпечаток и прокси профиля остаются за Mirage. Команды, которые их меняют (`Emulation.setUserAgentOverride`, `Emulation.setTimezoneOverride`, `Browser.setProxy` и подобные), и сама цель браузера отклоняются с объяснением причины; остальной скрипт продолжает работать. Playwright открывает свои CDP-сессии через цель браузера, поэтому `newCDPSession` и `newBrowserCDPSession` на Chrome-профилях недоступны; Puppeteer и Selenium обходятся без них.
 - ИИ-агенты через MCP работают и с Chrome-профилями. Защищённый клик проверяет элемент в изолированном мире страницы, а не внутри ядра браузера, поэтому клик, ушедший во фрейм другого сайта, агент получает как неподтверждённый и смотрит страницу заново.
 

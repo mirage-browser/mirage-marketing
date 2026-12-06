@@ -28,7 +28,7 @@ Only programs on this computer can connect. Browser pages cannot call it, as wit
 
 The start answer has `automation.browser`, the core the profile runs on:
 
-- `chromium` (Chrome profiles): `automation.wsEndpoint` is a CDP address, so `chromium.connectOverCDP`, Puppeteer's `puppeteer.connect({ browserWSEndpoint })` and other CDP clients work as with Dolphin, with any Playwright or Puppeteer version. `automation.debuggerAddress` is for Selenium (see [SDK](/docs/automation/sdk/#chrome-profiles-puppeteer-selenium-and-cdp)).
+- `chromium` (Chrome profiles): `automation.wsEndpoint` is a CDP address, so `chromium.connectOverCDP`, Puppeteer's `puppeteer.connect({ browserWSEndpoint })` and other CDP clients work as with Dolphin, with any Playwright or Puppeteer version. `automation.debuggerAddress` (only with `&debugger=1` in the start URL) is for Selenium (see [SDK](/docs/automation/sdk/#chrome-profiles-puppeteer-selenium-and-cdp)).
 - `firefox` (Firefox profiles): `automation.wsEndpoint` is a Playwright address. Connect with `firefox.connect`; your Playwright must have the minor version in `automation.playwrightVersion`.
 
 `automation.wsUrl` is the whole address in both cases.
