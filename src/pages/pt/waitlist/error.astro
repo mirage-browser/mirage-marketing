@@ -1,0 +1,17 @@
+---
+import MessagePage from "../../../components/MessagePage.astro";
+import { STRINGS } from "../../../i18n/strings.js";
+const t = STRINGS["pt"];
+---
+<MessagePage locale="pt" path="/waitlist/error/" title={t.pages.error.title}>
+  <p class="status" data-kind="error" data-errors={JSON.stringify(t.waitlist.errors)} id="reason"></p>
+  <p><a class="btn btn-primary" href={"/pt/#waitlist"}>{t.pages.error.back}</a></p>
+</MessagePage>
+<script>
+  const el = document.getElementById("reason");
+  if (el) {
+    const errors = JSON.parse(el.dataset.errors ?? "{}") as Record<string, string>;
+    const reason = new URLSearchParams(location.search).get("reason") ?? "network";
+    el.textContent = errors[reason] ?? errors.network ?? "";
+  }
+</script>

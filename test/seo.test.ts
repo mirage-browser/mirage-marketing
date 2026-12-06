@@ -59,8 +59,27 @@ describe("sitemap and robots", () => {
   it("builds exactly the pages each partial language lists", () => {
     for (const [locale, paths] of Object.entries(PARTIAL_PATHS)) {
       expect(paths.length, locale).toBeGreaterThan(0);
-      expect(routes(join(pagesDir, locale), paths), locale).toEqual([...paths].sort());
+      const indexed = routes(join(pagesDir, locale), paths).filter(
+        (r) => !NOINDEX_PREFIXES.some((p) => r.startsWith(p)),
+      );
+      expect(indexed, locale).toEqual([...paths].sort());
       for (const path of paths) expect(INDEXED_PATHS, `${locale} ${path}`).toContain(path);
+    }
+  });
+
+  it("has the waitlist pages in every language, so its emails link to pages in that language", () => {
+    const waitlist = [
+      "/waitlist/check-email/",
+      "/waitlist/confirm/",
+      "/waitlist/error/",
+      "/waitlist/unsubscribe/",
+    ];
+    for (const locale of LOCALES) {
+      const dir = locale === "en" ? pagesDir : join(pagesDir, locale);
+      expect(
+        routes(dir).filter((r) => r.startsWith("/waitlist/")),
+        locale,
+      ).toEqual(waitlist);
     }
   });
 

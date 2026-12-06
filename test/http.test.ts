@@ -81,6 +81,16 @@ describe("waitlist HTTP", () => {
       deps,
     );
     expect(bad.headers.get("location")).toBe("https://example.test/waitlist/error/?reason=invalid");
+    const pt = await handleSignUp(
+      post("/api/waitlist", "email=nope&locale=pt", "application/x-www-form-urlencoded"),
+      deps,
+    );
+    expect(pt.headers.get("location")).toBe("https://example.test/pt/waitlist/error/?reason=invalid");
+    const unknown = await handleSignUp(
+      post("/api/waitlist", "email=nope&locale=xx", "application/x-www-form-urlencoded"),
+      deps,
+    );
+    expect(unknown.headers.get("location")).toBe("https://example.test/waitlist/error/?reason=invalid");
   });
 
   it("refuses cross-site posts", async () => {

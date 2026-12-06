@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { DAY, RESEND_INTERVAL } from "../waitlist/core.js";
 import { hashToken, newId, newToken } from "../waitlist/tokens.js";
-import { LOCALES, fullLocale } from "../locales.js";
+import { LOCALES } from "../locales.js";
 import { isVotable } from "./items.js";
 import type { HumanCheck, VoteStore, VoterMailer } from "./types.js";
 
@@ -99,7 +99,7 @@ export async function requestLink(
   try {
     await deps.mailer.sendVoterLink({
       to: input.email,
-      locale: fullLocale(input.locale),
+      locale: input.locale,
       link: `${deps.origin}${prefix}/roadmap/#voter=${token}`,
     });
   } catch (error) {

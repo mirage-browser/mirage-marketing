@@ -1,5 +1,4 @@
 ---
-import { fullLocale } from "../lib/locales.js";
 import { pageHref } from "../lib/seo.js";
 import { STRINGS } from "../i18n/strings.js";
 import { PLATFORMS, USE_CASES } from "../lib/waitlist/types.js";
@@ -14,7 +13,7 @@ const t = STRINGS[locale].waitlist;
 const siteKey = siteConfig().turnstileSiteKey;
 ---
 <form class="waitlist card" method="post" action="/api/waitlist" data-errors={JSON.stringify(t.errors)} data-success={t.success} data-sending={t.sending}>
-  <input type="hidden" name="locale" value={fullLocale(locale)} />
+  <input type="hidden" name="locale" value={locale} />
   <div class="hp" aria-hidden="true">
     <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
   </div>
