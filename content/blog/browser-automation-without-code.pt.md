@@ -1,6 +1,7 @@
 ---
 slug: "browser-automation-without-code"
 title: "Gravador, blocos, código ou agente de IA: qual automação de navegador usar?"
+seoTitle: "Gravador, blocos, código ou agente IA: qual automação?"
 description: "Quatro formas de automatizar uma tarefa no navegador sem contratar um desenvolvedor, para que cada uma serve, onde cada uma quebra e como passar de uma para a outra sem começar do zero."
 answer: "Grave a tarefa uma vez se ela for curta e sempre igual. Use blocos quando ela precisar de variáveis, esperas e condições. Passe para código quando precisar dos seus dados, de novas tentativas e de centenas de execuções. Use um agente de IA quando a tarefa mudar a cada vez e couber em palavras, sob limites aprovados por uma pessoa."
 updated: "2026-12-05"

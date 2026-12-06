@@ -1,6 +1,7 @@
 ---
 slug: "team-access"
 title: "How do I share browser profiles with a team without sharing passwords?"
+seoTitle: "Share browser profiles with a team, not passwords"
 description: "Mirage teams share profiles end to end encrypted: invite by link or e-mail, check a safety number, give roles per section and limit what each member can do with a profile."
 answer: "Create a team in Mirage and invite people by link or e-mail. Each member gets a role, such as manager, member or viewer, and access to the folders and profiles they need. Team data is end-to-end encrypted with keys on members' devices. Removing someone changes the team key at once, so they cannot read anything new."
 updated: "2026-12-05"

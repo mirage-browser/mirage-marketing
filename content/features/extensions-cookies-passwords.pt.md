@@ -1,6 +1,7 @@
 ---
 slug: "extensions-cookies-passwords"
 title: "Como adicionar extensões, cookies e senhas salvas a muitos perfis de navegador?"
+seoTitle: "Extensões, cookies e senhas em muitos perfis"
 description: "O Mirage mantém uma biblioteca de extensões para todos os perfis, importa e exporta cookies em JSON, Netscape e Base64 e importa senhas salvas de um CSV de qualquer gerenciador de senhas."
 answer: "Adicione uma extensão à biblioteca do Mirage uma vez e instale-a em todos os perfis, numa pasta, numa tag ou nos perfis escolhidos. Importe cookies em muitos perfis de uma vez a partir de JSON, cookies.txt ou Base64, pelo nome do arquivo. Importe senhas salvas de um CSV do Chrome, Firefox, Bitwarden, 1Password ou KeePass direto no perfil."
 updated: "2026-12-05"

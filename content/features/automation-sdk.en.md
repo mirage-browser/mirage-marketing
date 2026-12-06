@@ -1,6 +1,7 @@
 ---
 slug: "automation-sdk"
 title: "How do I automate browser profiles with Playwright, Puppeteer or Selenium?"
+seoTitle: "Automate browser profiles: Playwright, Puppeteer, Selenium"
 description: "The Mirage SDK for TypeScript and Python finds the running app, starts a profile and connects Playwright, Puppeteer or Selenium, with human-like mouse and typing built in."
 answer: "Use the Mirage SDK for TypeScript or Python. It finds the running app through its Local API, starts a profile with its own fingerprint and proxy, and connects Playwright. Chrome profiles also take Puppeteer and Selenium. A humanize helper moves the mouse along curved paths and types with uneven pauses. The SDK is published with the public beta."
 updated: "2026-12-05"

@@ -52,7 +52,7 @@ const jsonLd = [
   ...(meta.title.trim().endsWith("?") ? [faqPageLd([{ question: meta.title, answer: meta.answer }])] : []),
 ];
 ---
-<Base locale={locale} title={meta.title} description={meta.description} path={`/${collection}/${slug}/`} jsonLd={jsonLd}>
+<Base locale={locale} title={meta.seoTitle ?? meta.title} description={meta.description} path={`/${collection}/${slug}/`} jsonLd={jsonLd}>
   <section>
     <article class="wrap prose" data-copy-label={ui.copy} data-copied-label={ui.copied}>
       <p class="crumb"><a href={hub.href}>{hub.label}</a></p>

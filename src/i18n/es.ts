@@ -8,7 +8,7 @@ import type { Strings } from "./strings.js";
 
 export const ES_STRINGS: Pick<Strings, "meta" | "nav" | "footer" | "legal"> = {
   meta: {
-    title: "Mirage Browser: navegador antidetect con perfiles cifrados de extremo a extremo",
+    title: "Mirage Browser: navegador antidetect con perfiles cifrados",
     description:
       "Perfiles de navegador aislados para equipos y automatización. Sincronización en la nube cifrada de extremo a extremo, 10 perfiles gratis con todas las funciones, API y MCP para agentes de IA.",
     ogLocale: "es_ES",

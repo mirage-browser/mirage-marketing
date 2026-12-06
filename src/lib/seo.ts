@@ -73,6 +73,30 @@ export const PARTIAL_PATHS: Record<PartialLocale, readonly string[]> = {
 };
 
 /** Languages a page exists in, English first. Paths outside the index exist in English and Russian. */
+/** What a search result shows before it cuts a title or a description. */
+export const TITLE_MAX = 65;
+export const DESCRIPTION_MAX = 160;
+
+/** The <title>: the brand is added when the title does not name it and it still fits a result. */
+export function pageTitle(title: string): string {
+  if (title.includes("Mirage")) return title;
+  const branded = `${title} · Mirage Browser`;
+  return branded.length <= TITLE_MAX ? branded : title;
+}
+
+/** A meta description that a result shows whole: whole sentences up to the limit, else cut at a word. */
+export function snippet(text: string): string {
+  if (text.length <= DESCRIPTION_MAX) return text;
+  let out = "";
+  for (const sentence of text.match(/[^.!?]+[.!?]+(?:\s+|$)/g) ?? []) {
+    if ((out + sentence).trimEnd().length > DESCRIPTION_MAX) break;
+    out += sentence;
+  }
+  if (out.trim().length >= 70) return out.trim();
+  const cut = text.slice(0, DESCRIPTION_MAX - 1);
+  return `${cut.slice(0, cut.lastIndexOf(" ")).replace(/[\s,;:—-]+$/, "")}…`;
+}
+
 export function pageLocales(path: string): Locale[] {
   return LOCALES.filter((locale) => (isFullLocale(locale) ? true : PARTIAL_PATHS[locale].includes(path)));
 }

@@ -1,6 +1,7 @@
 ---
 slug: "extensions-cookies-passwords"
 title: "How do I add extensions, cookies and saved passwords to many browser profiles?"
+seoTitle: "Extensions, cookies and passwords for many profiles"
 description: "Mirage keeps one extension library for all profiles, imports and exports cookies in JSON, Netscape and Base64, and imports saved passwords from a CSV of any password manager."
 answer: "Add an extension to the Mirage library once and install it into all profiles, a folder, a tag or the profiles you pick. Import cookies into many profiles at once from JSON, Netscape cookies.txt or Base64, matched by file name. Import saved passwords from a CSV export of Chrome, Firefox, Bitwarden, 1Password or KeePass straight into a profile's browser."
 updated: "2026-12-05"

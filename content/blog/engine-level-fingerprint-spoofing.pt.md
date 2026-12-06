@@ -1,6 +1,7 @@
 ---
 slug: "engine-level-fingerprint-spoofing"
 title: "Como um navegador antidetect muda a impressão digital: com scripts ou com patches do motor?"
+seoTitle: "Mudar a impressão digital: scripts ou patches do motor?"
 description: "Duas formas de dar outra impressão digital a um perfil de navegador: scripts injetados na página ou mudanças dentro do motor do navegador. Por que os scripts deixam rastros e como o Mirage faz isso nos seus dois núcleos."
 answer: "Há duas formas. Um script injetado em cada página sobrescreve o que o navegador informa, mas a página muitas vezes percebe a própria substituição. Mudanças compiladas no motor fazem o navegador informar outros valores de forma nativa, sem código extra na página. O Mirage segue o segundo caminho no núcleo Firefox e constrói o núcleo Chromium do mesmo jeito."
 updated: "2026-12-05"

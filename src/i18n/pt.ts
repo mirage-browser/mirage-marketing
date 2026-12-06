@@ -8,7 +8,7 @@ import type { Strings } from "./strings.js";
 
 export const PT_STRINGS: Pick<Strings, "meta" | "nav" | "footer" | "legal"> = {
   meta: {
-    title: "Mirage Browser: navegador antidetect com perfis criptografados de ponta a ponta",
+    title: "Mirage Browser: navegador antidetect com perfis criptografados",
     description:
       "Perfis de navegador isolados para equipes e automação. Sincronização na nuvem com criptografia de ponta a ponta, 10 perfis grátis com todos os recursos, API e MCP para agentes de IA.",
     ogLocale: "pt_BR",
@@ -488,7 +488,7 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
     abuse: "Denunciar abuso do Mirage Browser",
   },
   roadmap: {
-    title: "Roadmap",
+    title: "Roteiro",
     metaDescription:
       "O que estamos construindo no Mirage Browser e o que vem depois. Vote nos recursos de que você precisa primeiro.",
     lead: "O que estamos construindo agora, o que vem com o alfa, o beta e a 1.0, e o que estamos avaliando. Vote no que você precisa primeiro: isso muda a nossa ordem de trabalho.",
@@ -523,7 +523,7 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
     },
   },
   download: {
-    title: "Download",
+    title: "Baixar",
     metaDescription:
       "Mirage Browser para macOS e Linux, Windows depois: o que dá para obter agora, sistemas suportados e como verificar uma versão.",
     lead: "Ainda não há download público. O Mirage Browser está em alfa fechado para macOS e Linux: as versões vão por convite para quem está na lista de espera. O Windows vem quando a versão estiver assinada. Os downloads públicos abrem com o beta.",

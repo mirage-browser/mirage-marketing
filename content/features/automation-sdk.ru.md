@@ -1,6 +1,7 @@
 ---
 slug: "automation-sdk"
 title: "Как автоматизировать профили браузера через Playwright, Puppeteer или Selenium?"
+seoTitle: "Автоматизация профилей: Playwright, Puppeteer, Selenium"
 description: "SDK Mirage для TypeScript и Python находит запущенное приложение, запускает профиль и подключает Playwright, Puppeteer или Selenium, с вводом мыши и клавиатуры как у человека."
 answer: "Используйте SDK Mirage для TypeScript или Python. Он находит запущенное приложение через Local API, запускает профиль с его отпечатком и прокси и подключает Playwright. Профили на Chrome принимают ещё Puppeteer и Selenium. Помощник humanize ведёт мышь по кривой и печатает с неровными паузами. SDK публикуется вместе с публичной бетой."
 updated: "2026-12-05"

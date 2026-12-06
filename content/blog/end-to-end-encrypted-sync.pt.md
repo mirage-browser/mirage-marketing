@@ -1,6 +1,7 @@
 ---
 slug: "end-to-end-encrypted-sync"
 title: "O que significa sincronização criptografada de ponta a ponta para perfis de navegador?"
+seoTitle: "Sincronização criptografada de ponta a ponta de perfis"
 description: "A sincronização de perfis na nuvem move cookies que abrem contas. O que a criptografia de ponta a ponta protege, o que o servidor ainda vê, por que novos dispositivos precisam de aprovação e para que serve a chave de recuperação."
 answer: "Sincronização criptografada de ponta a ponta significa que os perfis são criptografados nos seus dispositivos antes do envio, com chaves que o servidor nunca recebe. O servidor guarda dados que não consegue ler, mas vê que a conta e os dispositivos existem, tamanhos e horários. Um novo dispositivo só recebe as chaves com aprovação ou chave de recuperação."
 updated: "2026-12-05"

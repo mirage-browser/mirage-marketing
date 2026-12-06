@@ -1,6 +1,7 @@
 ---
 slug: "team-access"
 title: "¿Cómo compartir perfiles de navegador con un equipo sin compartir contraseñas?"
+seoTitle: "Compartir perfiles con un equipo sin compartir contraseñas"
 description: "Los equipos de Mirage comparten perfiles con cifrado de extremo a extremo: invitación por enlace o correo, verificación de un número de seguridad, roles por sección y límites sobre lo que cada miembro puede hacer con un perfil."
 answer: "Crea un equipo en Mirage e invita a personas por enlace o correo. Cada miembro recibe un rol, como gestor, miembro u observador, y acceso a las carpetas y perfiles que necesita. Los datos del equipo tienen cifrado de extremo a extremo, con claves en los dispositivos de los miembros. Quitar a alguien cambia la clave del equipo al instante."
 updated: "2026-12-05"

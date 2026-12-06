@@ -1,6 +1,7 @@
 ---
 slug: "agencies"
 title: "Um gerenciador de perfis de navegador para agências e equipes de clientes"
+seoTitle: "Gerenciador de perfis de navegador para agências"
 description: "Como uma agência mantém cada cliente num perfil de navegador separado, dá acesso à equipe sem compartilhar senhas e vê quem fez o quê."
 answer: "Uma agência mantém cada cliente num perfil próprio do Mirage, com cookies, proxy e impressão digital separados, e compartilha perfis por papéis e pastas, não por senhas. Os perfis na nuvem têm criptografia de ponta a ponta: o Mirage não lê as sessões. Um diário mostra quem abriu o quê. O plano gratuito cobre 10 perfis e 2 assentos."
 updated: "2026-12-05"

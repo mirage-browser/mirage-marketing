@@ -1,6 +1,7 @@
 ---
 slug: "browser-automation-without-code"
 title: "Recorder, blocks, code or an AI agent: which browser automation should I use?"
+seoTitle: "Recorder, blocks, code or AI agent: which automation?"
 description: "Four ways to automate a browser task without hiring a developer, what each is good at, where each breaks, and how to move from one to the next without starting over."
 answer: "Record the task once if it is short and always the same. Use blocks when it needs variables, waits and conditions. Move to code when it needs your data, retries and hundreds of runs. Use an AI agent when the task changes every time and can be described in words, and keep it under limits that a person approves."
 updated: "2026-12-05"
