@@ -1,7 +1,7 @@
 ---
 title: Terms of Service
-version: 0.5.0
-updated: 2026-12-05
+version: 0.5.1
+updated: 2026-12-06
 status: draft
 ---
 
