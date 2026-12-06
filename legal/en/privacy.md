@@ -1,7 +1,7 @@
 ---
 title: Privacy Policy
-version: 0.4.0
-updated: 2026-12-05
+version: 0.4.1
+updated: 2026-12-06
 status: draft
 ---
 
@@ -9,7 +9,7 @@ status: draft
 
 This policy explains what data Mirage Browser receives, why, how long we keep it and how you control it. It covers the website {{site_url}}, the waitlist, the Mirage Browser app and its cloud features.
 
-This English version is the authoritative one. Translations are provided for convenience.
+This policy is published in English only.
 
 ## 1. Who is responsible
 
