@@ -1,16 +1,16 @@
 ---
 title: Plans and payment
-description: Choose a plan, try Team for free, pay by card or crypto, change or stop a plan, use promo and invitation codes, ask for a refund.
+description: Choose a plan, try Team for free, pay in crypto, change or stop a plan, use promo and invitation codes, ask for a refund.
 ---
 
-Mirage has a free plan: it covers a small number of profiles, a little cloud storage and a few parallel browsers through the API. Paid plans raise these limits, make profiles unlimited from Pro up, and from Team up add team workspaces with roles of your own. The current prices and limits of each plan are on the [pricing page](/pricing/).
+Mirage has a free plan: it covers a small number of profiles, a little cloud storage and a few parallel browsers through the API. Paid plans raise these limits, make profiles unlimited from Pro up, and from Team up add teams with roles of your own. The current prices and limits of each plan are on the [pricing page](/pricing/).
 
 Everything below happens in **Settings › Plan and billing**. You need to be signed in (see [Cloud sync](/docs/guides/cloud/)).
 
 ## What the page shows
 
 - **Current plan**: the plan, how it was paid (**Card**, **Crypto**, **Promo code**, **Trial** or **Granted by support**) and the date it renews or ends.
-- **Usage**: cloud profiles, cloud storage, team workspaces, seats and what was uploaded to the cloud this month, each against the plan's limit. Parallel API browsers and synchronizer windows are limited on each device separately.
+- **Usage**: cloud profiles, cloud storage, teams, seats and what was uploaded to the cloud this month, each against the plan's limit. Parallel API browsers and synchronizer windows are limited on each device separately.
 - **Payments**: every invoice with its date, plan, amount and status.
 
 When an action goes over a limit of your plan, the message names the limit and the cheapest plan that raises it, with **See plans**.
@@ -21,10 +21,11 @@ The button to try Team for 14 days turns on the Team plan without a card. An ema
 
 ## Pay
 
-**Choose a plan** opens the plan dialog. Pick the plan, the **Billing period** (yearly is cheaper) and the **Payment method**, then tick the agreement to the Terms of Service and the Refund Policy. Both texts open right in the dialog.
+**Choose a plan** opens the plan dialog. Pick the plan and the **Billing period** (yearly is cheaper), then tick the agreement to the Terms of Service and the Refund Policy. Both texts open right in the dialog.
 
-- **Pay by card** opens the payment page in your browser. The payment provider charges the card. A card subscription renews every period until you turn renewal off.
-- **Pay with crypto** opens an invoice in your browser (USDT, BTC and other coins, through NOWPayments). Crypto pays for one period and does **not** renew by itself: Mirage reminds you 7, 3 and 1 days before the period ends. If an invoice was paid only in part, it shows how much arrived and **Pay the rest**.
+Plans are paid in crypto. Card payments are not available yet; when they are added, the dialog also shows the **Payment method**.
+
+**Pay with crypto** opens an invoice in your browser (USDT, BTC and other coins, through NOWPayments). Crypto pays for one period and does **not** renew by itself: Mirage reminds you 7, 3 and 1 days before the period ends. If an invoice was paid only in part, it shows how much arrived and **Pay the rest**.
 
 The page says it is waiting for the payment until the provider confirms it; then the plan changes by itself.
 
@@ -32,18 +33,15 @@ Payments are not available in some regions. The free plan and your data stay ava
 
 ## Extras
 
-**Extras** adds capacity to a paid plan without moving to the next one: more cloud profiles with storage, more parallel API browsers, another team workspace or another seat. Set the number with **More** and **Fewer**; the dialog shows the new total.
+**Extras** adds capacity to a paid plan without moving to the next one: more cloud profiles with storage, more parallel API browsers, another team or another seat. Set the number with **More** and **Fewer**; the dialog shows the new total.
 
 ## Change or stop a plan
 
 **Change plan** opens the same dialog on your current plan.
 
-- **Card.** Moving up takes effect at once. The payment provider charges or credits the difference for the rest of the period.
-- **Crypto.** Moving up starts now, and the unused part of the current period is taken off the invoice. A cheaper plan is paid now and starts when the current period ends; the page shows it as already paid.
+Moving up starts now, and the unused part of the current period is taken off the invoice. A cheaper plan is paid now and starts when the current period ends; the page shows it as already paid.
 
-**Turn off renewal** stops a card subscription at the end of the paid period; the plan works until then. **Turn renewal back on** cancels that. A crypto plan simply ends if the next period is not paid.
-
-If a card payment fails, the page says **Payment failed** and until when the plan stays. Update the payment method at the payment provider before that date.
+To stop a plan, do not pay the next period: it simply ends when the paid period does.
 
 ## Over the limit
 
@@ -63,4 +61,4 @@ The first paying customers get the Founders discount, −30% on the plan and its
 
 ## Refunds
 
-The first payment for a plan is refunded in full on request within 14 days, once per account. Renewals you forgot to cancel can also be refunded on the terms of the [Refund Policy](/legal/refunds/), which lists all cases. To ask for a refund, write to hello@mirage-browser.app from your account email with the payment date. Card payments are refunded to the card; crypto is refunded in USDT to the address it came from.
+The first payment for a plan is refunded in full on request within 14 days, once per account. Renewals you forgot to cancel can also be refunded on the terms of the [Refund Policy](/legal/refunds/), which lists all cases. To ask for a refund, write to hello@mirage-browser.app from your account email with the payment date. Crypto is refunded in USDT, minus the network fee, to the address it came from.

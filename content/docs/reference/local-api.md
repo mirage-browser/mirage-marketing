@@ -205,6 +205,33 @@ Bring a profile back from the trash
 - `404`: [`Problem`](#problem)
 - `503`: [`Problem`](#problem)
 
+## `PUT /v1/profiles/{id}/storage`
+
+Make the profile cloud (personal or a team workspace) or local again
+
+Cloud needs a runner signed in to an account whose vault is open (409 with reason `vault` otherwise). A team takes it only from a role that may add profiles there (403 with reason `team_permission`); a profile that was cloud in another workspace does not move (409 with reason `workspace_move`). One-time profiles stay local.
+
+| Parameter | In | Type | Required | Notes |
+|---|---|---|---|---|
+| `id` | path | `string` | yes | Min length 1. Max length 64. |
+
+**Request body**
+
+| Field | Type | Required | Notes |
+|---|---|---|---|
+| `storage` | `"local"`, `"cloud"` | yes |  |
+| `workspaceId` | `string` (uuid) | no |  |
+
+**Responses**
+
+- `200`: [`Profile`](#profile)
+- `400`: [`Problem`](#problem)
+- `401`: [`Problem`](#problem)
+- `403`: [`Problem`](#problem)
+- `404`: [`Problem`](#problem)
+- `409`: [`Problem`](#problem)
+- `503`: [`Problem`](#problem)
+
 ## `GET /v1/folders`
 
 Folders of the profile list, with their parent and how many profiles each holds

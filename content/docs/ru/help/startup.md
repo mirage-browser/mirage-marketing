@@ -1,11 +1,23 @@
 ---
 title: Приложение или профиль не запускается
-description: Предупреждения безопасности при первом запуске, нет ядра браузера и сообщение о хранилище ключей на Linux.
+description: Предупреждения безопасности при первом запуске, AppImage без FUSE, нет ядра браузера и сообщение о хранилище ключей на Linux.
 ---
 
 ## Windows или macOS блокирует первый запуск
 
 Ранние сборки ещё не подписаны, поэтому Windows SmartScreen и macOS Gatekeeper предупреждают при первом запуске. Как разрешить запуск, описано в [Установке Mirage Browser](/docs/ru/install/).
+
+## AppImage останавливается с «Cannot mount AppImage»
+
+AppImage подключает себя через FUSE. В контейнерах, WSL и некоторых минимальных системах его нет, и AppImage пишет «Cannot mount AppImage, please check your FUSE setup» и закрывается. Поможет любое из этого:
+
+- Установите пакет `.deb` или `.rpm`: ему FUSE не нужен, и он обновляется сам. См. [Установку Mirage Browser](/docs/ru/install/).
+- Установите FUSE: `sudo apt install fuse3` в Ubuntu и Debian, `sudo dnf install fuse3` в Fedora.
+- Запустите AppImage без подключения. Он распаковывается во временную папку при каждом запуске, поэтому стартует медленнее:
+
+  ```sh
+  ./"Mirage Browser-"*.AppImage --appimage-extract-and-run
+  ```
 
 ## «Нет доступа к хранилищу ключей системы»
 

@@ -126,25 +126,26 @@ Selenium's `debuggerAddress` is not available from another machine: it is a port
 
 ## Sign in to your account
 
-Stop the runner, then run the sign-in in the same data volume. It needs a terminal, so use `-it`:
+Run the sign-in in the running container. It needs a terminal, so use `-it`:
 
 ```sh
-docker compose stop
-docker compose run --rm -it mirage login --email you@example.com
+docker compose exec -it mirage mirage-headless login --email you@example.com
 ```
+
+The runner keeps working meanwhile: the command talks to it over a socket in the data directory that only its own user can open. A stopped runner works too: `docker compose run --rm -it mirage login --email you@example.com` starts it for the sign-in and stops it after.
 
 `--google` and `--telegram` work the same way and print an address to open instead of sending a letter.
 
 1. Open the link from the letter in any browser, on any machine.
 2. The browser ends on an address that starts with `http://127.0.0.1`. On the runner's own machine that finishes the sign-in. On another machine the page does not open: copy the address from the address bar and paste it into the terminal.
 3. The runner then needs the keys of your account. Open Mirage on a device that is already signed in, go to the account settings and approve the new device with the 6 digits the terminal shows. If you have no such device at hand, run the command with `--recovery` and type your 24-word recovery key instead.
-4. Start the runner again: `docker compose up -d`. Its log says which account it works under.
+4. The runner starts syncing your cloud profiles right away. If it was stopped, start it again: `docker compose up -d`. Its log says which account it works under.
 
 On a new account that never had cloud sync, the runner creates the vault itself. It shows 24 words once and asks for three of them back. Write them down and keep them away from the server: without them and without a signed-in device nobody can open your cloud data.
 
-The session and the keys are stored in the data volume, sealed with the device key. `mirage-headless logout` ends the session; local profiles stay.
+The session and the keys are stored in the data volume, sealed with the device key. `mirage-headless logout` ends the session, on a running runner too; local profiles stay.
 
-The runner receives cloud profiles by sync. To make a profile a cloud one, use the desktop app.
+The runner receives cloud profiles by sync. To make one of its own profiles a cloud one, call the Local API: `PUT /v1/profiles/{id}/storage` with `{"storage": "cloud"}`, or `mirage.profiles.setStorage(id, "cloud")` in the SDK (`set_storage` in Python). Add `workspaceId` to put it in a team: your role there must allow adding profiles, otherwise the answer is 403 with reason `team_permission`. `{"storage": "local"}` makes it local again and takes the cloud copy away from your other devices.
 
 An image without a server set needs `MIRAGE_API_URL`, and the public keys the server signs with in `MIRAGE_ENTITLEMENT_KEYS` and `MIRAGE_REMOTE_CONFIG_KEYS`.
 
@@ -162,8 +163,8 @@ Only one runner can use a data volume at a time. A second one refuses to start.
 | `MIRAGE_ALLOW_PLAINTEXT` | `1` allows plain HTTP on a non-loopback address | `1`, because the published port decides who reaches it |
 | `MIRAGE_CORE_PATH` | Browser core for Firefox profiles | the core in the image |
 | `MIRAGE_API_URL` | The Mirage server to sign in to. `https://` only | set when the image is built |
-| `MIRAGE_REMOTE_COMMANDS` | `1`: start and stop profiles on commands that other devices of the account sign; `0`: do not take them, they expire on the server | off |
-| `MIRAGE_XVFB` | `0` turns the virtual display off; profiles then start only with `headless: true` | on |
+| `MIRAGE_REMOTE_COMMANDS` | `1`: start and stop profiles on [commands](/docs/automation/remote-commands/) that other devices of the account sign; `0`: do not take them, they expire on the server | off |
+| `MIRAGE_XVFB` | `0` turns the virtual display off; every profile then starts headless, whatever the call asked | on |
 
 If you publish the port under another number, for example `-p 127.0.0.1:8080:35000`, set `MIRAGE_PUBLIC_URL=http://127.0.0.1:8080`: the runner refuses requests that name an address it does not know.
 

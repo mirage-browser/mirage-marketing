@@ -24,7 +24,7 @@ Mirage shows how many lines it recognized, which are duplicates and which have e
 
 ## Check proxies
 
-**Check** and **Check all** measure latency and find the exit IP, its country and city, and its type: residential, mobile or data center. The state column shows **Working**, **Slow**, **Dead** or **IP changed**.
+**Check** and **Check all** measure latency and find the exit IP, its country and city, and its type: residential, mobile or data center. The state column shows **Working**, **Slow**, **Not working** or **IP changed**.
 
 The location comes from a local GeoIP database. **Download GeoIP database** installs it once (IP geolocation by DB-IP, CC BY 4.0). The check itself goes only to public IP services through the proxy.
 
