@@ -15,7 +15,7 @@ const t = STRINGS[locale];
     <div class="wrap prose">
       <h1>{t.download.title}</h1>
       <p class="lead">{t.download.lead}</p>
-      <p><a class="btn btn-primary" href={`${pageHref(locale, "/")}#waitlist`}>{t.nav.join}</a></p>
+      <p><a class="btn btn-primary" href={`${pageHref(locale, "/")}#waitlist`} data-umami-event="cta" data-umami-event-place="download">{t.nav.join}</a></p>
       <h2>{t.download.systems}</h2>
       <ul>{t.download.systemsList.map((s) => <li>{s}</li>)}</ul>
       <h2>{t.download.warningsTitle}</h2>

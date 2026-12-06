@@ -6,13 +6,15 @@ import type { Locale } from "../lib/legal.js";
 interface Props {
   locale: Locale;
   label?: string;
+  /** Where the button sits, for the click event: blog, compare, features… */
+  place: string;
 }
-const { locale, label } = Astro.props;
+const { locale, label, place } = Astro.props;
 const ui = CONTENT_UI[locale];
 ---
 <aside class="content-cta">
   <p>{ui.ctaNote}</p>
-  <a class="btn btn-primary" href={`${pageHref(locale, "/")}#waitlist`}>{label ?? ui.cta}</a>
+  <a class="btn btn-primary" href={`${pageHref(locale, "/")}#waitlist`} data-umami-event="cta" data-umami-event-place={place}>{label ?? ui.cta}</a>
 </aside>
 
 <style>

@@ -49,6 +49,8 @@ const siteKey = siteConfig().turnstileSiteKey;
 </form>
 
 <script>
+  import { track } from "../lib/track.js";
+
   const TURNSTILE = "https://challenges.cloudflare.com/turnstile/v0/api.js";
 
   // Progressive enhancement: without JS the form posts and the function redirects to a page.
@@ -76,6 +78,10 @@ const siteKey = siteConfig().turnstileSiteKey;
       observer.observe(form);
       form.addEventListener("focusin", load, { once: true });
     }
+    form.addEventListener("change", (event) => {
+      const input = event.target;
+      if (input instanceof HTMLInputElement && input.name === "platform") track("waitlist-platform", { os: input.value });
+    });
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
       if (!status || !button) return;
@@ -98,6 +104,7 @@ const siteKey = siteConfig().turnstileSiteKey;
           body: JSON.stringify(body),
         });
         const result = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+        track("waitlist-submit", { result: result.ok ? "ok" : (result.error ?? "unknown"), os: body.platform ?? "none" });
         if (result.ok) {
           status.dataset.kind = "ok";
           status.textContent = form.dataset.success ?? "";
@@ -107,6 +114,7 @@ const siteKey = siteConfig().turnstileSiteKey;
           status.textContent = errors[result.error ?? "network"] ?? errors.network ?? "";
         }
       } catch {
+        track("waitlist-submit", { result: "network", os: body.platform ?? "none" });
         status.dataset.kind = "error";
         status.textContent = errors.network ?? "";
       } finally {

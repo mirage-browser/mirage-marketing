@@ -67,7 +67,7 @@ const jsonLd = [faqPageLd([{ question: meta.title, answer: meta.answer }])];
     <article class="wrap prose">
       <p class="muted small">{fill(ui.updated, { date: formatDay(meta.updated, locale) })}</p>
       <Fragment set:html={html} />
-      <ContentCta locale={locale} />
+      <ContentCta locale={locale} place="check" />
     </article>
   </section>
 </Base>

@@ -144,6 +144,11 @@ const calcStrings = {
 
 <script>
   import { cheapestFit, type CalcData } from "../lib/calc-fit.js";
+  import { track } from "../lib/track.js";
+
+  for (const input of document.querySelectorAll<HTMLInputElement>('input[name="period"]')) {
+    input.addEventListener("change", () => track("pricing-period", { period: input.value }));
+  }
 
   const fill = (text: string, values: Record<string, string | number>) =>
     Object.entries(values).reduce((out, [key, value]) => out.replace(`{${key}}`, String(value)), text);
@@ -201,6 +206,8 @@ const calcStrings = {
       if (yearly && best.cents > 0) total.textContent = fill(s.yearTotal ?? "", { amount: dollars(best.cents * 12) });
     };
     root.addEventListener("input", update);
+    // One event per page view when someone starts using the calculator, not one per slider step.
+    root.addEventListener("change", () => track("calculator"), { once: true });
     update();
   }
 </script>
