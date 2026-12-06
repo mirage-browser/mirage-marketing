@@ -8,8 +8,8 @@ Source of [mirage-browser.app](https://mirage-browser.app): landing, pricing, se
 pnpm install
 pnpm dev          # http://localhost:4321
 pnpm check        # format, lint, typecheck, tests, build
-pnpm a11y         # after build: axe and reflow at 320 px on every page
-pnpm cwv          # after build: LCP, TBT and CLS against the budget
+pnpm a11y         # after build: axe and reflow at 320 px, one page per template (--all: every page); runs in CI
+pnpm cwv          # after build: LCP, TBT and CLS against the budget; runs in CI
 ```
 
 Node 24 and pnpm 10 (`.nvmrc`, `packageManager`).

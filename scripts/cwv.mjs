@@ -12,18 +12,19 @@ import { distRoot, serveDist } from "./static-server.mjs";
 
 const BUDGET = { lcp: 2500, tbt: 200, cls: 0.1 };
 const RUNS = 3;
-/**
- * One page per template. Comparison pages and blog articles join this list when
- * their templates land; until then a missing page is reported and skipped.
- */
+/** One page per template; a missing page is reported and skipped. */
 const TEMPLATES = [
   { name: "home", path: "/" },
+  { name: "home ru", path: "/ru/" },
+  { name: "home uk", path: "/uk/" },
   { name: "pricing", path: "/pricing/" },
   { name: "content", path: "/security/" },
-  { name: "home ru", path: "/ru/" },
   { name: "docs", path: "/docs/" },
-  { name: "comparison", path: "/compare/" },
-  { name: "blog article", path: "/blog/" },
+  { name: "comparison", path: "/compare/mirage-vs-adspower/" },
+  { name: "blog article", path: "/blog/what-is-an-antidetect-browser/" },
+  { name: "feature", path: "/features/proxy-manager/" },
+  { name: "feature sync", path: "/features/cloud-sync/" },
+  { name: "check", path: "/check/" },
 ];
 
 if (!existsSync(distRoot)) {

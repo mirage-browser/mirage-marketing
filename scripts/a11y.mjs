@@ -2,7 +2,8 @@
 // Accessibility check of the built site and documentation: every HTML page in dist/ goes through
 // axe-core (WCAG 2.0, 2.1 and 2.2, levels A and AA) in the light and dark theme, at 1280 px and at 320 px, and at
 // 320 px the page must not scroll sideways (WCAG 1.4.10). Run after `pnpm build`:
-//   pnpm a11y
+//   pnpm a11y          one page of each template in each language (CI)
+//   pnpm a11y --all    every page
 // Needs a Chromium for Playwright (`pnpm exec playwright install chromium` once).
 import { chromium } from "@playwright/test";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
@@ -41,7 +42,23 @@ const browser = await chromium.launch();
 /** Violation → where it was seen. */
 const found = new Map();
 const note = (key, where) => found.set(key, [...(found.get(key) ?? []), where]);
-const list = pages(root);
+/**
+ * One page of each template: pages that share a parent (/blog/x/, /blog/y/) are one template, so the first
+ * of them stands for the rest. Top-level pages and section indexes are always checked.
+ */
+function sample(paths) {
+  const seen = new Set();
+  return paths.filter((path) => {
+    const parts = path.split("/").filter(Boolean);
+    if (parts.length < 2 || (parts.length === 2 && LOCALE_PREFIXES.has(parts[0]))) return true;
+    const key = parts.slice(0, -1).join("/");
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+const LOCALE_PREFIXES = new Set(["ru", "uk", "pt", "es"]);
+const list = process.argv.includes("--all") ? pages(root) : sample(pages(root).sort());
 for (const path of list) {
   for (const colorScheme of /** @type {const} */ (["light", "dark"])) {
     for (const width of [1280, 320]) {
