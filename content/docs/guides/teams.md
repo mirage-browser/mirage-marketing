@@ -52,6 +52,12 @@ A cloud profile is open on one device at a time, for team profiles too: if a col
 
 Choose **Remove** next to the member. They lose access at once, and the team key changes, so they cannot read anything new. Whatever they already downloaded stays on their devices.
 
+## Leave or delete a team
+
+A member leaves with **Leave team** at the bottom of the team page. The owner sees **Delete team** there instead: the team goes away for every member at once. Members' copies of its profiles move to the trash on their computers.
+
+For 7 days the owner can bring the team back: **Deleted teams** on the same page lists it with **Restore**. Members, profiles and their cloud data return as they were, and profiles still in a member's trash come back from it. The owner and the team's admins also get an e-mail with the date until which the team can be restored. After 7 days the team's cloud data is deleted for good.
+
 ## Events for your own systems
 
 The Mirage server can send the team's events (profiles added and deleted, members, who holds a profile) to your address. See [Webhooks](/docs/automation/webhooks/).
