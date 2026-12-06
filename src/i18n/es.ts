@@ -247,7 +247,7 @@ export const ES_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
     lead: "Mirage Browser es un navegador antidetect para equipos y automatización: perfiles aislados sobre un núcleo basado en Firefox, sincronización en la nube con cifrado de extremo a extremo, un plan gratuito con 10 perfiles y todas las funciones, y API y servidor MCP para agentes de IA desde el primer día.",
     primary: "Unirse a la lista de espera",
     secondary: "Ver precios",
-    note: "Windows, macOS y Linux. Solo hace falta un email.",
+    note: "Primero macOS y Linux, Windows después. Solo hace falta un email.",
   },
   features: {
     title: "Hecho para equipos que gestionan muchos clientes, tiendas y proyectos",
@@ -433,11 +433,6 @@ export const ES_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
     privacyLink: "Política de Privacidad",
     platform: "¿Para qué sistema necesitas la versión?",
     platforms: {
-      windows: {
-        name: "Windows",
-        requirement: "10 y 11, x64",
-        note: "Versión alfa para Windows como instalador. El enlace y su checksum SHA-256 llegan con la invitación.",
-      },
       macos: {
         name: "macOS",
         requirement: "12 o posterior, Apple silicon e Intel",
@@ -448,8 +443,12 @@ export const ES_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
         requirement: "Ubuntu 22.04 o posterior, x64",
         note: "Versión alfa para Linux como AppImage o DEB. El enlace y su checksum SHA-256 llegan con la invitación.",
       },
+      windows: {
+        name: "Windows",
+        requirement: "10 y 11, x64 · después",
+        note: "Windows llega después de macOS y Linux, cuando su versión esté firmada. Le escribiremos cuando esté lista; todavía no hay nada que instalar.",
+      },
     },
-    submitFor: "Pedir la versión para {os}",
     success: "Revisa tu bandeja de entrada: te hemos enviado un enlace de confirmación.",
     errors: {
       invalid: "Esa dirección de email no parece correcta.",
@@ -527,32 +526,32 @@ export const ES_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
   download: {
     title: "Descargar",
     metaDescription:
-      "Mirage Browser para Windows, macOS y Linux: sistemas compatibles, por qué SmartScreen o un antivirus pueden avisarte y cómo verificar la descarga.",
-    lead: "Mirage Browser está en alfa cerrada. Las versiones se envían por invitación a quienes están en la lista de espera; las descargas públicas se abren con la beta.",
+      "Mirage Browser para macOS y Linux, Windows después: qué puede obtener ahora, sistemas compatibles y cómo verificar una versión.",
+    lead: "Todavía no hay descarga pública. Mirage Browser está en alfa cerrada para macOS y Linux: las versiones llegan por invitación a quienes están en la lista de espera. Windows llega cuando su versión esté firmada. Las descargas públicas se abren con la beta.",
     systems: "Sistemas compatibles",
     systemsList: [
-      "Windows 10 y 11 (x64)",
-      "macOS 12 o posterior (Apple silicon e Intel)",
-      "Ubuntu 22.04 o posterior y otros Linux modernos (x64)",
+      "macOS 12 o posterior (Apple silicon e Intel): alfa por invitación",
+      "Ubuntu 22.04 o posterior y otros Linux modernos (x64): alfa por invitación",
+      "Windows 10 y 11 (x64): después",
     ],
     warningsTitle: "Por qué tu sistema puede avisarte",
     warnings: [
       {
-        title: "Windows SmartScreen",
-        text: "Las apps nuevas empiezan sin reputación en SmartScreen, aunque estén firmadas. Si ves “Windows protegió su PC”, comprueba que el editor coincide con el nombre de esta página y elige Más información → Ejecutar de todas formas. El aviso desaparece a medida que más gente instala Mirage.",
+        title: "macOS",
+        text: "Las versiones finales estarán firmadas con Developer ID y notarizadas por Apple, así que se abren con normalidad. Las primeras versiones alfa pueden no estar firmadas: la primera vez, haga clic derecho en la app y elija Abrir.",
       },
       {
         title: "Alertas del antivirus",
-        text: "Los navegadores antidetect cambian cómo se presenta el navegador, y algunos antivirus lo marcan por heurística. Enviamos cada versión a Microsoft y a los principales fabricantes para revisión. Descarga solo desde este sitio o desde los enlaces de nuestros emails y compara el checksum SHA-256.",
+        text: "Los navegadores antidetect cambian cómo se presenta el navegador, y algunos antivirus lo marcan por heurística. Descargue solo desde este sitio o los enlaces de nuestros emails y compare el checksum SHA-256.",
       },
       {
-        title: "macOS",
-        text: "Las versiones finales están firmadas con Developer ID y notarizadas por Apple, así que se abren con normalidad. Las primeras versiones alfa pueden no estar firmadas: la primera vez, haz clic derecho en la app y elige Abrir.",
+        title: "Windows SmartScreen, cuando llegue la versión para Windows",
+        text: "Las apps nuevas para Windows empiezan sin reputación en SmartScreen, aunque estén firmadas. Si ve “Windows protegió su PC”, compruebe que el editor coincide con el nombre de esta página y elija Más información → Ejecutar de todas formas.",
       },
     ],
     verifyTitle: "Verifica la descarga",
     verifyText:
-      "Cada versión incluye checksums SHA-256. En macOS y Linux ejecuta shasum -a 256 <archivo>; en Windows ejecuta certutil -hashfile <archivo> SHA256 y compara el resultado.",
+      "Cada versión trae su checksum SHA-256. En macOS y Linux ejecute shasum -a 256 <archivo> y compare el resultado.",
   },
   telemetry: {
     title: "Qué envía la app",
@@ -674,14 +673,17 @@ export const ES_LANDING_MAIN: Omit<LandingStrings, "nav" | "tour"> = {
     { title: "Cifrado en tu dispositivo", text: "Nuestros servidores solo guardan texto cifrado" },
     { title: "10 perfiles gratis", text: "Con todas las funciones, la API y el MCP" },
     { title: "API en todos los planes", text: "Playwright, SDK, CLI y MCP" },
-    { title: "Windows, macOS, Linux", text: "Los perfiles locales funcionan sin cuenta" },
+    { title: "Primero macOS y Linux", text: "Windows después. Los perfiles locales funcionan sin cuenta" },
   ],
   answer: {
     kicker: "Respuesta corta",
     text: "Mirage Browser es un navegador antidetect para quienes gestionan muchos clientes, tiendas y proyectos desde un solo equipo. Cada perfil es un navegador separado con sus propias cookies, huella y proxy; las copias en la nube se cifran en tu dispositivo, y una API permite que scripts y agentes de IA trabajen en los perfiles con tus reglas.",
     facts: [
       { name: "Categoría", value: "Navegador antidetect, automatización del navegador" },
-      { name: "Plataformas", value: "Windows 10 y 11, macOS 12+, Ubuntu 22.04+ y otros Linux x64" },
+      {
+        name: "Plataformas",
+        value: "Ahora macOS 12+, Ubuntu 22.04+ y otros Linux x64; Windows 10 y 11 después",
+      },
       {
         name: "Planes",
         value: "Free, Pro, Team, Agency, Enterprise. 14 días de Team para cada cuenta nueva",
