@@ -105,8 +105,8 @@ export function snippet(text: string): string {
   return `${cut.slice(0, cut.lastIndexOf(" ")).replace(/[\s,;:—-]+$/, "")}…`;
 }
 
-/** Pages that exist only in English. */
-const ENGLISH_ONLY_PATHS: readonly string[] = ["/404/"];
+/** Pages that exist only in English: the legal texts are binding in English alone. */
+const ENGLISH_ONLY_PATHS: readonly string[] = ["/404/", ...LEGAL_DOCS.map((doc) => `/legal/${doc}/`)];
 
 /** Languages a page exists in, English first. Paths outside the index exist in English and Russian. */
 export function pageLocales(path: string): Locale[] {

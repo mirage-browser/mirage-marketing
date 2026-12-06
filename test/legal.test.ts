@@ -6,7 +6,6 @@ import {
   LEGAL_DOCS,
   legalPath,
   legalVarsSchema,
-  loadLegal,
   placeholdersOf,
   renderLegal,
   rewriteLegalLinks,
@@ -15,26 +14,17 @@ import {
 const knownVars = Object.keys(legalVarsSchema.shape).sort();
 
 describe.each(LEGAL_DOCS)("legal document %s", (doc) => {
-  it("has matching version, status and placeholders in RU and EN", async () => {
-    const [en, ru] = await Promise.all([loadLegal("en", doc), loadLegal("ru", doc)]);
-    expect(ru.meta.version).toBe(en.meta.version);
-    expect(ru.meta.status).toBe(en.meta.status);
-    const [enRaw, ruRaw] = await Promise.all([
-      readFile(legalPath("en", doc), "utf8"),
-      readFile(legalPath("ru", doc), "utf8"),
-    ]);
-    expect(placeholdersOf(ruRaw)).toEqual(placeholdersOf(enRaw));
-    for (const name of placeholdersOf(enRaw)) expect(knownVars).toContain(name);
+  it("uses only placeholders the site config fills", async () => {
+    const raw = await readFile(legalPath("en", doc), "utf8");
+    for (const name of placeholdersOf(raw)) expect(knownVars).toContain(name);
   });
 
   it("renders to HTML with every placeholder filled and links rewritten", async () => {
     const config = loadSiteConfig({});
-    for (const locale of ["en", "ru"] as const) {
-      const { html, meta } = await renderLegal(locale, doc, config.legal[locale], `/legal/`);
-      expect(meta.title.length).toBeGreaterThan(3);
-      expect(html).not.toMatch(/\{\{|\}\}/);
-      expect(html).not.toMatch(/href="[a-z]+\.md"/);
-    }
+    const { html, meta } = await renderLegal("en", doc, config.legal.en, `/legal/`);
+    expect(meta.title.length).toBeGreaterThan(3);
+    expect(html).not.toMatch(/\{\{|\}\}/);
+    expect(html).not.toMatch(/href="[a-z]+\.md"/);
   });
 });
 
@@ -46,8 +36,8 @@ describe("placeholders", () => {
   });
 
   it("rewrites links between legal documents only", () => {
-    expect(rewriteLegalLinks("[AUP](aup.md) [x](other.md)", "/ru/legal/")).toBe(
-      "[AUP](/ru/legal/aup/) [x](other.md)",
+    expect(rewriteLegalLinks("[AUP](aup.md) [x](other.md)", "/legal/")).toBe(
+      "[AUP](/legal/aup/) [x](other.md)",
     );
   });
 });

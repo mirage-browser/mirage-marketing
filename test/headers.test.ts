@@ -52,7 +52,9 @@ describe("Vercel output", () => {
   });
 
   it("redirects a page address without the trailing slash, and leaves files alone", () => {
-    const redirect = routes.find((r) => "status" in r && r.status === 308) as { src: string };
+    const redirect = (routes as { src?: string; headers?: Record<string, string> }[]).find(
+      (r) => r.headers?.Location === "/$1/",
+    ) as { src: string };
     const re = new RegExp(redirect.src);
     expect(re.test("/pricing")).toBe(true);
     expect(re.test("/ru/legal/privacy")).toBe(true);
@@ -94,5 +96,23 @@ describe("waitlist and roadmap API from a separate deployment", () => {
     expect(re.test("/api/ip")).toBe(false);
     expect(re.test("/api/waitlists")).toBe(false);
     expect(routes.indexOf(api!)).toBeLessThan(routes.findIndex((r) => r.dest === API_PLACEHOLDER));
+  });
+});
+
+describe("legal texts in English only", () => {
+  it("moves the old Russian addresses to the English pages before the filesystem", () => {
+    const routes = vercelRoutes({}) as {
+      src?: string;
+      status?: number;
+      headers?: Record<string, string>;
+      handle?: string;
+    }[];
+    const legal = routes.find((r) => r.headers?.Location === "/legal/$1/");
+    expect(legal?.status).toBe(308);
+    const re = new RegExp(legal!.src!);
+    expect("/ru/legal/terms/".replace(re, "/legal/$1/")).toBe("/legal/terms/");
+    expect(re.test("/ru/legal/privacy")).toBe(true);
+    expect(re.test("/ru/pricing/")).toBe(false);
+    expect(routes.indexOf(legal!)).toBeLessThan(routes.findIndex((r) => r.handle === "filesystem"));
   });
 });

@@ -1,11 +1,12 @@
-// Languages of the site. English and Russian carry every page. Ukrainian, Portuguese and Spanish carry
-// every page except the legal texts and the billing pages, which link to English. A page
+// Languages of the site. English and Russian carry every page but the legal texts, which exist in English
+// only. Ukrainian, Portuguese and Spanish carry every page except those and the billing pages, which link
+// to English. A page
 // that does not exist in a language links to its English version.
 
 export const LOCALES = ["en", "ru", "uk", "pt", "es"] as const;
 export type Locale = (typeof LOCALES)[number];
 
-/** Languages with every page of the site, including the legal texts and the billing pages. */
+/** Languages with every page of the site but the legal texts, including the billing pages. */
 export const FULL_LOCALES = ["en", "ru"] as const satisfies readonly Locale[];
 export type FullLocale = (typeof FULL_LOCALES)[number];
 
