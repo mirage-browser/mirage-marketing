@@ -77,4 +77,4 @@ In **Cloud access for scripts**, click **Revoke access** next to the script. Its
 
 - Approve devices, change members or roles: these need one of your own devices.
 - Reach another workspace: connect another script for it.
-- Start profiles: that takes the app (Local API) or the [headless runner](/docs/automation/headless/), which runs local profiles only for now.
+- Run a profile itself: it asks a desktop or a runner of the account to start or stop one with [remote commands](/docs/automation/remote-commands/).

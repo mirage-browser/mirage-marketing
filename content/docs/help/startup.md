@@ -1,11 +1,23 @@
 ---
 title: The app or a profile does not start
-description: Security warnings on first launch, a missing browser core, and the system keychain message on Linux.
+description: Security warnings on first launch, the AppImage without FUSE, a missing browser core, and the system keychain message on Linux.
 ---
 
 ## Windows or macOS blocks the first launch
 
 Early builds are not signed yet, so Windows SmartScreen and macOS Gatekeeper warn on the first launch. The steps to allow the app are in [Install Mirage Browser](/docs/install/).
+
+## The AppImage stops with "Cannot mount AppImage"
+
+The AppImage mounts itself with FUSE. Containers, WSL and some minimal systems have none, and the AppImage prints "Cannot mount AppImage, please check your FUSE setup" and exits. Any of these helps:
+
+- Install the `.deb` or `.rpm` package instead: it needs no FUSE and updates itself. See [Install Mirage Browser](/docs/install/).
+- Install FUSE: `sudo apt install fuse3` on Ubuntu and Debian, `sudo dnf install fuse3` on Fedora.
+- Start the AppImage without mounting it. It unpacks to a temporary folder on each start, so it starts slower:
+
+  ```sh
+  ./"Mirage Browser-"*.AppImage --appimage-extract-and-run
+  ```
 
 ## "No access to the system keychain"
 

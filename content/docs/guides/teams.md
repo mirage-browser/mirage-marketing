@@ -22,7 +22,7 @@ On the **Invitations** tab, choose **Invite someone** and pick **How**:
 
 ## Join a team
 
-Open the link you received, or choose **Join by link** on the **Team** page, paste the **Invitation link** and **Check**. Mirage shows who invites you and with which role; **Join** accepts. The team appears once the inviter's app gives you access. For an email invitation, compare the safety number with the inviter first.
+Open the link you received, or choose **Join by link** on the **Team** page, paste the **Invitation link** and **Check**. Mirage shows who invites you (their name, if they set one) and with which role; **Join** accepts. The team appears once an admin's app gives you access. For an email invitation, Mirage then shows a safety number for each owner or admin who can let you in: read the one under the name of whoever calls you to compare.
 
 If you are not signed in or cloud sync is off, Mirage asks you to turn it on and then opens the join window by itself.
 
@@ -42,7 +42,7 @@ To change a member's role, pick it next to their name on the members tab.
 
 ## Share profiles with the team
 
-On the **Profiles** page, select the profiles, then **More › Share with team** and the team. The team's members see them according to their roles. A profile that was in the cloud before cannot move to another workspace: save a copy and share the copy.
+On the **Profiles** page, select the profiles, then **More › Share with team** and the team. The team's members see them according to their roles. A profile that was in the cloud before cannot move to another team: save a copy and share the copy.
 
 Depending on their role, a member may see a team profile without its saved passwords, or be allowed to launch it only by hand, not from scripts and agents. Mirage says so when such a limit applies.
 

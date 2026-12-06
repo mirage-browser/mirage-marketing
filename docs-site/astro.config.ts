@@ -76,6 +76,7 @@ export default defineConfig({
             "automation/connectors",
             "automation/telegram",
             "automation/cloud",
+            "automation/remote-commands",
             "automation/headless",
             "automation/dolphin",
           ],

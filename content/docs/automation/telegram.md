@@ -38,6 +38,16 @@ When the step is decided, in the chat or in Mirage, the message loses its button
 
 Anyone in a linked chat can press the buttons. Link a group only if you trust everyone in it.
 
+## Ask the assistant from the chat
+
+With **Take requests to the assistant** on, the [assistant](/docs/automation/assistant/) takes requests in a private chat with the bot. It needs **Show names in messages** and a saved API key.
+
+1. Send `/ask` and the request, for example: `/ask check that the cart in Shop 1 is empty`.
+2. The bot replies that the assistant started. The request runs as if you typed it on the **Assistant** tab, and you can watch it there.
+3. When it ends, the bot sends the assistant's answer, how many steps were done or refused, and the tokens used.
+
+`/cancel` stops a request started from that chat. In a group the bot does not take requests: anyone in it could spend your credit. Steps that need your decision wait in **Agents → Approvals**, or behind the chat's buttons if you allowed that. The journal records who asked and the length of the request, not its text.
+
 ## Stop
 
 - `/stop` in a chat unlinks that chat.

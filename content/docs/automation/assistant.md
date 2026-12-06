@@ -56,6 +56,20 @@ At an OpenAI-compatible service, type another name in **Model** and press **Use 
 
 Open the **Policies** tab and assign the profile an agent policy: it sets the sites the assistant may visit and the steps it must ask you about. See [AI agents](/docs/automation/agents/).
 
+## Profiles, proxies and scenarios
+
+Besides working in pages, the assistant can manage Mirage itself:
+
+| It can | Needs your confirmation |
+|---|---|
+| List your saved proxies and check one now | No |
+| List your saved scenarios and show how a run goes | No |
+| Put a saved proxy on a profile or take it off | Yes, every time |
+| Create a profile, optionally behind a saved proxy | Yes, every time |
+| Run a saved scenario on a profile | Yes, every time |
+
+Each change waits for a card in **Agents → Approvals**; there is no 10‑minute pass for these, and they cannot be allowed from Telegram. The card for a scenario shows the values the assistant passes in place of the saved ones. A new proxy applies to a running profile at once. The assistant uses only proxies and scenarios you saved, never addresses or code it wrote itself, and sees no proxy passwords. It can change the proxy or run a scenario only on a profile with an agent policy. A profile it creates gets no policy: assign one before the assistant can open it. Scenario values such as passwords are not written to the journal, only their names, and are masked in the run log the assistant reads.
+
 ## Ask
 
 1. On the **Assistant** tab, write what you need in **What to do** and name the profile. For example: "open the profile Shop 1 and check that the cart is empty".
@@ -78,7 +92,7 @@ Requests follow one another as one conversation: a next request can say "now clo
 | The service does not accept this key | Copy the key again, whole. Check that it was not revoked |
 | The account at the service is out of credit or over its rate limit | Add credit or wait a minute |
 | The service does not answer, or answers with an error | Check the address (with `/v1` at the end for most services) and the model name. A local server must be running |
-| Turn on the Local API | Open **Automation** and turn on **Local API**: the assistant drives the browser through it |
+| Turn on the Local API | Click **Turn on the Local API** in the Assistant tab, or turn on **Local API** under **Automation**: the assistant drives the browser through it |
 | A step is marked "Refused" with a text about the policy | Assign the profile a policy, or allow the site and the action in it |
 | The request took too many steps | Split the task and ask for the first part |
 | The request used the token limit set for one request | Raise **Limit per request** or ask for a smaller part of the task |

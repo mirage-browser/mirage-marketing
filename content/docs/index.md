@@ -20,7 +20,7 @@ Mirage Browser keeps many browser profiles apart: each one has its own fingerpri
 - [Synchronizer](./guides/synchronizer/): repeat actions from one window in many.
 - [Recordings](./guides/recordings/): record profiles, mark moments and play recordings back.
 - [Teams](./guides/teams/): create a team, invite colleagues, roles and sharing profiles.
-- [Plans and payment](./guides/plans/): trial, card and crypto payment, changing a plan, promo codes and refunds.
+- [Plans and payment](./guides/plans/): trial, payment in crypto, changing a plan, promo codes and refunds.
 
 ## Automation
 
