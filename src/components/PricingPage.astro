@@ -1,5 +1,6 @@
 ---
-import { pageHref } from "../lib/seo.js";
+import { localized, pageHref, softwareLd } from "../lib/seo.js";
+import { siteConfig } from "../lib/site.js";
 import Base from "../layouts/Base.astro";
 import PricingTable from "./PricingTable.astro";
 import { STRINGS } from "../i18n/strings.js";
@@ -13,8 +14,17 @@ const { locale } = Astro.props;
 const s = STRINGS[locale];
 const t = s.pricing;
 const list = addons();
+const { siteUrl } = siteConfig();
+const jsonLd = [
+  softwareLd({
+    siteUrl: new URL("/", siteUrl).href,
+    url: new URL(localized(locale, "/pricing/"), siteUrl).href,
+    locale,
+    description: t.metaDescription,
+  }),
+];
 ---
-<Base locale={locale} title={t.title} description={t.metaDescription} path="/pricing/">
+<Base locale={locale} title={t.title} description={t.metaDescription} path="/pricing/" jsonLd={jsonLd}>
   <section>
     <div class="wrap">
       <h1>{t.title}</h1>

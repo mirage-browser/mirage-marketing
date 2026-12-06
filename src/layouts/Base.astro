@@ -4,7 +4,7 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { STRINGS } from "../i18n/strings.js";
 import { siteConfig } from "../lib/site.js";
-import { jsonLdScript, pageLocales, pageTitle, snippet, localized } from "../lib/seo.js";
+import { breadcrumbLd, jsonLdScript, ogImagePath, pageHref, pageLocales, pageTitle, snippet, localized } from "../lib/seo.js";
 import type { Locale } from "../lib/legal.js";
 
 /** An indexed page must say what it is about in its own words: search results show it. */
@@ -22,9 +22,11 @@ type Props = Indexing & {
   analytics?: boolean;
   /** schema.org objects, each rendered as its own ld+json script. */
   jsonLd?: object[];
+  /** Pages between the home page and this one, for the breadcrumb trail, e.g. the /compare/ hub. */
+  trail?: { name: string; path: string }[];
 };
 
-const { locale, title, description, path, noindex = false, jsonLd = [] } = Astro.props;
+const { locale, title, description, path, noindex = false, jsonLd = [], trail = [] } = Astro.props;
 const analytics = Astro.props.analytics ?? !noindex;
 const t = STRINGS[locale];
 const config = siteConfig();
@@ -34,6 +36,19 @@ const alternates = pageLocales(path).map((alt) => ({ alt, href: new URL(localize
 // The brand is added once and only where it fits a search result (pageTitle).
 const fullTitle = title ? pageTitle(title) : t.meta.title;
 const metaDescription = snippet(description ?? t.meta.description);
+const abs = (href: string): string => new URL(href, config.siteUrl).href;
+// Every indexed page but the home page gets a breadcrumb trail. A language without a home page starts it
+// at the next step, so the trail stays in one language.
+const crumbs =
+  path === "/" || noindex || !title
+    ? []
+    : [
+        breadcrumbLd([
+          ...(pageLocales("/").includes(locale) ? [{ name: "Mirage Browser", url: abs(localized(locale, "/")) }] : []),
+          ...trail.map((step) => ({ name: step.name, url: abs(pageHref(locale, step.path)) })),
+          { name: title, url: canonical },
+        ]),
+      ];
 ---
 <!doctype html>
 <html lang={locale} data-theme="dark">
@@ -56,12 +71,12 @@ const metaDescription = snippet(description ?? t.meta.description);
     <meta property="og:site_name" content="Mirage Browser" />
     <meta property="og:locale" content={t.meta.ogLocale} />
     {alternates.filter(({ alt }) => alt !== locale).map(({ alt }) => <meta property="og:locale:alternate" content={STRINGS[alt].meta.ogLocale} />)}
-    <meta property="og:image" content={new URL("/og.png", config.siteUrl).href} />
+    <meta property="og:image" content={abs(ogImagePath(localized(locale, path)))} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     {(noindex || !config.publish) && <meta name="robots" content="noindex" />}
-    {jsonLd.map((data) => <script type="application/ld+json" set:html={jsonLdScript(data)} />)}
+    {[...jsonLd, ...crumbs].map((data) => <script type="application/ld+json" set:html={jsonLdScript(data)} />)}
     {config.umami && analytics && <script is:inline defer src={config.umami.src} data-website-id={config.umami.websiteId} data-do-not-track="true"></script>}
   </head>
   <body>
