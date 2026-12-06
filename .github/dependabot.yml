@@ -1,0 +1,16 @@
+# Actions are pinned by commit SHA, so without this they never get updates. npm: security updates only
+# (version updates stay manual; pnpm's minimumReleaseAge applies to both).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
