@@ -60,6 +60,31 @@ const crumbs =
     <link rel="canonical" href={canonical} />
     {alternates.map(({ alt, href }) => <link rel="alternate" hreflang={alt} href={href} />)}
     <link rel="alternate" hreflang="x-default" href={new URL(path, config.siteUrl).href} />
+    {/* First visit to an English page: open it in the browser's language when the page exists in it. The
+       language of every page seen is kept in local storage (no cookie), so a reader who picks English stays
+       on English. The script is the same on every page; the alternates above say which languages exist. */}
+    <script is:inline>
+      try {
+        var key = "mirage-lang";
+        var here = document.documentElement.lang;
+        var target = null;
+        if (here === "en" && !localStorage.getItem(key)) {
+          var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+          for (var i = 0; i < langs.length; i++) {
+            var code = String(langs[i]).slice(0, 2).toLowerCase();
+            if (code === "en") break;
+            var link = document.querySelector('link[rel="alternate"][hreflang="' + code + '"]');
+            if (link) {
+              target = link;
+              here = code;
+              break;
+            }
+          }
+        }
+        localStorage.setItem(key, here);
+        if (target) location.replace(new URL(target.href).pathname + location.search + location.hash);
+      } catch (error) {}
+    </script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#0F1416" />
