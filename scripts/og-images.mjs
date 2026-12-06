@@ -155,6 +155,12 @@ for (const dir of pages(distRoot)) {
   const html = readFileSync(join(distRoot, dir, "index.html"), "utf8");
   const image = html.match(/<meta property="og:image" content="([^"]*)"/)?.[1];
   const raw = html.match(/<meta property="og:title" content="([^"]*)"/)?.[1];
+  // Every structured-data block must parse and name its schema.org type, or the build fails.
+  for (const [, json] of html.matchAll(/<script type="application\/ld\+json">([^<]*)<\/script>/g)) {
+    const data = JSON.parse(json);
+    if (data["@context"] !== "https://schema.org" || !data["@type"])
+      throw new Error(`${dir || "/"}: JSON-LD without @context or @type`);
+  }
   const target = image && new URL(image).pathname;
   if (!raw || !target?.startsWith("/og/")) continue;
   const parts = dir.split("/").filter(Boolean);
