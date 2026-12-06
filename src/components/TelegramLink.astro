@@ -1,0 +1,25 @@
+---
+// The community channel in Telegram, where the build has one (MIRAGE_TELEGRAM_EN/RU). Ukrainian, Portuguese
+// and Spanish pages link to the English channel. Renders nothing without a channel.
+import { STRINGS } from "../i18n/strings.js";
+import { fullLocale, type Locale } from "../lib/locales.js";
+import { siteConfig } from "../lib/site.js";
+
+interface Props {
+  locale: Locale;
+  /** Where the link sits, for analytics. */
+  place: string;
+  class?: string;
+  hidden?: boolean;
+  /** Element around the link, rendered only with the link. */
+  wrap?: "li" | "p";
+}
+const { locale, place, class: className, hidden, wrap } = Astro.props;
+const Wrap = wrap ?? Fragment;
+const href = siteConfig().telegram[fullLocale(locale)];
+---
+{href && (
+  <Wrap>
+    <a class={className} href={href} rel="noopener" hidden={hidden} data-umami-event="telegram" data-umami-event-place={place}>{STRINGS[locale].footer.telegram}</a>
+  </Wrap>
+)}

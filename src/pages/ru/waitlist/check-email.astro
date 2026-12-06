@@ -1,8 +1,10 @@
 ---
+import TelegramLink from "../../../components/TelegramLink.astro";
 import MessagePage from "../../../components/MessagePage.astro";
 import { STRINGS } from "../../../i18n/strings.js";
 const t = STRINGS["ru"].pages.checkEmail;
 ---
 <MessagePage locale="ru" path="/waitlist/check-email/" title={t.title}>
   <p>{t.text}</p>
+  <TelegramLink wrap="p" locale="ru" place="check-email" />
 </MessagePage>

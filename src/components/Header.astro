@@ -4,7 +4,8 @@ import { docsHref } from "../lib/docs.js";
 import { STRINGS } from "../i18n/strings.js";
 import { pageLocales, localized, pageHref } from "../lib/seo.js";
 import { LANDING } from "../i18n/landing.js";
-import type { Locale } from "../lib/legal.js";
+import { fullLocale, type Locale } from "../lib/locales.js";
+import { siteConfig } from "../lib/site.js";
 
 interface Props {
   locale: Locale;
@@ -17,19 +18,21 @@ const l = LANDING[locale];
 const others = pageLocales(path).filter((other) => other !== locale);
 const home = pageHref(locale, "/");
 const docs = docsHref(locale);
+const telegram = siteConfig().telegram[fullLocale(locale)];
 const links = [
   { href: pageHref(locale, "/features/"), label: t.nav.features, event: undefined as string | undefined },
   { href: pageHref(locale, "/security/"), label: t.nav.security },
   { href: pageHref(locale, "/pricing/"), label: t.nav.pricing },
   { href: pageHref(locale, "/download/"), label: t.nav.download },
   ...(docs ? [{ href: docs, label: t.nav.docsShort, event: "docs" }] : []),
+  ...(telegram ? [{ href: telegram, label: "Telegram", event: "telegram" }] : []),
 ];
 ---
 <header class="site-header">
   <div class="wrap bar">
     <a class="brand" href={home}><Logo /> <span>Mirage Browser</span></a>
     <nav class="links" aria-label={l.nav.main}>
-      {links.map((link) => <a href={link.href} data-umami-event={link.event} data-umami-event-place={link.event && "header"}>{link.label}</a>)}
+      {links.map((link) => <a href={link.href} rel={link.event === "telegram" ? "noopener" : undefined} data-umami-event={link.event} data-umami-event-place={link.event && "header"}>{link.label}</a>)}
     </nav>
     <div class="side">
       {others.length === 1 && others.map((alt) => (
@@ -51,7 +54,7 @@ const links = [
           <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="l1" d="M4 7h16" /><path class="l2" d="M4 12h16" /><path class="l3" d="M4 17h16" /></svg>
         </summary>
         <nav class="sheet" aria-label={l.nav.menu}>
-          {links.map((link) => <a href={link.href} data-umami-event={link.event} data-umami-event-place={link.event && "header"}>{link.label}</a>)}
+          {links.map((link) => <a href={link.href} rel={link.event === "telegram" ? "noopener" : undefined} data-umami-event={link.event} data-umami-event-place={link.event && "header"}>{link.label}</a>)}
           <a href={`${home}#faq`}>{t.nav.faq}</a>
           <a href={pageHref(locale, "/roadmap/")}>{t.nav.roadmap}</a>
           <a href={pageHref(locale, "/support/")}>{t.nav.support}</a>
@@ -295,6 +298,15 @@ const links = [
   @keyframes progress {
     to {
       transform: scaleX(1);
+    }
+  }
+  /* Between the menu and wide screens the bar is full: Telegram stays in the footer, links sit closer. */
+  @media (max-width: 1099px) {
+    .links a {
+      padding-inline: 8px;
+    }
+    .links a[data-umami-event="telegram"] {
+      display: none;
     }
   }
   @media (max-width: 940px) {

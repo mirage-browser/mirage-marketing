@@ -3,6 +3,7 @@ import { fullLocale } from "../lib/locales.js";
 import { pageHref } from "../lib/seo.js";
 import { docsHref } from "../lib/docs.js";
 import Logo from "./Logo.astro";
+import TelegramLink from "./TelegramLink.astro";
 import { CONTENT_UI } from "../i18n/content.js";
 import { STRINGS } from "../i18n/strings.js";
 import { LEGAL_DOCS, type Locale } from "../lib/legal.js";
@@ -50,6 +51,7 @@ const ui = CONTENT_UI[locale];
       <ul>
         <li><a href={pageHref(locale, "/support/")}>{t.nav.support}</a></li>
         <li><a href={`mailto:${contact}`}>{contact}</a></li>
+        <TelegramLink wrap="li" locale={locale} place="footer" />
       </ul>
     </div>
   </div>

@@ -494,6 +494,7 @@ const en = {
   },
   footer: {
     tagline: "Antidetect browser with end-to-end encrypted profiles.",
+    telegram: "News and chat in Telegram",
     legal: "Legal",
     product: "Product",
     contact: "Contact",
@@ -1004,6 +1005,7 @@ const ru: Strings = {
   },
   footer: {
     tagline: "Антидетект-браузер с профилями под сквозным шифрованием.",
+    telegram: "Новости и чат в Telegram",
     legal: "Документы",
     product: "Продукт",
     contact: "Связь",

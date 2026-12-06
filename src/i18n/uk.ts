@@ -380,6 +380,7 @@ export const UK_STRINGS: Omit<Strings, "roadmap" | "pages" | "telemetry"> = {
   },
   footer: {
     tagline: "Антидетект-браузер із наскрізно зашифрованими профілями.",
+    telegram: "Новини й чат у Telegram",
     legal: "Документи",
     product: "Продукт",
     contact: "Зв’язок",
