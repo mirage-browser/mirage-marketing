@@ -1,0 +1,28 @@
+---
+// A short list of documentation pages with what each one answers. Renders nothing in a build without docs.
+import { docsPage } from "../lib/docs.js";
+import type { Locale } from "../lib/locales.js";
+
+interface Props {
+  locale: Locale;
+  title: string;
+  /** Documentation paths, e.g. "help/startup/". */
+  paths: readonly string[];
+}
+const { locale, title, paths } = Astro.props;
+const links = paths.flatMap((path) => docsPage(locale, path) ?? []);
+---
+{
+  links.length > 0 && (
+    <>
+      <h2>{title}</h2>
+      <ul>
+        {links.map((link) => (
+          <li>
+            <a href={link.href}>{link.title}</a>: {link.description}
+          </li>
+        ))}
+      </ul>
+    </>
+  )
+}

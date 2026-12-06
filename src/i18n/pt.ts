@@ -465,6 +465,7 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
     lead: "A maioria das respostas está na central de ajuda. Se a sua não estiver, escreva para nós: um email com os detalhes abaixo geralmente recebe resposta de uma vez.",
     helpTitle: "Central de ajuda",
     helpText: "Problemas na inicialização, falsos positivos de antivírus, onde seus dados ficam guardados.",
+    commonTitle: "Problemas comuns (em inglês)",
     helpLink: "Abrir a central de ajuda",
     channelsTitle: "Canais e prazos de resposta",
     channel: "Canal",
@@ -548,6 +549,7 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
         text: "Apps novos para Windows começam sem reputação no SmartScreen, mesmo assinados. Se aparecer “O Windows protegeu o computador”, confira se o editor corresponde ao nome nesta página e escolha Mais informações → Executar assim mesmo.",
       },
     ],
+    guidesTitle: "Guias de instalação (em inglês)",
     verifyTitle: "Verifique o download",
     verifyText:
       "Cada versão vem com o seu checksum SHA-256. No macOS e no Linux rode shasum -a 256 <arquivo> e compare o resultado.",

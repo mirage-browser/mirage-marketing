@@ -3,6 +3,7 @@ import { docsHref } from "../lib/docs.js";
 // Support page. Addresses come from the site config, so a preview build shows
 // visible placeholders and a publish build refuses to build without them.
 import Base from "../layouts/Base.astro";
+import DocsLinks from "./DocsLinks.astro";
 import { STRINGS } from "../i18n/strings.js";
 import { fullLocale, type Locale } from "../lib/locales.js";
 import { siteConfig } from "../lib/site.js";
@@ -29,6 +30,8 @@ const help = docsHref(locale, "help/");
         <p class="muted">{t.helpText}</p>
         {help && <a class="btn btn-ghost" href={help}>{t.helpLink}</a>}
       </div>
+
+      <DocsLinks locale={locale} title={t.commonTitle} paths={["help/startup/", "help/antivirus/", "help/data/", "guides/proxies/", "install/", "updates/"]} />
 
       <h2>{t.channelsTitle}</h2>
       <div class="table-wrap" tabindex="0" role="region" aria-label={t.channelsTitle}>
