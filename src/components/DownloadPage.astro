@@ -1,6 +1,7 @@
 ---
 import { pageHref } from "../lib/seo.js";
 import Base from "../layouts/Base.astro";
+import DocsLinks from "./DocsLinks.astro";
 import { STRINGS } from "../i18n/strings.js";
 import type { Locale } from "../lib/legal.js";
 
@@ -27,6 +28,7 @@ const t = STRINGS[locale];
       ))}
       <h2>{t.download.verifyTitle}</h2>
       <p>{t.download.verifyText}</p>
+      <DocsLinks locale={locale} title={t.download.guidesTitle} paths={["install/", "help/startup/", "help/antivirus/", "updates/"]} />
     </div>
   </section>
 </Base>

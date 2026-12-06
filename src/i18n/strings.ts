@@ -258,6 +258,7 @@ const en = {
     lead: "Most answers are in the help centre. If yours is not, write to us: one email with the details below usually gets an answer in one reply.",
     helpTitle: "Help centre",
     helpText: "Startup problems, antivirus false positives, where your data is stored.",
+    commonTitle: "Common problems",
     helpLink: "Open the help centre",
     channelsTitle: "Channels and response times",
     channel: "Channel",
@@ -383,6 +384,7 @@ const en = {
         text: "New Windows apps start without SmartScreen reputation, even when they are signed. If you see “Windows protected your PC”, check that the publisher matches the name on this page, then choose More info → Run anyway.",
       },
     ],
+    guidesTitle: "Installation guides",
     verifyTitle: "Verify your download",
     verifyText:
       "Every build comes with its SHA-256 checksum. On macOS and Linux run shasum -a 256 <file> and compare the result.",
@@ -767,6 +769,7 @@ const ru: Strings = {
     lead: "Большинство ответов есть в центре помощи. Если вашего нет, напишите нам: письмо с данными ниже обычно решается за один ответ.",
     helpTitle: "Центр помощи",
     helpText: "Проблемы с запуском, ложные срабатывания антивирусов, где хранятся данные.",
+    commonTitle: "Частые проблемы",
     helpLink: "Открыть центр помощи",
     channelsTitle: "Каналы и сроки ответа",
     channel: "Канал",
@@ -889,6 +892,7 @@ const ru: Strings = {
         text: "Новые приложения для Windows начинают без репутации SmartScreen, даже если подписаны. Если увидите «Система Windows защитила ваш компьютер», проверьте, что издатель совпадает с указанным на этой странице, и выберите «Подробнее» → «Выполнить в любом случае».",
       },
     ],
+    guidesTitle: "Инструкции по установке",
     verifyTitle: "Проверка загрузки",
     verifyText:
       "К каждой сборке прилагается контрольная сумма SHA-256. На macOS и Linux выполните shasum -a 256 <файл> и сравните результат.",
