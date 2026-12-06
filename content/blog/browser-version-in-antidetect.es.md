@@ -1,6 +1,7 @@
 ---
 slug: "browser-version-in-antidetect"
 title: "¿Por qué importa la versión del navegador en un navegador antidetect?"
+seoTitle: "Por qué importa la versión del navegador en un antidetect"
 description: "Chrome y Firefox publican ahora una nueva versión principal cada dos semanas. Por qué una versión antigua del motor es una señal, por qué la versión que informa un perfil debe coincidir con su motor y cómo lo maneja Mirage."
 answer: "Porque la mayoría de los visitantes se actualizan solos, y Chrome y Firefox publican una versión principal cada dos semanas. Un perfil con un motor varias versiones atrás está en un grupo que se reduce, y uno que informa una versión más nueva que su motor se contradice. Mirage informa la versión real y avisa cuando el núcleo se retrasa."
 updated: "2026-12-05"

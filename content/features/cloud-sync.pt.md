@@ -1,6 +1,7 @@
 ---
 slug: "cloud-sync"
 title: "Como sincronizar perfis de navegador entre computadores com segurança?"
+seoTitle: "Sincronizar perfis de navegador entre computadores"
 description: "A sincronização na nuvem do Mirage mantém perfis em vários computadores com criptografia de ponta a ponta: as chaves ficam nos seus dispositivos, você aprova novos dispositivos e uma chave de recuperação de 24 palavras traz tudo de volta."
 answer: "Ligue a sincronização na nuvem e marque perfis como perfis na nuvem. Cookies, armazenamento, impressão digital e configurações abrem em qualquer computador que você aprovar. Tudo é criptografado nos seus dispositivos antes de sair, então o servidor guarda dados que não consegue ler. Uma chave de recuperação de 24 palavras, só sua, restaura o acesso se você perder tudo."
 updated: "2026-12-05"

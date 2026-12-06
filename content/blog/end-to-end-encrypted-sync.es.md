@@ -1,6 +1,7 @@
 ---
 slug: "end-to-end-encrypted-sync"
 title: "¿Qué significa la sincronización cifrada de extremo a extremo para los perfiles de navegador?"
+seoTitle: "Sincronización cifrada de extremo a extremo de perfiles"
 description: "La sincronización de perfiles en la nube mueve cookies que abren cuentas. Qué protege el cifrado de extremo a extremo, qué sigue viendo el servidor, por qué los dispositivos nuevos necesitan aprobación y para qué sirve la clave de recuperación."
 answer: "La sincronización cifrada de extremo a extremo significa que los perfiles se cifran en tus dispositivos antes de subirlos, con claves que el servidor nunca recibe. El servidor guarda datos que no puede leer, pero ve que existen la cuenta y los dispositivos, tamaños y horas. Un dispositivo nuevo solo recibe las claves con aprobación o clave de recuperación."
 updated: "2026-12-05"

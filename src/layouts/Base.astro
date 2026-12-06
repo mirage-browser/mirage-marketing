@@ -4,7 +4,7 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { STRINGS } from "../i18n/strings.js";
 import { siteConfig } from "../lib/site.js";
-import { jsonLdScript, pageLocales, localized } from "../lib/seo.js";
+import { jsonLdScript, pageLocales, pageTitle, snippet, localized } from "../lib/seo.js";
 import type { Locale } from "../lib/legal.js";
 
 /** An indexed page must say what it is about in its own words: search results show it. */
@@ -31,8 +31,9 @@ const config = siteConfig();
 const canonical = new URL(localized(locale, path), config.siteUrl).href;
 // Every language this page exists in, this one included.
 const alternates = pageLocales(path).map((alt) => ({ alt, href: new URL(localized(alt, path), config.siteUrl).href }));
-// The brand is added once: a title that already names it (the blog hub, "Mirage vs …") stays as it is.
-const fullTitle = !title ? t.meta.title : title.includes("Mirage") ? title : `${title} · Mirage Browser`;
+// The brand is added once and only where it fits a search result (pageTitle).
+const fullTitle = title ? pageTitle(title) : t.meta.title;
+const metaDescription = snippet(description ?? t.meta.description);
 ---
 <!doctype html>
 <html lang={locale} data-theme="dark">
@@ -40,7 +41,7 @@ const fullTitle = !title ? t.meta.title : title.includes("Mirage") ? title : `${
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
-    <meta name="description" content={description ?? t.meta.description} />
+    <meta name="description" content={metaDescription} />
     <link rel="canonical" href={canonical} />
     {alternates.map(({ alt, href }) => <link rel="alternate" hreflang={alt} href={href} />)}
     <link rel="alternate" hreflang="x-default" href={new URL(path, config.siteUrl).href} />
@@ -49,7 +50,7 @@ const fullTitle = !title ? t.meta.title : title.includes("Mirage") ? title : `${
     <meta name="theme-color" content="#0F1416" />
     <meta name="color-scheme" content="dark" />
     <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description ?? t.meta.description} />
+    <meta property="og:description" content={metaDescription} />
     <meta property="og:url" content={canonical} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Mirage Browser" />

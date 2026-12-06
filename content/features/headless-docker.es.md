@@ -1,6 +1,7 @@
 ---
 slug: "headless-docker"
 title: "¿Cómo ejecutar perfiles de navegador antidetect en un servidor Linux?"
+seoTitle: "Perfiles antidetect en un servidor Linux y Docker"
 description: "El ejecutor headless de Mirage inicia perfiles en un servidor Linux o en Docker sin la aplicación de escritorio, con la misma Local API para Playwright, el SDK y la línea de comandos."
 answer: "Usa el ejecutor headless de Mirage: el mismo motor que inicia perfiles en la aplicación de escritorio, sin ventana, en un servidor Linux o en Docker. Un script crea perfiles, los inicia y conecta Playwright por la misma Local API que en tu equipo. La imagen llega con la beta pública, para linux/amd64, con el núcleo basado en Firefox dentro."
 updated: "2026-12-05"

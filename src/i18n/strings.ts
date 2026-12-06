@@ -11,7 +11,7 @@ import { UK_EXTRA, UK_STRINGS } from "./uk.js";
 
 const en = {
   meta: {
-    title: "Mirage Browser: antidetect browser with end-to-end encrypted profiles",
+    title: "Mirage Browser: antidetect browser with encrypted profiles",
     description:
       "Isolated browser profiles for teams and automation. End-to-end encrypted cloud sync, 10 free profiles with every feature, API and MCP for AI agents.",
     ogLocale: "en_US",
@@ -525,7 +525,7 @@ export type Strings = typeof en;
 
 const ru: Strings = {
   meta: {
-    title: "Mirage Browser: антидетект-браузер с профилями под сквозным шифрованием",
+    title: "Mirage Browser: антидетект-браузер с зашифрованными профилями",
     description:
       "Изолированные браузерные профили для команд и автоматизации. Облачная синхронизация со сквозным шифрованием, 10 профилей бесплатно со всеми функциями, API и MCP для ИИ-агентов.",
     ogLocale: "ru_RU",

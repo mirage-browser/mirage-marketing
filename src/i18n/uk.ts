@@ -10,7 +10,7 @@ import type { Strings } from "./strings.js";
 
 export const UK_STRINGS: Omit<Strings, "roadmap" | "pages" | "telemetry"> = {
   meta: {
-    title: "Mirage Browser: антидетект-браузер із наскрізно зашифрованими профілями",
+    title: "Mirage Browser: антидетект-браузер із зашифрованими профілями",
     description:
       "Ізольовані профілі браузера для команд і автоматизації. Наскрізно зашифрована хмарна синхронізація, 10 безплатних профілів з усіма функціями, API та MCP для ШІ-агентів.",
     ogLocale: "uk_UA",

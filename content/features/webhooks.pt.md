@@ -1,6 +1,7 @@
 ---
 slug: "webhooks"
 title: "Como enviar eventos de perfis de navegador para n8n, Make ou Zapier?"
+seoTitle: "Eventos de perfis de navegador para n8n, Make ou Zapier"
 description: "Os webhooks do Mirage enviam eventos de perfis, proxies, agentes de IA e cenários para n8n, Make, Zapier ou o seu servidor, assinados com HMAC e reenviados por um dia."
 answer: "Adicione um webhook no Mirage e cole o endereço do n8n, Make, Zapier ou do seu servidor. O Mirage envia um evento JSON assinado quando um perfil inicia, para ou trava, um proxy falha, um agente de IA espera aprovação ou um cenário termina. Eventos sem resposta são reenviados por cerca de um dia, e o SDK confere as assinaturas."
 updated: "2026-12-05"

@@ -1,6 +1,7 @@
 ---
 slug: "antidetect-browser-firefox-and-chromium"
 title: "Why does an antidetect browser need both a Firefox and a Chromium core?"
+seoTitle: "Why an antidetect browser needs Firefox and Chromium"
 description: "Why Mirage is built around two browser engines, what stays the same for a profile on either of them, what differs, and where the Chromium core stands today."
 answer: "Because work differs. Chrome extensions, Puppeteer, Selenium and sites tested mostly in Chrome need a Chromium-based engine. Playwright users and people who want an engine unlike their niche's are served by Firefox. Mirage runs profiles on a Firefox-based core today and is building a Chromium core on the same principles; it is not yet offered in the app."
 updated: "2026-12-05"

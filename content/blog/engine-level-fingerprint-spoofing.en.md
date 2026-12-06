@@ -1,6 +1,7 @@
 ---
 slug: "engine-level-fingerprint-spoofing"
 title: "How does an antidetect browser change its fingerprint: scripts or engine patches?"
+seoTitle: "Fingerprint spoofing: scripts or engine patches?"
 description: "Two ways to give a browser profile another fingerprint: scripts injected into the page, or changes inside the browser engine. Why scripts leave traces and how Mirage does it on both of its cores."
 answer: "There are two ways. Scripts injected into every page overwrite what the browser reports, but a page can often notice the overwrite itself. Changes compiled into the browser engine make the browser report other values natively, with nothing extra on the page. Mirage takes the second way on its Firefox core and builds its Chromium core the same way."
 updated: "2026-12-05"

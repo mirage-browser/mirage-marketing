@@ -1,6 +1,7 @@
 ---
 slug: "antidetect-browser-firefox-and-chromium"
 title: "Por que um navegador antidetect precisa de um núcleo Firefox e de um Chromium?"
+seoTitle: "Por que um antidetect precisa de Firefox e Chromium"
 description: "Por que o Mirage é construído em torno de dois motores de navegador, o que continua igual para um perfil em qualquer um deles, o que muda e em que ponto está hoje o núcleo Chromium."
 answer: "Porque o trabalho é diferente. Extensões do Chrome, Puppeteer, Selenium e sites testados principalmente no Chrome precisam de Chromium. Quem usa Playwright ou quer um motor diferente do seu nicho tem o Firefox. Hoje os perfis do Mirage rodam num núcleo Firefox; o núcleo Chromium segue os mesmos princípios e ainda não é oferecido."
 updated: "2026-12-05"
