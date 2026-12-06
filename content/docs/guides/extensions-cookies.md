@@ -13,7 +13,12 @@ Extensions live in one library on the **Extensions** page. Add each one once, th
 - **By link**: a Firefox Add-ons page or a direct link to an `.xpi` file.
 - **.xpi file**: a file from your computer.
 
-The browser core is Firefox-based, so extensions must be made for Firefox. Chrome extensions arrive with the Chromium core.
+Firefox profiles take extensions made for Firefox, Chrome profiles take extensions made for Chrome. The library has a tab for each: **Firefox** and **Chrome**. The **Chrome** tab appears once the Chrome core is offered for this computer, and adds extensions in two ways:
+
+- **From Chrome Web Store**: a link to the extension's store page, or its 32-letter ID.
+- **.crx or .zip file**: a file from your computer.
+
+An extension goes only into profiles of its own browser.
 
 Each extension shows what it can access. Some sites can detect installed extensions, so install only the ones you need. An extension that wants to control the proxy cannot do it in Mirage: every request of a profile stays on the profile's proxy, so the extension's proxy switching does not work.
 
@@ -25,7 +30,7 @@ In an extension's menu, **Install into profiles…** targets all profiles, a fol
 
 ### Updates
 
-Extensions from Firefox Add-ons can update themselves: turn on **Auto-update** for each one. **Check for updates** checks the whole library at once. Extensions added by file or by a direct link do not update themselves; add the new version the same way.
+Extensions from Firefox Add-ons and Chrome Web Store can update themselves: turn on **Auto-update** for each one. **Check for updates** checks the whole library at once. Extensions added by file or by a direct link do not update themselves; add the new version the same way.
 
 ## Cookies
 

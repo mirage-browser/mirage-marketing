@@ -7,6 +7,7 @@ Mirage Browser is built with open source software. Every component keeps its own
 
 - **JavaScript packages** bundled into the app, such as React, Zod and i18next, are listed with their full license texts in `THIRD_PARTY_NOTICES.txt` inside the app. The list is generated during the build, and the build fails if a package's license is not on our allow list.
 - **Electron and Chromium** license texts are installed next to the app as `LICENSE.electron.txt` and `LICENSES.chromium.html`.
-- **The browser core** is based on [Camoufox](https://github.com/daijro/camoufox) and [Mozilla Firefox](https://hg.mozilla.org/mozilla-unified), under the Mozilla Public License 2.0. Open `about:license` in any profile window to read the full texts. The source code of our changes to MPL-covered files is available on request through support.
+- **The browser core** is based on [Camoufox](https://github.com/daijro/camoufox) and [Mozilla Firefox](https://hg.mozilla.org/mozilla-unified), under the Mozilla Public License 2.0. Open `about:license` in a Firefox profile window to read the full texts. For every core version a source archive with our changes is published next to the core download; its link is under **Settings › About**.
+- **The Chrome core**, once it is offered, is based on [Camouwolf](https://github.com/CamouBrowser/camouwolf) and [Chromium](https://www.chromium.org/), under the BSD 3-Clause license and the licenses of Chromium's components. Open `chrome://credits` in a Chrome profile window to read them.
 
 We do not use components under licenses that would require us to publish the source code of the whole app, such as GPL or AGPL.
