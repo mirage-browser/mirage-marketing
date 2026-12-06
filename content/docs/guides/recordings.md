@@ -3,7 +3,7 @@ title: Recordings
 description: Record what happens in a profile, mark moments with a hotkey, and play recordings back to find out what went wrong.
 ---
 
-A recording shows what happened in a profile: the pages it opened, network requests, errors, dialogs and the screen. Use it to find out why an account was blocked, to check what a script or an AI agent did, or to show a problem to support.
+A recording shows what happened in a profile: the pages it opened, network requests, errors, dialogs and the screen. Use it to see what happened on a site before a problem, to check what a script or an AI agent did, or to show a problem to support.
 
 Recordings stay on this computer. Passwords and card numbers are masked, and every recording is encrypted with this device's key. A recording opens only on the device that made it.
 

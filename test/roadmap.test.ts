@@ -78,9 +78,9 @@ describe("roadmap voting", () => {
     expect(renderVoterLink(mailer.sent[0]!).text).toContain(mailer.sent[0]!.link);
   });
 
-  it("links back to the page's language and writes the email in a full language", async () => {
+  it("writes the email in the page's language and links back to it", async () => {
     await requestLink({ email: "a@b.co", locale: "es" }, undefined, deps);
-    expect(mailer.sent[0]?.locale).toBe("en");
+    expect(mailer.sent[0]?.locale).toBe("es");
     expect(mailer.sent[0]?.link).toMatch(/^https:\/\/example\.test\/es\/roadmap\/#voter=/);
   });
 

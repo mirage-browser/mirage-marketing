@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { handleConfirm, handleSignUp, handleUnsubscribe, depsFromEnv } from "../src/lib/waitlist/http.js";
+import {
+  handleConfirm,
+  handleCount,
+  handleSignUp,
+  handleUnsubscribe,
+  depsFromEnv,
+} from "../src/lib/waitlist/http.js";
 import { MemoryWaitlistStore } from "../src/lib/waitlist/memory-store.js";
 import type { WaitlistDeps } from "../src/lib/waitlist/core.js";
 import { FakeMailer, sqliteD1 } from "./helpers.js";
@@ -81,6 +87,23 @@ describe("waitlist HTTP", () => {
       deps,
     );
     expect(bad.headers.get("location")).toBe("https://example.test/waitlist/error/?reason=invalid");
+    const pt = await handleSignUp(
+      post("/api/waitlist", "email=nope&locale=pt", "application/x-www-form-urlencoded"),
+      deps,
+    );
+    expect(pt.headers.get("location")).toBe("https://example.test/pt/waitlist/error/?reason=invalid");
+    const unknown = await handleSignUp(
+      post("/api/waitlist", "email=nope&locale=xx", "application/x-www-form-urlencoded"),
+      deps,
+    );
+    expect(unknown.headers.get("location")).toBe("https://example.test/waitlist/error/?reason=invalid");
+  });
+
+  it("answers the public count from the database alone, and not configured without one", async () => {
+    expect((await handleCount({})).status).toBe(503);
+    const res = await handleCount({ DB: sqliteD1() });
+    expect(res.headers.get("cache-control")).toBe("public, max-age=300");
+    await expect(res.json()).resolves.toEqual({ ok: true, count: null });
   });
 
   it("refuses cross-site posts", async () => {

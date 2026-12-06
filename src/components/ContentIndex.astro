@@ -17,7 +17,7 @@ const head = {
   "use-cases": { title: ui.useCasesTitle, description: ui.useCasesDescription, lead: ui.useCasesLead },
   features: { title: ui.featuresTitle, description: ui.featuresDescription, lead: ui.featuresLead },
 }[collection];
-// Blog: newest first. Features: by their hub order. Use cases keep their file order.
+// Use cases show their short answer, the others their description. Blog: newest first. Features: by their hub order. Use cases keep their file order.
 const pages = docs(collection)
   .filter((p) => p.locale === locale)
   .map((p) => doc(collection, p.slug, locale).meta)
@@ -37,12 +37,12 @@ const pages = docs(collection)
           pages.map((page) => (
             <li class="card">
               <h2><a href={pageHref(locale, `/${collection}/${page.slug}/`)}>{page.title}</a></h2>
-              <p class="muted">{page.description}</p>
+              <p class="muted">{collection === "use-cases" ? page.answer : page.description}</p>
             </li>
           ))
         }
       </ul>
-      <ContentCta locale={locale} />
+      <ContentCta locale={locale} place={`${collection}-index`} />
     </div>
   </section>
 </Base>

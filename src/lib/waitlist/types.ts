@@ -1,4 +1,5 @@
 // Waitlist with double opt-in. Pure logic here; Cloudflare bindings in functions/.
+import { LOCALES } from "../locales.js";
 export const USE_CASES = [
   "agency",
   "ecommerce",
@@ -9,10 +10,11 @@ export const USE_CASES = [
   "other",
 ] as const;
 export type UseCase = (typeof USE_CASES)[number];
-/** The system a person wants the alpha build for. */
-export const PLATFORMS = ["windows", "macos", "linux"] as const;
+/** The system a person wants the alpha build for, in release order: Windows comes last. */
+export const PLATFORMS = ["macos", "linux", "windows"] as const;
 export type Platform = (typeof PLATFORMS)[number];
-export const WAITLIST_LOCALES = ["en", "ru"] as const;
+/** Every site language: its pages and the confirmation email come in it. */
+export const WAITLIST_LOCALES = LOCALES;
 export type WaitlistLocale = (typeof WAITLIST_LOCALES)[number];
 
 export interface WaitlistEntry {
@@ -38,6 +40,8 @@ export interface WaitlistStore {
   /** Deletes entries never confirmed and created before `before` (privacy policy: 30 days). */
   /** Unconfirmed sign-ups whose last link (or creation, if none was sent) is older than `before`. */
   purgeUnconfirmed(before: number): Promise<number>;
+  /** How many addresses are confirmed. */
+  countConfirmed(): Promise<number>;
 }
 
 export interface ConfirmationMail {

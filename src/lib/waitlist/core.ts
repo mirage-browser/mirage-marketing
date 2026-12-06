@@ -7,6 +7,7 @@ import {
   type HumanCheck,
   type Mailer,
   type WaitlistEntry,
+  type WaitlistLocale,
   type WaitlistStore,
 } from "./types.js";
 
@@ -46,8 +47,22 @@ export interface WaitlistDeps {
 export type SignUpResult =
   { ok: true } | { ok: false; error: "invalid" | "bot" | "mail_failed"; issues?: string[] };
 
-function links(origin: string, locale: string, confirmToken: string, unsubscribeToken: string) {
-  const prefix = locale === "en" ? "" : `/${locale}`;
+/** The public count shows only from this many confirmed addresses: a small number tells visitors nothing good. */
+export const PUBLIC_COUNT_MIN = 100;
+
+/** Confirmed addresses rounded down to tens, or null below PUBLIC_COUNT_MIN. */
+export async function publicCount(store: WaitlistStore): Promise<number | null> {
+  const n = await store.countConfirmed();
+  return n < PUBLIC_COUNT_MIN ? null : Math.floor(n / 10) * 10;
+}
+
+/** Path prefix of the waitlist pages in a language: English lives at the root. */
+export function pagePrefix(locale: WaitlistLocale): string {
+  return locale === "en" ? "" : `/${locale}`;
+}
+
+function links(origin: string, locale: WaitlistLocale, confirmToken: string, unsubscribeToken: string) {
+  const prefix = pagePrefix(locale);
   return {
     confirmUrl: `${origin}${prefix}/waitlist/confirm/#token=${confirmToken}`,
     unsubscribeUrl: `${origin}${prefix}/waitlist/unsubscribe/#token=${unsubscribeToken}`,

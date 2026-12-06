@@ -12,6 +12,7 @@ import {
   NOINDEX_PREFIXES,
   homeJsonLd,
   jsonLdScript,
+  ogImagePath,
   robotsTxt,
   sitemapXml,
 } from "../src/lib/seo.js";
@@ -58,8 +59,27 @@ describe("sitemap and robots", () => {
   it("builds exactly the pages each partial language lists", () => {
     for (const [locale, paths] of Object.entries(PARTIAL_PATHS)) {
       expect(paths.length, locale).toBeGreaterThan(0);
-      expect(routes(join(pagesDir, locale), paths), locale).toEqual([...paths].sort());
+      const indexed = routes(join(pagesDir, locale), paths).filter(
+        (r) => !NOINDEX_PREFIXES.some((p) => r.startsWith(p)),
+      );
+      expect(indexed, locale).toEqual([...paths].sort());
       for (const path of paths) expect(INDEXED_PATHS, `${locale} ${path}`).toContain(path);
+    }
+  });
+
+  it("has the waitlist pages in every language, so its emails link to pages in that language", () => {
+    const waitlist = [
+      "/waitlist/check-email/",
+      "/waitlist/confirm/",
+      "/waitlist/error/",
+      "/waitlist/unsubscribe/",
+    ];
+    for (const locale of LOCALES) {
+      const dir = locale === "en" ? pagesDir : join(pagesDir, locale);
+      expect(
+        routes(dir).filter((r) => r.startsWith("/waitlist/")),
+        locale,
+      ).toEqual(waitlist);
     }
   });
 
@@ -128,13 +148,23 @@ describe("structured data", () => {
     faq: [{ q: "Q </script>", a: "A" }],
   });
 
-  it("takes prices from the plan contract", () => {
+  it("offers every priced plan at its monthly price from the plan contract", () => {
     const app = ld.find((o) => (o as { "@type": string })["@type"] === "SoftwareApplication") as {
-      offers: { highPrice: string; offerCount: number };
+      operatingSystem: string;
+      offers: { price: string; priceCurrency: string; url: string }[];
     };
-    const monthly = Object.values(PLAN_PRICES).map((p) => p.month / 100);
-    expect(app.offers.highPrice).toBe(String(Math.max(...monthly)));
-    expect(app.offers.offerCount).toBe(monthly.length + 1);
+    const monthly = Object.values(PLAN_PRICES).map((p) => (p.month / 100).toFixed(2));
+    expect(app.offers.map((o) => o.price)).toEqual(["0.00", ...monthly]);
+    expect(new Set(app.offers.map((o) => o.priceCurrency))).toEqual(new Set(["USD"]));
+    expect(app.offers[0]?.url).toBe("https://example.com/pricing/");
+    expect(app.operatingSystem).not.toMatch(/windows/i);
+  });
+
+  it("gives each page its own preview image and pages without one the site-wide image", () => {
+    expect(ogImagePath("/")).toBe("/og/index.png");
+    expect(ogImagePath("/ru/compare/x/")).toBe("/og/ru/compare/x/index.png");
+    expect(ogImagePath("/waitlist/confirm/")).toBe("/og.png");
+    expect(ogImagePath("/uk/docs/start/")).toBe("/og.png");
   });
 
   it("is valid JSON that text cannot break out of", () => {
@@ -160,7 +190,7 @@ describe("structured data of content pages", () => {
     }) as Record<string, unknown>;
     expect(article["@type"]).toBe("BlogPosting");
     expect(article.datePublished).toBe("2026-12-05");
-    expect(article.image).toBe("https://example.com/og.png");
+    expect(article.image).toBe("https://example.com/og/blog/a/index.png");
     expect(article.publisher).toMatchObject({ name: "Mirage Browser" });
 
     const crumbs = breadcrumbLd([

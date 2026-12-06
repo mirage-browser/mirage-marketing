@@ -1,6 +1,7 @@
 ---
 slug: "team-access"
 title: "Como compartilhar perfis de navegador com uma equipe sem compartilhar senhas?"
+seoTitle: "Compartilhar perfis com a equipe sem compartilhar senhas"
 description: "As equipes do Mirage compartilham perfis com criptografia de ponta a ponta: convite por link ou e-mail, conferência de um número de segurança, papéis por seção e limites para o que cada membro pode fazer com um perfil."
 answer: "Crie uma equipe no Mirage e convide pessoas por link ou e-mail. Cada membro recebe um papel, como gerente, membro ou observador, e acesso às pastas e perfis de que precisa. Os dados da equipe têm criptografia de ponta a ponta, com chaves nos dispositivos dos membros. Remover alguém troca a chave da equipe na hora."
 updated: "2026-12-05"

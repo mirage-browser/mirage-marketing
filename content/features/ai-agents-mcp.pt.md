@@ -1,6 +1,7 @@
 ---
 slug: "ai-agents-mcp"
 title: "Como deixar um agente de IA trabalhar num perfil de navegador com segurança?"
+seoTitle: "Agentes de IA em perfis de navegador com segurança"
 description: "O Mirage é um servidor MCP: conecte Claude, Cursor ou Codex aos seus perfis de navegador, com políticas por perfil, confirmações para passos arriscados, um modo protegido e um diário de cada ação."
 answer: "O próprio Mirage é um servidor MCP. Conecte Claude, Cursor, Codex ou outro cliente MCP, e o agente pode abrir um perfil, ler páginas, clicar e digitar. Cada passo é conferido com a política do perfil: domínios permitidos, ações arriscadas que pedem sua aprovação e limites. Pagamentos e credenciais sempre esperam por você, e cada chamada vai para um diário."
 updated: "2026-12-05"

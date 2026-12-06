@@ -1,11 +1,11 @@
 ---
 title: Cloud access for scripts
-description: Connect n8n, a server script or a headless runner to Mirage Cloud and work with a workspace's profiles while the app is closed.
+description: Connect n8n, a server script or a headless runner to the Mirage server and work with a workspace's profiles while the app is closed.
 ---
 
 The [Local API](/docs/automation/) works only while Mirage is open on your computer. A script on a server can reach your cloud profiles directly instead: it becomes a device of its own, with its own keys, and works with one workspace while every app is closed.
 
-Mirage Cloud cannot read your profiles: they are encrypted on your devices. So the script encrypts and decrypts them itself, with the [SDK](/docs/automation/sdk/) or the `mirage` command line. A plain HTTP request cannot see profile names.
+The Mirage server cannot read your profiles: they are encrypted on your devices. So the script encrypts and decrypts them itself, with the [SDK](/docs/automation/sdk/) or the `mirage` command line. A plain HTTP request cannot see profile names.
 
 :::note
 The SDK and the command line are published on npm together with the public beta. Until then these commands do not find the packages.
@@ -77,4 +77,4 @@ In **Cloud access for scripts**, click **Revoke access** next to the script. Its
 
 - Approve devices, change members or roles: these need one of your own devices.
 - Reach another workspace: connect another script for it.
-- Start profiles: that takes the app (Local API) or, later, a headless runner.
+- Start profiles: that takes the app (Local API) or the [headless runner](/docs/automation/headless/), which runs local profiles only for now.

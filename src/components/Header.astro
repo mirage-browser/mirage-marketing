@@ -18,18 +18,18 @@ const others = pageLocales(path).filter((other) => other !== locale);
 const home = pageHref(locale, "/");
 const docs = docsHref(locale);
 const links = [
-  { href: pageHref(locale, "/features/"), label: t.nav.features },
+  { href: pageHref(locale, "/features/"), label: t.nav.features, event: undefined as string | undefined },
   { href: pageHref(locale, "/security/"), label: t.nav.security },
   { href: pageHref(locale, "/pricing/"), label: t.nav.pricing },
   { href: pageHref(locale, "/download/"), label: t.nav.download },
-  ...(docs ? [{ href: docs, label: t.nav.docsShort }] : []),
+  ...(docs ? [{ href: docs, label: t.nav.docsShort, event: "docs" }] : []),
 ];
 ---
 <header class="site-header">
   <div class="wrap bar">
     <a class="brand" href={home}><Logo /> <span>Mirage Browser</span></a>
     <nav class="links" aria-label={l.nav.main}>
-      {links.map((link) => <a href={link.href}>{link.label}</a>)}
+      {links.map((link) => <a href={link.href} data-umami-event={link.event} data-umami-event-place={link.event && "header"}>{link.label}</a>)}
     </nav>
     <div class="side">
       {others.length === 1 && others.map((alt) => (
@@ -45,13 +45,13 @@ const links = [
           </ul>
         </details>
       )}
-      <a class="btn btn-primary cta" href={`${home}#waitlist`}>{t.nav.join}</a>
+      <a class="btn btn-primary cta" href={`${home}#waitlist`} data-umami-event="cta" data-umami-event-place="header">{t.nav.join}</a>
       <details class="menu">
         <summary aria-label={l.nav.menu}>
           <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="l1" d="M4 7h16" /><path class="l2" d="M4 12h16" /><path class="l3" d="M4 17h16" /></svg>
         </summary>
         <nav class="sheet" aria-label={l.nav.menu}>
-          {links.map((link) => <a href={link.href}>{link.label}</a>)}
+          {links.map((link) => <a href={link.href} data-umami-event={link.event} data-umami-event-place={link.event && "header"}>{link.label}</a>)}
           <a href={`${home}#faq`}>{t.nav.faq}</a>
           <a href={pageHref(locale, "/roadmap/")}>{t.nav.roadmap}</a>
           <a href={pageHref(locale, "/support/")}>{t.nav.support}</a>
@@ -312,6 +312,18 @@ const links = [
       left: var(--gutter);
       right: var(--gutter);
       top: calc(100% - 4px);
+    }
+  }
+  /* Long labels (pt, es) wrap on two lines instead of pushing the menu off a 320 px screen. */
+  @media (max-width: 400px) {
+    .cta {
+      white-space: normal;
+      max-width: 9.5em;
+      min-height: 38px;
+      padding-block: 4px;
+      line-height: 1.15;
+      text-align: center;
+      font-size: 0.85rem;
     }
   }
   @media (max-width: 420px) {

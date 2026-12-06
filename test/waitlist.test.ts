@@ -2,6 +2,8 @@ import { beforeEach, describe, expect, it } from "vitest";
 import {
   confirm,
   DAY,
+  PUBLIC_COUNT_MIN,
+  publicCount,
   RESEND_INTERVAL,
   signUp,
   unsubscribe,
@@ -59,6 +61,29 @@ describe.each(stores)("waitlist on %s store", (_name, makeStore) => {
     // Only the hash is stored.
     expect(stored?.confirmTokenHash).toMatch(/^[0-9a-f]{64}$/);
     expect(stored?.confirmTokenHash).not.toContain(mailer.token("confirmUrl"));
+  });
+
+  it("takes every site language and links to that language's pages", async () => {
+    for (const [i, locale] of (["uk", "pt", "es"] as const).entries()) {
+      await expect(signUp({ email: `${locale}@b.co`, locale }, undefined, deps)).resolves.toEqual({
+        ok: true,
+      });
+      expect(mailer.sent[i]?.confirmUrl).toMatch(
+        new RegExp(`^https://example\\.test/${locale}/waitlist/confirm/#token=`),
+      );
+      await expect(deps.store.findByEmail(`${locale}@b.co`)).resolves.toMatchObject({ locale });
+    }
+  });
+
+  it("shows the public count only from its threshold, rounded down to tens", async () => {
+    await expect(publicCount(deps.store)).resolves.toBeNull();
+    for (let i = 0; i < PUBLIC_COUNT_MIN + 7; i += 1) {
+      await signUp({ email: `p${i}@b.co`, locale: "en" }, undefined, deps);
+      if (i === 0) await expect(publicCount(deps.store)).resolves.toBeNull();
+      await confirm(mailer.token("confirmUrl"), deps);
+    }
+    await signUp({ email: "pending@b.co", locale: "en" }, undefined, deps);
+    await expect(publicCount(deps.store)).resolves.toBe(PUBLIC_COUNT_MIN);
   });
 
   it("confirms once, then reports already confirmed", async () => {

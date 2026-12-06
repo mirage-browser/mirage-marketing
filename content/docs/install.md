@@ -9,7 +9,7 @@ description: System requirements, installation on Windows, macOS and Linux, and 
 - macOS on Apple silicon or Intel.
 - Linux x64 with a desktop environment.
 - About 1 GB of free disk space for the app and the browser core, plus space for your profiles.
-- An internet connection on first launch: the app downloads the browser core (based on Firefox) once.
+- An internet connection on first launch: the app downloads the Firefox core once. The Chrome core, once it is offered for your computer, downloads with the first Chrome profile.
 
 You do not need an account to use the app. Profiles stay on your computer until you turn on cloud sync.
 

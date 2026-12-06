@@ -8,8 +8,8 @@ Source of [mirage-browser.app](https://mirage-browser.app): landing, pricing, se
 pnpm install
 pnpm dev          # http://localhost:4321
 pnpm check        # format, lint, typecheck, tests, build
-pnpm a11y         # after build: axe and reflow at 320 px on every page
-pnpm cwv          # after build: LCP, TBT and CLS against the budget
+pnpm a11y         # after build: axe and reflow at 320 px, one page per template (--all: every page); runs in CI
+pnpm cwv          # after build: LCP, TBT and CLS against the budget; runs in CI
 ```
 
 Node 24 and pnpm 10 (`.nvmrc`, `packageManager`).
@@ -56,7 +56,7 @@ Without configuration the build is a preview: legal pages show visible placehold
 
 On Vercel the `/api/*` routes answer 503 `not_configured` until the waitlist and roadmap functions are ported from Cloudflare Pages Functions: the forms say that the list opens soon and collect nothing.
 
-The documentation under `/docs/` is a Starlight project in `docs-site/`; its pages are Markdown files in `content/docs/` (English at the top, Russian in `ru/`). `pnpm build` builds it first and the site serves the result. Keep the paths of these files stable: the application's help links and an outside check read them.
+The documentation under `/docs/` is a Starlight project in `docs-site/`; its pages are Markdown files in `content/docs/` (English at the top, Russian in `ru/`). `pnpm build` builds it first and the site serves the result. Keep the paths of these files stable: the application's help links and an outside check read them. Do not edit them here: the source is `docs/user/` in the app's repository, which changes together with the app. The app's `docs-publish` workflow builds a cleaned copy on every change there and opens or updates a pull request from the `docs-sync` branch; merge that pull request instead of copying by hand.
 
 `vercel.json` switches off Vercel's own builds from Git: only the Deploy workflow publishes, because only its output carries the security headers and the address function.
 

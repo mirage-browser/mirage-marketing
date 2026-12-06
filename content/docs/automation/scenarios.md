@@ -95,7 +95,7 @@ A `target` says which element a step works with. Use the way a person would desc
 | `waitUrl` `contains` | Waits until the address contains this text |
 | `extract` `target` `into` `attribute?` `all?` | Puts an element's text (or attribute, or every match as a list) into a variable |
 | `set` `name` `value` | Sets a variable |
-| `http` `method` `url` `headers?` `body?` `into?` | Sends a request from the app, not the page. A JSON reply becomes an object or list |
+| `http` `method` `url` `headers?` `body?` `into?` `direct?` | Sends a request from the app, not the page, through the profile's proxy. A JSON reply becomes an object or list. `direct: true` sends it from this device's real IP instead |
 | `log` `message` | Writes a line to the log |
 | `stop` `failed?` `message?` | Ends the run here |
 | `if` `when` `then` `else?` | Runs steps if a condition holds |
@@ -142,6 +142,6 @@ Changes to the code do not go back to the scenario.
 ## Limits
 
 - A run takes at most 100,000 steps, counting every pass of a loop.
-- `http` only goes to `http://` and `https://` addresses and reads at most 5 MB of a reply.
+- `http` only goes to `http://` and `https://` addresses and reads at most 5 MB of a reply. It leaves the way the profile's browser does: through its proxy, and not at all while the proxy is down. It shares the profile's cookies for the address. A step with `direct: true` goes from this device's own IP and sends no cookies: use it only for your own services, such as a webhook on your network. No `http` step goes to this computer (`localhost`, `127.0.0.1`, `[::1]`) or to link-local addresses such as `169.254.169.254`, and every redirect is checked the same way: a page cannot use a scenario to reach the services on your computer. Addresses on your local network stay allowed.
 - The log keeps the first 100 and the last 300 lines of a run; the app keeps the last 200 runs.
 - A scenario has at most 1,000 steps at each level and the app keeps up to 500 scenarios.

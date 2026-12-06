@@ -3,7 +3,7 @@ title: "Local API reference"
 description: "REST endpoints of the Mirage Browser desktop app for automation: profiles, start and stop."
 ---
 
-<!-- Generated from the OpenAPI document of the Local API. Do not edit by hand. -->
+<!-- Generated. Do not edit by hand: the private source is the truth. -->
 
 REST API of the Mirage desktop app on 127.0.0.1. Authenticate with `Authorization: Bearer <key>`; the port is random unless fixed in settings and is published in `<dataDir>/automation/local-api.json`. Errors follow RFC 9457 with a machine `code`.
 
@@ -61,6 +61,25 @@ Create a local profile with its browser (`coreKind`), OS, proxy, folder, tags, n
 | `folderId` | `string` or `null` | no |  |
 | `tagIds` | array of `string` | no |  |
 | `templateId` | `string` | no | Min length 1. Max length 64. |
+| `settings` | `object` | no |  |
+| `settings.webrtc` | `"proxy"`, `"disabled"`, `"real"` | no |  |
+| `settings.timezone` | `string` or `null` | no |  |
+| `settings.locale` | `string` or `null` | no |  |
+| `settings.geolocation` | `object` or `null` | no |  |
+| `settings.startUrls` | array of `string` (uri) | no |  |
+| `settings.device` | `object` | no |  |
+| `settings.device.screen` | `object` or `null` | no |  |
+| `settings.device.cores` | `integer` or `null` | no |  |
+| `settings.device.pinCores` | `boolean` | no |  |
+| `settings.device.mediaDevices` | `"auto"`, `"none"` | no |  |
+| `settings.device.canvas` | `"placeholder"`, `"real"` | no |  |
+| `settings.device.webgl` | `"auto"`, `"off"` | no |  |
+| `settings.device.doNotTrack` | `boolean` | no |  |
+| `settings.device.globalPrivacyControl` | `boolean` | no |  |
+| `settings.device.images` | `"auto"`, `"off"` | no |  |
+| `settings.device.video` | `"auto"`, `"off"` | no |  |
+| `settings.deleteProtected` | `boolean` | no |  |
+| `settings.proxyPool` | `string` or `null` | no |  |
 
 **Responses**
 
@@ -104,6 +123,25 @@ Change name, notes, status, proxy, folder or tags; only the fields present chang
 | `folderId` | `string` or `null` | no |  |
 | `tagIds` | array of `string` | no |  |
 | `deleteProtected` | `boolean` | no |  |
+| `settings` | `object` | no |  |
+| `settings.webrtc` | `"proxy"`, `"disabled"`, `"real"` | no |  |
+| `settings.timezone` | `string` or `null` | no |  |
+| `settings.locale` | `string` or `null` | no |  |
+| `settings.geolocation` | `object` or `null` | no |  |
+| `settings.startUrls` | array of `string` (uri) | no |  |
+| `settings.device` | `object` | no |  |
+| `settings.device.screen` | `object` or `null` | no |  |
+| `settings.device.cores` | `integer` or `null` | no |  |
+| `settings.device.pinCores` | `boolean` | no |  |
+| `settings.device.mediaDevices` | `"auto"`, `"none"` | no |  |
+| `settings.device.canvas` | `"placeholder"`, `"real"` | no |  |
+| `settings.device.webgl` | `"auto"`, `"off"` | no |  |
+| `settings.device.doNotTrack` | `boolean` | no |  |
+| `settings.device.globalPrivacyControl` | `boolean` | no |  |
+| `settings.device.images` | `"auto"`, `"off"` | no |  |
+| `settings.device.video` | `"auto"`, `"off"` | no |  |
+| `settings.deleteProtected` | `boolean` | no |  |
+| `settings.proxyPool` | `string` or `null` | no |  |
 
 **Responses**
 
@@ -133,6 +171,22 @@ A running profile is not deleted (409): stop it first. Profiles under an agent p
 - `404`: [`Problem`](#problem)
 - `409`: [`Problem`](#problem)
 - `503`: [`Problem`](#problem)
+
+## `GET /v1/profiles/{id}/settings`
+
+Launch settings the profile's next start uses: proxy pool, WebRTC, region, device values
+
+| Parameter | In | Type | Required | Notes |
+|---|---|---|---|---|
+| `id` | path | `string` | yes | Min length 1. Max length 64. |
+
+**Responses**
+
+- `200`: [`ProfileSettings`](#profilesettings)
+- `400`: [`Problem`](#problem)
+- `401`: [`Problem`](#problem)
+- `403`: [`Problem`](#problem)
+- `404`: [`Problem`](#problem)
 
 ## `POST /v1/profiles/{id}/restore`
 
@@ -852,6 +906,29 @@ Ids of the profile's extensions in the order the browser loads them
 |---|---|---|---|
 | `profiles` | array of [`Profile`](#profile) | yes |  |
 | `total` | `integer` | yes | Min 0. |
+
+### ProfileSettings
+
+| Field | Type | Required | Notes |
+|---|---|---|---|
+| `webrtc` | `"proxy"`, `"disabled"`, `"real"` | yes | Default `"proxy"`. |
+| `timezone` | `string` or `null` | yes | Default `null`. |
+| `locale` | `string` or `null` | yes | Default `null`. |
+| `geolocation` | `object` or `null` | yes | Default `null`. |
+| `startUrls` | array of `string` (uri) | yes | Default `[]`. |
+| `device` | `object` | yes |  |
+| `device.screen` | `object` or `null` | yes | Default `null`. |
+| `device.cores` | `integer` or `null` | yes | Default `null`. |
+| `device.pinCores` | `boolean` | yes | Default `false`. |
+| `device.mediaDevices` | `"auto"`, `"none"` | yes | Default `"auto"`. |
+| `device.canvas` | `"placeholder"`, `"real"` | yes | Default `"placeholder"`. |
+| `device.webgl` | `"auto"`, `"off"` | yes | Default `"auto"`. |
+| `device.doNotTrack` | `boolean` | yes | Default `false`. |
+| `device.globalPrivacyControl` | `boolean` | yes | Default `false`. |
+| `device.images` | `"auto"`, `"off"` | yes | Default `"auto"`. |
+| `device.video` | `"auto"`, `"off"` | yes | Default `"auto"`. |
+| `deleteProtected` | `boolean` | yes | Default `false`. |
+| `proxyPool` | `string` or `null` | yes | Default `null`. |
 
 ### ProfileStartResult
 

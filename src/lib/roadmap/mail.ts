@@ -30,6 +30,45 @@ const TEXT: Record<WaitlistLocale, { subject: string; body: (link: string) => st
         "Если это были не вы, просто проигнорируйте письмо, ничего не произойдёт.",
       ].join("\n"),
   },
+  uk: {
+    subject: "Посилання для голосування в роадмапі Mirage Browser",
+    body: (link) =>
+      [
+        "Вітаємо!",
+        "",
+        "Відкрийте посилання, щоб підтвердити пошту й голосувати в роадмапі Mirage Browser. Воно діє 7 днів:",
+        link,
+        "",
+        "Ми не зберігаємо вашу адресу, лише її незворотний код, щоб одна пошта рахувалася один раз.",
+        "Якщо це були не ви, просто проігноруйте лист, нічого не станеться.",
+      ].join("\n"),
+  },
+  pt: {
+    subject: "Seu link para votar no roteiro do Mirage Browser",
+    body: (link) =>
+      [
+        "Olá,",
+        "",
+        "Abra este link para confirmar seu e-mail e votar no roteiro do Mirage Browser. Ele vale por 7 dias:",
+        link,
+        "",
+        "Não guardamos seu endereço, só um código irreversível dele, para que o mesmo e-mail conte uma vez.",
+        "Se não foi você, ignore este e-mail e nada acontecerá.",
+      ].join("\n"),
+  },
+  es: {
+    subject: "Tu enlace para votar en la hoja de ruta de Mirage Browser",
+    body: (link) =>
+      [
+        "Hola:",
+        "",
+        "Abre este enlace para confirmar tu correo y votar en la hoja de ruta de Mirage Browser. Es válido durante 7 días:",
+        link,
+        "",
+        "No guardamos tu dirección, solo un código irreversible de ella, para que el mismo correo cuente una vez.",
+        "Si no fuiste tú, ignora este correo y no pasará nada.",
+      ].join("\n"),
+  },
 };
 
 export function renderVoterLink(m: VoterLinkMail): { subject: string; text: string } {

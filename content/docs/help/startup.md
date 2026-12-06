@@ -22,7 +22,7 @@ Then restart Mirage Browser.
 
 ## "Browser core is not installed"
 
-On first launch the app downloads the browser core (based on Firefox) once. If the download did not finish:
+On first launch the app downloads the Firefox core once; the Chrome core downloads with the first Chrome profile. If the download did not finish:
 
 1. Check the internet connection, and that a firewall or proxy on your computer lets the app reach the internet.
 2. Check that the disk with the app's [data folder](/docs/help/data/) has at least 1 GB free.

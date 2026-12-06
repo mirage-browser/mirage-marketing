@@ -1,6 +1,7 @@
 ---
 slug: "firefox-vs-chromium-core"
 title: "Núcleo Firefox ou Chromium em um navegador antidetect: qual escolher?"
+seoTitle: "Núcleo Firefox ou Chromium em um navegador antidetect"
 description: "Como um núcleo baseado no Firefox e um baseado no Chromium diferem em um navegador antidetect: impressão digital, extensões, ferramentas de automação e o que os sites esperam ver."
 answer: "Escolha pelo que o seu trabalho precisa. Um núcleo baseado no Chromium corresponde ao navegador da maioria dos visitantes, roda extensões do Chrome e funciona com Puppeteer e Selenium. Um núcleo baseado no Firefox é mais fácil de modificar a fundo e funciona com Playwright. Nenhum motor é mais seguro por si só: quem decide é a coerência do perfil."
 updated: "2026-12-05"

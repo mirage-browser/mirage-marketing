@@ -39,8 +39,9 @@ MIRAGE_API_KEY=mrg_… npx tsx script.ts
 | `profiles.list({ q, sort, dir, limit, offset })` | One page of profiles |
 | `profiles.iterate({ q, sort, dir, limit })` | Every profile, with `for await` |
 | `profiles.get(id)`, `profiles.find(name)` | A profile by id or exact name |
-| `profiles.create({ name, os, coreKind, notes, proxyId, folderId, tagIds, templateId })` | Create a profile with its device OS, browser (`"camoufox"` for Firefox, `"chromium"` for Chrome), proxy, folder and tags |
-| `profiles.update(id, patch)` | Change name, notes, status, `proxyId`, `folderId` or the whole set of `tagIds` |
+| `profiles.create({ name, os, coreKind, notes, proxyId, folderId, tagIds, templateId, settings })` | Create a profile with its device OS, browser (`"camoufox"` for Firefox, `"chromium"` for Chrome), proxy, folder, tags and launch settings |
+| `profiles.update(id, patch)` | Change name, notes, status, `proxyId`, `folderId`, the whole set of `tagIds` or some launch `settings` |
+| `profiles.settings(id)` | Launch settings: `proxyPool`, `timezone`, `locale`, `geolocation`, `startUrls`, `webrtc`, `deleteProtected` and `device` values such as `images: "off"` to save traffic. In a patch, `device` changes only the values you pass; turning `deleteProtected` off is refused |
 | `profiles.list({ scope: "trash" \| "running", folderId, tagId, status })` | Filter the list; `folderId: "none"` for profiles outside folders |
 | `profiles.delete(id)`, `profiles.restore(id)` | To the trash (30 days) and back; a running profile is not deleted |
 | `profiles.importCookies(id, { text, mode })`, `profiles.exportCookies(id, { format, domains })` | Cookies in JSON, Netscape or Base64 |
@@ -76,7 +77,7 @@ mirage.profiles.stop(profile["id"])
 
 With `async_playwright()` the same call returns a coroutine: `session = await mirage.profiles.connect(profile["id"], pw)`.
 
-Methods mirror the TypeScript SDK in snake case: `profiles.create(name, os=, folder_id=, tag_ids=)`, `profiles.update(id, name=, notes=, status=, proxy_id=, folder_id=, tag_ids=)`, `profiles.import_cookies(id, text)`, `profiles.export_cookies(id, format=)`, `profiles.delete(id)`, `proxies.import_list(text, ...)`, `proxies.change_ip(id)`. Answers are dictionaries typed with `TypedDict`.
+Methods mirror the TypeScript SDK in snake case: `profiles.create(name, os=, folder_id=, tag_ids=)`, `profiles.update(id, name=, notes=, status=, proxy_id=, folder_id=, tag_ids=, settings=)`, `profiles.settings(id)`, `profiles.import_cookies(id, text)`, `profiles.export_cookies(id, format=)`, `profiles.delete(id)`, `proxies.import_list(text, ...)`, `proxies.change_ip(id)`. Answers are dictionaries typed with `TypedDict`.
 
 ## Human-like input
 

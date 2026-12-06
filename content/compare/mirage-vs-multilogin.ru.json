@@ -3,6 +3,7 @@
   "competitor": "multilogin",
   "updated": "2026-12-05",
   "title": "Mirage или Multilogin",
+  "seoTitle": "Mirage или Multilogin (2026): цены, движок, бесплатный тариф",
   "description": "Сравнение Mirage Browser и Multilogin: профили на базе Firefox, бесплатный тариф, места в команде, API и цены с публичной страницы тарифов на указанную дату.",
   "answer": "Multilogin давно на рынке, работает на ядре на базе Chromium и включает прокси-трафик в тарифы. С версии 12.19 в нём нельзя создавать новые профили на базе Firefox. Mirage работает на базе Firefox, он в закрытой альфе и со сквозным шифрованием облачных профилей. Multilogin нужен ради Chromium и встроенных прокси, Mirage ради ядра на базе Firefox.",
   "chooseThem": [

@@ -2,6 +2,7 @@
 import { pageHref } from "../lib/seo.js";
 import Base from "../layouts/Base.astro";
 import ContentCta from "./ContentCta.astro";
+import { CONTENT_UI } from "../i18n/content.js";
 import { comparePage, comparePages, compareShared, competitor, competitors, doc, docs } from "../lib/content/load.js";
 import { fill, formatDay } from "../lib/content/render.js";
 import type { Competitor } from "../lib/content/schema.js";
@@ -16,6 +17,7 @@ const { locale, slug } = Astro.props;
 const page = comparePage(slug, locale);
 const shared = compareShared(locale);
 const path = slug === "index" ? "/compare/" : `/compare/${slug}/`;
+const trail = slug === "index" ? [] : [{ name: CONTENT_UI[locale].compareNav, path: "/compare/" }];
 
 const labels = shared.labels;
 /** A label by key; "rows.engine" reads the nested group. */
@@ -57,7 +59,7 @@ const related =
           .map((o) => ({ href: href(o.slug), text: o.page.title })),
       ];
 ---
-<Base locale={locale} title={page.title} description={page.description} path={path}>
+<Base locale={locale} title={page.seoTitle ?? page.title} description={page.description} path={path} trail={trail}>
   <section>
     <article class="wrap compare-page">
       {page.kind !== "hub" && <p class="crumb"><a href={pageHref(locale, "/compare/")}>{label("hub")}</a></p>}
@@ -289,7 +291,7 @@ const related =
         )
       }
 
-      <ContentCta locale={locale} label={label("cta")} />
+      <ContentCta locale={locale} label={label("cta")} place="compare" />
     </article>
   </section>
 </Base>

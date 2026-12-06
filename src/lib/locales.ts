@@ -1,11 +1,11 @@
 // Languages of the site. English and Russian carry every page. Ukrainian, Portuguese and Spanish carry
-// every page except the legal texts and the waitlist and billing pages, which link to English. A page
+// every page except the legal texts and the billing pages, which link to English. A page
 // that does not exist in a language links to its English version.
 
 export const LOCALES = ["en", "ru", "uk", "pt", "es"] as const;
 export type Locale = (typeof LOCALES)[number];
 
-/** Languages with every page of the site, the legal texts and the waitlist emails. */
+/** Languages with every page of the site, including the legal texts and the billing pages. */
 export const FULL_LOCALES = ["en", "ru"] as const satisfies readonly Locale[];
 export type FullLocale = (typeof FULL_LOCALES)[number];
 
@@ -50,7 +50,7 @@ export function isFullLocale(locale: Locale): locale is FullLocale {
   return (FULL_LOCALES as readonly string[]).includes(locale);
 }
 
-/** The full language to fall back to: legal texts, emails and pages a partial language lacks. */
+/** The full language to fall back to: legal texts, contact addresses and pages a partial language lacks. */
 export function fullLocale(locale: Locale): FullLocale {
   return isFullLocale(locale) ? locale : "en";
 }

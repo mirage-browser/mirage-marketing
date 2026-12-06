@@ -1,5 +1,6 @@
 // Search-engine files and structured data. Pure functions, so tests run without a build.
-import { PLAN_PRICES, type PlanId } from "./billing.js";
+import { PLAN_PRICES, type BillingPeriod, type PlanId } from "./billing.js";
+import { planName } from "./pricing.js";
 import { comparePages, docs } from "./content/load.js";
 import { LEGAL_DOCS } from "./legal.js";
 import {
@@ -72,8 +73,44 @@ export const PARTIAL_PATHS: Record<PartialLocale, readonly string[]> = {
   es: partialPaths("es"),
 };
 
+/** Pages without a preview image of their own: they use the site-wide one. */
+const OG_SKIP = /^\/(?:(?:ru|uk|pt|es)\/)?(?:waitlist|billing|404|docs)\//;
+
+/** The link preview of a page, by its address. scripts/og-images.mjs draws every /og/ image a built page names. */
+export function ogImagePath(pagePath: string): string {
+  return OG_SKIP.test(pagePath) ? "/og.png" : `/og${pagePath}index.png`;
+}
+
+/** What a search result shows before it cuts a title or a description. */
+export const TITLE_MAX = 65;
+export const DESCRIPTION_MAX = 160;
+
+/** The <title>: the brand is added when the title does not name it and it still fits a result. */
+export function pageTitle(title: string): string {
+  if (title.includes("Mirage")) return title;
+  const branded = `${title} · Mirage Browser`;
+  return branded.length <= TITLE_MAX ? branded : title;
+}
+
+/** A meta description that a result shows whole: whole sentences up to the limit, else cut at a word. */
+export function snippet(text: string): string {
+  if (text.length <= DESCRIPTION_MAX) return text;
+  let out = "";
+  for (const sentence of text.match(/[^.!?]+[.!?]+(?:\s+|$)/g) ?? []) {
+    if ((out + sentence).trimEnd().length > DESCRIPTION_MAX) break;
+    out += sentence;
+  }
+  if (out.trim().length >= 70) return out.trim();
+  const cut = text.slice(0, DESCRIPTION_MAX - 1);
+  return `${cut.slice(0, cut.lastIndexOf(" ")).replace(/[\s,;:—-]+$/, "")}…`;
+}
+
+/** Pages that exist only in English. */
+const ENGLISH_ONLY_PATHS: readonly string[] = ["/404/"];
+
 /** Languages a page exists in, English first. Paths outside the index exist in English and Russian. */
 export function pageLocales(path: string): Locale[] {
+  if (ENGLISH_ONLY_PATHS.includes(path)) return ["en"];
   return LOCALES.filter((locale) => (isFullLocale(locale) ? true : PARTIAL_PATHS[locale].includes(path)));
 }
 
@@ -174,9 +211,6 @@ export interface HomeLdInput {
 /** schema.org data for the home page: who we are, what the app is and costs, and the FAQ. */
 export function homeJsonLd(input: HomeLdInput): object[] {
   const { locale, siteUrl, pageUrl, description, faq } = input;
-  const monthly = (Object.entries(PLAN_PRICES) as [PlanId, { month: number }][]).map(
-    ([, p]) => p.month / 100,
-  );
   const org = { "@type": "Organization", "@id": `${siteUrl}#org`, name: "Mirage Browser", url: siteUrl };
   return [
     {
@@ -193,24 +227,7 @@ export function homeJsonLd(input: HomeLdInput): object[] {
       inLanguage: [...LOCALES],
       publisher: { "@id": `${siteUrl}#org` },
     },
-    {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      name: "Mirage Browser",
-      url: pageUrl,
-      description,
-      inLanguage: locale,
-      applicationCategory: "BrowserApplication",
-      operatingSystem: "Windows 10, Windows 11, macOS 12+, Linux",
-      publisher: { "@id": `${siteUrl}#org` },
-      offers: {
-        "@type": "AggregateOffer",
-        priceCurrency: "USD",
-        lowPrice: "0",
-        highPrice: String(Math.max(...monthly)),
-        offerCount: monthly.length + 1,
-      },
-    },
+    softwareLd({ siteUrl, url: pageUrl, locale, description }),
     {
       "@context": "https://schema.org",
       "@type": "FAQPage",
@@ -224,7 +241,46 @@ export function homeJsonLd(input: HomeLdInput): object[] {
   ];
 }
 
+export interface SoftwareLdInput {
+  siteUrl: string;
+  /** The page that describes the app: the home page or the pricing page. */
+  url: string;
+  locale: Locale;
+  description: string;
+}
+
+/** schema.org SoftwareApplication with one Offer per plan at its monthly price (billing.ts). */
+export function softwareLd(input: SoftwareLdInput): object {
+  const { siteUrl, url, locale, description } = input;
+  const pricing = new URL(localized(locale, "/pricing/"), siteUrl).href;
+  const offer = (plan: PlanId, cents: number) => ({
+    "@type": "Offer",
+    name: planName(plan),
+    price: (cents / 100).toFixed(2),
+    priceCurrency: "USD",
+    url: pricing,
+  });
+  const paid = Object.entries(PLAN_PRICES) as [PlanId, Record<BillingPeriod, number>][];
+  return {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: "Mirage Browser",
+    url,
+    description,
+    inLanguage: locale,
+    applicationCategory: "BrowserApplication",
+    // Windows follows once its build is signed: the site promises macOS and Linux first.
+    operatingSystem: "macOS, Linux",
+    publisher: { "@id": `${siteUrl}#org` },
+    offers: [offer("free", 0), ...paid.map(([plan, prices]) => offer(plan, prices.month))],
+  };
+}
+
 /** JSON for a <script type="application/ld+json">: "<" is escaped so text can never close the tag. */
+export function jsonLdScript(data: object): string {
+  return JSON.stringify(data).replace(/</g, "\\u003c");
+}
+
 /** schema.org BreadcrumbList: the path from the home page to this one, as absolute URLs. */
 export function breadcrumbLd(trail: readonly { name: string; url: string }[]): object {
   return {
@@ -264,7 +320,7 @@ export function articleLd(input: ArticleLdInput): object {
     mainEntityOfPage: input.url,
     datePublished: input.published ?? input.updated,
     dateModified: input.updated,
-    image: new URL("/og.png", input.siteUrl).href,
+    image: new URL(ogImagePath(new URL(input.url).pathname), input.siteUrl).href,
     author: input.author ? { "@type": "Organization", name: input.author } : org,
     publisher: org,
   };
@@ -281,8 +337,4 @@ export function faqPageLd(items: readonly { question: string; answer: string }[]
       acceptedAnswer: { "@type": "Answer", text: item.answer },
     })),
   };
-}
-
-export function jsonLdScript(data: object): string {
-  return JSON.stringify(data).replace(/</g, "\\u003c");
 }

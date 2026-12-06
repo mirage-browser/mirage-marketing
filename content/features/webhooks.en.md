@@ -37,6 +37,7 @@ Team webhooks, sent by the Mirage server even when every app is closed, add memb
   "source": "device",
   "data": {
     "profile": { "id": "p_12", "name": "Client A", "status": "Ready", "folder": "Clients", "tags": ["eu"] },
+    "issue": "proxy_failed",
     "failure": "timeout",
     "host": "203.0.113.10"
   }

@@ -1,0 +1,8 @@
+---
+import MessagePage from "../../../components/MessagePage.astro";
+import { STRINGS } from "../../../i18n/strings.js";
+const t = STRINGS["es"].pages.checkEmail;
+---
+<MessagePage locale="es" path="/waitlist/check-email/" title={t.title}>
+  <p>{t.text}</p>
+</MessagePage>

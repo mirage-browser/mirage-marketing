@@ -16,7 +16,7 @@ const en = {
     { title: "Encrypted on your device", text: "Our servers store ciphertext only" },
     { title: "10 free profiles", text: "With every feature, the API and MCP" },
     { title: "API on every plan", text: "Playwright, SDK, CLI and MCP" },
-    { title: "Windows, macOS, Linux", text: "Local profiles work without an account" },
+    { title: "macOS and Linux first", text: "Windows later. Local profiles work without an account" },
   ],
   tour: {
     label: "Screens of the Mirage Browser app",
@@ -102,7 +102,10 @@ const en = {
     text: "Mirage Browser is an antidetect browser for people who run many clients, stores and projects from one computer. Every profile is a separate browser with its own cookies, fingerprint and proxy; cloud copies are encrypted on your device, and an API lets scripts and AI agents work in profiles under your rules.",
     facts: [
       { name: "Category", value: "Antidetect browser, browser automation" },
-      { name: "Platforms", value: "Windows 10 and 11, macOS 12+, Ubuntu 22.04+ and other Linux x64" },
+      {
+        name: "Platforms",
+        value: "macOS 12+, Ubuntu 22.04+ and other Linux x64 now; Windows 10 and 11 later",
+      },
       { name: "Plans", value: "Free, Pro, Team, Agency, Enterprise. 14 days of Team for every new account" },
       { name: "Status", value: "Closed alpha by invitation. Public downloads open with the beta" },
     ],
@@ -208,6 +211,14 @@ const en = {
   },
   cta: {
     kicker: "Closed alpha",
+    waiting: "Already on the waitlist: {count}.",
+  },
+  news: {
+    title: "What's new",
+    building: "Being built now",
+    posts: "New on the blog",
+    roadmap: "Full roadmap",
+    blog: "All articles",
   },
 };
 
@@ -222,7 +233,7 @@ const ru: LandingStrings = {
     { title: "Шифрование на устройстве", text: "На наших серверах только шифротекст" },
     { title: "10 профилей бесплатно", text: "Со всеми функциями, API и MCP" },
     { title: "API на любом тарифе", text: "Playwright, SDK, CLI и MCP" },
-    { title: "Windows, macOS, Linux", text: "Локальные профили работают без аккаунта" },
+    { title: "Сначала macOS и Linux", text: "Windows позже. Локальные профили работают без аккаунта" },
   ],
   tour: {
     label: "Экраны приложения Mirage Browser",
@@ -308,7 +319,10 @@ const ru: LandingStrings = {
     text: "Mirage Browser — антидетект-браузер для тех, кто ведёт много клиентов, магазинов и проектов с одного компьютера. Каждый профиль — отдельный браузер со своими cookies, отпечатком и прокси; облачные копии шифруются на вашем устройстве, а через API в профилях работают скрипты и ИИ-агенты по вашим правилам.",
     facts: [
       { name: "Категория", value: "Антидетект-браузер, автоматизация браузера" },
-      { name: "Платформы", value: "Windows 10 и 11, macOS 12+, Ubuntu 22.04+ и другой Linux x64" },
+      {
+        name: "Платформы",
+        value: "Сейчас macOS 12+, Ubuntu 22.04+ и другой Linux x64; Windows 10 и 11 позже",
+      },
       { name: "Тарифы", value: "Free, Pro, Team, Agency, Enterprise. 14 дней Team каждому новому аккаунту" },
       { name: "Статус", value: "Закрытая альфа по приглашениям. Публичные загрузки откроются с бетой" },
     ],
@@ -408,6 +422,14 @@ const ru: LandingStrings = {
   },
   cta: {
     kicker: "Закрытая альфа",
+    waiting: "Уже в листе ожидания: {count}.",
+  },
+  news: {
+    title: "Что нового",
+    building: "Сейчас в работе",
+    posts: "Новое в блоге",
+    roadmap: "Вся дорожная карта",
+    blog: "Все статьи",
   },
 };
 

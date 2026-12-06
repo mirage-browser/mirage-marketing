@@ -25,6 +25,7 @@ mirage profiles start "Shop 1" --headless      # печатает wsEndpoint д�
 mirage profiles stop "Shop 1"
 mirage profiles create "Shop 2"
 mirage profiles create "Check" --temporary    # удаляется, когда браузер остановлен
+mirage profiles create "Shop 4" --browser chrome
 mirage profiles update "Shop 2" --status Ready --proxy <proxy-id>
 ```
 
@@ -83,6 +84,6 @@ done
 
 `mirage mcp` подключает ИИ-агентов: см. [ИИ-агенты (MCP)](/docs/ru/automation/agents/).
 
-## Mirage Cloud
+## Облачный доступ
 
-`mirage cloud …` работает без приложения: подключает компьютер к Mirage Cloud как скрипт со своими ключами и управляет облачными профилями пространства. Подробнее — в разделе [Облачный доступ для скриптов](/docs/ru/automation/cloud/).
+`mirage cloud …` работает без приложения: подключает компьютер к серверу Mirage как скрипт со своими ключами и управляет облачными профилями пространства. Подробнее — в разделе [Облачный доступ для скриптов](/docs/ru/automation/cloud/).

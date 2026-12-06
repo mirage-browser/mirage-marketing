@@ -1,6 +1,7 @@
 ---
 slug: "share-browser-profiles-with-team"
 title: "¿Cómo comparto perfiles de navegador con el equipo de forma segura?"
+seoTitle: "Cómo compartir perfiles de navegador con el equipo"
 description: "Enviar contraseñas y archivos de cookies por chat es como se filtran las cuentas de las agencias. Cómo compartir perfiles con sesión iniciada mediante roles, invitaciones verificadas, una sesión a la vez y una salida limpia cuando alguien se va."
 answer: "Comparte el perfil, no la contraseña: un compañero abre un perfil con sesión iniciada sin ver el login. Da a cada persona un rol y solo los perfiles necesarios, verifica las invitaciones por otro canal, deja el perfil en un solo dispositivo a la vez y cambia la clave del equipo cuando alguien se vaya. Luego cambia las contraseñas importantes."
 updated: "2026-12-05"

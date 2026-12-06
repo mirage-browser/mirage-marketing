@@ -1,6 +1,7 @@
 ---
 slug: "automation-sdk"
 title: "Como automatizar perfis de navegador com Playwright, Puppeteer ou Selenium?"
+seoTitle: "Automatizar perfis: Playwright, Puppeteer, Selenium"
 description: "O SDK do Mirage para TypeScript e Python encontra o app em execução, inicia um perfil e conecta Playwright, Puppeteer ou Selenium, com mouse e digitação parecidos com os humanos."
 answer: "Use o SDK do Mirage para TypeScript ou Python. Ele encontra o app em execução pela Local API, inicia um perfil com impressão digital e proxy próprios e conecta o Playwright. Perfis Chrome também aceitam Puppeteer e Selenium. Um auxiliar humanize move o mouse em trajetórias curvas e digita com pausas irregulares. O SDK é publicado com o beta público."
 updated: "2026-12-05"
@@ -60,7 +61,7 @@ Com perfis Chrome, sim. A resposta de início traz um endereço CDP para o Puppe
 ```python
 from selenium import webdriver
 
-endpoint = mirage.profiles.start(profile["id"], automation=True)["automation"]
+endpoint = mirage.profiles.start(profile["id"], automation=True, debugger=True)["automation"]
 options = webdriver.ChromeOptions()
 options.debugger_address = endpoint["debuggerAddress"]
 driver = webdriver.Chrome(options=options)

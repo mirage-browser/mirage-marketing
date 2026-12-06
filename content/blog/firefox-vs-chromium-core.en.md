@@ -1,6 +1,7 @@
 ---
 slug: "firefox-vs-chromium-core"
 title: "Firefox or Chromium core in an antidetect browser: which to choose?"
+seoTitle: "Firefox or Chromium core in an antidetect browser?"
 description: "How a Firefox-based and a Chromium-based core differ in an antidetect browser: fingerprint, extensions, automation tools and what sites expect to see."
 answer: "Choose by what your work needs. A Chromium-based core matches the browser most visitors use, runs Chrome extensions and works with Puppeteer and Selenium. A Firefox-based core is easier to modify deeply, works with Playwright and suits people who want a different engine than everyone else in their niche. Neither engine is safer by itself: consistency of the profile decides."
 updated: "2026-12-05"

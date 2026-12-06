@@ -1,6 +1,7 @@
 ---
 slug: "synchronizer"
 title: "Como repetir as mesmas ações em muitas janelas do navegador ao mesmo tempo?"
+seoTitle: "Repetir ações em muitas janelas do navegador"
 description: "O sincronizador do Mirage repete cliques, digitação, rolagem, páginas e abas de uma janela de perfil em muitas outras, com pausas aleatórias e parada quando uma janela não consegue acompanhar."
 answer: "Use o sincronizador do Mirage. Inicie vários perfis, escolha uma janela líder e trabalhe nela: cliques, digitação, rolagem, páginas e abas se repetem nas outras. Ele age dentro do núcleo do navegador, sem mover o mouse, então as janelas ficam onde quiser. Cada janela espera uma pausa aleatória, e a que não encontra um elemento para em vez de adivinhar."
 updated: "2026-12-05"

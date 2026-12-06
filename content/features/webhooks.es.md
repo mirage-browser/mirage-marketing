@@ -1,6 +1,7 @@
 ---
 slug: "webhooks"
 title: "¿Cómo enviar eventos de perfiles de navegador a n8n, Make o Zapier?"
+seoTitle: "Eventos de perfiles de navegador a n8n, Make o Zapier"
 description: "Los webhooks de Mirage envían eventos de perfiles, proxies, agentes de IA y escenarios a n8n, Make, Zapier o tu servidor, firmados con HMAC y reintentados durante un día."
 answer: "Añade un webhook en Mirage y pega la dirección de n8n, Make, Zapier o tu propio servidor. Mirage envía un evento JSON firmado cuando un perfil arranca, se detiene o falla, un proxy cae, un agente de IA espera aprobación o termina un escenario. Los eventos sin respuesta se reintentan durante un día, y el SDK comprueba las firmas."
 updated: "2026-12-05"
@@ -37,6 +38,7 @@ Los webhooks de equipo, enviados por el servidor de Mirage aunque todas las apli
   "source": "device",
   "data": {
     "profile": { "id": "p_12", "name": "Client A", "status": "Ready", "folder": "Clients", "tags": ["eu"] },
+    "issue": "proxy_failed",
     "failure": "timeout",
     "host": "203.0.113.10"
   }
