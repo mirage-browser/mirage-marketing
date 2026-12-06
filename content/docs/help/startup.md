@@ -25,12 +25,12 @@ Mirage Browser keeps a device key in your operating system's keychain. The key p
 
 - **macOS:** if a keychain prompt appeared, choose **Always Allow**. If you selected **Deny**, open the app again and allow access.
 - **Windows:** the key is protected by your Windows account. This message usually means the app runs under a different user or a restricted account. Run it as your usual user.
-- **Linux:** the app uses a Secret Service keyring (GNOME Keyring) or KWallet. If the system has none, Mirage asks once to protect the data on this computer with a passphrase instead, and asks for it at each start. Mirage cannot recover a forgotten passphrase: without it, proxy passwords, the sign-in and recordings on this computer are lost, and cloud profiles come back with your recovery key. To use a keyring instead, install one:
+- **Linux:** the app uses a Secret Service keyring (GNOME Keyring) or KWallet. If the system has none, Mirage asks once to protect the data on this computer with a passphrase instead, and asks for it at each start. Mirage cannot recover a forgotten passphrase: without it, proxy passwords, the sign-in and recordings on this computer are lost, and cloud profiles come back with your recovery key. To use a keyring instead, install one before you set the passphrase, while the first screen still asks for a new one:
   - Ubuntu, Debian: `sudo apt install gnome-keyring`, then sign out and back in.
   - Fedora: `sudo dnf install gnome-keyring`, then sign out and back in.
   - KDE: make sure KWallet is enabled in **System Settings → KWallet**.
 
-Then restart Mirage Browser.
+Then restart Mirage Browser. A passphrase set once stays in use on this computer: a keyring installed later does not replace it. Only **Start over with a new key** on the unlock screen removes it, and what the old key protected is lost (proxy passwords, the sign-in, recordings).
 
 ## "Browser core is not installed"
 
