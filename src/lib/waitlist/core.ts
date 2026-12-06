@@ -7,6 +7,7 @@ import {
   type HumanCheck,
   type Mailer,
   type WaitlistEntry,
+  type WaitlistLocale,
   type WaitlistStore,
 } from "./types.js";
 
@@ -46,8 +47,13 @@ export interface WaitlistDeps {
 export type SignUpResult =
   { ok: true } | { ok: false; error: "invalid" | "bot" | "mail_failed"; issues?: string[] };
 
-function links(origin: string, locale: string, confirmToken: string, unsubscribeToken: string) {
-  const prefix = locale === "en" ? "" : `/${locale}`;
+/** Path prefix of the waitlist pages in a language: English lives at the root. */
+export function pagePrefix(locale: WaitlistLocale): string {
+  return locale === "en" ? "" : `/${locale}`;
+}
+
+function links(origin: string, locale: WaitlistLocale, confirmToken: string, unsubscribeToken: string) {
+  const prefix = pagePrefix(locale);
   return {
     confirmUrl: `${origin}${prefix}/waitlist/confirm/#token=${confirmToken}`,
     unsubscribeUrl: `${origin}${prefix}/waitlist/unsubscribe/#token=${unsubscribeToken}`,

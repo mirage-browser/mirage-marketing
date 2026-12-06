@@ -1,4 +1,5 @@
 // Waitlist with double opt-in. Pure logic here; Cloudflare bindings in functions/.
+import { LOCALES } from "../locales.js";
 export const USE_CASES = [
   "agency",
   "ecommerce",
@@ -12,7 +13,8 @@ export type UseCase = (typeof USE_CASES)[number];
 /** The system a person wants the alpha build for, in release order: Windows comes last. */
 export const PLATFORMS = ["macos", "linux", "windows"] as const;
 export type Platform = (typeof PLATFORMS)[number];
-export const WAITLIST_LOCALES = ["en", "ru"] as const;
+/** Every site language: its pages and the confirmation email come in it. */
+export const WAITLIST_LOCALES = LOCALES;
 export type WaitlistLocale = (typeof WAITLIST_LOCALES)[number];
 
 export interface WaitlistEntry {

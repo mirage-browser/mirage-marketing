@@ -5,9 +5,9 @@ import type { TelemetryEventName } from "../lib/telemetry-catalogue.js";
 import type { LegalDoc, Locale } from "../lib/legal.js";
 import type { RoadmapStage, RoadmapStatus } from "../lib/roadmap/items.js";
 import type { Platform, UseCase } from "../lib/waitlist/types.js";
-import { ES_MAIN, ES_STRINGS } from "./es.js";
-import { PT_MAIN, PT_STRINGS } from "./pt.js";
-import { UK_EXTRA, UK_STRINGS } from "./uk.js";
+import { ES_MAIN, ES_PAGES, ES_STRINGS } from "./es.js";
+import { PT_MAIN, PT_PAGES, PT_STRINGS } from "./pt.js";
+import { UK_EXTRA, UK_PAGES, UK_STRINGS } from "./uk.js";
 
 const en = {
   meta: {
@@ -524,6 +524,8 @@ const en = {
 };
 
 export type Strings = typeof en;
+/** The waitlist pages every language carries; billing and 404 pages stay in English and Russian. */
+export type WaitlistPages = Pick<Strings["pages"], "checkEmail" | "confirm" | "unsubscribe" | "error">;
 
 const ru: Strings = {
   meta: {
@@ -1034,9 +1036,9 @@ const ru: Strings = {
 export const STRINGS: Record<Locale, Strings> = {
   en,
   ru,
-  uk: { ...en, ...UK_STRINGS, ...UK_EXTRA },
-  pt: { ...en, ...PT_STRINGS, ...PT_MAIN },
-  es: { ...en, ...ES_STRINGS, ...ES_MAIN },
+  uk: { ...en, ...UK_STRINGS, ...UK_EXTRA, pages: { ...en.pages, ...UK_PAGES } },
+  pt: { ...en, ...PT_STRINGS, ...PT_MAIN, pages: { ...en.pages, ...PT_PAGES } },
+  es: { ...en, ...ES_STRINGS, ...ES_MAIN, pages: { ...en.pages, ...ES_PAGES } },
 };
 
 /** Path prefix of a locale: English lives at the root. */

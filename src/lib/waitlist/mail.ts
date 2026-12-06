@@ -32,6 +32,51 @@ const TEXT: Record<WaitlistLocale, { subject: string; body: (m: ConfirmationMail
         `Отписаться можно в любой момент: ${m.unsubscribeUrl}`,
       ].join("\n"),
   },
+  uk: {
+    subject: "Підтвердьте місце в листі очікування Mirage Browser",
+    body: (m) =>
+      [
+        "Вітаємо!",
+        "",
+        "Хтось (сподіваємося, ви) записав цю адресу в лист очікування Mirage Browser.",
+        "Підтвердьте за посиланням — воно діє 7 днів:",
+        m.confirmUrl,
+        "",
+        "Якщо це були не ви, просто проігноруйте лист: непідтверджені адреси видаляються через 30 днів.",
+        "",
+        `Відписатися можна будь-коли: ${m.unsubscribeUrl}`,
+      ].join("\n"),
+  },
+  pt: {
+    subject: "Confirme seu lugar na lista de espera do Mirage Browser",
+    body: (m) =>
+      [
+        "Olá,",
+        "",
+        "Alguém (esperamos que você) pediu para entrar na lista de espera do Mirage Browser com este endereço.",
+        "Confirme aqui — o link vale por 7 dias:",
+        m.confirmUrl,
+        "",
+        "Se não foi você, ignore este e-mail: endereços não confirmados são apagados após 30 dias.",
+        "",
+        `Cancele a inscrição quando quiser: ${m.unsubscribeUrl}`,
+      ].join("\n"),
+  },
+  es: {
+    subject: "Confirma tu lugar en la lista de espera de Mirage Browser",
+    body: (m) =>
+      [
+        "Hola:",
+        "",
+        "Alguien (esperamos que tú) pidió apuntar esta dirección en la lista de espera de Mirage Browser.",
+        "Confírmala aquí — el enlace es válido durante 7 días:",
+        m.confirmUrl,
+        "",
+        "Si no fuiste tú, ignora este correo: las direcciones sin confirmar se borran a los 30 días.",
+        "",
+        `Puedes darte de baja cuando quieras: ${m.unsubscribeUrl}`,
+      ].join("\n"),
+  },
 };
 
 export function renderConfirmation(m: ConfirmationMail): { subject: string; text: string } {

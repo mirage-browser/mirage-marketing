@@ -61,6 +61,18 @@ describe.each(stores)("waitlist on %s store", (_name, makeStore) => {
     expect(stored?.confirmTokenHash).not.toContain(mailer.token("confirmUrl"));
   });
 
+  it("takes every site language and links to that language's pages", async () => {
+    for (const [i, locale] of (["uk", "pt", "es"] as const).entries()) {
+      await expect(signUp({ email: `${locale}@b.co`, locale }, undefined, deps)).resolves.toEqual({
+        ok: true,
+      });
+      expect(mailer.sent[i]?.confirmUrl).toMatch(
+        new RegExp(`^https://example\\.test/${locale}/waitlist/confirm/#token=`),
+      );
+      await expect(deps.store.findByEmail(`${locale}@b.co`)).resolves.toMatchObject({ locale });
+    }
+  });
+
   it("confirms once, then reports already confirmed", async () => {
     await signUp({ email: "a@b.co", locale: "en" }, undefined, deps);
     const token = mailer.token("confirmUrl");

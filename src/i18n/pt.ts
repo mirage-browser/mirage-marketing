@@ -4,7 +4,7 @@ import type { LegalDoc } from "../lib/legal.js";
 import type { ContentUi } from "./content.js";
 import type { DemoStrings } from "./demos.js";
 import type { LandingStrings } from "./landing.js";
-import type { Strings } from "./strings.js";
+import type { Strings, WaitlistPages } from "./strings.js";
 
 export const PT_STRINGS: Pick<Strings, "meta" | "nav" | "footer" | "legal"> = {
   meta: {
@@ -794,4 +794,32 @@ export const PT_LANDING_MAIN: Omit<LandingStrings, "nav" | "tour"> = {
     },
   },
   cta: { kicker: "Alfa fechado" },
+};
+
+/** The waitlist pages: check your inbox, confirm, unsubscribe and the error page. */
+export const PT_PAGES: WaitlistPages = {
+  checkEmail: {
+    title: "Verifique seu e-mail",
+    text: "Enviamos um link de confirmação. Ele vale por 7 dias. Não encontrou? Olhe o spam ou inscreva-se de novo em 10 minutos para receber outro.",
+  },
+  confirm: {
+    title: "Confirme seu e-mail",
+    text: "Clique no botão para confirmar seu lugar na lista de espera.",
+    button: "Confirmar",
+    confirmed: "Pronto! Você está na lista de espera. Avisaremos por e-mail quando o alfa abrir.",
+    already: "Este endereço já foi confirmado.",
+    expired: "Este link expirou. Inscreva-se de novo para receber outro.",
+    invalid: "Este link é inválido. Inscreva-se de novo para receber outro.",
+  },
+  unsubscribe: {
+    title: "Cancelar inscrição",
+    text: "Clique no botão para remover seu endereço da lista de espera. Nós o apagamos na hora.",
+    button: "Cancelar inscrição",
+    done: "Seu endereço foi apagado. Pena que você vai embora.",
+    invalid: "Este link é inválido ou o endereço já foi removido.",
+  },
+  error: {
+    title: "Algo deu errado",
+    back: "Voltar ao formulário",
+  },
 };

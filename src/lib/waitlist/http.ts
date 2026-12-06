@@ -1,8 +1,9 @@
 // HTTP layer of the waitlist, shared by Cloudflare Pages Functions and tests.
-import { confirm, signUp, unsubscribe, type WaitlistDeps } from "./core.js";
+import { confirm, pagePrefix, signUp, unsubscribe, type WaitlistDeps } from "./core.js";
 import { D1WaitlistStore, type D1Database } from "./d1-store.js";
 import { ResendMailer } from "./mail.js";
 import { turnstileCheck } from "./turnstile.js";
+import { WAITLIST_LOCALES, type WaitlistLocale } from "./types.js";
 
 export interface WaitlistEnv {
   DB?: D1Database;
@@ -83,10 +84,13 @@ export async function handleSignUp(request: Request, deps: WaitlistDeps | null):
   const result = await signUp(body, ip, deps);
   if (isForm(request)) {
     // No-JS fallback: back to a page instead of a JSON body.
-    const locale = body.locale === "ru" ? "/ru" : "";
+    const locale = (WAITLIST_LOCALES as readonly unknown[]).includes(body.locale)
+      ? (body.locale as WaitlistLocale)
+      : "en";
+    const prefix = pagePrefix(locale);
     const target = result.ok
-      ? `${locale}/waitlist/check-email/`
-      : `${locale}/waitlist/error/?reason=${result.error}`;
+      ? `${prefix}/waitlist/check-email/`
+      : `${prefix}/waitlist/error/?reason=${result.error}`;
     return Response.redirect(`${deps.origin}${target}`, 303);
   }
   if (result.ok) return json(200, result);

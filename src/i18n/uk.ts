@@ -6,7 +6,7 @@ import type { Platform, UseCase } from "../lib/waitlist/types.js";
 import type { ContentUi } from "./content.js";
 import type { DemoStrings } from "./demos.js";
 import type { LandingStrings } from "./landing.js";
-import type { Strings } from "./strings.js";
+import type { Strings, WaitlistPages } from "./strings.js";
 
 export const UK_STRINGS: Omit<Strings, "roadmap" | "pages" | "telemetry"> = {
   meta: {
@@ -781,5 +781,33 @@ export const UK_EXTRA: Pick<Strings, "roadmap" | "telemetry"> = {
         "Після збою всього застосунку користувач відповів у вікні відновлення: скільки профілів було відкрито (діапазон) і чи відкрили знову жоден, частину або всі.",
       "update.installed": "Встановлено оновлення застосунку зі стабільного або бета-каналу.",
     },
+  },
+};
+
+/** The waitlist pages: check your inbox, confirm, unsubscribe and the error page. */
+export const UK_PAGES: WaitlistPages = {
+  checkEmail: {
+    title: "Перевірте пошту",
+    text: "Ми надіслали посилання для підтвердження, воно діє 7 днів. Не бачите листа? Загляньте в спам або запишіться знову через 10 хвилин, щоб отримати новий.",
+  },
+  confirm: {
+    title: "Підтвердьте пошту",
+    text: "Натисніть кнопку, щоб підтвердити місце в листі очікування.",
+    button: "Підтвердити",
+    confirmed: "Готово! Ви в листі очікування. Напишемо, коли відкриється альфа.",
+    already: "Цю адресу вже підтверджено.",
+    expired: "Термін дії посилання минув. Запишіться знову, щоб отримати нове.",
+    invalid: "Посилання недійсне. Запишіться знову, щоб отримати нове.",
+  },
+  unsubscribe: {
+    title: "Відписатися",
+    text: "Натисніть кнопку, щоб видалити адресу з листа очікування. Ми видалимо її одразу.",
+    button: "Відписатися",
+    done: "Адресу видалено. Шкода, що йдете.",
+    invalid: "Посилання недійсне або адресу вже видалено.",
+  },
+  error: {
+    title: "Щось пішло не так",
+    back: "Повернутися до форми",
   },
 };
