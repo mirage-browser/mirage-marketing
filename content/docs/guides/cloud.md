@@ -9,7 +9,7 @@ Everything is encrypted on your devices before it leaves them. The Mirage server
 
 ## Sign in
 
-Open **Settings › Account** and choose **Continue with Google**, **Continue with Telegram**, or enter an email address and **Send a link**. Sign-in finishes in your browser, and Mirage waits for it. A device stays signed in for a while; the account page shows until when.
+Open **Settings › Account** and choose **Continue with Google**, **Continue with Telegram**, or enter an email address and **Send a link**. Sign-in finishes in your browser, and Mirage waits for it. If you read the letter on another device, such as a phone, type the 6-digit code from it into Mirage instead of opening the link. A device stays signed in for a while; the account page shows until when.
 
 Profiles on this computer stay where they are when you sign out.
 
