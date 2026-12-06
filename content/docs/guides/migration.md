@@ -33,7 +33,7 @@ You can also give Mirage JSON files saved from Dolphin's API (`GET /browser_prof
 
 The site login of a moved profile, its password and its 2FA key are kept encrypted on this computer with the profile. In the profile editor, **Advanced → Accounts** shows the site and the login, copies the password and shows the current 2FA code. The HUD over the profile window shows the 2FA code too; a click copies it.
 
-At the first launch on the Firefox core the password goes into the browser's saved passwords, so the site's sign-in form fills itself. The Chrome core does not take saved passwords from Mirage yet: copy the password from the editor. **Forget these accounts** removes them from Mirage; passwords the browser already saved stay there. Accounts are not part of a cloud profile or a `.mirage` file yet.
+At the first launch on the Firefox core the password goes into the browser's saved passwords, so the site's sign-in form fills itself. The Chrome core does not take saved passwords from Mirage yet: copy the password from the editor. **Forget these accounts** removes them from Mirage; passwords the browser already saved stay there. A `.mirage` file carries them only when you include saved passwords. They are not part of a cloud profile yet.
 
 ## What changes
 
