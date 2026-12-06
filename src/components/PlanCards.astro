@@ -85,8 +85,8 @@ const calcStrings = {
           <p class="price"><span class="amount">$0</span><span class="per">{l.forever}</span></p>
         ) : (
           <>
-            <p class="price by-month"><span class="amount">{money(p.monthly)}</span><span class="per">{l.perMonth}<br />{l.monthlyNote}</span></p>
-            <p class="price by-year"><span class="amount">{money(p.yearlyMonthly ?? p.monthly)}</span><span class="per">{l.perMonth}<br />{l.yearlyNote}</span></p>
+            <p class="price by-month"><span class="amount">{money(p.monthly)}</span><span class="per">{l.perMonth}{" "}<br />{l.monthlyNote}</span></p>
+            <p class="price by-year"><span class="amount">{money(p.yearlyMonthly ?? p.monthly)}</span><span class="per">{l.perMonth}{" "}<br />{l.yearlyNote}</span></p>
           </>
         )}
         <ul class="bullets">

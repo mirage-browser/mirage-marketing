@@ -73,7 +73,11 @@ export const PARTIAL_PATHS: Record<PartialLocale, readonly string[]> = {
 };
 
 /** Languages a page exists in, English first. Paths outside the index exist in English and Russian. */
+/** Pages that exist only in English. */
+const ENGLISH_ONLY_PATHS: readonly string[] = ["/404/"];
+
 export function pageLocales(path: string): Locale[] {
+  if (ENGLISH_ONLY_PATHS.includes(path)) return ["en"];
   return LOCALES.filter((locale) => (isFullLocale(locale) ? true : PARTIAL_PATHS[locale].includes(path)));
 }
 
