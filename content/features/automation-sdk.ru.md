@@ -60,7 +60,7 @@ await human.scroll(800);
 ```python
 from selenium import webdriver
 
-endpoint = mirage.profiles.start(profile["id"], automation=True)["automation"]
+endpoint = mirage.profiles.start(profile["id"], automation=True, debugger=True)["automation"]
 options = webdriver.ChromeOptions()
 options.debugger_address = endpoint["debuggerAddress"]
 driver = webdriver.Chrome(options=options)

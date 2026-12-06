@@ -12,8 +12,11 @@ Everything you can automate in Mirage goes through the **Local API**: a small HT
 | Let Claude, Cursor, Codex or your own agent work in a profile | [AI agents (MCP)](/docs/automation/agents/) |
 | Repeat a task in a profile without writing code | [Scenarios without code](/docs/automation/scenarios/) |
 | Send events to n8n, Make, Zapier or your server | [Webhooks](/docs/automation/webhooks/) |
+| Build a workflow in n8n, Make or Zapier around Mirage | [n8n, Make and Zapier](/docs/automation/connectors/) |
 | Get a Telegram message and decide an agent's step from the chat | [Telegram bot](/docs/automation/telegram/) |
+| Say in plain words what to do in a profile, with your own Anthropic key | [Assistant](/docs/automation/assistant/) |
 | Work with cloud profiles from a server while the app is closed | [Cloud access for scripts](/docs/automation/cloud/) |
+| Run profiles on a Linux server or in Docker, without the app | [Headless runner and Docker](/docs/automation/headless/) |
 | Keep a script written for Dolphin Anty | [Move a script from Dolphin Anty](/docs/automation/dolphin/) |
 | Call the HTTP API yourself | [Local API reference](/docs/reference/local-api/) |
 

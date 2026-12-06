@@ -24,8 +24,8 @@ The webhooks on the **This computer** tab are sent by the app on your computer. 
 | `profile.stopped` | A profile closed | `profile`, `reason`: `requested`, `window_closed`… |
 | `profile.crashed` | The browser of a profile crashed | `profile`, `reason` |
 | `profile.proxy_failed` | A running profile could not connect through its proxy, or the proxy was taken away | `profile`, `issue`, `failure`: `auth`, `refused`, `timeout`…, `host` |
-| `agent.approval_requested` | An AI agent waits for your approval | `profile`, `approval`: `client`, `tool`, `action`, `origin`, `classes`, `expiresAt` |
-| `scenario.succeeded`, `scenario.failed` | A scenario run ended; a stopped run counts as failed | `profile`, `run`: `scenario`, `state`, `steps`, `error`, `startedAt`, `endedAt` |
+| `agent.approval_requested` | An AI agent waits for your approval | `profile`, `approval`: `id`, `client`, `tool`, `action`, `origin`, `classes`, `reason`, `expiresAt` |
+| `scenario.succeeded`, `scenario.failed` | A scenario run ended; a stopped run counts as failed | `profile`, `run`: `id`, `scenarioId`, `scenario` (its name), `state`, `steps`, `error`, `startedAt`, `endedAt`, `batchId` (`null` outside a batch run) |
 
 `profile` is `{ "id", "name", "status", "folder", "tags" }`. An approval never carries the screenshot or the full address of the page: open Mirage to see them and decide.
 
@@ -71,7 +71,7 @@ Check the raw body as it arrived: JSON parsed and printed again may differ by a 
 
 If you manage automation in a team, the **Webhooks** card has a tab for that team next to **This computer**. Its webhooks are kept and sent by the Mirage server, so events arrive even when no app is open, and everyone who manages automation in the team sees them.
 
-The server cannot read profile, folder or member names: they are encrypted. So team events carry ids, the type, the time and who did it. Look the names up by id with the [SDK](./sdk.md) on a computer with Mirage, or use this computer's webhooks.
+The server cannot read profile, folder or member names: they are encrypted. So team events carry ids, the type, the time and who did it. Look the names up by id with the [SDK](/docs/automation/sdk/) on a computer with Mirage, or use this computer's webhooks.
 
 The server calls `https://` addresses on the internet only: it refuses private network addresses and does not follow redirects.
 

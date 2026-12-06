@@ -8,7 +8,7 @@ Mirage has an MCP server: an AI agent can open a profile, read pages, click and 
 ## 1. Prepare Mirage
 
 1. **Agents → Connect**: choose **Connect agent apps**. Mirage creates a key for AI agents on this computer and keeps it in its own data folder, readable by your user only. The key never goes into an agent's settings. **Disconnect** revokes it at once.
-2. **Agents → Policies**: assign a policy to every profile the agent may use. **A profile without a policy is closed to agents.**
+2. **Agents → Policies**: assign a policy to every profile the agent may use. **A profile without a policy is closed to agents.** That includes starting and stopping it: an agent's key gets `403` from the Local API (`/profiles/{id}/start`, `/stop`) and a refusal from `close_profile` with `stop` until the profile has a policy. Keys *for scripts* are not affected.
 
 Nothing else to install: Mirage itself is the MCP server.
 
@@ -96,7 +96,7 @@ Payments, credentials and access grants are confirmed one by one: there is no 10
 
 An agent could try to get around the rules by making the page send a request itself. In protected mode, while an agent is attached, every request of the page that changes something (anything but GET) waits for you, unless you allowed it before.
 
-The card shows the method, the host, the path without ids and, for known sites, the operation. On Facebook, Instagram, Google Ads and TikTok Ads, reads pass without a card, while launching a campaign or changing a budget is always held. *Always allow this request* adds it to the profile's **Allowed requests**, which you can clear in the policy editor.
+The card shows the method, the host, the path without ids and, for known sites, the operation. On the ad and social platforms Mirage knows, reads pass without a card, while launching a campaign or changing a budget is always held. *Always allow this request* adds it to the profile's **Allowed requests**, which you can clear in the policy editor.
 
 ## Journal
 

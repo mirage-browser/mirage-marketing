@@ -12,8 +12,11 @@ description: Управляйте профилями Mirage из скрипто�
 | Дать Claude, Cursor, Codex или своему агенту работать в профиле | [ИИ-агенты (MCP)](/docs/ru/automation/agents/) |
 | Повторять задачу в профиле, не программируя | [Сценарии без кода](/docs/ru/automation/scenarios/) |
 | Отправлять события в n8n, Make, Zapier или на свой сервер | [Вебхуки](/docs/ru/automation/webhooks/) |
+| Собрать сценарий в n8n, Make или Zapier вокруг Mirage | [n8n, Make и Zapier](/docs/ru/automation/connectors/) |
 | Получать сообщения в Telegram и решать шаг агента из чата | [Telegram-бот](/docs/ru/automation/telegram/) |
+| Сказать обычными словами, что сделать в профиле, со своим ключом Anthropic | [Ассистент](/docs/ru/automation/assistant/) |
 | Работать с облачными профилями с сервера, когда приложение закрыто | [Облачный доступ для скриптов](/docs/ru/automation/cloud/) |
+| Запускать профили на Linux-сервере или в Docker, без приложения | [Headless-раннер и Docker](/docs/ru/automation/headless/) |
 | Сохранить скрипт, написанный для Dolphin Anty | [Перенос скрипта из Dolphin Anty](/docs/ru/automation/dolphin/) |
 | Вызывать HTTP API напрямую | [Справочник Local API](/docs/reference/local-api/) (на английском) |
 
