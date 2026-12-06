@@ -49,6 +49,25 @@ describe("site copy follows the compliance copy rules", () => {
     expect(hits).toEqual([]);
   });
 
+  it("promises no card payments or automatic renewal while plans are paid in crypto only", () => {
+    // Payments launch with crypto only: a card partner and auto-renewal are not there yet.
+    const NOT_YET = [
+      /merchant[ -]of[ -]record/i,
+      /renews? automatically/i,
+      /el plan se renueva/i,
+      /renova automaticamente/i,
+      /продлевается автоматически/i,
+      /продовжується автоматично/i,
+    ];
+    const all = [
+      ...strings(STRINGS, "STRINGS"),
+      ...strings(LANDING, "LANDING"),
+      ...strings(CONTENT_UI, "CONTENT_UI"),
+    ];
+    const hits = all.filter(([, text]) => NOT_YET.some((re) => re.test(text))).map(([p, t]) => `${p}: ${t}`);
+    expect(hits).toEqual([]);
+  });
+
   it("attributes third-party trademarks in the footer in both languages", () => {
     expect(STRINGS.en.footer.trademarks).toMatch(/Firefox is a trademark of the Mozilla Foundation/);
     expect(STRINGS.ru.footer.trademarks).toMatch(/Firefox — товарный знак Mozilla Foundation/);

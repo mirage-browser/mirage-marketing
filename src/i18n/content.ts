@@ -15,8 +15,8 @@ const en = {
     "Every part of the app on its own page: what it does, how to use it, with examples you can copy.",
   copy: "Copy",
   copied: "Copied",
-  tryIt: "Try it here",
-  tryItNote: "A working model of the app's screen. Nothing is sent anywhere.",
+  inApp: "In the app",
+  inAppNote: "Screens of the current build with demo data, not a mock-up.",
   blogNav: "Blog",
   blogTitle: "Mirage Browser blog",
   blogDescription:
@@ -67,8 +67,8 @@ const ru: typeof en = {
     "Каждая часть приложения на своей странице: что она делает, как ей пользоваться, с примерами, которые можно скопировать.",
   copy: "Копировать",
   copied: "Скопировано",
-  tryIt: "Попробуйте здесь",
-  tryItNote: "Рабочая модель экрана приложения. Ничего никуда не отправляется.",
+  inApp: "В приложении",
+  inAppNote: "Экраны текущей сборки с демо-данными, не макет.",
   blogNav: "Блог",
   blogTitle: "Блог Mirage Browser",
   blogDescription:

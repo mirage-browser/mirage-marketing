@@ -11,7 +11,7 @@ import { UK_EXTRA, UK_STRINGS } from "./uk.js";
 
 const en = {
   meta: {
-    title: "Mirage Browser: antidetect browser with end-to-end encrypted profiles",
+    title: "Mirage Browser: antidetect browser with encrypted profiles",
     description:
       "Isolated browser profiles for teams and automation. End-to-end encrypted cloud sync, 10 free profiles with every feature, API and MCP for AI agents.",
     ogLocale: "en_US",
@@ -39,7 +39,7 @@ const en = {
     lead: "Mirage Browser is an antidetect browser for teams and automation: isolated profiles on a Firefox-based core, end-to-end encrypted cloud sync, a free plan with 10 profiles and every feature, and an API and MCP server for AI agents from day one.",
     primary: "Join the waitlist",
     secondary: "See pricing",
-    note: "Windows, macOS and Linux. Sign up with just an email.",
+    note: "macOS and Linux first, Windows later. Sign up with just an email.",
   },
   features: {
     title: "Built for teams that manage many clients, stores and projects",
@@ -126,8 +126,8 @@ const en = {
   pricing: {
     title: "Pricing",
     metaDescription:
-      "Mirage Browser plans and limits: a free plan with 10 profiles, Pro with unlimited profiles, Team and Agency, seats, add-ons, card and crypto payments.",
-    lead: "Preliminary prices; they are fixed before the public beta. Annual billing saves up to {saving}%. Crypto is accepted on every plan.",
+      "Mirage Browser plans and limits: a free plan with 10 profiles, Pro with unlimited profiles, Team and Agency, seats, add-ons, payment in crypto.",
+    lead: "Preliminary prices; they are fixed before the public beta. Annual billing saves up to {saving}%. Plans are paid in crypto.",
     perMonth: "/ month",
     yearly: "billed yearly",
     onRequest: "On request",
@@ -166,13 +166,14 @@ const en = {
     payTitle: "How payment works",
     pay: [
       "You choose a plan and pay in the app, signed in to your Mirage account with a confirmed email.",
-      "Card: through our merchant-of-record payment partner, which handles taxes and receipts. The plan renews automatically; cancel any time and it stays active until the end of the paid period.",
-      "Crypto: pays one month or one year ahead and does not renew by itself. Pay again to extend: the new period starts where the current one ends.",
+      "Card payments are not available yet; we will add them later. Until then every plan is paid in crypto.",
+      "Crypto, through NOWPayments: pays one month or one year ahead and does not renew by itself. Pay again to extend: the new period starts where the current one ends.",
       "After a downgrade nothing is deleted at once: cloud profiles over the new limit stay downloadable for {days} days.",
     ],
     payStatus: "Payments open with the public beta. Until then nothing is charged.",
     refunds: "Refund Policy",
-    refundsText: "A first payment is refunded in full within 14 days. Details are in the",
+    refundsText:
+      "A first payment is refunded within 14 days, in USDT minus the network fee. Details are in the",
   },
   faq: {
     title: "Questions",
@@ -225,11 +226,6 @@ const en = {
     privacyLink: "Privacy Policy",
     platform: "Which system do you need the build for?",
     platforms: {
-      windows: {
-        name: "Windows",
-        requirement: "10 and 11, x64",
-        note: "Windows alpha build as an installer. The link and its SHA-256 checksum come with the invitation.",
-      },
       macos: {
         name: "macOS",
         requirement: "12 or later, Apple silicon and Intel",
@@ -240,8 +236,12 @@ const en = {
         requirement: "Ubuntu 22.04 or later, x64",
         note: "Linux alpha build as an AppImage or DEB. The link and its SHA-256 checksum come with the invitation.",
       },
+      windows: {
+        name: "Windows",
+        requirement: "10 and 11, x64 · later",
+        note: "Windows comes after macOS and Linux, once its build is signed. We will email you when it is ready; there is nothing to install yet.",
+      },
     } satisfies Record<Platform, { name: string; requirement: string; note: string }>,
-    submitFor: "Request the {os} build",
     success: "Check your inbox: we sent a confirmation link.",
     errors: {
       invalid: "That email address doesn't look right.",
@@ -360,32 +360,32 @@ const en = {
   download: {
     title: "Download",
     metaDescription:
-      "Mirage Browser for Windows, macOS and Linux: supported systems, why SmartScreen or an antivirus may warn you, and how to verify a download.",
-    lead: "Mirage Browser is in closed alpha. Builds are sent to people from the waitlist by invitation; public downloads open with the beta.",
+      "Mirage Browser for macOS and Linux, Windows later: what you can get now, supported systems and how to verify a build.",
+    lead: "There is nothing to download publicly yet. Mirage Browser is in closed alpha for macOS and Linux: builds go to people from the waitlist by invitation. Windows follows once its build is signed. Public downloads open with the beta.",
     systems: "Supported systems",
     systemsList: [
-      "Windows 10 and 11 (x64)",
-      "macOS 12 or later (Apple silicon and Intel)",
-      "Ubuntu 22.04 or later and other modern Linux (x64)",
+      "macOS 12 or later (Apple silicon and Intel): alpha by invitation",
+      "Ubuntu 22.04 or later and other modern Linux (x64): alpha by invitation",
+      "Windows 10 and 11 (x64): later",
     ],
     warningsTitle: "Why your system may warn you",
     warnings: [
       {
-        title: "Windows SmartScreen",
-        text: "New apps start without SmartScreen reputation, even when they are signed. If you see “Windows protected your PC”, check that the publisher matches the name on this page, then choose More info → Run anyway. The warning disappears as more people install Mirage.",
+        title: "macOS",
+        text: "Release builds will be signed with Developer ID and notarized by Apple, so they open normally. Early alpha builds may be unsigned: right-click the app and choose Open the first time.",
       },
       {
         title: "Antivirus alerts",
-        text: "Antidetect browsers change how the browser reports itself, and some antivirus engines flag that by heuristics. We submit every release to Microsoft and major vendors for review. Download only from this site or links in our emails, and compare the SHA-256 checksum.",
+        text: "Antidetect browsers change how the browser reports itself, and some antivirus engines flag that by heuristics. Download only from this site or the links in our emails, and compare the SHA-256 checksum.",
       },
       {
-        title: "macOS",
-        text: "Release builds are signed with Developer ID and notarized by Apple, so they open normally. Early alpha builds may be unsigned: right-click the app and choose Open the first time.",
+        title: "Windows SmartScreen, when the Windows build arrives",
+        text: "New Windows apps start without SmartScreen reputation, even when they are signed. If you see “Windows protected your PC”, check that the publisher matches the name on this page, then choose More info → Run anyway.",
       },
     ],
     verifyTitle: "Verify your download",
     verifyText:
-      "Every release lists SHA-256 checksums. On macOS and Linux run shasum -a 256 <file>; on Windows run certutil -hashfile <file> SHA256 and compare the result.",
+      "Every build comes with its SHA-256 checksum. On macOS and Linux run shasum -a 256 <file> and compare the result.",
   },
   telemetry: {
     title: "What the app reports",
@@ -525,7 +525,7 @@ export type Strings = typeof en;
 
 const ru: Strings = {
   meta: {
-    title: "Mirage Browser: антидетект-браузер с профилями под сквозным шифрованием",
+    title: "Mirage Browser: антидетект-браузер с зашифрованными профилями",
     description:
       "Изолированные браузерные профили для команд и автоматизации. Облачная синхронизация со сквозным шифрованием, 10 профилей бесплатно со всеми функциями, API и MCP для ИИ-агентов.",
     ogLocale: "ru_RU",
@@ -552,7 +552,7 @@ const ru: Strings = {
     lead: "Mirage Browser — антидетект-браузер для команд и автоматизации: изолированные профили на ядре на базе Firefox, облачная синхронизация со сквозным шифрованием, бесплатный тариф на 10 профилей со всеми функциями, API и MCP-сервер для ИИ-агентов с первого дня.",
     primary: "Записаться в лист ожидания",
     secondary: "Посмотреть тарифы",
-    note: "Windows, macOS и Linux. Для регистрации достаточно почты.",
+    note: "Сначала macOS и Linux, Windows позже. Для регистрации достаточно почты.",
   },
   features: {
     title: "Для команд, которые ведут много клиентов, магазинов и проектов",
@@ -636,8 +636,8 @@ const ru: Strings = {
   pricing: {
     title: "Тарифы",
     metaDescription:
-      "Тарифы и лимиты Mirage Browser: бесплатный тариф на 10 профилей, Pro с профилями без лимита, Team и Agency, места, аддоны, оплата картой и криптой.",
-    lead: "Цены предварительные и фиксируются перед публичной бетой. Годовая оплата — скидка до {saving}%. Криптовалюта принимается на всех тарифах.",
+      "Тарифы и лимиты Mirage Browser: бесплатный тариф на 10 профилей, Pro с профилями без лимита, Team и Agency, места, аддоны, оплата криптовалютой.",
+    lead: "Цены предварительные и фиксируются перед публичной бетой. Годовая оплата — скидка до {saving}%. Тарифы оплачиваются криптовалютой.",
     perMonth: "/ мес",
     yearly: "при оплате за год",
     onRequest: "По запросу",
@@ -676,13 +676,13 @@ const ru: Strings = {
     payTitle: "Как устроена оплата",
     pay: [
       "Тариф выбирается и оплачивается в приложении, под вашим аккаунтом Mirage с подтверждённой почтой.",
-      "Картой: через платёжного партнёра, который выступает продавцом (merchant of record) и сам занимается налогами и чеками. Тариф продлевается автоматически; отменить можно в любой момент, он действует до конца оплаченного периода.",
-      "Криптой: оплата на месяц или год вперёд, без автопродления. Чтобы продлить, оплатите ещё раз: новый период начнётся там, где заканчивается текущий.",
+      "Оплаты картой пока нет, она появится позже. До этого любой тариф оплачивается криптовалютой.",
+      "Криптовалютой, через NOWPayments: оплата на месяц или год вперёд, без автопродления. Чтобы продлить, оплатите ещё раз: новый период начнётся там, где заканчивается текущий.",
       "После понижения тарифа ничего не удаляется сразу: облачные профили сверх нового лимита можно скачать ещё {days} дней.",
     ],
     payStatus: "Оплата откроется с публичной бетой. До этого ничего не списывается.",
     refunds: "Политике возвратов",
-    refundsText: "Первый платёж возвращаем полностью в течение 14 дней. Подробнее — в",
+    refundsText: "Первый платёж возвращаем в течение 14 дней, в USDT за вычетом комиссии сети. Подробнее — в",
   },
   faq: {
     title: "Вопросы",
@@ -735,11 +735,6 @@ const ru: Strings = {
     privacyLink: "Политике конфиденциальности",
     platform: "Для какой системы нужна сборка?",
     platforms: {
-      windows: {
-        name: "Windows",
-        requirement: "10 и 11, x64",
-        note: "Альфа-сборка для Windows в виде установщика. Ссылка и контрольная сумма SHA-256 придут вместе с приглашением.",
-      },
       macos: {
         name: "macOS",
         requirement: "12 и новее, Apple silicon и Intel",
@@ -750,8 +745,12 @@ const ru: Strings = {
         requirement: "Ubuntu 22.04 и новее, x64",
         note: "Альфа-сборка для Linux в виде AppImage или DEB. Ссылка и контрольная сумма SHA-256 придут вместе с приглашением.",
       },
+      windows: {
+        name: "Windows",
+        requirement: "10 и 11, x64 · позже",
+        note: "Windows выйдет после macOS и Linux, когда сборка будет подписана. Мы напишем, когда она будет готова; ставить пока нечего.",
+      },
     },
-    submitFor: "Запросить сборку для {os}",
     success: "Проверьте почту: мы отправили ссылку для подтверждения.",
     errors: {
       invalid: "Похоже, в адресе почты ошибка.",
@@ -867,32 +866,32 @@ const ru: Strings = {
   download: {
     title: "Скачать",
     metaDescription:
-      "Mirage Browser для Windows, macOS и Linux: поддерживаемые системы, почему SmartScreen или антивирус может предупреждать и как проверить загрузку.",
-    lead: "Mirage Browser в закрытой альфе. Сборки рассылаются по приглашениям из листа ожидания; публичные загрузки откроются с бетой.",
+      "Mirage Browser для macOS и Linux, Windows позже: что доступно сейчас, поддерживаемые системы и как проверить сборку.",
+    lead: "Публично скачать пока нечего. Mirage Browser в закрытой альфе для macOS и Linux: сборки рассылаются по приглашениям из листа ожидания. Windows выйдет, когда её сборка будет подписана. Публичные загрузки откроются с бетой.",
     systems: "Поддерживаемые системы",
     systemsList: [
-      "Windows 10 и 11 (x64)",
-      "macOS 12 и новее (Apple silicon и Intel)",
-      "Ubuntu 22.04 и новее и другие современные Linux (x64)",
+      "macOS 12 и новее (Apple silicon и Intel): альфа по приглашению",
+      "Ubuntu 22.04 и новее и другие современные Linux (x64): альфа по приглашению",
+      "Windows 10 и 11 (x64): позже",
     ],
     warningsTitle: "Почему система может предупреждать",
     warnings: [
       {
-        title: "Windows SmartScreen",
-        text: "Новые приложения начинают без репутации SmartScreen, даже если подписаны. Если видите «Система Windows защитила ваш компьютер», проверьте, что издатель совпадает с указанным на этой странице, и выберите «Подробнее» → «Выполнить в любом случае». Предупреждение исчезнет, когда Mirage установит больше людей.",
+        title: "macOS",
+        text: "Релизные сборки будут подписаны Developer ID и заверены Apple, они откроются как обычно. Ранние альфа-сборки могут быть без подписи: в первый раз нажмите на приложение правой кнопкой и выберите «Открыть».",
       },
       {
         title: "Антивирусы",
-        text: "Антидетект-браузер меняет то, как браузер сообщает о себе, и некоторые антивирусы помечают это эвристикой. Каждый выпуск мы отправляем на проверку в Microsoft и крупным вендорам. Скачивайте только с этого сайта или по ссылкам из наших писем и сверяйте контрольную сумму SHA-256.",
+        text: "Антидетект-браузер меняет то, как браузер сообщает о себе, и некоторые антивирусы помечают это эвристикой. Скачивайте только с этого сайта или по ссылкам из наших писем и сверяйте контрольную сумму SHA-256.",
       },
       {
-        title: "macOS",
-        text: "Релизные сборки подписаны Developer ID и заверены Apple, они открываются как обычно. Ранние альфа-сборки могут быть без подписи: в первый раз нажмите на приложение правой кнопкой и выберите «Открыть».",
+        title: "Windows SmartScreen, когда выйдет сборка для Windows",
+        text: "Новые приложения для Windows начинают без репутации SmartScreen, даже если подписаны. Если увидите «Система Windows защитила ваш компьютер», проверьте, что издатель совпадает с указанным на этой странице, и выберите «Подробнее» → «Выполнить в любом случае».",
       },
     ],
     verifyTitle: "Проверка загрузки",
     verifyText:
-      "Для каждого выпуска публикуются контрольные суммы SHA-256. На macOS и Linux выполните shasum -a 256 <файл>, на Windows — certutil -hashfile <файл> SHA256 и сравните результат.",
+      "К каждой сборке прилагается контрольная сумма SHA-256. На macOS и Linux выполните shasum -a 256 <файл> и сравните результат.",
   },
   telemetry: {
     title: "Что отправляет приложение",

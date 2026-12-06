@@ -1,6 +1,7 @@
 ---
 slug: "cloud-sync"
 title: "¿Cómo sincronizar perfiles de navegador entre equipos de forma segura?"
+seoTitle: "Sincronizar perfiles de navegador entre equipos"
 description: "La sincronización en la nube de Mirage mantiene perfiles en varios equipos con cifrado de extremo a extremo: las claves se quedan en tus dispositivos, tú apruebas los nuevos y una clave de recuperación de 24 palabras lo devuelve todo."
 answer: "Activa la sincronización en la nube y marca perfiles como perfiles en la nube. Sus cookies, almacenamiento, huella y ajustes se abren en cualquier equipo que apruebes. Todo se cifra en tus dispositivos antes de salir, así que el servidor guarda datos que no puede leer. Una clave de recuperación de 24 palabras restaura el acceso si lo pierdes todo."
 updated: "2026-12-05"

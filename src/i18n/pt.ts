@@ -8,7 +8,7 @@ import type { Strings } from "./strings.js";
 
 export const PT_STRINGS: Pick<Strings, "meta" | "nav" | "footer" | "legal"> = {
   meta: {
-    title: "Mirage Browser: navegador antidetect com perfis criptografados de ponta a ponta",
+    title: "Mirage Browser: navegador antidetect com perfis criptografados",
     description:
       "Perfis de navegador isolados para equipes e automação. Sincronização na nuvem com criptografia de ponta a ponta, 10 perfis grátis com todos os recursos, API e MCP para agentes de IA.",
     ogLocale: "pt_BR",
@@ -51,88 +51,86 @@ export const PT_STRINGS: Pick<Strings, "meta" | "nav" | "footer" | "legal"> = {
   } satisfies Record<LegalDoc, string>,
 };
 
-export const PT_LANDING: Pick<LandingStrings, "nav" | "demo"> = {
+export const PT_LANDING: Pick<LandingStrings, "nav" | "tour"> = {
   nav: { main: "Principal", menu: "Menu" },
-  demo: {
-    label: "Interface do Mirage Browser, mostrada como ilustração",
-    sidebar: ["Perfis", "Proxies", "Modelos", "Sincronizador", "Automação", "Agentes", "Gravações", "Equipe"],
-    search: "Buscar perfis",
-    create: "Criar perfil",
-    columns: { state: "Estado", name: "Nome", proxy: "Proxy", sync: "Nuvem" },
-    states: { running: "Rodando", stopped: "Parado", syncing: "Sincronizando" },
-    encrypted: "Criptografado",
-    local: "Só local",
-    statusBar: "Os serviços do Mirage estão rodando",
-    agentTitle: "Aprovação necessária",
-    agentRequest: "O agente quer enviar o formulário de compra em shop.example",
-    agentPolicy: "Política “Cuidadosa”: 3 sites permitidos, sem acesso a senhas",
-    allow: "Permitir uma vez",
-    deny: "Negar",
-    approved: "Permitido uma vez e registrado no log do agente",
-    denied: "Negado e registrado no log do agente",
-    journal: "Log",
-    journalRows: ["Abriu shop.example/cart", "Leu a página: 14 itens", "Preencheu o formulário de entrega"],
-    syncLeading: "Janela principal",
-    syncLeadingTag: "Principal",
-    syncOk: "Sincronizado",
-    syncPaused: "Pausado: elemento não encontrado",
-    syncRepeated: "repetido",
-    retry: "Tentar de novo",
-    skip: "Pular passo",
-    boxTitle: "Gravação da sessão",
-    boxStored: "Criptografada, guardada neste computador",
-    proxy: {
-      check: "Verificar todos",
-      checking: "Verificando",
-      changeIp: "Trocar IP",
-      columns: { name: "Proxy", exit: "IP de saída", ping: "Latência" },
-      failed: "Sem resposta",
-      hint: "Proxies móveis trocam o IP por um link, sem sair do app.",
+  tour: {
+    label: "Telas do aplicativo Mirage Browser",
+    note: "Telas da versão atual com dados de demonstração, não uma maquete.",
+    kicker: "Dentro do aplicativo",
+    title: "É aqui que você vai trabalhar",
+    lead: "Telas reais da versão atual. Nomes, proxies e endereços são dados de demonstração. O aplicativo ainda não tem português, por isso as telas estão em inglês.",
+    screens: {
+      profiles: {
+        title: "Perfis",
+        text: "Cada perfil é um navegador separado: pastas, tags, status, o proxy com o país de saída e uma nota de consistência.",
+      },
+      editor: {
+        title: "Editor de perfil",
+        text: "Tudo sobre o perfil em uma tela: nome, pasta, status, tags, notas e páginas iniciais, ao lado do que os sites vão ver.",
+      },
+      fingerprint: {
+        title: "Impressão digital",
+        text: "O dispositivo vem de uma base de dispositivos reais, então user agent, plataforma, tela, threads de CPU e gráficos combinam entre si.",
+      },
+      proxies: {
+        title: "Proxies",
+        text: "Cole uma lista em qualquer formato comum: o Mirage testa cada proxy e mostra a cidade de saída, o tipo de IP e a latência.",
+      },
+      bulk: {
+        title: "Ações em massa",
+        text: "Selecione perfis e aja em todos de uma vez: iniciar, parar, mover, trocar o proxy, marcar ou excluir.",
+      },
+      scenarios: {
+        title: "Cenários",
+        text: "Cenários sem código abrem páginas, preenchem campos, leem valores e repetem passos em qualquer perfil.",
+      },
+      agents: {
+        title: "Agentes de IA",
+        text: "Agentes de IA só usam perfis com uma política, e pagamentos, senhas e concessão de acesso sempre esperam por você.",
+      },
     },
-    template: {
-      title: "Modelo “Lojas UE”",
-      fields: [
-        ["Sistema", "Windows 11"],
-        ["Proxy", "O menos usado com a tag “eu-res”"],
-        ["Extensões", "2"],
-        ["Pasta", "Lojas"],
-      ],
-      create: "Criar 3 perfis",
-      again: "Criar mais 3",
-      created: "Cada perfil novo ganhou seu próprio dispositivo:",
-      columns: { name: "Perfil", screen: "Tela", zone: "Fuso horário", gpu: "Gráficos" },
-    },
-    scenario: {
-      title: "Cenário “Verificar status do pedido”",
-      steps: [
-        "Abrir shop.example/orders",
-        "Esperar a lista de pedidos",
-        "Ler o status do primeiro pedido",
-        "Se for “Atrasado”, enviar um webhook",
-        "Fechar a página",
-      ],
-      run: "Rodar em 3 perfis",
-      done: "Pronto: 3 de 3 perfis, sem erros",
-      hint: "Montado com blocos ou escrito em JSON. A entrada se move como a de uma pessoa.",
-    },
-    syncType: "Digite na janela principal",
-    syncPlaceholder: "Buscar no catálogo",
-    team: {
-      title: "Equipe “Lojas”",
-      member: "Papel da Ana",
-      roles: { admin: "Admin", manager: "Gerente", member: "Membro", viewer: "Leitor" },
-      rights: ["Abrir perfis", "Editar perfis e proxies", "Usar senhas salvas", "Convidar pessoas"],
-      hint: "O acesso é dado com chaves, não com uma senha compartilhada. O papel decide o que cada um pode fazer.",
-      yes: "permitido",
-      no: "não permitido",
-    },
-    boxEvents: [
-      "Página aberta",
-      "Clique: “Adicionar ao carrinho”",
-      "Erro de rede 502",
-      "Página aberta",
-      "Formulário enviado",
+    rows: [
+      {
+        title: "Centenas de perfis em uma tabela",
+        text: "Pastas, tags, status e favoritos separam clientes e projetos. A coluna de proxy mostra o país de saída, e a nota de consistência avisa antes que um site perceba uma incoerência.",
+      },
+      {
+        title: "Impressão digital de um dispositivo real",
+        text: "O Mirage usa um dispositivo gravado, então user agent, plataforma, tela e gráficos concordam entre si. Fuso horário e idioma seguem a saída do proxy, e o resumo à direita mostra o que um site verá.",
+      },
+      {
+        title: "Proxies testados antes de abrir",
+        text: "Cole proxies HTTP ou SOCKS5 uma vez. Cada um é testado quanto a latência, IP de saída, cidade e tipo, e a lista mostra quantos perfis o usam.",
+      },
+      {
+        title: "Rotina vira cenário",
+        text: "Grave os passos ou monte-os sem código, rode em um perfil ou em muitos, e também pela API, pela CLI ou pelo SDK.",
+      },
+      {
+        title: "Agentes de IA com as suas regras",
+        text: "Claude, Cursor e outros clientes MCP só trabalham nos perfis que você permitiu. Gastar dinheiro, digitar senhas e conceder acesso sempre esperam a sua resposta.",
+      },
+      {
+        title: "Uma ação para muitos perfis",
+        text: "Selecione quantos perfis quiser para iniciar, parar, mover para uma pasta, trocar o proxy ou marcá-los em um passo.",
+      },
     ],
+    alt: {
+      profiles: "Mirage Browser: a lista de perfis com pastas, tags, proxies e notas de consistência",
+      editor: "Mirage Browser: o editor de perfil",
+      fingerprint: "Mirage Browser: a aba de impressão digital de um perfil",
+      editorProxy: "Mirage Browser: a aba de proxy de um perfil com o local que o perfil vai declarar",
+      proxies: "Mirage Browser: a lista de proxies com local, tipo de IP e estado",
+      bulk: "Mirage Browser: três perfis selecionados e a barra de ações em massa",
+      scenarios: "Mirage Browser: a lista de cenários",
+      api: "Mirage Browser: a API local e as chaves de API",
+      agents: "Mirage Browser: políticas de agentes para cada perfil",
+      templates: "Mirage Browser: modelos de perfil",
+      palette: "Mirage Browser: a paleta de comandos",
+      integrations: "Mirage Browser: webhooks e o bot do Telegram",
+      quickstart: "Mirage Browser: o início rápido para CLI, TypeScript e Python",
+      recordings: "Mirage Browser: configurações de gravação",
+    },
   },
 };
 
@@ -180,8 +178,9 @@ export const PT_CONTENT: Partial<ContentUi> = {
   featuresLead: "Cada parte do app em sua própria página: o que faz, como usar, com exemplos para copiar.",
   copy: "Copiar",
   copied: "Copiado",
-  tryIt: "Experimente aqui",
-  tryItNote: "Um modelo funcional da tela do app. Nada é enviado.",
+  inApp: "No app",
+  inAppNote:
+    "Telas da versão atual com dados de demonstração, não um mock-up. O app ainda não está em português.",
   updated: "Atualizado em {date}",
   cta: "Entrar na lista de espera",
   ctaNote: "O Mirage Browser está em alfa fechado. As versões são enviadas por convite.",
@@ -247,7 +246,7 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
     lead: "O Mirage Browser é um navegador antidetect para equipes e automação: perfis isolados em um núcleo baseado no Firefox, sincronização na nuvem com criptografia de ponta a ponta, um plano gratuito com 10 perfis e todos os recursos, e API e servidor MCP para agentes de IA desde o primeiro dia.",
     primary: "Entrar na lista de espera",
     secondary: "Ver preços",
-    note: "Windows, macOS e Linux. Basta um email para se inscrever.",
+    note: "Primeiro macOS e Linux, Windows depois. Basta um email para se inscrever.",
   },
   features: {
     title: "Feito para equipes que cuidam de muitos clientes, lojas e projetos",
@@ -334,8 +333,8 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
   pricing: {
     title: "Preços",
     metaDescription:
-      "Planos e limites do Mirage Browser: plano gratuito com 10 perfis, Pro com perfis ilimitados, Team e Agency, lugares, complementos, pagamento com cartão e cripto.",
-    lead: "Preços preliminares; serão fixados antes do beta público. O pagamento anual economiza até {saving}%. Cripto é aceita em todos os planos.",
+      "Planos e limites do Mirage Browser: plano gratuito com 10 perfis, Pro com perfis ilimitados, Team e Agency, lugares, complementos, pagamento em cripto.",
+    lead: "Preços preliminares; serão fixados antes do beta público. O pagamento anual economiza até {saving}%. Os planos são pagos em cripto.",
     perMonth: "/ mês",
     yearly: "cobrança anual",
     onRequest: "Sob consulta",
@@ -374,13 +373,14 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
     payTitle: "Como funciona o pagamento",
     pay: [
       "Você escolhe um plano e paga no app, conectado à sua conta Mirage com email confirmado.",
-      "Cartão: por meio do nosso parceiro de pagamentos (merchant of record), que cuida de impostos e recibos. O plano renova automaticamente; cancele quando quiser e ele fica ativo até o fim do período pago.",
-      "Cripto: paga um mês ou um ano adiantado e não renova sozinha. Pague de novo para estender: o novo período começa onde o atual termina.",
+      "Pagamento com cartão ainda não está disponível; vamos adicioná-lo depois. Até lá, todos os planos são pagos em cripto.",
+      "Cripto, via NOWPayments: paga um mês ou um ano adiantado e não renova sozinha. Pague de novo para estender: o novo período começa onde o atual termina.",
       "Depois de um downgrade nada é apagado de imediato: os perfis na nuvem acima do novo limite ficam disponíveis para download por {days} dias.",
     ],
     payStatus: "Os pagamentos abrem com o beta público. Até lá nada é cobrado.",
     refunds: "Política de Reembolso",
-    refundsText: "O primeiro pagamento é reembolsado integralmente em até 14 dias. Detalhes na",
+    refundsText:
+      "O primeiro pagamento é reembolsado em até 14 dias, em USDT menos a taxa da rede. Detalhes na",
   },
   faq: {
     title: "Perguntas",
@@ -433,11 +433,6 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
     privacyLink: "Política de Privacidade",
     platform: "Para qual sistema você precisa da versão?",
     platforms: {
-      windows: {
-        name: "Windows",
-        requirement: "10 e 11, x64",
-        note: "Versão alfa para Windows como instalador. O link e o checksum SHA-256 vêm com o convite.",
-      },
       macos: {
         name: "macOS",
         requirement: "12 ou mais recente, Apple silicon e Intel",
@@ -448,8 +443,12 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
         requirement: "Ubuntu 22.04 ou mais recente, x64",
         note: "Versão alfa para Linux como AppImage ou DEB. O link e o checksum SHA-256 vêm com o convite.",
       },
+      windows: {
+        name: "Windows",
+        requirement: "10 e 11, x64 · depois",
+        note: "O Windows vem depois do macOS e do Linux, quando a versão estiver assinada. Avisaremos por email quando estiver pronta; ainda não há nada para instalar.",
+      },
     },
-    submitFor: "Pedir a versão para {os}",
     success: "Confira sua caixa de entrada: enviamos um link de confirmação.",
     errors: {
       invalid: "Esse endereço de email não parece correto.",
@@ -489,7 +488,7 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
     abuse: "Denunciar abuso do Mirage Browser",
   },
   roadmap: {
-    title: "Roadmap",
+    title: "Roteiro",
     metaDescription:
       "O que estamos construindo no Mirage Browser e o que vem depois. Vote nos recursos de que você precisa primeiro.",
     lead: "O que estamos construindo agora, o que vem com o alfa, o beta e a 1.0, e o que estamos avaliando. Vote no que você precisa primeiro: isso muda a nossa ordem de trabalho.",
@@ -524,34 +523,34 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
     },
   },
   download: {
-    title: "Download",
+    title: "Baixar",
     metaDescription:
-      "Mirage Browser para Windows, macOS e Linux: sistemas suportados, por que o SmartScreen ou um antivírus pode avisar e como verificar o download.",
-    lead: "O Mirage Browser está em alfa fechado. As versões são enviadas por convite a quem está na lista de espera; os downloads públicos abrem com o beta.",
+      "Mirage Browser para macOS e Linux, Windows depois: o que dá para obter agora, sistemas suportados e como verificar uma versão.",
+    lead: "Ainda não há download público. O Mirage Browser está em alfa fechado para macOS e Linux: as versões vão por convite para quem está na lista de espera. O Windows vem quando a versão estiver assinada. Os downloads públicos abrem com o beta.",
     systems: "Sistemas suportados",
     systemsList: [
-      "Windows 10 e 11 (x64)",
-      "macOS 12 ou mais recente (Apple silicon e Intel)",
-      "Ubuntu 22.04 ou mais recente e outros Linux modernos (x64)",
+      "macOS 12 ou mais recente (Apple silicon e Intel): alfa por convite",
+      "Ubuntu 22.04 ou mais recente e outros Linux modernos (x64): alfa por convite",
+      "Windows 10 e 11 (x64): depois",
     ],
     warningsTitle: "Por que seu sistema pode avisar",
     warnings: [
       {
-        title: "Windows SmartScreen",
-        text: "Apps novos começam sem reputação no SmartScreen, mesmo assinados. Se aparecer “O Windows protegeu o computador”, confira se o editor corresponde ao nome nesta página e escolha Mais informações → Executar assim mesmo. O aviso some conforme mais pessoas instalam o Mirage.",
+        title: "macOS",
+        text: "As versões de lançamento serão assinadas com Developer ID e notarizadas pela Apple, então abrem normalmente. Versões alfa iniciais podem não ser assinadas: na primeira vez, clique com o botão direito no app e escolha Abrir.",
       },
       {
         title: "Alertas de antivírus",
-        text: "Navegadores antidetect mudam como o navegador se apresenta, e alguns antivírus marcam isso por heurística. Enviamos cada versão à Microsoft e aos principais fornecedores para análise. Baixe só deste site ou dos links nos nossos emails e compare o checksum SHA-256.",
+        text: "Navegadores antidetect mudam como o navegador se apresenta, e alguns antivírus marcam isso por heurística. Baixe só deste site ou dos links dos nossos emails e compare o checksum SHA-256.",
       },
       {
-        title: "macOS",
-        text: "As versões finais são assinadas com Developer ID e notarizadas pela Apple, então abrem normalmente. Versões alfa iniciais podem não estar assinadas: na primeira vez, clique com o botão direito no app e escolha Abrir.",
+        title: "Windows SmartScreen, quando a versão para Windows chegar",
+        text: "Apps novos para Windows começam sem reputação no SmartScreen, mesmo assinados. Se aparecer “O Windows protegeu o computador”, confira se o editor corresponde ao nome nesta página e escolha Mais informações → Executar assim mesmo.",
       },
     ],
     verifyTitle: "Verifique o download",
     verifyText:
-      "Cada versão traz checksums SHA-256. No macOS e no Linux rode shasum -a 256 <arquivo>; no Windows rode certutil -hashfile <arquivo> SHA256 e compare o resultado.",
+      "Cada versão vem com o seu checksum SHA-256. No macOS e no Linux rode shasum -a 256 <arquivo> e compare o resultado.",
   },
   telemetry: {
     title: "O que o app envia",
@@ -673,19 +672,22 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
 };
 
 /** The landing blocks besides the header and the app demo. */
-export const PT_LANDING_MAIN: Omit<LandingStrings, "nav" | "demo"> = {
+export const PT_LANDING_MAIN: Omit<LandingStrings, "nav" | "tour"> = {
   stats: [
     { title: "Criptografado no seu dispositivo", text: "Nossos servidores guardam só texto cifrado" },
     { title: "10 perfis grátis", text: "Com todos os recursos, a API e o MCP" },
     { title: "API em todos os planos", text: "Playwright, SDK, CLI e MCP" },
-    { title: "Windows, macOS, Linux", text: "Perfis locais funcionam sem conta" },
+    { title: "Primeiro macOS e Linux", text: "Windows depois. Perfis locais funcionam sem conta" },
   ],
   answer: {
     kicker: "Resposta curta",
     text: "O Mirage Browser é um navegador antidetect para quem cuida de muitos clientes, lojas e projetos em um só computador. Cada perfil é um navegador separado, com cookies, impressão digital e proxy próprios; as cópias na nuvem são criptografadas no seu dispositivo, e uma API deixa scripts e agentes de IA trabalharem nos perfis sob as suas regras.",
     facts: [
       { name: "Categoria", value: "Navegador antidetect, automação de navegador" },
-      { name: "Plataformas", value: "Windows 10 e 11, macOS 12+, Ubuntu 22.04+ e outros Linux x64" },
+      {
+        name: "Plataformas",
+        value: "Agora macOS 12+, Ubuntu 22.04+ e outros Linux x64; Windows 10 e 11 depois",
+      },
       { name: "Planos", value: "Free, Pro, Team, Agency, Enterprise. 14 dias de Team para toda conta nova" },
       { name: "Status", value: "Alfa fechado por convite. Downloads públicos abrem com o beta" },
     ],

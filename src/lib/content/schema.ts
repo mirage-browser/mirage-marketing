@@ -44,6 +44,8 @@ const page = {
   updated: day,
   /** The H1: the query the page answers. */
   title: text,
+  /** The search result title when the H1 is longer than a result shows: at most 65 characters. */
+  seoTitle: text.max(65).optional(),
   description: text,
   /** The first paragraph: a direct answer of at most 60 words. */
   answer: text,
@@ -119,6 +121,8 @@ export type CompareShared = z.infer<typeof compareSharedSchema>;
 export const docSchema = z.object({
   slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
   title: text,
+  /** The search result title when the H1 is longer than a result shows: at most 65 characters. */
+  seoTitle: text.max(65).optional(),
   description: text,
   answer: text,
   updated: day,

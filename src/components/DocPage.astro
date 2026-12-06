@@ -52,7 +52,7 @@ const jsonLd = [
   ...(meta.title.trim().endsWith("?") ? [faqPageLd([{ question: meta.title, answer: meta.answer }])] : []),
 ];
 ---
-<Base locale={locale} title={meta.title} description={meta.description} path={`/${collection}/${slug}/`} jsonLd={jsonLd}>
+<Base locale={locale} title={meta.seoTitle ?? meta.title} description={meta.description} path={`/${collection}/${slug}/`} jsonLd={jsonLd}>
   <section>
     <article class="wrap prose" data-copy-label={ui.copy} data-copied-label={ui.copied}>
       <p class="crumb"><a href={hub.href}>{hub.label}</a></p>
@@ -63,9 +63,9 @@ const jsonLd = [
         {meta.author && <> · {meta.author}</>}
       </p>
       <p class="lead">{meta.answer}</p>
-      {meta.demo && meta.demo !== "none" && <FeatureDemo locale={locale} demo={meta.demo} />}
+      {collection === "features" && <FeatureDemo locale={locale} slug={slug} demo={meta.demo} />}
       <Fragment set:html={html} />
-      <ContentCta locale={locale} />
+      <ContentCta locale={locale} place={collection} />
     </article>
   </section>
 </Base>

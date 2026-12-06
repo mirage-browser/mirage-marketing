@@ -85,8 +85,8 @@ const calcStrings = {
           <p class="price"><span class="amount">$0</span><span class="per">{l.forever}</span></p>
         ) : (
           <>
-            <p class="price by-month"><span class="amount">{money(p.monthly)}</span><span class="per">{l.perMonth}<br />{l.monthlyNote}</span></p>
-            <p class="price by-year"><span class="amount">{money(p.yearlyMonthly ?? p.monthly)}</span><span class="per">{l.perMonth}<br />{l.yearlyNote}</span></p>
+            <p class="price by-month"><span class="amount">{money(p.monthly)}</span><span class="per">{l.perMonth}{" "}<br />{l.monthlyNote}</span></p>
+            <p class="price by-year"><span class="amount">{money(p.yearlyMonthly ?? p.monthly)}</span><span class="per">{l.perMonth}{" "}<br />{l.yearlyNote}</span></p>
           </>
         )}
         <ul class="bullets">
@@ -144,6 +144,11 @@ const calcStrings = {
 
 <script>
   import { cheapestFit, type CalcData } from "../lib/calc-fit.js";
+  import { track } from "../lib/track.js";
+
+  for (const input of document.querySelectorAll<HTMLInputElement>('input[name="period"]')) {
+    input.addEventListener("change", () => track("pricing-period", { period: input.value }));
+  }
 
   const fill = (text: string, values: Record<string, string | number>) =>
     Object.entries(values).reduce((out, [key, value]) => out.replace(`{${key}}`, String(value)), text);
@@ -201,6 +206,8 @@ const calcStrings = {
       if (yearly && best.cents > 0) total.textContent = fill(s.yearTotal ?? "", { amount: dollars(best.cents * 12) });
     };
     root.addEventListener("input", update);
+    // One event per page view when someone starts using the calculator, not one per slider step.
+    root.addEventListener("change", () => track("calculator"), { once: true });
     update();
   }
 </script>

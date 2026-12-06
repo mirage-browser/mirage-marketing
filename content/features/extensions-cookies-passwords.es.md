@@ -1,6 +1,7 @@
 ---
 slug: "extensions-cookies-passwords"
 title: "¿Cómo añadir extensiones, cookies y contraseñas guardadas a muchos perfiles de navegador?"
+seoTitle: "Extensiones, cookies y contraseñas en muchos perfiles"
 description: "Mirage mantiene una biblioteca de extensiones para todos los perfiles, importa y exporta cookies en JSON, Netscape y Base64 e importa contraseñas guardadas desde un CSV de cualquier gestor de contraseñas."
 answer: "Añade una extensión a la biblioteca de Mirage una vez e instálala en todos los perfiles, una carpeta, una etiqueta o los perfiles que elijas. Importa cookies en muchos perfiles a la vez desde JSON, cookies.txt o Base64, según el nombre del archivo. Importa contraseñas guardadas desde un CSV de Chrome, Firefox, Bitwarden, 1Password o KeePass directamente al perfil."
 updated: "2026-12-05"

@@ -22,7 +22,7 @@ const list = addons();
       <p><span class="badge">{t.payStatus}</span></p>
       <PricingTable locale={locale} full />
       <p class="muted small">{fill(t.trial, { days: TRIAL_DAYS })}</p>
-      <p><a class="btn btn-primary" href={`${pageHref(locale, "/")}#waitlist`}>{s.nav.join}</a></p>
+      <p><a class="btn btn-primary" href={`${pageHref(locale, "/")}#waitlist`} data-umami-event="cta" data-umami-event-place="pricing">{s.nav.join}</a></p>
     </div>
   </section>
 

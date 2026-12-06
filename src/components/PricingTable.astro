@@ -54,7 +54,7 @@ const rows: Row[] = [
               <>
                 <div class="price">{money(p.monthly)}<span class="muted small"> {t.perMonth}</span></div>
                 {p.yearlyMonthly !== null && p.yearlyMonthly > 0 && (
-                  <div class="muted small">{money(p.yearlyMonthly)} {t.yearly}</div>
+                  <div class="muted small">{money(p.yearlyMonthly)} {t.perMonth}, {t.yearly} ({money(p.yearlyMonthly * 12)})</div>
                 )}
               </>
             )}

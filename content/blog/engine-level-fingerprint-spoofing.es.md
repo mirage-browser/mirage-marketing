@@ -1,6 +1,7 @@
 ---
 slug: "engine-level-fingerprint-spoofing"
 title: "¿Cómo cambia la huella un navegador antidetect: con scripts o con parches del motor?"
+seoTitle: "Cambiar la huella: ¿scripts o parches del motor?"
 description: "Dos formas de dar otra huella a un perfil de navegador: scripts inyectados en la página o cambios dentro del motor del navegador. Por qué los scripts dejan rastro y cómo lo hace Mirage en sus dos núcleos."
 answer: "Hay dos formas. Un script inyectado en cada página sobrescribe lo que informa el navegador, pero la página a menudo nota la sustitución. Los cambios compilados en el motor hacen que el navegador informe otros valores de forma nativa, sin código extra en la página. Mirage sigue el segundo camino en su núcleo Firefox y construye igual el Chromium."
 updated: "2026-12-05"
