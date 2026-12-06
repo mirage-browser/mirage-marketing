@@ -69,11 +69,19 @@ export interface ShotImage {
   height: number;
 }
 
+/** The app's theme in a shot. Light shots exist for the whole windows only: the hero tour switches them. */
+export type ShotTheme = "dark" | "light";
+
 /** The image of a whole window or a crop in the page language, with its 2x source for `srcset`. */
-export function shotImage(locale: Locale, name: WindowShot | CropShot, crop: boolean): ShotImage {
+export function shotImage(
+  locale: Locale,
+  name: WindowShot | CropShot,
+  crop: boolean,
+  theme: ShotTheme = "dark",
+): ShotImage {
   const lang = APP_LANGUAGES.includes(locale) ? locale : "en";
   const [width, height] = crop ? CROPS[name as CropShot] : [1440, 900];
-  const base = `/app/${lang}/${kebab(name)}${crop ? "-crop" : ""}`;
+  const base = `/app/${lang}/${kebab(name)}${crop ? "-crop" : ""}${theme === "light" ? "-light" : ""}`;
   return {
     src: `${base}-${width}.webp`,
     srcset: `${base}-${width}.webp ${width}w, ${base}-${width * 2}.webp ${width * 2}w`,

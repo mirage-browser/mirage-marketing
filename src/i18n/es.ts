@@ -57,6 +57,7 @@ export const ES_LANDING: Pick<LandingStrings, "nav" | "tour"> = {
   tour: {
     label: "Pantallas de la aplicación Mirage Browser",
     note: "Pantallas de la versión actual con datos de demostración, no una maqueta.",
+    theme: { label: "Tema de la aplicación", dark: "Oscuro", light: "Claro" },
     kicker: "Dentro de la aplicación",
     title: "Aquí es donde vas a trabajar",
     lead: "Pantallas reales de la versión actual. Nombres, proxies y direcciones son datos de demostración. La aplicación aún no está en español, por eso las pantallas están en inglés.",
