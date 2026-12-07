@@ -37,4 +37,4 @@ Depende de dónde vendas. Gestionar tus propias tiendas en tus propios dominios 
 
 ## ¿Cómo empiezo?
 
-El plan gratuito tiene 10 perfiles y 2 puestos, suficiente para unas pocas tiendas. Mirage está en alfa cerrada, y las versiones se envían por invitación. Consulta los [precios](/pricing/).
+El plan gratuito tiene 10 perfiles, 5 de ellos en la nube, suficiente para unas pocas tiendas. Mirage está en alfa cerrada, y las versiones se envían por invitación. Consulta los [precios](/pricing/).

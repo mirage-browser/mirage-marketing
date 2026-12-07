@@ -50,7 +50,7 @@ const en = {
       },
       {
         title: "A free plan you can actually work on",
-        text: "10 profiles, all of them can be in the cloud, 2 seats, the API and MCP. You pay for scale, not for basic features.",
+        text: "10 profiles, 5 of them in the cloud, the API and MCP. You pay for scale, not for basic features.",
       },
       {
         title: "Automation from day one",
@@ -117,17 +117,14 @@ const en = {
     lead: "Example: 100 cloud profiles for a team of three, per month.",
     product: "Product",
     price: "Price per month",
-    mirage: ["Mirage Browser", "$12 (Pro + one add-on) or $29 (Team: 300 profiles, 3 seats included)"] as [
-      string,
-      string,
-    ],
+    mirage: ["Mirage Browser", "$29 (Team: 300 cloud profiles, 3 seats included)"] as [string, string],
     note: "Competitor prices are from their public pricing pages as of December 2026 and may change.",
   },
   pricing: {
     title: "Pricing",
     metaDescription:
       "Mirage Browser plans and limits: a free plan with 10 profiles, Pro with unlimited profiles, Team and Agency, seats, add-ons, payment in crypto.",
-    lead: "Preliminary prices; they are fixed before the public beta. Annual billing saves up to {saving}%. Plans are paid in crypto.",
+    lead: "Free covers 10 profiles with every feature. You pay only for scale: more profiles, cloud, people and parallel browsers. Prices are preliminary and fixed before the public beta.",
     perMonth: "/ month",
     yearly: "billed yearly",
     onRequest: "On request",
@@ -163,12 +160,62 @@ const en = {
       seat_1: "+1 seat (a person across all your team workspaces)",
     } satisfies Record<AddonKind, string>,
     addonCap: "Up to {n} on {plan}: past that the next plan is cheaper.",
+    limitsTitle: "All limits by plan",
+    payForTitle: "What you pay for",
+    payForLead: "Every feature works on every plan, including Free. Paid plans add room to grow.",
+    payFor: [
+      {
+        title: "Profiles",
+        text: "Free holds {free} profiles. Paid plans have no limit on profiles kept on your computer.",
+      },
+      {
+        title: "Cloud",
+        text: "A cloud profile is end-to-end encrypted and synced between your devices and your team. Plans differ in how many cloud profiles and gigabytes they hold.",
+      },
+      {
+        title: "People",
+        text: "A seat is one person across all your team workspaces, on up to {devices} devices at once. Extra seats are an add-on.",
+      },
+      {
+        title: "Automation",
+        text: "Parallel browsers that the API, SDK, Playwright or an AI agent over MCP can run at the same time.",
+      },
+    ],
+    freeAll:
+      "On every plan: local API, SDK, CLI, Playwright, MCP, the window synchronizer, templates, extensions, the self-check, import from other browsers and the assistant with your own AI key.",
+    groups: {
+      profiles: "Profiles",
+      cloud: "Cloud",
+      team: "Team",
+      automation: "Automation",
+      history: "History",
+    },
     payTitle: "How payment works",
-    pay: [
-      "You choose a plan and pay in the app, signed in to your Mirage account with a confirmed email.",
-      "Card payments are not available yet; we will add them later. Until then every plan is paid in crypto.",
-      "Crypto, through NOWPayments: pays one month or one year ahead and does not renew by itself. Pay again to extend: the new period starts where the current one ends.",
-      "After a downgrade nothing is deleted at once: cloud profiles over the new limit stay downloadable for {days} days.",
+    steps: [
+      {
+        title: "Start free",
+        text: "Every new account gets {trial} days of Team without a card. Then it moves to Free by itself and nothing is charged.",
+      },
+      {
+        title: "Choose a plan in the app",
+        text: "In Settings → Plan and billing pick a plan, a year or 3 months, and add-ons. You need a Mirage account with a confirmed email.",
+      },
+      {
+        title: "Pay in crypto",
+        text: "Payment goes through NOWPayments in USDT or another coin. The plan turns on once the network confirms the payment, usually within 30 minutes. Card payments come later.",
+      },
+      {
+        title: "Extend when you choose",
+        text: "A plan does not renew by itself unless you turn on renewal from your Mirage balance. We email you from {reminder} days before it ends. Pay again and the new period starts where the current one ends.",
+      },
+      {
+        title: "Change the plan",
+        text: "An upgrade starts at once, and you pay the new price minus the unused part of the current period. A downgrade starts when the paid period ends.",
+      },
+      {
+        title: "If you do not pay",
+        text: "After the end you keep the plan for {grace} more days. Then the account moves to Free: nothing is deleted at once, and cloud profiles over the new limit stay downloadable for {overlimit} days.",
+      },
     ],
     payStatus: "Payments open with the public beta. Until then nothing is charged.",
     refunds: "Refund Policy",
@@ -572,7 +619,7 @@ const ru: Strings = {
       },
       {
         title: "Бесплатный тариф, на котором можно работать",
-        text: "10 профилей, все можно держать в облаке, 2 места, API и MCP. Вы платите за масштаб, а не за базовые функции.",
+        text: "10 профилей, из них 5 в облаке, API и MCP. Вы платите за масштаб, а не за базовые функции.",
       },
       {
         title: "Автоматизация с первого дня",
@@ -639,14 +686,14 @@ const ru: Strings = {
     lead: "Пример: 100 облачных профилей для команды из трёх человек, в месяц.",
     product: "Продукт",
     price: "Цена в месяц",
-    mirage: ["Mirage Browser", "$12 (Pro + 1 аддон) или $29 (Team: 300 профилей, 3 места включены)"],
+    mirage: ["Mirage Browser", "$29 (Team: 300 облачных профилей, 3 места включены)"],
     note: "Цены конкурентов — с их публичных страниц тарифов на декабрь 2026 года, могут измениться.",
   },
   pricing: {
     title: "Тарифы",
     metaDescription:
       "Тарифы и лимиты Mirage Browser: бесплатный тариф на 10 профилей, Pro с профилями без лимита, Team и Agency, места, аддоны, оплата криптовалютой.",
-    lead: "Цены предварительные и фиксируются перед публичной бетой. Годовая оплата — скидка до {saving}%. Тарифы оплачиваются криптовалютой.",
+    lead: "Free — 10 профилей со всеми функциями. Платите только за масштаб: больше профилей, облака, людей и параллельных браузеров. Цены предварительные и фиксируются перед публичной бетой.",
     perMonth: "/ мес",
     yearly: "при оплате за год",
     onRequest: "По запросу",
@@ -682,12 +729,62 @@ const ru: Strings = {
       seat_1: "+1 место (человек во всех ваших командных пространствах)",
     },
     addonCap: "На {plan} до {n} штук: дальше следующий тариф выгоднее.",
+    limitsTitle: "Все лимиты по тарифам",
+    payForTitle: "За что вы платите",
+    payForLead: "Все функции работают на всех тарифах, включая Free. Платные тарифы дают место для роста.",
+    payFor: [
+      {
+        title: "Профили",
+        text: "На Free до {free} профилей. На платных тарифах профили на вашем компьютере без лимита.",
+      },
+      {
+        title: "Облако",
+        text: "Облачный профиль зашифрован сквозным шифрованием и синхронизируется между вашими устройствами и командой. Тарифы различаются числом облачных профилей и гигабайтами.",
+      },
+      {
+        title: "Люди",
+        text: "Место — один человек во всех ваших командных пространствах, до {devices} устройств одновременно. Дополнительные места — аддон.",
+      },
+      {
+        title: "Автоматизация",
+        text: "Параллельные браузеры, которые одновременно запускают API, SDK, Playwright или ИИ-агент через MCP.",
+      },
+    ],
+    freeAll:
+      "На любом тарифе: локальный API, SDK, CLI, Playwright, MCP, синхронизатор окон, шаблоны, расширения, самопроверка, импорт из других браузеров и ассистент с вашим ключом ИИ.",
+    groups: {
+      profiles: "Профили",
+      cloud: "Облако",
+      team: "Команда",
+      automation: "Автоматизация",
+      history: "История",
+    },
     payTitle: "Как устроена оплата",
-    pay: [
-      "Тариф выбирается и оплачивается в приложении, под вашим аккаунтом Mirage с подтверждённой почтой.",
-      "Оплаты картой пока нет, она появится позже. До этого любой тариф оплачивается криптовалютой.",
-      "Криптовалютой, через NOWPayments: оплата на месяц или год вперёд, без автопродления. Чтобы продлить, оплатите ещё раз: новый период начнётся там, где заканчивается текущий.",
-      "После понижения тарифа ничего не удаляется сразу: облачные профили сверх нового лимита можно скачать ещё {days} дней.",
+    steps: [
+      {
+        title: "Начните бесплатно",
+        text: "Каждый новый аккаунт получает {trial} дней тарифа Team без карты. Потом он сам переходит на Free, ничего не списывается.",
+      },
+      {
+        title: "Выберите тариф в приложении",
+        text: "В «Настройки → Тариф и оплата» выберите тариф, год или 3 месяца и аддоны. Нужен аккаунт Mirage с подтверждённой почтой.",
+      },
+      {
+        title: "Оплатите криптовалютой",
+        text: "Оплата идёт через NOWPayments в USDT или другой монете. Тариф включается, когда сеть подтвердит платёж, обычно в течение 30 минут. Оплата картой появится позже.",
+      },
+      {
+        title: "Продлевайте, когда решите",
+        text: "Тариф не продлевается сам, если вы не включили продление с баланса Mirage. За {reminder} дней до конца мы начинаем присылать напоминания. Оплатите ещё раз — новый период начнётся там, где заканчивается текущий.",
+      },
+      {
+        title: "Меняйте тариф",
+        text: "Повышение действует сразу, вы доплачиваете новую цену за вычетом неиспользованной части текущего периода. Понижение начинается, когда закончится оплаченный период.",
+      },
+      {
+        title: "Если не оплатить",
+        text: "После окончания тариф действует ещё {grace} дня. Затем аккаунт переходит на Free: сразу ничего не удаляется, облачные профили сверх нового лимита можно скачать ещё {overlimit} дней.",
+      },
     ],
     payStatus: "Оплата откроется с публичной бетой. До этого ничего не списывается.",
     refunds: "Политике возвратов",

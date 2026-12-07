@@ -11,8 +11,11 @@ import type { Locale } from "../lib/legal.js";
 
 interface Props {
   locale: Locale;
+  /** The pricing page puts the plan cards under its own h1; the landing gives them an h2. */
+  level?: 1 | 2;
 }
-const { locale } = Astro.props;
+const { locale, level = 2 } = Astro.props;
+const Heading = level === 1 ? "h1" : "h2";
 const t = STRINGS[locale].pricing;
 const l = LANDING[locale].pricing;
 const nf = new Intl.NumberFormat(INTL_TAG[locale]);
@@ -23,17 +26,17 @@ const cards = plans().map((p) => {
   const n = (value: number) => nf.format(value);
   const lim = p.limits;
   const bullets = [
-    lim.profiles !== null && lim.profiles === lim.cloudProfiles
-      ? fill(b.profilesAll, { n: n(lim.profiles) })
-      : lim.profiles === null
-        ? b.local
-        : null,
+    lim.profiles === null
+      ? b.local
+      : lim.profiles === lim.cloudProfiles
+        ? fill(b.profilesAll, { n: n(lim.profiles) })
+        : fill(b.profiles, { n: n(lim.profiles) }),
     lim.profiles !== null && lim.profiles === lim.cloudProfiles
       ? null
       : lim.cloudProfiles === null
         ? b.cloudUnlimited
         : fill(b.cloud, { n: n(lim.cloudProfiles) }),
-    lim.members === null ? null : fill(b.seats, { n: n(lim.members) }),
+    lim.members === null ? null : lim.members === 1 ? b.seatOne : fill(b.seats, { n: n(lim.members) }),
     lim.apiBrowsers === null ? b.apiUnlimited : fill(b.api, { n: n(lim.apiBrowsers) }),
     lim.workspaces === null
       ? b.workspacesUnlimited
@@ -61,13 +64,13 @@ const calcStrings = {
 <div class="pricing">
   <div class="head">
     <div>
-      <h2>{t.title}</h2>
+      <Heading>{t.title}</Heading>
       <p class="lead">{fill(t.lead, { saving: yearlySavingPercent() })}</p>
     </div>
     <fieldset class="period">
       <legend class="visually-hidden">{l.billing}</legend>
-      <label><input type="radio" name="period" value="month" checked /><span>{l.monthly}</span></label>
-      <label><input type="radio" name="period" value="year" /><span>{l.yearly} <em>{fill(l.save, { saving: yearlySavingPercent() })}</em></span></label>
+      <label><input type="radio" name="period" value="month" /><span>{l.monthly}</span></label>
+      <label><input type="radio" name="period" value="year" checked /><span>{l.yearly} <em>{fill(l.save, { saving: yearlySavingPercent() })}</em></span></label>
     </fieldset>
   </div>
 
@@ -128,8 +131,8 @@ const calcStrings = {
       </div>
       <fieldset class="calc-period">
         <legend class="visually-hidden">{l.billing}</legend>
-        <label><input type="radio" name="calc-period" value="month" checked /> <span>{l.monthly}</span></label>
-        <label><input type="radio" name="calc-period" value="year" /> <span>{l.yearly}</span></label>
+        <label><input type="radio" name="calc-period" value="month" /> <span>{l.monthly}</span></label>
+        <label><input type="radio" name="calc-period" value="year" checked /> <span>{l.yearly}</span></label>
       </fieldset>
     </div>
     <div class="calc-out" role="status" aria-live="polite">
@@ -183,7 +186,7 @@ const calcStrings = {
       });
       total.textContent = "";
       if (!best) {
-        fit.textContent = "Enterprise";
+        fit.textContent = "Agency+";
         sum.hidden = true;
         parts.textContent = s.enterprise ?? "";
         return;
@@ -226,6 +229,8 @@ const calcStrings = {
   }
   .period {
     display: inline-flex;
+    flex-wrap: wrap;
+    max-width: 100%;
     margin: 0;
     padding: 4px;
     border: 1px solid var(--border-strong);

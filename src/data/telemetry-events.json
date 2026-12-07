@@ -51,11 +51,11 @@
     "props": [
       {
         "name": "from",
-        "values": ["free", "pro", "team", "agency", "enterprise", "trial", "none"]
+        "values": ["free", "pro", "team", "agency", "trial", "none"]
       },
       {
         "name": "to",
-        "values": ["free", "pro", "team", "agency", "enterprise", "trial", "none"]
+        "values": ["free", "pro", "team", "agency", "trial", "none"]
       }
     ]
   },

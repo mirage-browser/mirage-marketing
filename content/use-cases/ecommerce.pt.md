@@ -37,4 +37,4 @@ Depende de onde você vende. Administrar suas próprias lojas nos seus próprios
 
 ## Como começo?
 
-O plano gratuito tem 10 perfis e 2 assentos, o que basta para algumas lojas. O Mirage está em alfa fechada, e as versões são enviadas por convite. Veja os [preços](/pricing/).
+O plano gratuito tem 10 perfis, 5 deles na nuvem, o que basta para algumas lojas. O Mirage está em alfa fechada, e as versões são enviadas por convite. Veja os [preços](/pricing/).

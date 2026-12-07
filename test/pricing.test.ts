@@ -1,7 +1,7 @@
 import { ADDONS, PLAN_LIMITS, PLAN_PRICES } from "../src/lib/billing.js";
 import { describe, expect, it } from "vitest";
 import { STRINGS } from "../src/i18n/strings.js";
-import { addons, fill, formatBytes, plans, yearlySavingPercent } from "../src/lib/pricing.js";
+import { PAYMENT_TERMS, addons, fill, formatBytes, plans, yearlySavingPercent } from "../src/lib/pricing.js";
 
 describe("pricing from the billing contract", () => {
   it("shows the prices and limits the server sells", () => {
@@ -14,7 +14,7 @@ describe("pricing from the billing contract", () => {
       }
     }
     expect(plans().find((p) => p.id === "free")?.monthly).toBe(0);
-    expect(plans().find((p) => p.id === "enterprise")?.monthly).toBeNull();
+    expect(plans().map((p) => p.id)).not.toContain("enterprise");
     expect(addons().map((a) => a.monthly * 100)).toEqual(addons().map((a) => ADDONS[a.kind].monthCents));
   });
 
@@ -27,12 +27,12 @@ describe("pricing from the billing contract", () => {
   });
 
   it("fills every placeholder of the pricing copy", () => {
-    for (const locale of ["en", "ru"] as const) {
-      const t = STRINGS[locale].pricing;
+    for (const strings of Object.values(STRINGS)) {
+      const t = strings.pricing;
       const texts = [
-        fill(t.lead, { saving: 34 }),
         fill(t.trial, { days: 14 }),
-        ...t.pay.map((x) => fill(x, { days: 60 })),
+        ...t.steps.map((x) => fill(x.text, PAYMENT_TERMS)),
+        ...t.payFor.map((x) => fill(x.text, { free: 10, devices: 3 })),
       ];
       for (const text of texts) expect(text).not.toMatch(/\{\w+\}/);
     }

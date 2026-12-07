@@ -42,8 +42,8 @@
   "mirage": {
     "engine": "Núcleo basado en Firefox, construido sobre el proyecto de código abierto Camoufox. Un núcleo basado en Chrome está en desarrollo",
     "availability": "Alfa cerrada por invitación. Las descargas públicas se abren con la beta",
-    "free": "10 perfiles, todos pueden sincronizarse con la nube, 2 puestos, API y MCP incluidos",
-    "entry": "Pro: $9 al mes, perfiles locales ilimitados, 50 perfiles en la nube, 3 puestos",
+    "free": "10 perfiles, 5 de ellos en la nube, 1 puesto, API y MCP incluidos",
+    "entry": "Pro: $15 al mes o $10 al mes con pago anual, perfiles locales ilimitados, 50 perfiles en la nube, 1 puesto",
     "discount": "Alrededor de un tercio menos con pago anual",
     "sync": "Solo tú: los perfiles se cifran en tu dispositivo, los servidores guardan texto cifrado y no tienen las claves",
     "fits": "Quieres un núcleo basado en Firefox, perfiles en la nube que el proveedor no puede leer, y API y servidor MCP en el plan gratuito. Está en alfa cerrada, así que encaja con equipos que pueden esperar una invitación",
@@ -51,14 +51,14 @@
       {
         "name": "Free",
         "price": "$0",
-        "profiles": "10, todos pueden estar en la nube",
-        "notes": "2 puestos"
+        "profiles": "10, 5 de ellos en la nube",
+        "notes": "1 puesto"
       },
       {
         "name": "Pro",
-        "price": "$9 al mes",
+        "price": "$15 al mes",
         "profiles": "Locales ilimitados, 50 en la nube",
-        "notes": "3 puestos"
+        "notes": "1 puesto"
       },
       {
         "name": "Team",
