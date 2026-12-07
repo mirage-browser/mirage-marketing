@@ -260,7 +260,7 @@ export const ES_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
       },
       {
         title: "Un plan gratuito con el que se puede trabajar",
-        text: "10 perfiles, todos pueden estar en la nube, 2 puestos, la API y el MCP. Pagas por la escala, no por funciones básicas.",
+        text: "10 perfiles, 5 de ellos en la nube, la API y el MCP. Pagas por la escala, no por funciones básicas.",
       },
       {
         title: "Automatización desde el primer día",
@@ -327,10 +327,7 @@ export const ES_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
     lead: "Ejemplo: 100 perfiles en la nube para un equipo de tres personas, al mes.",
     product: "Producto",
     price: "Precio al mes",
-    mirage: [
-      "Mirage Browser",
-      "12 $ (Pro + un complemento) o 29 $ (Team: 300 perfiles, 3 puestos incluidos)",
-    ],
+    mirage: ["Mirage Browser", "29 $ (Team: 300 perfiles en la nube, 3 puestos incluidos)"],
     note: "Los precios de la competencia salen de sus páginas públicas de precios de diciembre de 2026 y pueden cambiar.",
   },
   pricing: {
@@ -412,7 +409,7 @@ export const ES_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
       },
       {
         title: "Elige un plan en la aplicación",
-        text: "En Ajustes → Plan y facturación elige un plan, mes o año y complementos. Necesitas una cuenta de Mirage con el email confirmado.",
+        text: "En Ajustes → Plan y facturación elige un plan, un año o 3 meses y complementos. Necesitas una cuenta de Mirage con el email confirmado.",
       },
       {
         title: "Paga en cripto",
@@ -420,7 +417,7 @@ export const ES_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
       },
       {
         title: "Renueva cuando quieras",
-        text: "Un plan no se renueva solo. Te escribimos desde {reminder} días antes del final. Paga otra vez y el nuevo periodo empieza donde acaba el actual.",
+        text: "Un plan no se renueva solo, salvo que actives la renovación desde tu saldo de Mirage. Te escribimos desde {reminder} días antes del final. Paga otra vez y el nuevo periodo empieza donde acaba el actual.",
       },
       {
         title: "Cambia de plan",
@@ -801,7 +798,7 @@ export const ES_LANDING_MAIN: Omit<LandingStrings, "nav" | "tour"> = {
     checked: "página pública de precios, revisada el {date}",
   },
   pricing: {
-    monthly: "Mensual",
+    monthly: "Cada 3 meses",
     yearly: "Anual",
     billing: "Periodo de facturación",
     save: "ahorra hasta un {saving} %",
@@ -810,20 +807,21 @@ export const ES_LANDING_MAIN: Omit<LandingStrings, "nav" | "tour"> = {
     trialBadge: "{days} días gratis",
     perMonth: "/ mes",
     yearlyNote: "al mes, facturación anual",
-    monthlyNote: "facturación mensual",
+    monthlyNote: "al mes, facturación cada 3 meses",
     blurbs: {
       free: "Para probarlo todo y para trabajos pequeños",
       pro: "Para una persona con muchos perfiles",
       team: "Para un equipo con carpetas compartidas y roles",
       agency: "Para agencias con muchos clientes",
-      enterprise: "Límites y condiciones por contrato",
     },
     bullets: {
       profilesAll: "{n} perfiles, todos pueden estar en la nube",
+      profiles: "{n} perfiles",
       local: "Perfiles locales ilimitados",
       cloud: "{n} perfiles en la nube",
       cloudUnlimited: "Perfiles en la nube por contrato",
       seats: "{n} puestos incluidos",
+      seatOne: "Para una persona",
       api: "{n} navegadores API/MCP en paralelo",
       apiUnlimited: "Navegadores API/MCP por contrato",
       workspaces: "{n} espacios de trabajo",

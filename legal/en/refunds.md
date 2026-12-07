@@ -1,7 +1,7 @@
 ---
 title: Refund Policy
-version: 0.2.0
-updated: 2026-12-04
+version: 0.3.0
+updated: 2026-12-07
 status: draft
 ---
 
@@ -13,18 +13,16 @@ This English version is the authoritative one.
 
 ## 1. First payment: 14 days
 
-If you paid for a plan for the first time and it does not suit you, write to us within 14 days of the payment and we refund the full amount. This applies to monthly and annual billing. One such refund per account.
+If you paid for a plan for the first time and it does not suit you, write to us within 14 days of the payment and we refund the full amount. This applies to every billing period. One such refund per account.
 
 If the first payment was made from your Mirage balance, the refund returns the credit to the balance with its original expiry, not money.
 
 ## 2. Renewals
 
-- **Monthly subscription.** If you forgot to cancel, write within 7 days of the renewal: if you have not used paid features since the renewal (cloud above the free limit, extra parallel browsers), we refund the renewal.
-- **Annual subscription.** Within 30 days of the renewal we refund the amount minus the months that have already started.
+- **Renewal from the balance.** If a period renewed from your Mirage balance and you did not mean it to, write within 7 days of the renewal: if you have not used paid features since the renewal (cloud above the free limit, extra parallel browsers), we return the renewal to the balance.
+- **Annual period.** Within 30 days of the start of a renewed annual period we refund the amount minus the months that have already started.
 
 ## 2a. Balance top-ups
-
-> **Not available yet.** The Mirage balance and top-ups are not open in the app. This section describes how they will work and applies from the day they open; we will announce that day by email and in the app.
 
 - An unspent top-up can be refunded within 14 days of being credited. A top-up that has been partly spent is not refunded as money.
 - The bonus for that top-up is taken back on refund; if the bonus was already spent, its amount comes off the refund.
@@ -48,7 +46,6 @@ If the first payment was made from your Mirage balance, the refund returns the c
 
 Write to {{contact_email}} from your account email with the payment date and, if you like, the reason. We reply within 3 business days.
 
-- **Card (through the payment reseller).** The money returns to the same card; banks usually credit it within 5–10 business days.
 - **Crypto.** We refund in USDT, the USD plan price on the payment date minus the network fee, to the address the payment came from. If that address belongs to an exchange that does not accept returns, confirm a new address by replying from your account email; we may ask for proof that you made the payment. We do not refund in a different currency or to a third party: this protects against fraud.
 
 After a refund the account moves to the free plan under the downgrade rules of the [Terms of Service](terms.md): cloud data above the limit is downloadable for 60 days.

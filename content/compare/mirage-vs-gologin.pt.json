@@ -13,7 +13,7 @@
     "Você paga por ano e trabalha sozinho. O desconto anual do GoLogin é de 50%, e o plano de entrada dele começa abaixo do Mirage Pro."
   ],
   "chooseMirage": [
-    "Vocês são uma equipe com orçamento pequeno. O Mirage inclui 2 assentos no Free e 3 no Pro. A tabela de preços do GoLogin lista membro de equipe a partir do plano Business, de $99 por mês.",
+    "Vocês são uma equipe com orçamento pequeno. O Mirage inclui 3 assentos no Team por $29 por mês. A tabela de preços do GoLogin lista membro de equipe a partir do plano Business, de $99 por mês.",
     "Você quer a API antes de pagar. O Mirage Free inclui a Local API e o servidor MCP. O plano gratuito do GoLogin não tem REST API.",
     "Você quer perfis na nuvem que o fornecedor não consegue ler. O Mirage os criptografa no seu dispositivo e seus servidores não guardam chaves.",
     "Você conecta agentes de IA. O Mirage tem um servidor MCP com uma política por perfil: sites permitidos, ações que pedem sua aprovação, sem acesso a senhas."

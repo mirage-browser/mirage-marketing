@@ -13,11 +13,16 @@ describe("landing cost calculator", () => {
   const fit = (over: Partial<CalcNeed>) => cheapestFit(data, need(over));
 
   it("keeps small work on Free", () => {
-    expect(fit({ seats: 2 })).toMatchObject({ plan: "free", cents: 0, bundles: 0, extraSeats: 0 });
+    expect(fit({ cloudProfiles: 5 })).toMatchObject({ plan: "free", cents: 0, bundles: 0, extraSeats: 0 });
   });
 
-  it("prices 100 cloud profiles for three people as Pro with one bundle", () => {
-    expect(fit({ cloudProfiles: 100, seats: 3 })).toMatchObject({ plan: "pro", cents: 1200, bundles: 1 });
+  it("prices 100 cloud profiles for one person as Pro with one bundle", () => {
+    expect(fit({ cloudProfiles: 100 })).toMatchObject({ plan: "pro", cents: 1500 + 300, bundles: 1 });
+  });
+
+  it("puts two or more people on Team: Free and Pro are for one", () => {
+    expect(fit({ cloudProfiles: 5, seats: 2 })).toMatchObject({ plan: "team", cents: 2900 });
+    expect(fit({ cloudProfiles: 100, seats: 3 })).toMatchObject({ plan: "team", cents: 2900, extraSeats: 0 });
   });
 
   it("moves to a plan that sells seats when the team is larger than Pro allows", () => {
@@ -36,14 +41,14 @@ describe("landing cost calculator", () => {
 
   it("buys bundles for storage as well as for profiles", () => {
     // Pro includes 10 GB and a bundle adds 5 GB: 20 GB needs two bundles even with few profiles.
-    expect(fit({ storageGb: 20 })).toMatchObject({ plan: "pro", bundles: 2, cents: 900 + 600 });
+    expect(fit({ storageGb: 20 })).toMatchObject({ plan: "pro", bundles: 2, cents: 1500 + 600 });
   });
 
   it("applies the yearly discount to the plan and to add-ons", () => {
-    const monthly = fit({ cloudProfiles: 100, seats: 3 });
-    const yearly = fit({ cloudProfiles: 100, seats: 3, yearly: true });
-    // Pro is $72 a year, $6 a month; a $3 bundle costs $2 a month when paid yearly.
-    expect(yearly).toMatchObject({ plan: "pro", baseCents: 600, bundlesCents: 200, cents: 800 });
+    const monthly = fit({ cloudProfiles: 100 });
+    const yearly = fit({ cloudProfiles: 100, yearly: true });
+    // Pro is $120 a year, $10 a month; a $3 bundle costs $2 a month when paid yearly.
+    expect(yearly).toMatchObject({ plan: "pro", baseCents: 1000, bundlesCents: 200, cents: 1200 });
     expect(yearly!.cents).toBeLessThan(monthly!.cents);
   });
 
@@ -64,7 +69,7 @@ describe("landing cost calculator", () => {
     }
   });
 
-  it("leaves a request no public plan can hold to Enterprise", () => {
+  it("fits large requests on Agency with add-ons", () => {
     expect(fit({ cloudProfiles: 100, seats: 500, storageGb: 1 })?.plan).toBe("agency");
     expect(fit({ cloudProfiles: 10, seats: 4 })?.plan).toBe("team");
   });

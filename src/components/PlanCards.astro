@@ -26,17 +26,17 @@ const cards = plans().map((p) => {
   const n = (value: number) => nf.format(value);
   const lim = p.limits;
   const bullets = [
-    lim.profiles !== null && lim.profiles === lim.cloudProfiles
-      ? fill(b.profilesAll, { n: n(lim.profiles) })
-      : lim.profiles === null
-        ? b.local
-        : null,
+    lim.profiles === null
+      ? b.local
+      : lim.profiles === lim.cloudProfiles
+        ? fill(b.profilesAll, { n: n(lim.profiles) })
+        : fill(b.profiles, { n: n(lim.profiles) }),
     lim.profiles !== null && lim.profiles === lim.cloudProfiles
       ? null
       : lim.cloudProfiles === null
         ? b.cloudUnlimited
         : fill(b.cloud, { n: n(lim.cloudProfiles) }),
-    lim.members === null ? null : fill(b.seats, { n: n(lim.members) }),
+    lim.members === null ? null : lim.members === 1 ? b.seatOne : fill(b.seats, { n: n(lim.members) }),
     lim.apiBrowsers === null ? b.apiUnlimited : fill(b.api, { n: n(lim.apiBrowsers) }),
     lim.workspaces === null
       ? b.workspacesUnlimited
@@ -69,8 +69,8 @@ const calcStrings = {
     </div>
     <fieldset class="period">
       <legend class="visually-hidden">{l.billing}</legend>
-      <label><input type="radio" name="period" value="month" checked /><span>{l.monthly}</span></label>
-      <label><input type="radio" name="period" value="year" /><span>{l.yearly} <em>{fill(l.save, { saving: yearlySavingPercent() })}</em></span></label>
+      <label><input type="radio" name="period" value="month" /><span>{l.monthly}</span></label>
+      <label><input type="radio" name="period" value="year" checked /><span>{l.yearly} <em>{fill(l.save, { saving: yearlySavingPercent() })}</em></span></label>
     </fieldset>
   </div>
 
@@ -131,8 +131,8 @@ const calcStrings = {
       </div>
       <fieldset class="calc-period">
         <legend class="visually-hidden">{l.billing}</legend>
-        <label><input type="radio" name="calc-period" value="month" checked /> <span>{l.monthly}</span></label>
-        <label><input type="radio" name="calc-period" value="year" /> <span>{l.yearly}</span></label>
+        <label><input type="radio" name="calc-period" value="month" /> <span>{l.monthly}</span></label>
+        <label><input type="radio" name="calc-period" value="year" checked /> <span>{l.yearly}</span></label>
       </fieldset>
     </div>
     <div class="calc-out" role="status" aria-live="polite">

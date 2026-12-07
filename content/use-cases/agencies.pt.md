@@ -3,7 +3,7 @@ slug: "agencies"
 title: "Um gerenciador de perfis de navegador para agências e equipes de clientes"
 seoTitle: "Gerenciador de perfis de navegador para agências"
 description: "Como uma agência mantém cada cliente num perfil de navegador separado, dá acesso à equipe sem compartilhar senhas e vê quem fez o quê."
-answer: "Uma agência mantém cada cliente num perfil próprio do Mirage, com cookies, proxy e impressão digital separados, e compartilha perfis por papéis e pastas, não por senhas. Os perfis na nuvem têm criptografia de ponta a ponta: o Mirage não lê as sessões. Um diário mostra quem abriu o quê. O plano gratuito cobre 10 perfis e 2 assentos."
+answer: "Uma agência mantém cada cliente num perfil próprio do Mirage, com cookies, proxy e impressão digital separados, e compartilha perfis por papéis e pastas, não por senhas. Os perfis na nuvem têm criptografia de ponta a ponta: o Mirage não lê as sessões. Um diário mostra quem abriu o quê. O plano gratuito cobre 10 perfis para uma pessoa."
 updated: "2026-12-05"
 ---
 
@@ -33,7 +33,7 @@ O sincronizador repete as ações de uma janela nas outras. Cenários sem códig
 
 ## Quanto custa para uma equipe?
 
-O Free inclui 2 assentos e 10 perfis. Pro e Team incluem 3 assentos, Agency inclui 10. Um assento extra custa $6 por mês no Team e $4 no Agency. Os preços são preliminares até a beta pública. Veja os [preços](/pricing/) e a comparação com outros produtos na [página de comparação](/compare/).
+Free e Pro são para uma pessoa. Team inclui 3 assentos, Agency inclui 10. Um assento extra custa $6 por mês no Team e $4 no Agency. Os preços são preliminares até a beta pública. Veja os [preços](/pricing/) e a comparação com outros produtos na [página de comparação](/compare/).
 
 ## O que uma agência deve verificar primeiro?
 

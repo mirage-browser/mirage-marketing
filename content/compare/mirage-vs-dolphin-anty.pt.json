@@ -13,7 +13,7 @@
   ],
   "chooseMirage": [
     "Três perfis gratuitos não bastam. O Mirage Free tem 10, com a API e o servidor MCP.",
-    "Você não quer pagar por cada colega. O Mirage inclui 2 assentos no Free e 3 no Pro e no Team.",
+    "Você não quer pagar por cada colega. O Mirage inclui 3 assentos no Team e 10 no Agency.",
     "Você quer perfis na nuvem que o fornecedor não consegue ler. O Mirage os criptografa no seu dispositivo e seus servidores não guardam chaves.",
     "Você automatiza com scripts. O Mirage responde aos endpoints da API local do Dolphin Anty que os scripts usam, então um script existente precisa de um novo endereço, um novo token e uma linha alterada para o Playwright.",
     "Você conecta agentes de IA. O Mirage tem um servidor MCP com uma política por perfil: sites permitidos, ações que pedem sua aprovação, sem acesso a senhas."

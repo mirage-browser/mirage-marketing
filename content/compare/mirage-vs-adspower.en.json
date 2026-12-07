@@ -14,7 +14,7 @@
   ],
   "chooseMirage": [
     "You want to try automation for free. Mirage Free has 10 profiles with the Local API. The AdsPower free plan has 2 profiles and no Local API.",
-    "You want seats in the plan price. Mirage includes 2 or 3 seats on its lower plans. AdsPower charges $5 a month for each member beyond the admin.",
+    "You want seats in the plan price. Mirage includes 3 seats on Team and 10 on Agency. AdsPower charges $5 a month for each member beyond the admin.",
     "You want cloud profiles that the vendor cannot read. Mirage encrypts them on your device and its servers hold no keys.",
     "You connect AI agents. Mirage has an MCP server with a policy per profile: allowed sites, actions that need your approval, no access to passwords."
   ],

@@ -5,11 +5,17 @@ import { z } from "zod";
 /** Public address of the site: canonical links, the sitemap and robots.txt use it. */
 export const PUBLIC_SITE_URL = "https://mirage-browser.app";
 
-export const planIdSchema = z.enum(["free", "pro", "team", "agency", "enterprise"]);
+export const planIdSchema = z.enum(["free", "pro", "team", "agency"]);
 export type PlanId = z.infer<typeof planIdSchema>;
 
-export const billingPeriodSchema = z.enum(["month", "year"]);
+export const billingPeriodSchema = z.enum(["month", "quarter", "year"]);
 export type BillingPeriod = z.infer<typeof billingPeriodSchema>;
+
+/** Months in each billing period; a quarter is three months at the monthly price. */
+export const PERIOD_MONTHS: Record<BillingPeriod, number> = { month: 1, quarter: 3, year: 12 };
+/** Crypto and the balance sell three months or a year; a card sells a month or a year. */
+export const CRYPTO_PERIODS = ["quarter", "year"] as const satisfies readonly BillingPeriod[];
+export const CARD_PERIODS = ["month", "year"] as const satisfies readonly BillingPeriod[];
 
 const GB = 1024 ** 3;
 const MB = 1024 ** 2;
@@ -47,12 +53,12 @@ export const PLAN_LIMITS: Record<PlanId, PlanLimits> = {
   free: {
     profiles: 10,
     profileCreationsPerMonth: 30,
-    cloudProfiles: 10,
+    cloudProfiles: 5,
     storageBytes: 1 * GB,
     maxProfileBytes: 200 * MB,
     blackboxBytes: 512 * MB,
     syncUploadBytesPerMonth: 10 * GB,
-    members: 2,
+    members: 1,
     workspaces: 1,
     apiBrowsers: 5,
     syncWindows: 5,
@@ -68,7 +74,7 @@ export const PLAN_LIMITS: Record<PlanId, PlanLimits> = {
     maxProfileBytes: 500 * MB,
     blackboxBytes: 5 * GB,
     syncUploadBytesPerMonth: 100 * GB,
-    members: 3,
+    members: 1,
     workspaces: 1,
     apiBrowsers: 25,
     syncWindows: 30,
@@ -108,27 +114,11 @@ export const PLAN_LIMITS: Record<PlanId, PlanLimits> = {
     trashDays: 90,
     flexibleRoles: true,
   },
-  enterprise: {
-    profiles: null,
-    profileCreationsPerMonth: null,
-    cloudProfiles: null,
-    storageBytes: null,
-    maxProfileBytes: null,
-    blackboxBytes: null,
-    syncUploadBytesPerMonth: null,
-    members: 25,
-    workspaces: null,
-    apiBrowsers: null,
-    syncWindows: null,
-    auditRetentionDays: 730,
-    trashDays: 90,
-    flexibleRoles: true,
-  },
 };
 
-/** Prices in US cents per billing period (35% off yearly, shown as $6/$19/$52 a month). */
-export const PLAN_PRICES: Partial<Record<PlanId, Record<BillingPeriod, number>>> = {
-  pro: { month: 900, year: 7200 },
+/** Prices in US cents for a month and a year (33–35% off yearly, shown as $10/$19/$52 a month). */
+export const PLAN_PRICES: Partial<Record<PlanId, Record<"month" | "year", number>>> = {
+  pro: { month: 1500, year: 12000 },
   team: { month: 2900, year: 22800 },
   agency: { month: 7900, year: 62400 },
 };
@@ -164,8 +154,8 @@ export const ADDONS: Record<
   // One more seat; the older the plan, the cheaper the seat.
   seat_1: {
     monthCents: 600,
-    planMonthCents: { team: 600, agency: 400, enterprise: 300 },
-    plans: ["team", "agency", "enterprise"],
+    planMonthCents: { team: 600, agency: 400 },
+    plans: ["team", "agency"],
     maxQuantity: {},
     adds: { members: 1 },
   },

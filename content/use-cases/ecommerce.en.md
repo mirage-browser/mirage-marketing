@@ -37,4 +37,4 @@ It depends on where you sell. Running your own stores on your own domains is you
 
 ## How do I start?
 
-The free plan has 10 profiles and 2 seats, which is enough for a few stores. Mirage is in closed alpha, and builds are sent by invitation. See [pricing](/pricing/).
+The free plan has 10 profiles, 5 of them in the cloud, which is enough for a few stores. Mirage is in closed alpha, and builds are sent by invitation. See [pricing](/pricing/).

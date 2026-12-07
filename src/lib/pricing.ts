@@ -39,7 +39,6 @@ const NAMES: Record<PlanId, string> = {
   pro: "Pro",
   team: "Team",
   agency: "Agency",
-  enterprise: "Enterprise",
 };
 
 export interface PlanView {
@@ -52,7 +51,7 @@ export interface PlanView {
   limits: PlanLimits;
 }
 
-/** Plans the site sells; the contract still knows Enterprise for accounts set up by hand. */
+/** Plans the site lists. */
 function isListed(id: PlanId): boolean {
   return (PLAN_ORDER as readonly PlanId[]).includes(id);
 }

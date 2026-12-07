@@ -50,7 +50,7 @@ const en = {
       },
       {
         title: "A free plan you can actually work on",
-        text: "10 profiles, all of them can be in the cloud, 2 seats, the API and MCP. You pay for scale, not for basic features.",
+        text: "10 profiles, 5 of them in the cloud, the API and MCP. You pay for scale, not for basic features.",
       },
       {
         title: "Automation from day one",
@@ -117,10 +117,7 @@ const en = {
     lead: "Example: 100 cloud profiles for a team of three, per month.",
     product: "Product",
     price: "Price per month",
-    mirage: ["Mirage Browser", "$12 (Pro + one add-on) or $29 (Team: 300 profiles, 3 seats included)"] as [
-      string,
-      string,
-    ],
+    mirage: ["Mirage Browser", "$29 (Team: 300 cloud profiles, 3 seats included)"] as [string, string],
     note: "Competitor prices are from their public pricing pages as of December 2026 and may change.",
   },
   pricing: {
@@ -201,7 +198,7 @@ const en = {
       },
       {
         title: "Choose a plan in the app",
-        text: "In Settings → Plan and billing pick a plan, a month or a year, and add-ons. You need a Mirage account with a confirmed email.",
+        text: "In Settings → Plan and billing pick a plan, a year or 3 months, and add-ons. You need a Mirage account with a confirmed email.",
       },
       {
         title: "Pay in crypto",
@@ -209,7 +206,7 @@ const en = {
       },
       {
         title: "Extend when you choose",
-        text: "A plan does not renew by itself. We email you from {reminder} days before it ends. Pay again and the new period starts where the current one ends.",
+        text: "A plan does not renew by itself unless you turn on renewal from your Mirage balance. We email you from {reminder} days before it ends. Pay again and the new period starts where the current one ends.",
       },
       {
         title: "Change the plan",
@@ -622,7 +619,7 @@ const ru: Strings = {
       },
       {
         title: "Бесплатный тариф, на котором можно работать",
-        text: "10 профилей, все можно держать в облаке, 2 места, API и MCP. Вы платите за масштаб, а не за базовые функции.",
+        text: "10 профилей, из них 5 в облаке, API и MCP. Вы платите за масштаб, а не за базовые функции.",
       },
       {
         title: "Автоматизация с первого дня",
@@ -689,7 +686,7 @@ const ru: Strings = {
     lead: "Пример: 100 облачных профилей для команды из трёх человек, в месяц.",
     product: "Продукт",
     price: "Цена в месяц",
-    mirage: ["Mirage Browser", "$12 (Pro + 1 аддон) или $29 (Team: 300 профилей, 3 места включены)"],
+    mirage: ["Mirage Browser", "$29 (Team: 300 облачных профилей, 3 места включены)"],
     note: "Цены конкурентов — с их публичных страниц тарифов на декабрь 2026 года, могут измениться.",
   },
   pricing: {
@@ -770,7 +767,7 @@ const ru: Strings = {
       },
       {
         title: "Выберите тариф в приложении",
-        text: "В «Настройки → Тариф и оплата» выберите тариф, месяц или год и аддоны. Нужен аккаунт Mirage с подтверждённой почтой.",
+        text: "В «Настройки → Тариф и оплата» выберите тариф, год или 3 месяца и аддоны. Нужен аккаунт Mirage с подтверждённой почтой.",
       },
       {
         title: "Оплатите криптовалютой",
@@ -778,7 +775,7 @@ const ru: Strings = {
       },
       {
         title: "Продлевайте, когда решите",
-        text: "Тариф не продлевается сам. За {reminder} дней до конца мы начинаем присылать напоминания. Оплатите ещё раз — новый период начнётся там, где заканчивается текущий.",
+        text: "Тариф не продлевается сам, если вы не включили продление с баланса Mirage. За {reminder} дней до конца мы начинаем присылать напоминания. Оплатите ещё раз — новый период начнётся там, где заканчивается текущий.",
       },
       {
         title: "Меняйте тариф",

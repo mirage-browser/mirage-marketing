@@ -13,7 +13,7 @@
   ],
   "chooseMirage": [
     "Tres perfiles gratuitos no bastan. Mirage Free tiene 10, con la API y el servidor MCP.",
-    "No quieres pagar por cada compañero. Mirage incluye 2 puestos en Free y 3 en Pro y Team.",
+    "No quieres pagar por cada compañero. Mirage incluye 3 puestos en Team y 10 en Agency.",
     "Quieres perfiles en la nube que el proveedor no pueda leer. Mirage los cifra en tu dispositivo y sus servidores no guardan claves.",
     "Automatizas con scripts. Mirage responde a los endpoints de la API local de Dolphin Anty que usan los scripts, así que un script existente necesita una dirección nueva, un token nuevo y una línea cambiada para Playwright.",
     "Conectas agentes de IA. Mirage tiene un servidor MCP con una política por perfil: sitios permitidos, acciones que piden tu aprobación, sin acceso a contraseñas."

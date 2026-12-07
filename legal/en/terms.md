@@ -1,7 +1,7 @@
 ---
 title: Terms of Service
-version: 0.5.2
-updated: 2026-12-06
+version: 0.6.0
+updated: 2026-12-07
 status: draft
 ---
 
@@ -39,22 +39,20 @@ The app includes open source components, including a browser core based on Firef
 
 - Plans, limits and prices are published on the website. The free plan requires no payment and has no time limit for as long as we offer it.
 - Card payments go through a payment provider. If the provider is the seller of record (Merchant of Record), you buy the subscription from it: it charges applicable taxes, issues your receipt, appears on your card statement, and its buyer terms apply to the payment. Otherwise we sell the subscription and the provider only processes the payment. The checkout page names the provider and its role. Crypto payments and balance top-ups are sold by us and collected through NOWPayments; the network fee and the exchange rate at the moment of payment are shown on the invoice.
-- Card subscriptions renew automatically until you cancel; you can cancel at any time and keep access until the end of the paid period. A period paid with crypto does not renew by itself: we remind you 7, 3 and 1 days before it ends, and you extend it by paying again. Renewal from the Mirage balance is described in section 5a and applies once the balance opens.
+- Card subscriptions renew automatically until you cancel; you can cancel at any time and keep access until the end of the paid period. A period paid with crypto or from the balance is three months or a year and does not renew by itself unless you turn on renewal from the Mirage balance (section 5a): we remind you 7, 3 and 1 days before it ends, and you extend it by paying again.
 - A new account receives a trial whose terms are shown at sign-up. One trial per person.
 - We may change prices. A new price applies from the next billing period; we announce increases at least 30 days in advance.
 - Refunds follow the [Refund Policy](refunds.md).
 
 ## 5a. Mirage balance, bonuses, referrals and Founders
 
-> **Not available yet.** The Mirage balance and top-ups are not open in the app. This section describes how they will work and applies from the day they open; we will announce that day by email and in the app.
-
 - **What the balance is.** The balance is prepayment for the Service, counted in US dollars. It is not money, electronic money or a crypto token: it cannot be withdrawn, transferred to another account or exchanged, and earns no interest. It pays for plans, seats and add-ons.
 - **Top-ups.** The balance is topped up with crypto through NOWPayments, $10 to $500 at a time. We credit the dollar amount the gateway actually received, including an underpayment and a second transfer to the same invoice.
-- **Top-up bonus.** A top-up of $50 or more earns a 3% bonus, $200 or more 5%, of the amount actually received.
+- **Top-up bonus.** A top-up of $100 or more earns a 3% bonus of the amount actually received. Smaller top-ups earn no bonus.
 - **Expiry.** Bought credit does not expire. Bonuses, referral rewards, promo credit and compensation are valid for 12 months from when they are granted and then expire; we remind you 30 and 7 days ahead. Payments use the credit that expires soonest first and bought credit last. Credit reserved for an unpaid invoice does not expire while the invoice is open.
-- **Auto-renewal from the balance.** When it is on (it is on by default) and the balance covers it, the period renews from the balance when it ends, with the same plan, seats and add-ons. You can turn auto-renewal off under Plan at any time. We announce an annual renewal from the balance 7 days ahead with the amount. If the balance falls short, we remind you 7, 3 and 1 days ahead and try to renew until the grace period (3 days) ends. Card subscriptions are never charged to the balance.
+- **Auto-renewal from the balance.** When you turn it on (it is off by default) and the balance covers it, the period renews from the balance when it ends, with the same plan, seats and add-ons. You can turn auto-renewal off under Plan at any time. We announce an annual renewal from the balance 7 days ahead with the amount. If the balance falls short, we remind you 7, 3 and 1 days ahead and try to renew until the grace period (3 days) ends. Card subscriptions are never charged to the balance.
 - **Referral programme.** When an account you invited pays for a plan for the first time, you receive 20% of the part paid with money or bought credit, up to $50, valid for 12 months. Top-ups earn no reward. If the invited account's payment is refunded, the reward is taken back; a reward already spent becomes a debt that your next bonus credits pay off, and while it is open no new referral rewards are granted.
-- **Founders.** The first 1,000 accounts that pay for a plan get 30% off plan, seats and add-ons for as long as their subscription does not lapse beyond the grace period. The discount does not add up with percentage promo codes: the larger one applies. If the first discounted payment is refunded within 14 days, the Founders place is released.
+- **Founders.** The first 1,000 accounts that pay for a plan get 30% off plan, seats and add-ons for 12 months from their first payment, as long as their subscription does not lapse beyond the grace period in that time. After 12 months the regular price applies. The discount does not add up with percentage promo codes: the larger one applies. If the first discounted payment is refunded within 14 days, the Founders place is released.
 - **Balance refunds.** Only an unspent top-up is refunded as money, under the [Refund Policy](refunds.md); bonuses, referral rewards, promo credit and compensation are never paid out. When an invoice paid from the balance is refunded, the credit returns to the balance with its original expiry.
 - **Account closure and suspension.** If you delete your account, the remaining balance is cancelled; you can ask for an unspent top-up to be refunded under the Refund Policy before that. If we close the account for violating the Acceptable Use Policy, the balance is cancelled unless the law requires otherwise. If we discontinue the Service, we refund unspent bought credit. While a chargeback is open on the account, top-ups are unavailable and the balance is kept until the dispute is resolved.
 

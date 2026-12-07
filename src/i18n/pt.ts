@@ -259,7 +259,7 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
       },
       {
         title: "Um plano gratuito em que dá para trabalhar",
-        text: "10 perfis, todos podem ficar na nuvem, 2 lugares, a API e o MCP. Você paga pela escala, não por recursos básicos.",
+        text: "10 perfis, 5 deles na nuvem, a API e o MCP. Você paga pela escala, não por recursos básicos.",
       },
       {
         title: "Automação desde o primeiro dia",
@@ -411,7 +411,7 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
       },
       {
         title: "Escolha um plano no aplicativo",
-        text: "Em Configurações → Plano e pagamento escolha um plano, mês ou ano e complementos. Você precisa de uma conta Mirage com o email confirmado.",
+        text: "Em Configurações → Plano e pagamento escolha um plano, um ano ou 3 meses e complementos. Você precisa de uma conta Mirage com o email confirmado.",
       },
       {
         title: "Pague em cripto",
@@ -419,7 +419,7 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
       },
       {
         title: "Renove quando quiser",
-        text: "Um plano não renova sozinho. Enviamos lembretes a partir de {reminder} dias antes do fim. Pague de novo e o novo período começa onde o atual termina.",
+        text: "Um plano não renova sozinho, a menos que você ative a renovação pelo saldo do Mirage. Enviamos lembretes a partir de {reminder} dias antes do fim. Pague de novo e o novo período começa onde o atual termina.",
       },
       {
         title: "Mude de plano",
@@ -804,7 +804,7 @@ export const PT_LANDING_MAIN: Omit<LandingStrings, "nav" | "tour"> = {
     checked: "página pública de preços, verificada em {date}",
   },
   pricing: {
-    monthly: "Mensal",
+    monthly: "A cada 3 meses",
     yearly: "Anual",
     billing: "Período de cobrança",
     save: "economize até {saving}%",
@@ -813,20 +813,21 @@ export const PT_LANDING_MAIN: Omit<LandingStrings, "nav" | "tour"> = {
     trialBadge: "{days} dias grátis",
     perMonth: "/ mês",
     yearlyNote: "por mês, cobrança anual",
-    monthlyNote: "cobrança mensal",
+    monthlyNote: "por mês, cobrança a cada 3 meses",
     blurbs: {
       free: "Para experimentar tudo e para trabalhos pequenos",
       pro: "Para uma pessoa com muitos perfis",
       team: "Para uma equipe com pastas compartilhadas e papéis",
       agency: "Para agências com muitos clientes",
-      enterprise: "Limites e condições por contrato",
     },
     bullets: {
       profilesAll: "{n} perfis, todos podem ficar na nuvem",
+      profiles: "{n} perfis",
       local: "Perfis locais ilimitados",
       cloud: "{n} perfis na nuvem",
       cloudUnlimited: "Perfis na nuvem por contrato",
       seats: "{n} lugares incluídos",
+      seatOne: "Para uma pessoa",
       api: "{n} navegadores API/MCP em paralelo",
       apiUnlimited: "Navegadores API/MCP por contrato",
       workspaces: "{n} espaços de trabalho",
