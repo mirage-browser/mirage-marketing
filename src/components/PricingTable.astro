@@ -19,26 +19,59 @@ const days = (n: number) => fill(t.days, { n });
 const money = (n: number) => `$${Number.isInteger(n) ? n : n.toFixed(2)}`;
 
 type Row = [string, (p: (typeof all)[number]) => string];
-const rows: Row[] = [
-  [t.rows.profiles, (p) => count(p.limits.profiles)],
-  [t.rows.cloud, (p) => count(p.limits.cloudProfiles)],
-  [t.rows.members, (p) => count(p.limits.members)],
-  [t.rows.workspaces, (p) => count(p.limits.workspaces)],
-  [t.rows.api, (p) => count(p.limits.apiBrowsers)],
-  ...(full
-    ? ([
-        [t.rows.creations, (p) => count(p.limits.profileCreationsPerMonth)],
-        [t.rows.storage, (p) => bytes(p.limits.storageBytes)],
-        [t.rows.syncUpload, (p) => bytes(p.limits.syncUploadBytesPerMonth)],
-        [t.rows.maxProfile, (p) => bytes(p.limits.maxProfileBytes)],
-        // Blackbox recordings stay on the computer for now: the cloud limit is not shown until cloud
-        // recordings exist and the server checks it.
-        [t.rows.syncWindows, (p) => count(p.limits.syncWindows)],
-        [t.rows.trash, (p) => days(p.limits.trashDays)],
-        [t.rows.roles, (p) => (p.limits.flexibleRoles ? t.yes : t.no)],
-      ] satisfies Row[])
-    : []),
-];
+type Group = { title: string | null; rows: Row[] };
+const g = t.groups;
+// The short table of the landing is one list; the full table of the pricing page is grouped by what
+// a plan sells, so each block answers one question.
+const groups: Group[] = full
+  ? [
+      {
+        title: g.profiles,
+        rows: [
+          [t.rows.profiles, (p) => count(p.limits.profiles)],
+          [t.rows.creations, (p) => count(p.limits.profileCreationsPerMonth)],
+          [t.rows.trash, (p) => days(p.limits.trashDays)],
+        ],
+      },
+      {
+        title: g.cloud,
+        rows: [
+          [t.rows.cloud, (p) => count(p.limits.cloudProfiles)],
+          [t.rows.storage, (p) => bytes(p.limits.storageBytes)],
+          [t.rows.syncUpload, (p) => bytes(p.limits.syncUploadBytesPerMonth)],
+          [t.rows.maxProfile, (p) => bytes(p.limits.maxProfileBytes)],
+          // Blackbox recordings stay on the computer for now: the cloud limit is not shown until cloud
+          // recordings exist and the server checks it.
+        ],
+      },
+      {
+        title: g.team,
+        rows: [
+          [t.rows.members, (p) => count(p.limits.members)],
+          [t.rows.workspaces, (p) => count(p.limits.workspaces)],
+          [t.rows.roles, (p) => (p.limits.flexibleRoles ? t.yes : t.no)],
+        ],
+      },
+      {
+        title: g.automation,
+        rows: [
+          [t.rows.api, (p) => count(p.limits.apiBrowsers)],
+          [t.rows.syncWindows, (p) => count(p.limits.syncWindows)],
+        ],
+      },
+    ]
+  : [
+      {
+        title: null,
+        rows: [
+          [t.rows.profiles, (p) => count(p.limits.profiles)],
+          [t.rows.cloud, (p) => count(p.limits.cloudProfiles)],
+          [t.rows.members, (p) => count(p.limits.members)],
+          [t.rows.workspaces, (p) => count(p.limits.workspaces)],
+          [t.rows.api, (p) => count(p.limits.apiBrowsers)],
+        ],
+      },
+    ];
 ---
 <div class="table-wrap" tabindex="0" role="region" aria-label={t.title}>
   <table class="pricing">
@@ -62,11 +95,16 @@ const rows: Row[] = [
         ))}
       </tr>
     </thead>
-    <tbody>
-      {rows.map(([label, value]) => (
-        <tr><th scope="row">{label}</th>{all.map((p) => <td>{value(p)}</td>)}</tr>
-      ))}
-    </tbody>
+    {groups.map((group) => (
+      <tbody>
+        {group.title && (
+          <tr class="group"><th scope="colgroup" colspan={all.length + 1}>{group.title}</th></tr>
+        )}
+        {group.rows.map(([label, value]) => (
+          <tr><th scope="row">{label}</th>{all.map((p) => <td>{value(p)}</td>)}</tr>
+        ))}
+      </tbody>
+    ))}
   </table>
 </div>
 
@@ -81,6 +119,13 @@ const rows: Row[] = [
   .price {
     font-size: 1.3rem;
     font-weight: 700;
+  }
+  .pricing .group th {
+    padding-top: 1.2rem;
+    color: var(--accent);
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
   .pricing th[scope="row"] {
     white-space: nowrap;

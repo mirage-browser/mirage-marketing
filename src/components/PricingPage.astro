@@ -2,9 +2,10 @@
 import { localized, pageHref, softwareLd } from "../lib/seo.js";
 import { siteConfig } from "../lib/site.js";
 import Base from "../layouts/Base.astro";
+import PlanCards from "./PlanCards.astro";
 import PricingTable from "./PricingTable.astro";
 import { STRINGS } from "../i18n/strings.js";
-import { OVERLIMIT_DAYS, TRIAL_DAYS, addons, fill, planName, yearlySavingPercent } from "../lib/pricing.js";
+import { PAYMENT_TERMS, PLAN_ORDER, SEAT_DEVICES, addons, fill, planName, plans } from "../lib/pricing.js";
 import type { Locale } from "../lib/legal.js";
 
 interface Props {
@@ -14,6 +15,8 @@ const { locale } = Astro.props;
 const s = STRINGS[locale];
 const t = s.pricing;
 const list = addons();
+const free = plans().find((p) => p.id === PLAN_ORDER[0]);
+const payForVars = { free: free?.limits.profiles ?? 0, devices: SEAT_DEVICES };
 const { siteUrl } = siteConfig();
 const jsonLd = [
   softwareLd({
@@ -27,12 +30,32 @@ const jsonLd = [
 <Base locale={locale} title={t.title} description={t.metaDescription} path="/pricing/" jsonLd={jsonLd}>
   <section>
     <div class="wrap">
-      <h1>{t.title}</h1>
-      <p class="lead">{fill(t.lead, { saving: yearlySavingPercent() })}</p>
       <p><span class="badge">{t.payStatus}</span></p>
-      <PricingTable locale={locale} full />
-      <p class="muted small">{fill(t.trial, { days: TRIAL_DAYS })}</p>
+      <PlanCards locale={locale} level={1} />
       <p><a class="btn btn-primary" href={`${pageHref(locale, "/")}#waitlist`} data-umami-event="cta" data-umami-event-place="pricing">{s.nav.join}</a></p>
+    </div>
+  </section>
+
+  <section id="pay-for" class="tinted">
+    <div class="wrap">
+      <h2>{t.payForTitle}</h2>
+      <p class="lead">{t.payForLead}</p>
+      <ul class="grid pay-for" role="list">
+        {t.payFor.map((item) => (
+          <li class="card">
+            <h3>{item.title}</h3>
+            <p class="muted">{fill(item.text, payForVars)}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="free-all">{t.freeAll}</p>
+    </div>
+  </section>
+
+  <section id="limits">
+    <div class="wrap">
+      <h2>{t.limitsTitle}</h2>
+      <PricingTable locale={locale} full />
     </div>
   </section>
 
@@ -66,13 +89,58 @@ const jsonLd = [
     </div>
   </section>
 
-  <section id="payment">
+  <section id="payment" class="tinted">
     <div class="wrap">
       <h2>{t.payTitle}</h2>
-      <div class="prose">
-        <ul>{t.pay.map((item) => <li>{fill(item, { days: OVERLIMIT_DAYS })}</li>)}</ul>
-        <p>{t.refundsText} <a href={pageHref(locale, "/legal/refunds/")}>{t.refunds}</a>.</p>
-      </div>
+      <ol class="steps" role="list">
+        {t.steps.map((step, i) => (
+          <li class="card">
+            <span class="num mono" aria-hidden="true">{i + 1}</span>
+            <h3>{step.title}</h3>
+            <p class="muted">{fill(step.text, PAYMENT_TERMS)}</p>
+          </li>
+        ))}
+      </ol>
+      <p>{t.refundsText} <a href={pageHref(locale, "/legal/refunds/")}>{t.refunds}</a>.</p>
     </div>
   </section>
 </Base>
+
+<style>
+  .pay-for,
+  .steps {
+    list-style: none;
+    padding: 0;
+    margin: 24px 0;
+  }
+  .pay-for h3,
+  .steps h3 {
+    margin: 0 0 8px;
+  }
+  .pay-for p,
+  .steps p {
+    margin: 0;
+  }
+  .pay-for {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  }
+  .free-all {
+    max-width: 72ch;
+  }
+  .steps {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  }
+  .steps .num {
+    display: inline-grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    margin-bottom: 12px;
+    border-radius: 50%;
+    background: var(--accent-weak);
+    color: var(--accent);
+    font-weight: 700;
+  }
+</style>

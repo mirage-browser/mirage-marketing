@@ -7,7 +7,7 @@ export { cheapestFit, type CalcData, type CalcNeed, type CalcPlan, type Fit } fr
 
 const GB = 1024 ** 3;
 
-/** Plans the calculator can price, cheapest first. Enterprise is sold on request, so it is the fallback. */
+/** Plans the calculator can price, cheapest first. A request past Agency is answered by email. */
 export function calcData(): CalcData {
   const ids = ["free", "pro", "team", "agency"] as const satisfies readonly PlanId[];
   const bundle = ADDONS.cloud_profiles_50;

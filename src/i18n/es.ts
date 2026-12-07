@@ -337,7 +337,7 @@ export const ES_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
     title: "Precios",
     metaDescription:
       "Planes y límites de Mirage Browser: plan gratuito con 10 perfiles, Pro con perfiles ilimitados, Team y Agency, puestos, complementos, pago en cripto.",
-    lead: "Precios preliminares; se fijan antes de la beta pública. El pago anual ahorra hasta un {saving} %. Los planes se pagan en cripto.",
+    lead: "Free cubre 10 perfiles con todas las funciones. Solo pagas por escala: más perfiles, nube, personas y navegadores en paralelo. Precios preliminares; se fijan antes de la beta pública.",
     perMonth: "/ mes",
     yearly: "facturación anual",
     onRequest: "Bajo pedido",
@@ -373,12 +373,63 @@ export const ES_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
       seat_1: "+1 puesto (una persona en todos tus espacios de equipo)",
     },
     addonCap: "Hasta {n} en {plan}: a partir de ahí, el siguiente plan sale más barato.",
+    limitsTitle: "Todos los límites por plan",
+    payForTitle: "Qué pagas",
+    payForLead:
+      "Todas las funciones van en todos los planes, también en Free. Los planes de pago te dan espacio para crecer.",
+    payFor: [
+      {
+        title: "Perfiles",
+        text: "Free admite {free} perfiles. Los planes de pago no limitan los perfiles guardados en tu equipo.",
+      },
+      {
+        title: "Nube",
+        text: "Un perfil en la nube va cifrado de extremo a extremo y se sincroniza entre tus dispositivos y tu equipo. Los planes cambian en cuántos perfiles en la nube y cuántos gigabytes caben.",
+      },
+      {
+        title: "Personas",
+        text: "Un puesto es una persona en todos tus espacios de equipo, en hasta {devices} dispositivos a la vez. Los puestos extra son un complemento.",
+      },
+      {
+        title: "Automatización",
+        text: "Navegadores en paralelo que la API, el SDK, Playwright o un agente de IA por MCP pueden abrir a la vez.",
+      },
+    ],
+    freeAll:
+      "En todos los planes: API local, SDK, CLI, Playwright, MCP, el sincronizador de ventanas, plantillas, extensiones, la autocomprobación, la importación desde otros navegadores y el asistente con tu propia clave de IA.",
+    groups: {
+      profiles: "Perfiles",
+      cloud: "Nube",
+      team: "Equipo",
+      automation: "Automatización",
+      history: "Historial",
+    },
     payTitle: "Cómo funciona el pago",
-    pay: [
-      "Eliges un plan y pagas en la app, con la sesión iniciada en tu cuenta de Mirage y el email confirmado.",
-      "El pago con tarjeta aún no está disponible; lo añadiremos más adelante. Hasta entonces, todos los planes se pagan en cripto.",
-      "Cripto, a través de NOWPayments: paga un mes o un año por adelantado y no se renueva sola. Paga otra vez para ampliar: el nuevo periodo empieza donde termina el actual.",
-      "Tras bajar de plan no se borra nada de inmediato: los perfiles en la nube por encima del nuevo límite se pueden descargar durante {days} días.",
+    steps: [
+      {
+        title: "Empieza gratis",
+        text: "Cada cuenta nueva recibe {trial} días de Team sin tarjeta. Después pasa sola a Free y no se cobra nada.",
+      },
+      {
+        title: "Elige un plan en la aplicación",
+        text: "En Ajustes → Plan y facturación elige un plan, mes o año y complementos. Necesitas una cuenta de Mirage con el email confirmado.",
+      },
+      {
+        title: "Paga en cripto",
+        text: "El pago va por NOWPayments en USDT u otra moneda. El plan se activa cuando la red confirma el pago, normalmente en 30 minutos. El pago con tarjeta llegará más adelante.",
+      },
+      {
+        title: "Renueva cuando quieras",
+        text: "Un plan no se renueva solo. Te escribimos desde {reminder} días antes del final. Paga otra vez y el nuevo periodo empieza donde acaba el actual.",
+      },
+      {
+        title: "Cambia de plan",
+        text: "Una subida empieza al momento y pagas el precio nuevo menos la parte sin usar del periodo actual. Una bajada empieza cuando termina el periodo pagado.",
+      },
+      {
+        title: "Si no pagas",
+        text: "Tras el final conservas el plan {grace} días más. Luego la cuenta pasa a Free: no se borra nada de inmediato y los perfiles en la nube por encima del nuevo límite se pueden descargar durante {overlimit} días.",
+      },
     ],
     payStatus: "Los pagos se abren con la beta pública. Hasta entonces no se cobra nada.",
     refunds: "Política de Reembolsos",
@@ -695,7 +746,7 @@ export const ES_LANDING_MAIN: Omit<LandingStrings, "nav" | "tour"> = {
       },
       {
         name: "Planes",
-        value: "Free, Pro, Team, Agency, Enterprise. 14 días de Team para cada cuenta nueva",
+        value: "Free, Pro, Team, Agency. 14 días de Team para cada cuenta nueva",
       },
       { name: "Estado", value: "Alfa cerrada por invitación. Las descargas públicas se abren con la beta" },
     ],
@@ -793,7 +844,7 @@ export const ES_LANDING_MAIN: Omit<LandingStrings, "nav" | "tour"> = {
       bundles: "{n} × complemento de capacidad (50 perfiles, 5 GB)",
       extraSeats: "{n} puestos extra",
       free: "El plan gratuito lo cubre",
-      enterprise: "Enterprise: escríbenos para pedir presupuesto",
+      enterprise: "Más de lo que cabe en Agency: escríbenos",
     },
   },
   cta: { kicker: "Alfa cerrada", waiting: "Ya en la lista de espera: {count}." },

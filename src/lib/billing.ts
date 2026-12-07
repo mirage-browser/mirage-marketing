@@ -185,3 +185,7 @@ export const DEVICE_ONLINE_MS = 10 * 60_000;
 /** Over-limit cloud data can only be downloaded for this long, then the cloud copy goes. */
 export const OVERLIMIT_DAYS = 60;
 export const OVERLIMIT_REMINDER_DAYS = [1, 30, 50, 59] as const;
+/** A crypto plan ends this many days after its paid period unless it is paid again. */
+export const PAST_DUE_GRACE_DAYS = { card: 7, crypto: 3 } as const;
+/** Reminders before a crypto plan ends, in days. */
+export const CRYPTO_REMINDER_DAYS = [7, 3, 1] as const;

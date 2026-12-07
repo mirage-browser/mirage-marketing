@@ -11,8 +11,11 @@ import type { Locale } from "../lib/legal.js";
 
 interface Props {
   locale: Locale;
+  /** The pricing page puts the plan cards under its own h1; the landing gives them an h2. */
+  level?: 1 | 2;
 }
-const { locale } = Astro.props;
+const { locale, level = 2 } = Astro.props;
+const Heading = level === 1 ? "h1" : "h2";
 const t = STRINGS[locale].pricing;
 const l = LANDING[locale].pricing;
 const nf = new Intl.NumberFormat(INTL_TAG[locale]);
@@ -61,7 +64,7 @@ const calcStrings = {
 <div class="pricing">
   <div class="head">
     <div>
-      <h2>{t.title}</h2>
+      <Heading>{t.title}</Heading>
       <p class="lead">{fill(t.lead, { saving: yearlySavingPercent() })}</p>
     </div>
     <fieldset class="period">
@@ -183,7 +186,7 @@ const calcStrings = {
       });
       total.textContent = "";
       if (!best) {
-        fit.textContent = "Enterprise";
+        fit.textContent = "Agency+";
         sum.hidden = true;
         parts.textContent = s.enterprise ?? "";
         return;

@@ -2,6 +2,9 @@
 // what the server sells.
 import {
   ADDONS,
+  CRYPTO_REMINDER_DAYS,
+  PAST_DUE_GRACE_DAYS,
+  SEAT_DEVICES,
   addonMonthCents,
   OVERLIMIT_DAYS,
   PLAN_LIMITS,
@@ -13,15 +16,17 @@ import {
 } from "./billing.js";
 import { BYTE_UNITS, INTL_TAG, type Locale } from "./locales.js";
 
-export { OVERLIMIT_DAYS, TRIAL_DAYS };
+export { OVERLIMIT_DAYS, SEAT_DEVICES, TRIAL_DAYS };
 
-export const PLAN_ORDER = [
-  "free",
-  "pro",
-  "team",
-  "agency",
-  "enterprise",
-] as const satisfies readonly PlanId[];
+/** Numbers the payment steps on the pricing page refer to. */
+export const PAYMENT_TERMS = {
+  trial: TRIAL_DAYS,
+  reminder: Math.max(...CRYPTO_REMINDER_DAYS),
+  grace: PAST_DUE_GRACE_DAYS.crypto,
+  overlimit: OVERLIMIT_DAYS,
+} as const;
+
+export const PLAN_ORDER = ["free", "pro", "team", "agency"] as const satisfies readonly PlanId[];
 export const ADDON_ORDER = [
   "cloud_profiles_50",
   "api_browsers_50",
@@ -45,6 +50,11 @@ export interface PlanView {
   /** Dollars a month when billed yearly; null when there is no yearly price. */
   yearlyMonthly: number | null;
   limits: PlanLimits;
+}
+
+/** Plans the site sells; the contract still knows Enterprise for accounts set up by hand. */
+function isListed(id: PlanId): boolean {
+  return (PLAN_ORDER as readonly PlanId[]).includes(id);
 }
 
 export function planName(id: PlanId): string {
@@ -88,10 +98,12 @@ export function addons(): AddonView[] {
       kind,
       monthly: a.monthCents / 100,
       prices: a.planMonthCents
-        ? a.plans.map((plan) => ({ plan, monthly: addonMonthCents(kind, plan) / 100 }))
+        ? a.plans.filter(isListed).map((plan) => ({ plan, monthly: addonMonthCents(kind, plan) / 100 }))
         : null,
-      plans: a.plans,
-      caps: Object.entries(a.maxQuantity).map(([plan, max]) => ({ plan: plan as PlanId, max: max ?? 0 })),
+      plans: a.plans.filter(isListed),
+      caps: Object.entries(a.maxQuantity)
+        .filter(([plan]) => isListed(plan as PlanId))
+        .map(([plan, max]) => ({ plan: plan as PlanId, max: max ?? 0 })),
     };
   });
 }
