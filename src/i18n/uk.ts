@@ -615,7 +615,7 @@ export const UK_LANDING: LandingStrings = {
     checked: "публічна сторінка тарифів, перевірено {date}",
   },
   pricing: {
-    monthly: "За 3 місяці",
+    monthly: "3 місяці",
     yearly: "За рік",
     billing: "Період оплати",
     save: "економія до {saving}%",

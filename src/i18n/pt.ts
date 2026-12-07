@@ -804,7 +804,7 @@ export const PT_LANDING_MAIN: Omit<LandingStrings, "nav" | "tour"> = {
     checked: "página pública de preços, verificada em {date}",
   },
   pricing: {
-    monthly: "A cada 3 meses",
+    monthly: "3 meses",
     yearly: "Anual",
     billing: "Período de cobrança",
     save: "economize até {saving}%",

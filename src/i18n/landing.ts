@@ -164,7 +164,7 @@ const en = {
     checked: "public pricing page, checked {date}",
   },
   pricing: {
-    monthly: "Every 3 months",
+    monthly: "3 months",
     yearly: "Yearly",
     billing: "Billing period",
     save: "save up to {saving}%",
@@ -377,7 +377,7 @@ const ru: LandingStrings = {
     checked: "публичная страница тарифов, проверено {date}",
   },
   pricing: {
-    monthly: "За 3 месяца",
+    monthly: "3 месяца",
     yearly: "За год",
     billing: "Период оплаты",
     save: "экономия до {saving}%",
