@@ -1,12 +1,22 @@
 // Writes dist/_headers for Cloudflare Pages: a Content-Security-Policy that allows our own
-// files, the hashes of the inline scripts actually in the built pages (theme switch, Starlight), Turnstile
-// and the configured Umami host, plus frame, referrer and sniffing protection.
+// files, the hashes of the inline scripts actually in the built pages (theme switch, Starlight), Turnstile,
+// the Google tag and the configured Umami host, plus frame, referrer and sniffing protection.
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const TURNSTILE = "https://challenges.cloudflare.com";
+/** The GTM container loader, plus the endpoints Google Analytics and Ads tags call. */
+const GOOGLE_TAG = "https://www.googletagmanager.com";
+const GOOGLE_ENDPOINTS = [
+  GOOGLE_TAG,
+  "https://www.google-analytics.com",
+  "https://region1.google-analytics.com",
+  "https://www.googleadservices.com",
+  "https://googleads.g.doubleclick.net",
+  "https://www.google.com",
+];
 /** Cloudflare Pages ignores header values longer than this. */
 export const MAX_HEADER_VALUE = 2000;
 
@@ -33,12 +43,12 @@ export function securityHeaders({ scripts, umamiSrc, wasm = false }) {
   const csp = [
     "default-src 'self'",
     // `wasm`: the documentation search (Pagefind) compiles a WebAssembly module.
-    `script-src 'self' ${[...(wasm ? ["'wasm-unsafe-eval'"] : []), ...hashes, TURNSTILE, ...(umami ? [umami] : [])].join(" ")}`,
+    `script-src 'self' ${[...(wasm ? ["'wasm-unsafe-eval'"] : []), ...hashes, TURNSTILE, GOOGLE_TAG, ...(umami ? [umami] : [])].join(" ")}`,
     // Astro and Starlight put styles in attributes and <style> blocks.
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data:",
+    `img-src 'self' data: ${GOOGLE_ENDPOINTS.join(" ")}`,
     "font-src 'self' data:",
-    `connect-src 'self'${umami ? ` ${umami}` : ""}`,
+    `connect-src 'self'${umami ? ` ${umami}` : ""} ${GOOGLE_ENDPOINTS.join(" ")}`,
     `frame-src ${TURNSTILE}`,
     "frame-ancestors 'none'",
     "object-src 'none'",

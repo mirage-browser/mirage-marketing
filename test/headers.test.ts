@@ -9,20 +9,26 @@ describe("_headers", () => {
     expect(inlineScripts(html)).toEqual(["a()", "b()"]);
   });
 
-  it("allows our files, the inline hashes, Turnstile and the Umami host, and nothing framed", () => {
+  it("allows our files, the inline hashes, Turnstile, the Google tag and the Umami host, and nothing framed", () => {
     const headers = buildHeaders({
       scripts: ["a()", "a()"],
       umamiSrc: "https://stats.example.com/script.js",
     });
     const csp = /Content-Security-Policy: (.*)/.exec(headers)?.[1] ?? "";
     expect(csp).toContain(
-      `script-src 'self' ${sha256("a()")} https://challenges.cloudflare.com https://stats.example.com`,
+      `script-src 'self' ${sha256("a()")} https://challenges.cloudflare.com https://www.googletagmanager.com https://stats.example.com`,
     );
     expect(csp.match(/sha256-/g)).toHaveLength(1);
-    expect(csp).toContain("connect-src 'self' https://stats.example.com");
+    expect(csp).toContain(
+      "connect-src 'self' https://stats.example.com https://www.googletagmanager.com https://www.google-analytics.com",
+    );
+    expect(csp).toContain(
+      "img-src 'self' data: https://www.googletagmanager.com https://www.google-analytics.com",
+    );
     expect(csp).toContain("frame-ancestors 'none'");
     expect(headers).toContain("Referrer-Policy: no-referrer");
-    expect(buildHeaders({ scripts: [] })).toContain("connect-src 'self';");
+    expect(buildHeaders({ scripts: [] })).toContain("connect-src 'self' https://www.googletagmanager.com");
+    expect(buildHeaders({ scripts: [] })).not.toContain("stats.example.com");
   });
 
   it("refuses a policy Cloudflare would drop", () => {
