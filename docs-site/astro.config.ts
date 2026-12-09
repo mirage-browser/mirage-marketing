@@ -27,6 +27,8 @@ export default defineConfig({
       locales: {
         root: { label: "English", lang: "en" },
         ru: { label: "Русский", lang: "ru" },
+        es: { label: "Español", lang: "es" },
+        pt: { label: "Português", lang: "pt-BR" },
       },
       customCss: ["./src/styles/theme.css"],
       routeMiddleware: "./src/routeData.ts",
@@ -40,12 +42,12 @@ export default defineConfig({
       sidebar: [
         {
           label: "Start",
-          translations: { ru: "Начало" },
+          translations: { ru: "Начало", es: "Inicio", pt: "Início" },
           items: ["install", "updates"],
         },
         {
           label: "Guides",
-          translations: { ru: "Работа в приложении" },
+          translations: { ru: "Работа в приложении", es: "Guías", pt: "Guias" },
           items: [
             "guides/profiles",
             "guides/proxies",
@@ -60,12 +62,12 @@ export default defineConfig({
         },
         {
           label: "Help",
-          translations: { ru: "Помощь" },
+          translations: { ru: "Помощь", es: "Ayuda", pt: "Ajuda" },
           items: ["help", "help/startup", "help/antivirus", "help/data"],
         },
         {
           label: "Automation",
-          translations: { ru: "Автоматизация" },
+          translations: { ru: "Автоматизация", es: "Automatización", pt: "Automação" },
           items: [
             "automation",
             "automation/sdk",
@@ -84,12 +86,12 @@ export default defineConfig({
         },
         {
           label: "Reference",
-          translations: { ru: "Справочник" },
+          translations: { ru: "Справочник", es: "Referencia", pt: "Referência" },
           items: ["reference/local-api"],
         },
         {
           label: "Privacy and data",
-          translations: { ru: "Приватность и данные" },
+          translations: { ru: "Приватность и данные", es: "Privacidad y datos", pt: "Privacidade e dados" },
           items: ["privacy", "licenses"],
         },
       ],
