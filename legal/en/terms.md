@@ -1,7 +1,7 @@
 ---
 title: Terms of Service
-version: 0.6.0
-updated: 2026-12-07
+version: 0.9.0
+updated: 2026-12-09
 status: draft
 ---
 
@@ -22,6 +22,7 @@ You must not be, or act for, a person under sanctions of the UN, the EU, the UK,
 - The app works without an account; the cloud, teams and sync require an account with a verified email address.
 - You are responsible for everything that happens in your account and for keeping your password, devices and recovery key safe.
 - A workspace owner is responsible for the members they invite and for their compliance with the Acceptable Use Policy.
+- When an organisation uses a team workspace, we process the personal data in it on the organisation's behalf under the [Data Processing Addendum](dpa.md).
 
 ## 3. Your data and encryption
 
@@ -38,10 +39,11 @@ The app includes open source components, including a browser core based on Firef
 ## 5. Plans, payment, trial
 
 - Plans, limits and prices are published on the website. The free plan requires no payment and has no time limit for as long as we offer it.
-- Card payments go through a payment provider. If the provider is the seller of record (Merchant of Record), you buy the subscription from it: it charges applicable taxes, issues your receipt, appears on your card statement, and its buyer terms apply to the payment. Otherwise we sell the subscription and the provider only processes the payment. The checkout page names the provider and its role. Crypto payments and balance top-ups are sold by us and collected through NOWPayments; the network fee and the exchange rate at the moment of payment are shown on the invoice.
-- Card subscriptions renew automatically until you cancel; you can cancel at any time and keep access until the end of the paid period. A period paid with crypto or from the balance is three months or a year and does not renew by itself unless you turn on renewal from the Mirage balance (section 5a): we remind you 7, 3 and 1 days before it ends, and you extend it by paying again.
+- **Card payments: Paddle is the seller.** Where checkout offers payment by card, you buy the subscription from Paddle (Paddle.com Inc. for buyers in the USA, Paddle.com (Canada) Ltd. in Canada, Paddle.com Market Limited elsewhere), which resells it as the seller of record (Merchant of Record). Paddle shows the final price with applicable taxes before you pay, charges the card, issues the receipt and invoice, appears on your card statement and handles card refunds and chargebacks; Paddle's buyer terms apply to the payment. Card plans are paid monthly or yearly.
+- **Crypto payments and balance top-ups: we are the seller.** They are collected through NOWPayments (FD Transfers LLC). The network fee and the exchange rate at the moment of payment are shown on the invoice. Crypto plans are paid for three months or a year.
+- Card subscriptions renew automatically for the same period at the price then in force until you cancel. You can cancel at any time online, under Plan in the app, and keep access until the end of the paid period. A period paid with crypto or from the balance is three months or a year and does not renew by itself unless you turn on renewal from the Mirage balance (section 5a): we remind you 7, 3 and 1 days before it ends, and you extend it by paying again.
 - A new account receives a trial whose terms are shown at sign-up. One trial per person.
-- We may change prices. A new price applies from the next billing period; we announce increases at least 30 days in advance.
+- We may change prices. A new price applies from the next billing period. We announce an increase by email 30 days before it applies to your renewal, and you can cancel before then.
 - Refunds follow the [Refund Policy](refunds.md).
 
 ## 5a. Mirage balance, bonuses, referrals and Founders
@@ -89,6 +91,8 @@ To the extent the law allows:
 
 Nothing in these terms limits liability that cannot be limited by law, or consumer rights granted to you by mandatory law of your country.
 
+**Legal guarantee for consumers in the EU.** The Service must conform to these terms and to what you can reasonably expect from it for the whole time we supply it. If it does not, write to {{contact_email}}: we bring it into conformity free of charge within a reasonable time; if we cannot, or the problem is serious, you may have the price reduced or end the contract and get back what you paid for the period the Service did not conform. Sections 10 and 11 do not limit these rights.
+
 ## 12. Indemnity
 
 If a third party brings a claim against us because you violated these terms, the Acceptable Use Policy or the law, you reimburse our reasonable costs of defending it.
@@ -114,7 +118,8 @@ If a provision is found invalid, the rest remain in force. Not enforcing a provi
 - **Single point of contact** for users and for authorities of EU member states: {{contact_email}}. We answer in English, Russian and Ukrainian.
 - **Reporting illegal content or activity**: {{abuse_email}}. Say what is illegal and why, where it is (account email, workspace, link or other identifier), your name and email (not needed for reports of child sexual abuse material) and confirm that the report is accurate and made in good faith. We confirm receipt, decide without undue delay and tell you the outcome.
 - **We cannot see encrypted content.** Profiles, cookies and recordings in the cloud are encrypted with keys we do not have, so we act on accounts and their behaviour, not on content we can read.
-- **Statement of reasons and appeal.** When we restrict an account we explain why as described in the [Acceptable Use Policy](aup.md), section 4, and you can appeal by replying to that email.
+- **Statement of reasons and appeal.** When we restrict an account we explain why as described in the [Acceptable Use Policy](aup.md), section 4, and you can appeal by replying to that email. You can also go to court.
+- **Threats to life or safety.** If we learn of information that gives rise to a suspicion of a criminal offence involving a threat to someone's life or safety, we inform the competent authorities.
 - **Legal representative in the EU**: {{eu_representative}}.
 
 ## 18. Contact

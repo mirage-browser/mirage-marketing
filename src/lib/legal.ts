@@ -8,8 +8,9 @@ import { createMarkdownProcessor, parseFrontmatter } from "@astrojs/markdown-rem
 import rehypeScrollableTables from "./rehype-scrollable-tables.mjs";
 import { z } from "zod";
 
-export const LEGAL_DOCS = ["privacy", "aup", "terms", "refunds", "open-source"] as const;
+export const LEGAL_DOCS = ["privacy", "aup", "terms", "refunds", "dpa", "open-source"] as const;
 export type LegalDoc = (typeof LEGAL_DOCS)[number];
+const LEGAL_LINK = new RegExp(`\\]\\((${LEGAL_DOCS.join("|")})\\.md\\)`, "g");
 export { LOCALES, type Locale } from "./locales.js";
 /** Legal texts exist in English only. */
 export type LegalLocale = "en";
@@ -71,10 +72,7 @@ export function fillPlaceholders(text: string, vars: LegalVars): string {
 
 /** Links between legal docs are relative (`terms.md`); on the site they become page paths. */
 export function rewriteLegalLinks(markdown: string, base: string): string {
-  return markdown.replace(
-    /\]\((privacy|aup|terms|refunds|open-source)\.md\)/g,
-    (_m, doc: string) => `](${base}${doc}/)`,
-  );
+  return markdown.replace(LEGAL_LINK, (_m, doc: string) => `](${base}${doc}/)`);
 }
 
 export interface LegalSource {

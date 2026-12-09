@@ -463,6 +463,7 @@ export const UK_STRINGS: Omit<Strings, "roadmap" | "pages" | "telemetry"> = {
     aup: "Правила використання",
     terms: "Умови використання",
     refunds: "Політика повернень",
+    dpa: "Угода про обробку даних",
     "open-source": "Відкритий код",
   } satisfies Record<LegalDoc, string>,
   legalDescriptions: {
@@ -470,6 +471,7 @@ export const UK_STRINGS: Omit<Strings, "roadmap" | "pages" | "telemetry"> = {
     aup: "Що можна і чого не можна робити з Mirage Browser і що буває при порушенні правил.",
     terms: "Умови використання Mirage Browser, його хмарного сервісу й платних тарифів.",
     refunds: "Коли і як Mirage Browser повертає оплату за тарифи й пакети.",
+    dpa: "Як Mirage Browser обробляє персональні дані в командних просторах за дорученням організацій (ст. 28 GDPR).",
     "open-source": "Компоненти Mirage Browser з відкритим кодом, їхні ліцензії і де взяти код ядра браузера.",
   } satisfies Record<LegalDoc, string>,
 };

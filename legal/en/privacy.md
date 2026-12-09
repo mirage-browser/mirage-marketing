@@ -1,6 +1,6 @@
 ---
 title: Privacy Policy
-version: 0.5.0
+version: 0.7.0
 updated: 2026-12-09
 status: draft
 ---
@@ -71,6 +71,8 @@ The app works without an account. In this mode profiles, proxies, the activity l
 | Crash report: error type, stack trace of the app's code, version, OS and architecture, anonymous installation id; web addresses, paths in your home folder, IPs, proxy logins and passwords, email addresses and long tokens are replaced with `***` before sending; no memory dumps are sent | Find and fix bugs | Legitimate interest; can be turned off in settings | 90 days |
 | Product events, if you turned analytics on: event name, version, plan, anonymous installation id | Improve the product | Consent; can be withdrawn in settings | 13 months |
 
+You do not have to give us any personal data: the app works without an account. An account needs an email address (or a Telegram sign-in) because sign-in, recovery and the cloud depend on it; without it only local features are available.
+
 The anonymous installation id is a random number created at install time. It is not linked to your account, email or profile fingerprints, and you can reset it in settings.
 
 ### 3.4. Account and cloud
@@ -90,7 +92,13 @@ Cloud data of inactive free accounts (no sign-in for 12 months) is deleted after
 
 ### 3.5. Payments
 
-Card payments are handled by a payment provider. Where the provider sells the subscription to you as the seller of record (Merchant of Record), it is an independent controller of your payment data; otherwise it processes the payment for us. Crypto payments go through the NOWPayments gateway: we create an invoice there with the amount and our order number. Card numbers and payment details never reach us. Blockchain transactions are public and cannot be deleted. We store the customer and subscription identifiers at the provider, the plan, amounts, payment statuses and the country for tax purposes, for as long as tax law requires (usually up to 7 years); everything else while the account exists.
+**Card payments (Paddle).** Where checkout offers payment by card, Paddle sells you the subscription as the seller of record (Merchant of Record) and is an independent controller of what you enter on its checkout page: card details, name, email, country, postcode or billing address and your IP address. Paddle's own privacy notice applies to that data. We send Paddle the plan, seats and add-ons, a discount if one applies, and our internal account and invoice identifiers so the payment reaches the right account; we do not send your email. We receive from Paddle the transaction and subscription identifiers, the plan, amounts, currency, and the status of payments, refunds and chargebacks. Card numbers never reach us.
+
+**Crypto payments (NOWPayments).** For a crypto payment or a balance top-up we create an invoice at NOWPayments with the amount in US dollars, our invoice number, a description (the plan and period, or "balance top-up") and the address to return to after payment. We send no name or email. You pay on the NOWPayments page; NOWPayments receives your wallet address, IP address and anything you enter there under its own privacy policy. We receive the payment identifier, its status and the amount received. If you ask for a refund in crypto, the address you confirm for it stays in our support mailbox. Blockchain transactions are public and cannot be deleted.
+
+**Your country at checkout.** We check the country of your IP address, as reported by Cloudflare, only to refuse payments from the regions listed in the Terms of Service. We do not store it.
+
+**What we keep.** For each invoice: plan, period, add-ons, amounts, discounts and balance used, status, the payment provider and its identifiers, dates, and the versions of the Terms of Service and Refund Policy you accepted at checkout. We keep payment records for as long as tax and accounting law requires (usually up to 7 years), also after the account is deleted; the balance history is kept while the account exists.
 
 ### 3.6. Support
 
@@ -131,8 +139,9 @@ We use processors that handle data on our behalf:
 | Resend (Plus Five Five, Inc.) | Sends confirmation and notification emails | Email address, message text, delivery status | USA; EU-US Data Privacy Framework and EU Standard Contractual Clauses |
 | Zoho Corporation B.V. | Mailboxes of our support, privacy and abuse addresses | Your emails to us | EU |
 | Google (Google Ireland Limited, Google LLC) | Google Analytics on the website, only with your consent | See section 3.1 | EU and USA; EU-US Data Privacy Framework |
-| Card payment provider | Card payments, taxes, refunds | Payment data, email, country, IP | named when connected |
-| NOWPayments | Crypto payment gateway | Invoice amount and order number; payment status, amount received, transaction id | named before crypto payments open |
+| NOWPayments (FD Transfers LLC) | Crypto payment gateway for plans and balance top-ups | Invoice amount, our invoice number, description; payment status and amount received | Saint Vincent and the Grenadines; transfer necessary to perform the payment you request (GDPR Art. 49(1)(b)) |
+
+**Paddle** is not our processor: when you pay by card it is the seller and an independent controller (section 3.5). Buyers in the EU buy from Paddle.com Market Limited in the United Kingdom, which has an adequacy decision of the European Commission; buyers in the USA and Canada buy from Paddle.com Inc. and Paddle.com (Canada) Ltd.
 
 If you sign in with Google or Telegram, that service confirms who you are. Google sends us your email, name, profile picture and account id; Telegram sends your Telegram id, name, username and profile picture, and no email. Google and Telegram act as independent controllers under their own privacy policies; we receive nothing else from them and send them nothing about your use of Mirage.
 
@@ -140,7 +149,7 @@ This list is kept in this section and updated before any data is passed to a new
 
 ## 6. Transfers outside the EEA
 
-We are located in Ukraine, outside the European Economic Area, and Ukraine has no adequacy decision of the European Commission. Data you give us goes to us directly, and we protect it under the GDPR as described in this policy. Some processors are also located outside the EEA. Transfers to US processors rely on the EU-US Data Privacy Framework where the processor is certified under it, and on the European Commission's Standard Contractual Clauses in the processor's data processing agreement; the table in section 5 names the mechanism for each. Profile contents are transferred only in encrypted form.
+We are located in Ukraine, outside the European Economic Area, and Ukraine has no adequacy decision of the European Commission. Data you give us goes to us directly, and we protect it under the GDPR as described in this policy. Some processors are also located outside the EEA. Transfers to US processors rely on the EU-US Data Privacy Framework where the processor is certified under it, and on the European Commission's Standard Contractual Clauses in the processor's data processing agreement; the table in section 5 names the mechanism for each. You can get a copy of these safeguards by writing to {{privacy_email}}. Profile contents are transferred only in encrypted form.
 
 ## 7. Security
 
@@ -150,16 +159,24 @@ Profile contents are encrypted on the device (end-to-end), connections use TLS. 
 
 You can: get a copy of your data, correct it, delete your account and data, restrict processing, object to processing based on legitimate interest, receive your data in a machine-readable format, withdraw consent (this does not affect processing before withdrawal), and complain to the supervisory authority of your country (in Ukraine, the Ukrainian Parliament Commissioner for Human Rights).
 
-Most of this is available in the app: export and delete profiles, delete the account, turn off crash reports and analytics. For anything else write to {{privacy_email}}; we reply within 30 days. Deletion is carried out 7 days after you ask, so you can cancel it. Then account data is removed from the live database, and from backups when they expire (30 days). Payment records, pseudonymous team log entries and public keys that your teammates' workspaces refer to stay as long as the law or those workspaces need them.
+**Right to object.** You may object at any time, on grounds relating to your situation, to processing based on legitimate interest, such as crash reports and website statistics. We then stop unless we have compelling legitimate grounds or need the data to establish or defend legal claims. Crash reports can be turned off in the app at once.
+
+Most of this is available in the app: export and delete profiles, delete the account, turn off crash reports and analytics. For anything else write to {{privacy_email}}; we reply within one month. If a request is complex we may take two more months and tell you why within the first month. Deletion is carried out 7 days after you ask, so you can cancel it. Then account data is removed from the live database, and from backups when they expire (30 days). Payment records, pseudonymous team log entries and public keys that your teammates' workspaces refer to stay as long as the law or those workspaces need them.
 
 ## 9. Age
 
-Mirage Browser is intended for people aged 18 and over. We do not knowingly collect children's data.
+Mirage Browser is intended for people aged 18 and over and is not directed to children. We do not knowingly collect data of children (under 13 in the USA, under 16 in the EU). If we learn that we have, we delete it; you can tell us at {{privacy_email}}.
 
-## 10. Changes
+## 10. If you live in the USA
+
+US state privacy laws (such as California's CCPA) give their residents rights similar to section 8. Categories of personal information we collect: identifiers (email, account and installation ids, IP address), commercial information (plan and payment records), internet activity limited to the website statistics and crash reports described in section 3, and the content of your emails to us. Sources: you, your devices, and the services you sign in or pay with. We use them only for the purposes in section 3.
+
+We do not sell personal information and do not share it for cross-context behavioural advertising, and we have not done so in the past 12 months. We do not use sensitive personal information to infer characteristics about you. On the website a Global Privacy Control signal is treated as a refusal of Google Analytics. To know, correct or delete your data, write to {{privacy_email}} or use the app; we verify a request by the email of the account, and an authorised agent may act for you with your signed permission. We do not treat you differently for exercising these rights.
+
+## 11. Changes
 
 We announce material changes by email and in the app at least 14 days before they take effect. The version and date are at the top of this document.
 
-## 11. Contact
+## 12. Contact
 
 Operator: {{operator_name}}, {{operator_country}}. Data questions: {{privacy_email}}. General questions: {{contact_email}}.
