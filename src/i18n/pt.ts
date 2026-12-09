@@ -695,6 +695,8 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
         "Depois de uma falha do app inteiro, o usuário respondeu à janela de recuperação: quantos perfis estavam abertos (uma faixa) e se nenhum, alguns ou todos foram reabertos.",
       "onboarding.source":
         "A resposta na primeira execução sobre de qual navegador você está vindo, ou se está começando do zero: uma das opções da lista, nunca texto livre.",
+      "onboarding.step":
+        "Uma etapa concluída da primeira execução (política, nuvem, origem, primeiro perfil, pronto) e a escolha feita nela, como “depois” para a sincronização na nuvem ou “iniciado” para o primeiro perfil: só valores da lista, nunca texto livre.",
       "update.installed": "Uma atualização do app foi instalada pelo canal estável ou beta.",
     },
   },

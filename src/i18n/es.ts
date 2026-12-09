@@ -695,6 +695,8 @@ export const ES_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
         "Tras un cierre de toda la app, el usuario respondió a la ventana de recuperación: cuántos perfiles estaban abiertos (un rango) y si se reabrieron ninguno, algunos o todos.",
       "onboarding.source":
         "La respuesta en el primer inicio sobre desde qué navegador llegas, o si empiezas de cero: una de las opciones de la lista, nunca texto libre.",
+      "onboarding.step":
+        "Un paso terminado del primer inicio (política, nube, origen, primer perfil, listo) y la elección hecha en él, como «más tarde» para la sincronización en la nube o «iniciado» para el primer perfil: solo valores de la lista, nunca texto libre.",
       "update.installed": "Se instaló una actualización de la app desde el canal estable o beta.",
     },
   },
