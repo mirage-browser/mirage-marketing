@@ -229,20 +229,28 @@ function escapeXml(value: string): string {
     .replace(/'/g, "&apos;");
 }
 
-/** RSS 2.0 feed for one language's blog articles, newest first. */
-export function blogRssXml(siteUrl: string, locale: Locale): string {
+/** RSS 2.0 feed for one language's blog articles or monthly changelog entries, newest first. */
+export function blogRssXml(
+  siteUrl: string,
+  locale: Locale,
+  collection: "blog" | "changelog" = "blog",
+): string {
   const ui = CONTENT_UI[locale];
-  const blogUrl = new URL(localized(locale, "/blog/"), siteUrl).href;
-  const selfUrl = new URL(localized(locale, "/blog/rss.xml"), siteUrl).href;
-  const posts = docs("blog")
+  const channel =
+    collection === "blog"
+      ? { title: ui.blogTitle, description: ui.blogDescription }
+      : { title: ui.changelogTitle, description: ui.changelogDescription };
+  const blogUrl = new URL(localized(locale, `/${collection}/`), siteUrl).href;
+  const selfUrl = new URL(localized(locale, `/${collection}/rss.xml`), siteUrl).href;
+  const posts = docs(collection)
     .filter((entry) => entry.locale === locale)
-    .map((entry) => doc("blog", entry.slug, locale).meta)
+    .map((entry) => doc(collection, entry.slug, locale).meta)
     .sort((a, b) => (b.published ?? "").localeCompare(a.published ?? "") || a.slug.localeCompare(b.slug));
 
   const items = posts.map((post) => {
-    const link = new URL(localized(locale, `/blog/${post.slug}/`), siteUrl).href;
+    const link = new URL(localized(locale, `/${collection}/${post.slug}/`), siteUrl).href;
     const pubDate = new Date(`${post.published ?? post.updated}T00:00:00Z`).toUTCString();
-    const categories = [blogCluster(post.tags), ...(post.tags ?? [])];
+    const categories = collection === "blog" ? [blogCluster(post.tags), ...(post.tags ?? [])] : [];
     const uniqueCategories = [...new Set(categories)];
     return [
       "    <item>",
@@ -260,9 +268,9 @@ export function blogRssXml(siteUrl: string, locale: Locale): string {
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
     "  <channel>",
-    `    <title>${escapeXml(ui.blogTitle)}</title>`,
+    `    <title>${escapeXml(channel.title)}</title>`,
     `    <link>${escapeXml(blogUrl)}</link>`,
-    `    <description>${escapeXml(ui.blogDescription)}</description>`,
+    `    <description>${escapeXml(channel.description)}</description>`,
     `    <language>${escapeXml(locale)}</language>`,
     `    <atom:link href="${escapeXml(selfUrl)}" rel="self" type="application/rss+xml" />`,
     ...items,

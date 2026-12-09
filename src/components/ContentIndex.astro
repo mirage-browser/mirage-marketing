@@ -10,7 +10,7 @@ import type { Locale } from "../lib/legal.js";
 
 interface Props {
   locale: Locale;
-  collection: "use-cases" | "blog" | "features";
+  collection: "use-cases" | "blog" | "features" | "changelog";
 }
 const { locale, collection } = Astro.props;
 const ui = CONTENT_UI[locale];
@@ -18,6 +18,7 @@ const head = {
   blog: { title: ui.blogTitle, description: ui.blogDescription, lead: ui.blogLead },
   "use-cases": { title: ui.useCasesTitle, description: ui.useCasesDescription, lead: ui.useCasesLead },
   features: { title: ui.featuresTitle, description: ui.featuresDescription, lead: ui.featuresLead },
+  changelog: { title: ui.changelogTitle, description: ui.changelogDescription, lead: ui.changelogLead },
 }[collection];
 // Use cases show their short answer, the others their description. Blog: newest first. Features: by their hub order. Use cases keep their file order.
 const pages = docs(collection)
@@ -80,6 +81,12 @@ const blogGroups: { id: BlogClusterId; items: DocMeta[] }[] =
             </div>
           </>
         ) : (
+          <>
+          {collection === "changelog" && (
+            <p>
+              <a class="rss-link" href={localized(locale, "/changelog/rss.xml")}>{ui.blogRss}</a>
+            </p>
+          )}
           <ul class="cases">
             {pages.map((page) => (
               <li class="card">
@@ -90,6 +97,7 @@ const blogGroups: { id: BlogClusterId; items: DocMeta[] }[] =
               </li>
             ))}
           </ul>
+          </>
         )
       }
       <ContentCta locale={locale} place={`${collection}-index`} />

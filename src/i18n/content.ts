@@ -25,6 +25,12 @@ const en = {
   blogLead: "Plain explanations of browser profiles, fingerprints and proxies, and of the rules around them.",
   blogAll: "All topics",
   blogRss: "RSS feed",
+  changelogNav: "What's new",
+  changelogTitle: "What's new in Mirage Browser",
+  changelogDescription:
+    "A monthly summary of what changed in Mirage Browser: new features, fixes and the state of the browser cores.",
+  changelogLead:
+    "One summary a month of what changed in the app. Version numbers start with the public beta.",
   blogRelated: "Read next",
   blogFilterLabel: "Filter articles by topic",
   blogClusters: {
@@ -113,6 +119,12 @@ const ru: typeof en = {
   blogLead: "Простые объяснения профилей браузера, отпечатков и прокси, а также правил вокруг них.",
   blogAll: "Все темы",
   blogRss: "RSS-лента",
+  changelogNav: "Что нового",
+  changelogTitle: "Что нового в Mirage Browser",
+  changelogDescription:
+    "Ежемесячная сводка изменений в Mirage Browser: новые функции, исправления и состояние ядер браузера.",
+  changelogLead:
+    "Одна сводка в месяц о том, что изменилось в приложении. Номера версий появятся с публичной бетой.",
   blogRelated: "Читайте также",
   blogFilterLabel: "Фильтр статей по темам",
   blogClusters: {

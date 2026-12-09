@@ -171,6 +171,11 @@ export const PT_CONTENT: Partial<ContentUi> = {
     "Explicações claras sobre perfis de navegador, impressões digitais e proxies, e sobre as regras em volta deles.",
   blogAll: "Todos os temas",
   blogRss: "Feed RSS",
+  changelogNav: "Novidades",
+  changelogTitle: "Novidades do Mirage Browser",
+  changelogDescription:
+    "Um resumo mensal do que mudou no Mirage Browser: novos recursos, correções e o estado dos núcleos do navegador.",
+  changelogLead: "Um resumo por mês do que mudou no app. Os números de versão começam com o beta público.",
   blogRelated: "Leia também",
   blogFilterLabel: "Filtrar artigos por tema",
   blogClusters: {

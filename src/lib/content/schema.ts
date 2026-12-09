@@ -155,7 +155,7 @@ export const docSchema = z.object({
 });
 export type DocMeta = z.infer<typeof docSchema>;
 
-export const DOC_COLLECTIONS = ["compare", "use-cases", "blog", "check", "features"] as const;
+export const DOC_COLLECTIONS = ["compare", "use-cases", "blog", "check", "features", "changelog"] as const;
 export type DocCollection = (typeof DOC_COLLECTIONS)[number];
 
 /** One value the browser check shows: what it is, why a site reads it, and the article that explains it. */
