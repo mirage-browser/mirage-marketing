@@ -97,45 +97,7 @@ const blogGroups: { id: BlogClusterId; items: DocMeta[] }[] =
   </section>
 </Base>
 
-{
-  collection === "blog" && (
-    <script>
-      const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-cluster]"));
-      const sections = Array.from(document.querySelectorAll<HTMLElement>("[data-cluster-section]"));
-
-      function applyFilter(cluster: string) {
-        const hasMatch =
-          cluster === "all" || sections.some((section) => section.dataset.clusterSection === cluster);
-        const active = hasMatch ? cluster : "all";
-        for (const button of buttons) {
-          button.setAttribute("aria-pressed", String(button.dataset.cluster === active));
-        }
-        for (const section of sections) {
-          section.hidden = active !== "all" && section.dataset.clusterSection !== active;
-        }
-      }
-
-      for (const button of buttons) {
-        button.addEventListener("click", () => {
-          const cluster = button.dataset.cluster ?? "all";
-          applyFilter(cluster);
-          if (cluster === "all") {
-            if (location.hash) history.replaceState(null, "", location.pathname + location.search);
-          } else {
-            history.replaceState(null, "", `#${cluster}`);
-          }
-        });
-      }
-
-      const initial = location.hash.replace(/^#/, "");
-      if (initial) applyFilter(initial);
-
-      window.addEventListener("hashchange", () => {
-        applyFilter(location.hash.replace(/^#/, "") || "all");
-      });
-    </script>
-  )
-}
+{collection === "blog" && <script is:inline defer src="/blog-filter.js"></script>}
 
 <style>
   .blog-bar {
