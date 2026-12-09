@@ -18,6 +18,7 @@ import { TOUR_ROWS } from "../lib/app-shots.js";
 import { COMPETITOR_PRICES, assertFreshPrices } from "../lib/competitors.js";
 import { fill } from "../lib/pricing.js";
 import { siteConfig } from "../lib/site.js";
+import { siteReleases } from "../lib/release.js";
 import type { Locale } from "../lib/locales.js";
 
 interface Props {
@@ -27,6 +28,11 @@ const { locale } = Astro.props;
 const t = STRINGS[locale];
 const l = LANDING[locale];
 assertFreshPrices(siteConfig().publish);
+// In a beta build with installers the main action is the download; otherwise the waitlist.
+const cta =
+  (await siteReleases()).length > 0
+    ? { href: pageHref(locale, "/download/"), label: t.nav.downloadFree }
+    : { href: "#waitlist", label: t.hero.primary };
 
 const dateFormat = new Intl.DateTimeFormat(locale === "en" ? "en-GB" : INTL_TAG[locale], {
   day: "numeric",
@@ -60,7 +66,7 @@ const tileHref = (i: number) => (TILE_PAGES[i] ? pageHref(locale, `/features/${T
     <div class="offer">
       <p class="lead">{t.hero.lead}</p>
       <div class="actions">
-        <a class="btn btn-primary" href="#waitlist" data-umami-event="cta" data-umami-event-place="hero">{t.hero.primary}</a>
+        <a class="btn btn-primary" href={cta.href} data-umami-event="cta" data-umami-event-place="hero">{cta.label}</a>
         <a class="btn btn-ghost" href="#pricing">{t.hero.secondary}</a>
       </div>
       <p class="muted small note">{t.hero.note}</p>
@@ -238,7 +244,7 @@ const tileHref = (i: number) => (TILE_PAGES[i] ? pageHref(locale, `/features/${T
       </table>
     </div>
     <p class="muted small">{t.compare.note}</p>
-    <p class="again"><a class="btn btn-primary" href="#waitlist" data-umami-event="cta" data-umami-event-place="compare">{t.hero.primary}</a></p>
+    <p class="again"><a class="btn btn-primary" href={cta.href} data-umami-event="cta" data-umami-event-place="compare">{cta.label}</a></p>
   </div>
 </section>
 
@@ -246,7 +252,7 @@ const tileHref = (i: number) => (TILE_PAGES[i] ? pageHref(locale, `/features/${T
   <div class="wrap">
     <PlanCards locale={locale} />
     <p class="more"><a href={pageHref(locale, "/pricing/")}>{t.pricing.allLimits}</a></p>
-    <p class="again"><a class="btn btn-primary" href="#waitlist" data-umami-event="cta" data-umami-event-place="pricing-section">{t.hero.primary}</a></p>
+    <p class="again"><a class="btn btn-primary" href={cta.href} data-umami-event="cta" data-umami-event-place="pricing-section">{cta.label}</a></p>
   </div>
 </section>
 

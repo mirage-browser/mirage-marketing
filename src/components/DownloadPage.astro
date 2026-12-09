@@ -4,21 +4,48 @@ import Base from "../layouts/Base.astro";
 import DocsLinks from "./DocsLinks.astro";
 import { STRINGS } from "../i18n/strings.js";
 import type { Locale } from "../lib/legal.js";
+import { siteReleases } from "../lib/release.js";
 
 interface Props {
   locale: Locale;
 }
 const { locale } = Astro.props;
 const t = STRINGS[locale];
+const releases = await siteReleases();
 ---
 <Base locale={locale} title={t.download.title} description={t.download.metaDescription} path="/download/">
   <section>
     <div class="wrap prose">
       <h1>{t.download.title}</h1>
-      <p class="lead">{t.download.lead}</p>
-      <p><a class="btn btn-primary" href={`${pageHref(locale, "/")}#waitlist`} data-umami-event="cta" data-umami-event-place="download">{t.nav.join}</a></p>
-      <h2>{t.download.systems}</h2>
-      <ul>{t.download.systemsList.map((s) => <li>{s}</li>)}</ul>
+      {releases.length === 0 ? (
+        <>
+          <p class="lead">{t.download.lead}</p>
+          <p><a class="btn btn-primary" href={`${pageHref(locale, "/")}#waitlist`} data-umami-event="cta" data-umami-event-place="download">{t.nav.join}</a></p>
+          <h2>{t.download.systems}</h2>
+          <ul>{t.download.systemsList.map((s) => <li>{s}</li>)}</ul>
+        </>
+      ) : (
+        <>
+          <p class="lead">{t.download.betaLead}</p>
+          <div class="platforms">
+            {releases.map((r) => (
+              <div class="card platform" data-platform={r.platform}>
+                <h2>{t.download.platforms[r.platform]} <span class="yours">{t.download.yours}</span></h2>
+                <p class="muted small">{t.download.version} {r.version}</p>
+                <ul>
+                  {r.installers.map((file) => (
+                    <li>
+                      <a href={file.url} data-umami-event="download" data-umami-event-platform={r.platform}>{file.name}</a>
+                      <code class="sha small">SHA-256 {file.sha256}</code>
+                    </li>
+                  ))}
+                </ul>
+                <a class="small" href={r.sumsUrl}>{t.download.checksums}</a>
+              </div>
+            ))}
+          </div>
+        </>
+      )}
       <h2>{t.download.warningsTitle}</h2>
       {t.download.warnings.map((w) => (
         <>
@@ -32,3 +59,46 @@ const t = STRINGS[locale];
     </div>
   </section>
 </Base>
+
+<script>
+  // Puts the visitor's system first and marks it. The list works without this script.
+  const ua = navigator.userAgent;
+  const mine = /Windows/.test(ua) ? "windows" : /Mac OS X|Macintosh/.test(ua) ? "macos" : /Linux/.test(ua) && !/Android/.test(ua) ? (/aarch64|arm64/i.test(ua) ? "linux-arm64" : "linux") : null;
+  const card = mine && document.querySelector<HTMLElement>(`.platform[data-platform="${mine}"]`);
+  if (card) {
+    card.classList.add("mine");
+    card.parentElement?.prepend(card);
+  }
+</script>
+
+<style>
+  .platforms {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 16px;
+    margin: 24px 0 32px;
+  }
+  .platform h2 {
+    margin-top: 0;
+  }
+  .platform ul {
+    list-style: none;
+    padding: 0;
+  }
+  .sha {
+    display: block;
+    overflow-wrap: anywhere;
+    color: var(--text-faint);
+  }
+  .yours {
+    display: none;
+    font-size: 0.75rem;
+    color: var(--accent);
+  }
+  .mine {
+    border-color: var(--accent);
+  }
+  .mine .yours {
+    display: inline;
+  }
+</style>
