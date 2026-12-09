@@ -42,6 +42,11 @@ export const PT_STRINGS: Pick<Strings, "meta" | "nav" | "footer" | "legal"> = {
     version: "Versão",
     updated: "Atualizado",
     draftNote: "Este documento é um rascunho e pode mudar antes do beta público.",
+    consentText:
+      "Este site conta as visitas sem cookies. Podemos usar também o Google Analytics, que instala cookies, para ver como o site é usado?",
+    consentAllow: "Permitir",
+    consentDeny: "Não, obrigado",
+    consentSettings: "Configurações de cookies",
   },
   legal: {
     privacy: "Política de Privacidade",
