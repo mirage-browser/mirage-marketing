@@ -4,12 +4,15 @@ import { parseFrontmatter } from "@astrojs/markdown-remark";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
+/** Languages the documentation has besides English at the root (docs-site/astro.config.ts). */
+const DOCS_LOCALES = ["ru", "es", "pt"];
+
 export const HAS_DOCS = existsSync(join(process.cwd(), "docs-dist"));
 
 /** Address of a documentation page in this locale, or null when the build has no documentation. */
 export function docsHref(locale: string, path = ""): string | null {
   if (!HAS_DOCS) return null;
-  return `${locale === "ru" ? "/docs/ru/" : "/docs/"}${path}`;
+  return `/docs/${DOCS_LOCALES.includes(locale) ? `${locale}/` : ""}${path}`;
 }
 
 /** A documentation page as a link: its address, title and description from content/docs, in this locale's docs. */
@@ -19,12 +22,10 @@ export function docsPage(
 ): { href: string; title: string; description: string } | null {
   const href = docsHref(locale, path);
   if (!href) return null;
-  const file = join(
-    process.cwd(),
-    "content/docs",
-    locale === "ru" ? "ru" : "",
-    `${path.replace(/\/$/, "") || "index"}.md`,
-  );
+  const name = `${path.replace(/\/$/, "") || "index"}.md`;
+  const own = join(process.cwd(), "content/docs", DOCS_LOCALES.includes(locale) ? locale : "", name);
+  // Starlight shows the English page at a locale's address until the page is translated.
+  const file = existsSync(own) ? own : join(process.cwd(), "content/docs", name);
   const { frontmatter } = parseFrontmatter(readFileSync(file, "utf8"));
   return { href, title: String(frontmatter.title), description: String(frontmatter.description) };
 }
