@@ -2,6 +2,7 @@
 import "../styles/site.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import { CONTENT_UI } from "../i18n/content.js";
 import { STRINGS } from "../i18n/strings.js";
 import { siteConfig } from "../lib/site.js";
 import { breadcrumbLd, jsonLdScript, ogImagePath, pageHref, pageLocales, pageTitle, snippet, localized } from "../lib/seo.js";
@@ -66,6 +67,7 @@ const crumbs =
     <title>{fullTitle}</title>
     <meta name="description" content={metaDescription} />
     <link rel="canonical" href={canonical} />
+    <link rel="alternate" type="application/rss+xml" title={CONTENT_UI[locale].blogTitle} href={abs(localized(locale, "/blog/rss.xml"))} />
     {alternates.map(({ alt, href }) => <link rel="alternate" hreflang={alt} href={href} />)}
     <link rel="alternate" hreflang="x-default" href={new URL(path, config.siteUrl).href} />
     {/* First visit to an English page: open it in the browser's language when the page exists in it. The

@@ -5,56 +5,56 @@
       "name": "User agent and client hints",
       "what": "The browser name, its version and the operating system, sent with every request.",
       "why": "A version that is years old, or one that does not match the other values, stands out.",
-      "learnMore": "/blog/what-is-browser-fingerprinting/"
+      "learnMore": "/blog/user-agent-vs-client-hints/"
     },
     {
       "id": "languages",
       "name": "Languages",
       "what": "The languages the browser asks pages in, in order of preference.",
       "why": "A language list that does not fit the country of the IP address is a common mismatch.",
-      "learnMore": "/blog/what-is-browser-fingerprinting/"
+      "learnMore": "/blog/timezone-and-language-mismatch/"
     },
     {
       "id": "timezone",
       "name": "Time zone",
       "what": "The time zone of the system clock, which any page can read.",
       "why": "Sites compare it with the time zone of the IP address. A difference suggests a proxy or a VPN.",
-      "learnMore": "/blog/proxy-in-browser-profile/"
+      "learnMore": "/blog/timezone-and-language-mismatch/"
     },
     {
       "id": "screen",
       "name": "Screen",
       "what": "Resolution, available area, colour depth and pixel ratio.",
       "why": "Rare sizes narrow the group of browsers you can be confused with.",
-      "learnMore": "/blog/what-is-browser-fingerprinting/"
+      "learnMore": "/blog/screen-resolution-and-hardware-signals/"
     },
     {
       "id": "fonts",
       "name": "Fonts",
       "what": "Which fonts from a test list are installed, found by measuring how text is drawn.",
       "why": "The set of installed fonts differs between systems and reveals the operating system.",
-      "learnMore": "/blog/what-is-browser-fingerprinting/"
+      "learnMore": "/blog/what-is-font-fingerprinting/"
     },
     {
       "id": "canvas",
       "name": "Canvas",
       "what": "A hash of a test image the browser draws. Graphics hardware and drivers change the result slightly.",
       "why": "The same hash on every visit lets a site recognize the browser without cookies.",
-      "learnMore": "/blog/what-is-browser-fingerprinting/"
+      "learnMore": "/blog/what-is-canvas-fingerprinting/"
     },
     {
       "id": "webgl",
       "name": "WebGL",
       "what": "The graphics card vendor and model, and a hash of a rendered 3D scene.",
       "why": "The graphics card must fit the operating system and the device the browser claims to be.",
-      "learnMore": "/blog/what-is-browser-fingerprinting/"
+      "learnMore": "/blog/what-is-webgl-fingerprinting/"
     },
     {
       "id": "hardware",
       "name": "Processor and memory",
       "what": "The number of processor cores and an approximate amount of memory.",
       "why": "Two more values that add to the combination and must fit the device.",
-      "learnMore": "/blog/what-is-browser-fingerprinting/"
+      "learnMore": "/blog/screen-resolution-and-hardware-signals/"
     },
     {
       "id": "ip",
@@ -68,7 +68,7 @@
       "name": "WebRTC addresses",
       "what": "Addresses the browser reveals when it prepares a direct audio or video connection.",
       "why": "If a public address here differs from your IP address, the page sees the address behind the proxy.",
-      "learnMore": "/blog/proxy-in-browser-profile/"
+      "learnMore": "/blog/what-is-a-webrtc-leak/"
     }
   ]
 }

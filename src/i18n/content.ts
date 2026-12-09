@@ -1,4 +1,5 @@
 // Chrome of the content pages (comparisons, use cases). The pages themselves are data in content/.
+import type { BlogClusterId } from "../lib/blog.js";
 import type { Locale } from "../lib/legal.js";
 import { ES_CONTENT } from "./es.js";
 import { PT_CONTENT } from "./pt.js";
@@ -22,6 +23,42 @@ const en = {
   blogDescription:
     "Plain explanations of browser profiles, fingerprints, proxies and the rules around them, from the team that builds Mirage Browser.",
   blogLead: "Plain explanations of browser profiles, fingerprints and proxies, and of the rules around them.",
+  blogAll: "All topics",
+  blogRss: "RSS feed",
+  blogRelated: "Read next",
+  blogFilterLabel: "Filter articles by topic",
+  blogClusters: {
+    fingerprints: {
+      title: "Browser fingerprints and signals",
+      lead: "What websites read from Canvas, WebGL, fonts, audio, TLS and system headers, and why consistency matters.",
+      cta: "Check your current browser signals",
+    },
+    proxies: {
+      title: "Proxies, DNS and network leaks",
+      lead: "Protocols, IP types, WebRTC, DNS and IPv6 leaks, and how to test a proxy before using a profile.",
+      cta: "See how Mirage checks and isolates proxies",
+    },
+    "ai-agents": {
+      title: "AI agents and MCP",
+      lead: "Connecting Claude, Cursor or Codex to isolated browser profiles with domain allowlists, approvals and audit logs.",
+      cta: "Explore AI agent policies and MCP",
+    },
+    automation: {
+      title: "Automation, Docker and QA",
+      lead: "Playwright, WebDriver BiDi, headless containers, webhooks, HAR debugging and reproducible geo testing.",
+      cta: "Explore the local API, SDK and CLI",
+    },
+    "security-teams": {
+      title: "Security, encryption and teams",
+      lead: "End-to-end encrypted sync, role-based access, offboarding, extensions and legal boundaries.",
+      cta: "Read the security architecture",
+    },
+    choosing: {
+      title: "Architecture, migration and choosing",
+      lead: "Firefox and Chromium cores, engine updates, window synchronizers and moving existing profiles.",
+      cta: "Compare antidetect browsers side by side",
+    },
+  } satisfies Record<BlogClusterId, { title: string; lead: string; cta: string }>,
   published: "Published {date}",
   useCasesTitle: "What do teams use Mirage Browser for?",
   useCasesDescription:
@@ -74,6 +111,42 @@ const ru: typeof en = {
   blogDescription:
     "Простые объяснения профилей браузера, отпечатков, прокси и правил вокруг них от команды, которая делает Mirage Browser.",
   blogLead: "Простые объяснения профилей браузера, отпечатков и прокси, а также правил вокруг них.",
+  blogAll: "Все темы",
+  blogRss: "RSS-лента",
+  blogRelated: "Читайте также",
+  blogFilterLabel: "Фильтр статей по темам",
+  blogClusters: {
+    fingerprints: {
+      title: "Отпечатки и сигналы браузера",
+      lead: "Что сайты читают из Canvas, WebGL, шрифтов, звука, TLS и заголовков, и почему важна согласованность.",
+      cta: "Проверить сигналы вашего браузера",
+    },
+    proxies: {
+      title: "Прокси, DNS и утечки сети",
+      lead: "Протоколы, типы IP, утечки WebRTC, DNS и IPv6, а также проверка прокси до запуска профиля.",
+      cta: "Как Mirage проверяет и изолирует прокси",
+    },
+    "ai-agents": {
+      title: "ИИ-агенты и MCP",
+      lead: "Подключение Claude, Cursor или Codex к изолированным профилям со списком доменов, подтверждениями и журналом.",
+      cta: "Подробнее про ИИ-агентов и MCP",
+    },
+    automation: {
+      title: "Автоматизация, Docker и QA",
+      lead: "Playwright, WebDriver BiDi, контейнеры, вебхуки, разбор HAR и воспроизводимое гео-тестирование.",
+      cta: "Локальный API, SDK и CLI в Mirage",
+    },
+    "security-teams": {
+      title: "Безопасность, шифрование и команды",
+      lead: "Сквозное шифрование, ролевой доступ, передача профилей, отключение подрядчиков и правовые рамки.",
+      cta: "Как устроена безопасность Mirage",
+    },
+    choosing: {
+      title: "Выбор, ядра и переезд",
+      lead: "Ядра Firefox и Chromium, обновления версий, синхронизатор окон и перенос существующих профилей.",
+      cta: "Сравнить антидетект-браузеры",
+    },
+  } satisfies Record<BlogClusterId, { title: string; lead: string; cta: string }>,
   published: "Опубликовано {date}",
   useCasesTitle: "Для чего команды используют Mirage Browser?",
   useCasesDescription:

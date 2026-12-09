@@ -3,6 +3,12 @@ import Base from "../layouts/Base.astro";
 import ContentCta from "./ContentCta.astro";
 import FeatureDemo from "./FeatureDemo.astro";
 import { CONTENT_UI } from "../i18n/content.js";
+import {
+  CLUSTER_CTA_PATH,
+  blogCluster,
+  extractFaqFromMarkdown,
+  relatedBlogPosts,
+} from "../lib/blog.js";
 import { doc } from "../lib/content/load.js";
 import { fill, formatDay, renderMarkdown } from "../lib/content/render.js";
 import { articleLd, faqPageLd, pageHref } from "../lib/seo.js";
@@ -30,6 +36,10 @@ const hub = { href: pageHref(locale, `/${collection}/`), label: hubLabel[collect
 const trail = [{ name: hub.label, path: `/${collection}/` }];
 const { siteUrl } = siteConfig();
 const url = new URL(pageHref(locale, `/${collection}/${slug}/`), siteUrl).href;
+const faqItems = extractFaqFromMarkdown(meta.title, meta.answer, markdown);
+const related = collection === "blog" ? relatedBlogPosts(slug, locale, 3) : [];
+const cluster = collection === "blog" ? blogCluster(meta.tags) : undefined;
+const clusterCtaHref = cluster ? pageHref(locale, CLUSTER_CTA_PATH[cluster]) : undefined;
 const jsonLd = [
   articleLd({
     type: collection === "blog" ? "BlogPosting" : "Article",
@@ -42,8 +52,7 @@ const jsonLd = [
     updated: meta.updated,
     author: meta.author,
   }),
-  // The page opens with its title as a question and a short answer in visible text.
-  ...(meta.title.trim().endsWith("?") ? [faqPageLd([{ question: meta.title, answer: meta.answer }])] : []),
+  ...(faqItems.length > 0 ? [faqPageLd(faqItems)] : []),
 ];
 ---
 <Base locale={locale} title={meta.seoTitle ?? meta.title} description={meta.description} path={`/${collection}/${slug}/`} jsonLd={jsonLd} trail={trail}>
@@ -59,6 +68,28 @@ const jsonLd = [
       <p class="lead">{meta.answer}</p>
       {collection === "features" && <FeatureDemo locale={locale} slug={slug} demo={meta.demo} />}
       <Fragment set:html={html} />
+      {
+        collection === "blog" && related.length > 0 && (
+          <nav class="related" aria-labelledby="related-heading">
+            <h2 id="related-heading">{ui.blogRelated}</h2>
+            <ul class="related-list">
+              {related.map((item) => (
+                <li class="card">
+                  <a href={pageHref(locale, `/blog/${item.slug}/`)}>
+                    <strong>{item.title}</strong>
+                  </a>
+                  <p class="muted small">{item.description}</p>
+                </li>
+              ))}
+            </ul>
+            {cluster && clusterCtaHref && (
+              <p class="related-cta">
+                <a href={clusterCtaHref}>{ui.blogClusters[cluster].cta} →</a>
+              </p>
+            )}
+          </nav>
+        )
+      }
       <ContentCta locale={locale} place={collection} />
     </article>
   </section>
@@ -95,5 +126,44 @@ const jsonLd = [
     margin: 0 0 12px;
     font-family: var(--font-mono);
     font-size: 0.82rem;
+  }
+  .related {
+    margin-top: 48px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+  }
+  .related h2 {
+    margin-top: 0;
+  }
+  .related-list {
+    list-style: none;
+    padding: 0;
+    margin: 16px 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 14px;
+  }
+  .related-list li {
+    min-width: 0;
+    margin: 0;
+    padding: 16px;
+    display: grid;
+    gap: 6px;
+    align-content: start;
+    overflow-wrap: break-word;
+  }
+  .related-list a {
+    color: var(--text);
+    text-decoration: none;
+    overflow-wrap: break-word;
+  }
+  .related-list a:hover {
+    color: var(--accent);
+  }
+  .related-list p {
+    margin: 0;
+  }
+  .related-cta {
+    margin: 18px 0 0;
   }
 </style>

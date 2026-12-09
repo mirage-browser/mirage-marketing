@@ -5,56 +5,56 @@
       "name": "User agent y client hints",
       "what": "El nombre del navegador, su versión y el sistema operativo, que se envían con cada petición.",
       "why": "Una versión de hace años, o una que no encaja con los demás valores, llama la atención.",
-      "learnMore": "/blog/what-is-browser-fingerprinting/"
+      "learnMore": "/blog/user-agent-vs-client-hints/"
     },
     {
       "id": "languages",
       "name": "Idiomas",
       "what": "Los idiomas en los que el navegador pide las páginas, por orden de preferencia.",
       "why": "Una lista de idiomas que no encaja con el país de la dirección IP es una discrepancia habitual.",
-      "learnMore": "/blog/what-is-browser-fingerprinting/"
+      "learnMore": "/blog/timezone-and-language-mismatch/"
     },
     {
       "id": "timezone",
       "name": "Zona horaria",
       "what": "La zona horaria del reloj del sistema, que cualquier página puede leer.",
       "why": "Los sitios la comparan con la zona horaria de la dirección IP. Una diferencia sugiere un proxy o una VPN.",
-      "learnMore": "/blog/proxy-in-browser-profile/"
+      "learnMore": "/blog/timezone-and-language-mismatch/"
     },
     {
       "id": "screen",
       "name": "Pantalla",
       "what": "Resolución, área disponible, profundidad de color y proporción de píxeles.",
       "why": "Los tamaños poco comunes reducen el grupo de navegadores con los que se te puede confundir.",
-      "learnMore": "/blog/what-is-browser-fingerprinting/"
+      "learnMore": "/blog/screen-resolution-and-hardware-signals/"
     },
     {
       "id": "fonts",
       "name": "Fuentes",
       "what": "Qué fuentes de una lista de prueba están instaladas, detectadas midiendo cómo se dibuja el texto.",
       "why": "El conjunto de fuentes instaladas cambia entre sistemas y delata el sistema operativo.",
-      "learnMore": "/blog/what-is-browser-fingerprinting/"
+      "learnMore": "/blog/what-is-font-fingerprinting/"
     },
     {
       "id": "canvas",
       "name": "Canvas",
       "what": "Un hash de una imagen de prueba que dibuja el navegador. El hardware gráfico y los drivers cambian un poco el resultado.",
       "why": "El mismo hash en cada visita permite a un sitio reconocer el navegador sin cookies.",
-      "learnMore": "/blog/what-is-browser-fingerprinting/"
+      "learnMore": "/blog/what-is-canvas-fingerprinting/"
     },
     {
       "id": "webgl",
       "name": "WebGL",
       "what": "El fabricante y el modelo de la tarjeta gráfica, y un hash de una escena 3D renderizada.",
       "why": "La tarjeta gráfica debe encajar con el sistema operativo y el dispositivo que dice ser el navegador.",
-      "learnMore": "/blog/what-is-browser-fingerprinting/"
+      "learnMore": "/blog/what-is-webgl-fingerprinting/"
     },
     {
       "id": "hardware",
       "name": "Procesador y memoria",
       "what": "El número de núcleos del procesador y una cantidad aproximada de memoria.",
       "why": "Dos valores más que se suman a la combinación y deben encajar con el dispositivo.",
-      "learnMore": "/blog/what-is-browser-fingerprinting/"
+      "learnMore": "/blog/screen-resolution-and-hardware-signals/"
     },
     {
       "id": "ip",
@@ -68,7 +68,7 @@
       "name": "Direcciones WebRTC",
       "what": "Direcciones que el navegador revela al preparar una conexión directa de audio o vídeo.",
       "why": "Si una dirección pública aquí difiere de tu dirección IP, la página ve la dirección que hay detrás del proxy.",
-      "learnMore": "/blog/proxy-in-browser-profile/"
+      "learnMore": "/blog/what-is-a-webrtc-leak/"
     }
   ]
 }

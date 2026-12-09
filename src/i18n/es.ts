@@ -170,6 +170,42 @@ export const ES_CONTENT: Partial<ContentUi> = {
     "Explicaciones claras sobre perfiles de navegador, huellas digitales, proxies y las reglas que los rodean, del equipo que hace Mirage Browser.",
   blogLead:
     "Explicaciones claras sobre perfiles de navegador, huellas digitales y proxies, y sobre las reglas que los rodean.",
+  blogAll: "Todos los temas",
+  blogRss: "Feed RSS",
+  blogRelated: "Sigue leyendo",
+  blogFilterLabel: "Filtrar artículos por tema",
+  blogClusters: {
+    fingerprints: {
+      title: "Huellas digitales y señales del navegador",
+      lead: "Qué leen los sitios de Canvas, WebGL, fuentes, audio, TLS y cabeceras, y por qué importa la coherencia.",
+      cta: "Comprueba las señales de tu navegador",
+    },
+    proxies: {
+      title: "Proxies, DNS y fugas de red",
+      lead: "Protocolos, tipos de IP, fugas de WebRTC, DNS e IPv6, y cómo probar un proxy antes de abrir un perfil.",
+      cta: "Cómo Mirage comprueba y aísla proxies",
+    },
+    "ai-agents": {
+      title: "Agentes de IA y MCP",
+      lead: "Conecta Claude, Cursor o Codex a perfiles aislados con dominios permitidos, aprobaciones y registro.",
+      cta: "Explorar agentes de IA y MCP",
+    },
+    automation: {
+      title: "Automatización, Docker y QA",
+      lead: "Playwright, WebDriver BiDi, contenedores, webhooks, depuración con HAR y pruebas geográficas reproducibles.",
+      cta: "Explorar la API local, el SDK y la CLI",
+    },
+    "security-teams": {
+      title: "Seguridad, cifrado y equipos",
+      lead: "Sincronización cifrada de extremo a extremo, roles, bajas de colaboradores, extensiones y marco legal.",
+      cta: "Ver la arquitectura de seguridad",
+    },
+    choosing: {
+      title: "Arquitectura, migración y elección",
+      lead: "Motores Firefox y Chromium, actualizaciones de versión, sincronizador de ventanas y traslado de perfiles.",
+      cta: "Comparar navegadores antidetect",
+    },
+  },
   published: "Publicado el {date}",
   compareNav: "Comparativas",
   useCasesNav: "Casos de uso",

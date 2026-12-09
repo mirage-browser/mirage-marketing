@@ -5,56 +5,56 @@
       "name": "User agent і client hints",
       "what": "Назва браузера, його версія та операційна система, що надсилаються з кожним запитом.",
       "why": "Версія багаторічної давності або така, що не збігається з іншими значеннями, впадає в око.",
-      "learnMore": "/blog/what-is-browser-fingerprinting/"
+      "learnMore": "/blog/user-agent-vs-client-hints/"
     },
     {
       "id": "languages",
       "name": "Мови",
       "what": "Мови, якими браузер просить сторінки, у порядку пріоритету.",
       "why": "Список мов, що не пасує до країни IP-адреси, є частою розбіжністю.",
-      "learnMore": "/blog/what-is-browser-fingerprinting/"
+      "learnMore": "/blog/timezone-and-language-mismatch/"
     },
     {
       "id": "timezone",
       "name": "Часовий пояс",
       "what": "Часовий пояс системного годинника, який може прочитати будь-яка сторінка.",
       "why": "Сайти порівнюють його з часовим поясом IP-адреси. Різниця вказує на проксі або VPN.",
-      "learnMore": "/blog/proxy-in-browser-profile/"
+      "learnMore": "/blog/timezone-and-language-mismatch/"
     },
     {
       "id": "screen",
       "name": "Екран",
       "what": "Роздільність, доступна область, глибина кольору та співвідношення пікселів.",
       "why": "Рідкісні розміри звужують групу браузерів, з якими вас можна сплутати.",
-      "learnMore": "/blog/what-is-browser-fingerprinting/"
+      "learnMore": "/blog/screen-resolution-and-hardware-signals/"
     },
     {
       "id": "fonts",
       "name": "Шрифти",
       "what": "Які шрифти з тестового списку встановлено; визначається вимірюванням того, як малюється текст.",
       "why": "Набір встановлених шрифтів різниться між системами й видає операційну систему.",
-      "learnMore": "/blog/what-is-browser-fingerprinting/"
+      "learnMore": "/blog/what-is-font-fingerprinting/"
     },
     {
       "id": "canvas",
       "name": "Canvas",
       "what": "Хеш тестового зображення, яке малює браузер. Графічне обладнання й драйвери трохи змінюють результат.",
       "why": "Той самий хеш при кожному візиті дає сайту впізнати браузер без cookies.",
-      "learnMore": "/blog/what-is-browser-fingerprinting/"
+      "learnMore": "/blog/what-is-canvas-fingerprinting/"
     },
     {
       "id": "webgl",
       "name": "WebGL",
       "what": "Виробник і модель відеокарти та хеш відмальованої 3D-сцени.",
       "why": "Відеокарта має пасувати до операційної системи й пристрою, яким назвався браузер.",
-      "learnMore": "/blog/what-is-browser-fingerprinting/"
+      "learnMore": "/blog/what-is-webgl-fingerprinting/"
     },
     {
       "id": "hardware",
       "name": "Процесор і пам'ять",
       "what": "Кількість ядер процесора та приблизний обсяг пам'яті.",
       "why": "Ще два значення, які доповнюють комбінацію й мають пасувати до пристрою.",
-      "learnMore": "/blog/what-is-browser-fingerprinting/"
+      "learnMore": "/blog/screen-resolution-and-hardware-signals/"
     },
     {
       "id": "ip",
@@ -68,7 +68,7 @@
       "name": "Адреси WebRTC",
       "what": "Адреси, які браузер розкриває, коли готує пряме аудіо- чи відеоз'єднання.",
       "why": "Якщо публічна адреса тут відрізняється від вашої IP-адреси, сторінка бачить адресу за проксі.",
-      "learnMore": "/blog/proxy-in-browser-profile/"
+      "learnMore": "/blog/what-is-a-webrtc-leak/"
     }
   ]
 }

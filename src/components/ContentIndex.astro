@@ -1,9 +1,11 @@
 ---
-import { pageHref } from "../lib/seo.js";
+import { pageHref, localized } from "../lib/seo.js";
 import Base from "../layouts/Base.astro";
 import ContentCta from "./ContentCta.astro";
 import { CONTENT_UI } from "../i18n/content.js";
+import { BLOG_CLUSTER_IDS, blogCluster, type BlogClusterId } from "../lib/blog.js";
 import { doc, docs } from "../lib/content/load.js";
+import type { DocMeta } from "../lib/content/schema.js";
 import type { Locale } from "../lib/legal.js";
 
 interface Props {
@@ -24,47 +26,209 @@ const pages = docs(collection)
   .sort((a, b) =>
     collection === "features"
       ? (a.order ?? 999) - (b.order ?? 999)
-      : (b.published ?? "").localeCompare(a.published ?? ""),
+      : (b.published ?? "").localeCompare(a.published ?? "") || a.slug.localeCompare(b.slug),
   );
+
+const blogGroups: { id: BlogClusterId; items: DocMeta[] }[] =
+  collection === "blog"
+    ? BLOG_CLUSTER_IDS.map((id) => ({
+        id,
+        items: pages.filter((p) => blogCluster(p.tags) === id),
+      })).filter((group) => group.items.length > 0)
+    : [];
 ---
 <Base locale={locale} title={head.title} description={head.description} path={`/${collection}/`}>
   <section>
     <div class="wrap">
       <h1>{head.title}</h1>
       <p class="lead">{head.lead}</p>
-      <ul class="cases">
-        {
-          pages.map((page) => (
-            <li class="card">
-              <h2><a href={pageHref(locale, `/${collection}/${page.slug}/`)}>{page.title}</a></h2>
-              <p class="muted">{collection === "use-cases" ? page.answer : page.description}</p>
-            </li>
-          ))
-        }
-      </ul>
+      {
+        collection === "blog" ? (
+          <>
+            <div class="blog-bar">
+              <div class="filters" role="group" aria-label={ui.blogFilterLabel}>
+                <button type="button" class="filter-btn" data-cluster="all" aria-pressed="true">
+                  {ui.blogAll} ({pages.length})
+                </button>
+                {blogGroups.map(({ id, items }) => (
+                  <button type="button" class="filter-btn" data-cluster={id} aria-pressed="false">
+                    {ui.blogClusters[id].title} ({items.length})
+                  </button>
+                ))}
+              </div>
+              <a class="rss-link" href={localized(locale, "/blog/rss.xml")}>
+                {ui.blogRss}
+              </a>
+            </div>
+            <div class="clusters">
+              {blogGroups.map(({ id, items }) => (
+                <section class="cluster" id={id} data-cluster-section={id}>
+                  <h2>{ui.blogClusters[id].title}</h2>
+                  <p class="muted">{ui.blogClusters[id].lead}</p>
+                  <ul class="cases">
+                    {items.map((page) => (
+                      <li class="card">
+                        <h3>
+                          <a href={pageHref(locale, `/blog/${page.slug}/`)}>{page.title}</a>
+                        </h3>
+                        <p class="muted">{page.description}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
+            </div>
+          </>
+        ) : (
+          <ul class="cases">
+            {pages.map((page) => (
+              <li class="card">
+                <h2>
+                  <a href={pageHref(locale, `/${collection}/${page.slug}/`)}>{page.title}</a>
+                </h2>
+                <p class="muted">{collection === "use-cases" ? page.answer : page.description}</p>
+              </li>
+            ))}
+          </ul>
+        )
+      }
       <ContentCta locale={locale} place={`${collection}-index`} />
     </div>
   </section>
 </Base>
 
+{
+  collection === "blog" && (
+    <script>
+      const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-cluster]"));
+      const sections = Array.from(document.querySelectorAll<HTMLElement>("[data-cluster-section]"));
+
+      function applyFilter(cluster: string) {
+        const hasMatch =
+          cluster === "all" || sections.some((section) => section.dataset.clusterSection === cluster);
+        const active = hasMatch ? cluster : "all";
+        for (const button of buttons) {
+          button.setAttribute("aria-pressed", String(button.dataset.cluster === active));
+        }
+        for (const section of sections) {
+          section.hidden = active !== "all" && section.dataset.clusterSection !== active;
+        }
+      }
+
+      for (const button of buttons) {
+        button.addEventListener("click", () => {
+          const cluster = button.dataset.cluster ?? "all";
+          applyFilter(cluster);
+          if (cluster === "all") {
+            if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+          } else {
+            history.replaceState(null, "", `#${cluster}`);
+          }
+        });
+      }
+
+      const initial = location.hash.replace(/^#/, "");
+      if (initial) applyFilter(initial);
+
+      window.addEventListener("hashchange", () => {
+        applyFilter(location.hash.replace(/^#/, "") || "all");
+      });
+    </script>
+  )
+}
+
 <style>
+  .blog-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 16px;
+    margin: 28px 0 0;
+  }
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .filter-btn {
+    max-width: 100%;
+    min-height: 38px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 550;
+    text-align: left;
+    overflow-wrap: break-word;
+    cursor: pointer;
+    transition:
+      background-color 0.15s var(--ease),
+      border-color 0.15s var(--ease),
+      color 0.15s var(--ease);
+  }
+  .filter-btn:hover {
+    border-color: var(--accent);
+  }
+  .filter-btn[aria-pressed="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-fg);
+  }
+  .rss-link {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    text-decoration: none;
+  }
+  .rss-link:hover {
+    text-decoration: underline;
+  }
+  .clusters {
+    margin-top: 32px;
+    display: grid;
+    gap: 40px;
+  }
+  .cluster {
+    padding: 0;
+  }
+  .cluster h2 {
+    font-size: 1.45rem;
+    margin: 0 0 8px;
+  }
+  .cluster > p {
+    margin: 0;
+    max-width: 68ch;
+  }
+  .cluster .cases {
+    margin-top: 20px;
+  }
   .cases {
     list-style: none;
     padding: 0;
     margin: 40px 0 0;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
     gap: 20px;
   }
-  .cases h2 {
+  .cases li {
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+  .cases h2,
+  .cases h3 {
     font-size: 1.15rem;
     margin: 0 0 8px;
   }
-  .cases h2 a {
+  .cases h2 a,
+  .cases h3 a {
     color: var(--text);
     text-decoration: none;
   }
-  .cases h2 a:hover {
+  .cases h2 a:hover,
+  .cases h3 a:hover {
     color: var(--accent);
   }
   .cases p {
