@@ -476,6 +476,8 @@ const en = {
         "After a crash of the whole app, the user answered the Recovery window: how many profiles were open (a range) and whether none, some or all were opened again.",
       "onboarding.source":
         "The first-run answer to which browser you are moving from, or starting from scratch: one of the listed choices, never free text.",
+      "onboarding.step":
+        "A finished first-run step (policy, cloud, source, first profile, done) and the choice made there, such as “later” for cloud sync or “launched” for the first profile: listed values only, never free text.",
       "update.installed": "An app update was installed from the stable or beta channel.",
     } satisfies Record<TelemetryEventName, string>,
   },
@@ -1056,6 +1058,8 @@ const ru: Strings = {
         "После падения всего приложения пользователь ответил в окне «Восстановление»: сколько профилей было открыто (диапазон) и открыты ли снова ни один, часть или все.",
       "onboarding.source":
         "Ответ на первом запуске, с какого браузера вы переходите или начинаете с нуля: один из вариантов списка, без свободного текста.",
+      "onboarding.step":
+        "Пройденный шаг первого запуска (правила, облако, откуда переходите, первый профиль, готово) и выбор на нём, например «позже» для облачной синхронизации или «запущен» для первого профиля: только значения из списка, без свободного текста.",
       "update.installed": "Установлено обновление приложения из канала stable или beta.",
     },
   },
