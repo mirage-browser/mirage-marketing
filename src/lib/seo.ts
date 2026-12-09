@@ -47,6 +47,8 @@ export const INDEXED_PATHS: readonly string[] = [
   ...contentPaths("use-cases", docs("use-cases")),
   "/blog/",
   ...contentPaths("blog", docs("blog")),
+  "/changelog/",
+  ...contentPaths("changelog", docs("changelog")),
   "/check/",
 ];
 
@@ -56,6 +58,7 @@ const PARTIAL_SECTIONS = [
   { dir: "blog", pages: docs("blog") },
   { dir: "compare", pages: [...comparePages(), ...docs("compare")] },
   { dir: "use-cases", pages: docs("use-cases") },
+  { dir: "changelog", pages: docs("changelog") },
 ] as const;
 
 /** Pages of each partial language: its static pages, and each section hub with the pages it has. */

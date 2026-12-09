@@ -1,5 +1,6 @@
 ---
 // What changes on the project: the roadmap items being built now and the newest blog articles.
+import { CONTENT_UI } from "../i18n/content.js";
 import { LANDING } from "../i18n/landing.js";
 import { doc, docs } from "../lib/content/load.js";
 import { ROADMAP_ITEMS } from "../lib/roadmap/items.js";
@@ -32,7 +33,7 @@ const posts = docs("blog")
             </li>
           ))}
         </ul>
-        <p><a href={pageHref(locale, "/roadmap/")}>{t.roadmap}</a></p>
+        <p><a href={pageHref(locale, "/roadmap/")}>{t.roadmap}</a> · <a href={pageHref(locale, "/changelog/")}>{CONTENT_UI[locale].changelogNav}</a></p>
       </div>
       <div>
         <h3>{t.posts}</h3>

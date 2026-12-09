@@ -1,0 +1,12 @@
+---
+import DocPage from "../../../components/DocPage.astro";
+import { docs } from "../../../lib/content/load.js";
+
+export function getStaticPaths() {
+  return docs("changelog")
+    .filter((p) => p.locale === "ru")
+    .map((p) => ({ params: { slug: p.slug } }));
+}
+const { slug } = Astro.params;
+---
+<DocPage locale="ru" collection="changelog" slug={slug} />

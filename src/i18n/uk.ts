@@ -720,6 +720,12 @@ export const UK_CONTENT: Partial<ContentUi> = {
   blogLead: "Прості пояснення профілів браузера, відбитків і проксі, а також правил навколо них.",
   blogAll: "Усі теми",
   blogRss: "RSS-стрічка",
+  changelogNav: "Що нового",
+  changelogTitle: "Що нового в Mirage Browser",
+  changelogDescription:
+    "Щомісячний підсумок змін у Mirage Browser: нові функції, виправлення і стан ядер браузера.",
+  changelogLead:
+    "Один підсумок на місяць про те, що змінилося в застосунку. Номери версій з'являться з публічною бетою.",
   blogRelated: "Читайте також",
   blogFilterLabel: "Фільтр статей за темами",
   blogClusters: {

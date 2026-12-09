@@ -179,6 +179,12 @@ export const ES_CONTENT: Partial<ContentUi> = {
     "Explicaciones claras sobre perfiles de navegador, huellas digitales y proxies, y sobre las reglas que los rodean.",
   blogAll: "Todos los temas",
   blogRss: "Feed RSS",
+  changelogNav: "Novedades",
+  changelogTitle: "Novedades de Mirage Browser",
+  changelogDescription:
+    "Un resumen mensual de lo que cambió en Mirage Browser: nuevas funciones, correcciones y el estado de los núcleos del navegador.",
+  changelogLead:
+    "Un resumen al mes de lo que cambió en la app. Los números de versión empiezan con la beta pública.",
   blogRelated: "Sigue leyendo",
   blogFilterLabel: "Filtrar artículos por tema",
   blogClusters: {
