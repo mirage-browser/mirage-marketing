@@ -36,6 +36,7 @@ export const INDEXED_PATHS: readonly string[] = [
   "/download/",
   "/roadmap/",
   "/support/",
+  "/about/",
   "/telemetry/",
   ...LEGAL_DOCS.map((doc) => `/legal/${doc}/`),
   "/compare/",

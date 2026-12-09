@@ -1,0 +1,60 @@
+---
+// About page: who runs Mirage, why, and the principles each linked to the page that shows them.
+// The operator wording comes from the site config, the same text the legal pages use.
+import Base from "../layouts/Base.astro";
+import TelegramLink from "./TelegramLink.astro";
+import { ABOUT } from "../i18n/about.js";
+import type { FullLocale } from "../lib/locales.js";
+import { pageHref } from "../lib/seo.js";
+import { siteConfig } from "../lib/site.js";
+
+interface Props {
+  locale: FullLocale;
+}
+const { locale } = Astro.props;
+const t = ABOUT[locale];
+const vars = siteConfig().legal[locale];
+---
+<Base locale={locale} title={t.title} description={t.metaDescription} path="/about/">
+  <section>
+    <div class="wrap prose">
+      <h1>{t.title}</h1>
+      <p class="lead">{t.lead}</p>
+
+      <h2>{t.whoTitle}</h2>
+      <p>{t.who.replace("{operator}", vars.operator)}</p>
+
+      <h2>{t.whyTitle}</h2>
+      {t.why.map((line) => <p>{line}</p>)}
+
+      <h2>{t.principlesTitle}</h2>
+      <div class="principles">
+        {t.principles.map((p) => (
+          <div class="card">
+            <h3>{p.title}</h3>
+            <p class="muted">{p.text}</p>
+            <a href={pageHref(locale, p.path)}>{p.link}</a>
+          </div>
+        ))}
+      </div>
+
+      <h2>{t.contactTitle}</h2>
+      <p>{t.contact} <a href={`mailto:${vars.contact_email}`}>{vars.contact_email}</a>.</p>
+      <ul>
+        <li><a href={pageHref(locale, "/support/")}>{t.support}</a></li>
+        <TelegramLink wrap="li" locale={locale} place="about" />
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .principles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 16px;
+  }
+  .principles h3 {
+    margin-top: 0;
+  }
+</style>
