@@ -27,6 +27,7 @@ export const UK_STRINGS: Omit<Strings, "roadmap" | "pages" | "telemetry"> = {
     docsShort: "Документація",
     security: "Безпека",
     join: "До листа очікування",
+    downloadFree: "Завантажити безкоштовно",
     language: "Мова",
     languageName: "Українська",
     skip: "Перейти до змісту",
@@ -330,6 +331,12 @@ export const UK_STRINGS: Omit<Strings, "roadmap" | "pages" | "telemetry"> = {
     abuse: "Повідомити про зловживання Mirage Browser",
   },
   download: {
+    betaLead:
+      "Mirage Browser у відкритій беті. Завантажте безкоштовно для своєї системи та звірте контрольну суму SHA-256 перед встановленням.",
+    version: "Версія",
+    checksums: "Контрольні суми SHA-256 усіх файлів",
+    yours: "Ваша система",
+    platforms: { windows: "Windows", macos: "macOS", linux: "Linux (x64)", "linux-arm64": "Linux (ARM64)" },
     title: "Завантажити",
     metaDescription:
       "Mirage Browser для macOS і Linux, Windows пізніше: що доступно зараз, підтримувані системи і як перевірити збірку.",

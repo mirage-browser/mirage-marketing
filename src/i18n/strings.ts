@@ -28,6 +28,7 @@ const en = {
     docsShort: "Docs",
     security: "Security",
     join: "Join the waitlist",
+    downloadFree: "Download free",
     language: "Language",
     /** This locale's own name, read by the language switch of the other locale (WCAG 2.5.3). */
     languageName: "English",
@@ -408,6 +409,12 @@ const en = {
     },
   },
   download: {
+    betaLead:
+      "Mirage Browser is in public beta. Download it free for your system and check the SHA-256 checksum before you install.",
+    version: "Version",
+    checksums: "SHA-256 checksums of every file",
+    yours: "Your system",
+    platforms: { windows: "Windows", macos: "macOS", linux: "Linux (x64)", "linux-arm64": "Linux (ARM64)" },
     title: "Download",
     metaDescription:
       "Mirage Browser for macOS and Linux, Windows later: what you can get now, supported systems and how to verify a build.",
@@ -598,6 +605,7 @@ const ru: Strings = {
     docsShort: "Документация",
     security: "Безопасность",
     join: "В лист ожидания",
+    downloadFree: "Скачать бесплатно",
     language: "Язык",
     languageName: "Русский",
     skip: "К содержимому",
@@ -973,6 +981,12 @@ const ru: Strings = {
     },
   },
   download: {
+    betaLead:
+      "Mirage Browser в открытой бете. Скачайте бесплатно для своей системы и сверьте контрольную сумму SHA-256 перед установкой.",
+    version: "Версия",
+    checksums: "Контрольные суммы SHA-256 всех файлов",
+    yours: "Ваша система",
+    platforms: { windows: "Windows", macos: "macOS", linux: "Linux (x64)", "linux-arm64": "Linux (ARM64)" },
     title: "Скачать",
     metaDescription:
       "Mirage Browser для macOS и Linux, Windows позже: что доступно сейчас, поддерживаемые системы и как проверить сборку.",

@@ -77,6 +77,8 @@ jobs:
           MIRAGE_UMAMI_WEBSITE_ID: ${{ vars.MIRAGE_UMAMI_WEBSITE_ID || '2b4e1664-617e-4683-8be0-70a41727054d' }}
           MIRAGE_TELEGRAM_EN: ${{ vars.MIRAGE_TELEGRAM_EN }}
           MIRAGE_TELEGRAM_RU: ${{ vars.MIRAGE_TELEGRAM_RU }}
+          MIRAGE_SITE_STAGE: ${{ vars.MIRAGE_SITE_STAGE }}
+          MIRAGE_RELEASE_URL: ${{ vars.MIRAGE_RELEASE_URL }}
           # Origin of the Cloudflare deployment with the waitlist and roadmap functions.
           MIRAGE_API_ORIGIN: ${{ vars.MIRAGE_API_ORIGIN || 'https://mirage-site-7k0.pages.dev' }}
         run: |

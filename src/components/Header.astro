@@ -6,6 +6,7 @@ import { pageLocales, localized, pageHref } from "../lib/seo.js";
 import { LANDING } from "../i18n/landing.js";
 import { fullLocale, type Locale } from "../lib/locales.js";
 import { siteConfig } from "../lib/site.js";
+import { siteReleases } from "../lib/release.js";
 
 interface Props {
   locale: Locale;
@@ -19,6 +20,10 @@ const others = pageLocales(path).filter((other) => other !== locale);
 const home = pageHref(locale, "/");
 const docs = docsHref(locale);
 const telegram = siteConfig().telegram[fullLocale(locale)];
+const cta =
+  (await siteReleases()).length > 0
+    ? { href: pageHref(locale, "/download/"), label: t.nav.downloadFree }
+    : { href: `${home}#waitlist`, label: t.nav.join };
 const links = [
   { href: pageHref(locale, "/features/"), label: t.nav.features, event: undefined as string | undefined },
   { href: pageHref(locale, "/security/"), label: t.nav.security },
@@ -48,7 +53,7 @@ const links = [
           </ul>
         </details>
       )}
-      <a class="btn btn-primary cta" href={`${home}#waitlist`} data-umami-event="cta" data-umami-event-place="header">{t.nav.join}</a>
+      <a class="btn btn-primary cta" href={cta.href} data-umami-event="cta" data-umami-event-place="header">{cta.label}</a>
       <details class="menu">
         <summary aria-label={l.nav.menu}>
           <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="l1" d="M4 7h16" /><path class="l2" d="M4 12h16" /><path class="l3" d="M4 17h16" /></svg>

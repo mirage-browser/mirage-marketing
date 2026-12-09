@@ -25,6 +25,7 @@ export const ES_STRINGS: Pick<Strings, "meta" | "nav" | "footer" | "legal"> = {
     docsShort: "Docs",
     security: "Seguridad",
     join: "Unirse a la lista de espera",
+    downloadFree: "Descargar gratis",
     language: "Idioma",
     languageName: "Español",
     skip: "Saltar al contenido",
@@ -614,6 +615,12 @@ export const ES_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
     },
   },
   download: {
+    betaLead:
+      "Mirage Browser está en beta abierta. Descárgalo gratis para tu sistema y comprueba el checksum SHA-256 antes de instalarlo.",
+    version: "Versión",
+    checksums: "Checksums SHA-256 de todos los archivos",
+    yours: "Tu sistema",
+    platforms: { windows: "Windows", macos: "macOS", linux: "Linux (x64)", "linux-arm64": "Linux (ARM64)" },
     title: "Descargar",
     metaDescription:
       "Mirage Browser para macOS y Linux, Windows después: qué puede obtener ahora, sistemas compatibles y cómo verificar una versión.",

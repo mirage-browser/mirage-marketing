@@ -9,6 +9,10 @@ import { legalVarsSchema, type LegalVars } from "./legal.js";
 const envSchema = z.object({
   MIRAGE_SITE_PUBLISH: z.enum(["0", "1"]).default("0"),
   MIRAGE_PAYMENTS_OPEN: z.enum(["0", "1"]).default("0"),
+  // "beta" makes "Download free" the main action once MIRAGE_RELEASE_URL has installers (src/lib/release.ts).
+  MIRAGE_SITE_STAGE: z.enum(["waitlist", "beta"]).default("waitlist"),
+  // Public base URL of the update bucket: channels/desktop/latest*.yml and releases/desktop/<version>/.
+  MIRAGE_RELEASE_URL: z.url().startsWith("https://").optional(),
   MIRAGE_SITE_URL: z.url().optional(),
   MIRAGE_OPERATOR_NAME: z.string().min(1).optional(),
   MIRAGE_OPERATOR_COUNTRY_EN: z.string().min(1).optional(),
@@ -40,6 +44,8 @@ export interface SiteConfig {
   turnstileSiteKey: string | undefined;
   umami: { src: string; websiteId: string } | undefined;
   telegram: Record<"en" | "ru", string | undefined>;
+  stage: "waitlist" | "beta";
+  releaseUrl: string | undefined;
 }
 
 const PREVIEW_URL = PUBLIC_SITE_URL;
@@ -94,5 +100,14 @@ export function loadSiteConfig(raw: Record<string, string | undefined>): SiteCon
       ? { src: env.MIRAGE_UMAMI_SRC, websiteId: env.MIRAGE_UMAMI_WEBSITE_ID }
       : undefined;
   const telegram = { en: env.MIRAGE_TELEGRAM_EN, ru: env.MIRAGE_TELEGRAM_RU };
-  return { publish, siteUrl, legal, turnstileSiteKey: env.MIRAGE_TURNSTILE_SITE_KEY, umami, telegram };
+  return {
+    publish,
+    siteUrl,
+    legal,
+    turnstileSiteKey: env.MIRAGE_TURNSTILE_SITE_KEY,
+    umami,
+    telegram,
+    stage: env.MIRAGE_SITE_STAGE,
+    releaseUrl: env.MIRAGE_RELEASE_URL,
+  };
 }
