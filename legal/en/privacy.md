@@ -1,7 +1,7 @@
 ---
 title: Privacy Policy
-version: 0.4.1
-updated: 2026-12-06
+version: 0.5.0
+updated: 2026-12-09
 status: draft
 ---
 
@@ -23,7 +23,7 @@ We are established outside the European Union. The GDPR applies to us because we
 - **We do not see what you do in the browser.** Visited addresses, page contents and actions in profiles are not sent to our servers. Website traffic goes directly or through your proxy, never through us.
 - **Crash reports are on by default and scrubbed on the device** of addresses, file paths, IPs and proxy data. You can turn them off.
 - **Product analytics only with your consent.** The list of events is public.
-- **The website sets no analytics cookies.**
+- **The website counts visits without cookies.** Google Analytics, which uses cookies, runs only if you allow it in the website's banner.
 - **We do not sell data** or share it with advertising networks.
 - **Only an email address.** An account needs only an email address. Cloud features need it verified; you can sign in with Telegram and add the email later.
 
@@ -33,12 +33,19 @@ We are established outside the European Union. The GDPR applies to us because we
 
 | Data | Purpose | Legal basis (GDPR Art. 6) | Retention |
 |---|---|---|---|
-| Anonymous visit statistics (page, referrer, country, device type) without cookies or a persistent identifier | Learn which pages are useful | Legitimate interest | 24 months, aggregated |
-| CDN technical logs (IP, time, requested address) | Protection against attacks and abuse | Legitimate interest | up to 14 days |
+| Visit statistics (page, referrer, country, device type, browser) without cookies | Learn which pages are useful | Legitimate interest | 24 months |
+| Google Analytics, only if you allow it: pages viewed, scrolling, clicks on links and downloads, approximate location, device and browser, and a random identifier stored in cookies | Understand how visitors use the website over time | Consent | Cookies up to 2 years unless you withdraw consent; Google keeps the data for up to 14 months |
+| Hosting technical logs (IP, time, requested address) | Deliver the website, protection against attacks and abuse | Legitimate interest | up to 14 days |
 
-Website analytics run on Umami on our own server. It uses no cookies and does not recognise you on a return visit, so the website needs no cookie consent banner.
+**Statistics without cookies.** We count visits with Umami on our own server. It stores nothing in your browser. To tell visits apart it computes a one-way code from your IP address, browser type and a secret that changes every month, and keeps the code instead of the IP address. A return visit in the same month counts as the same visitor; the code cannot be turned back into your IP address. The website does not send these statistics when your browser asks sites not to track you (Do Not Track).
 
-**Roadmap votes.** To vote on the public roadmap you confirm your email with a link. We do not store the address: we keep a one-way code of it (HMAC-SHA256 with a server secret) so the same email counts once, the items you voted for, and one-way codes of your sign-in links. The link's code is kept in your browser's local storage on that device; the website sets no cookies for it.
+**Google Analytics only with consent.** The website asks once whether you allow Google Analytics. Until you press "Allow", the Google tag is not loaded and nothing is sent to Google. If you allow it, Google Analytics sets cookies (`_ga` and `_ga_…`) to recognise your browser on later visits; Google does not store IP addresses of visitors from the EU, the UK and Switzerland. We do not use Google advertising features, remarketing or Google Signals, and we do not connect these statistics to your Mirage account. You can change your choice at any time with "Cookie settings" at the bottom of every page; withdrawing consent deletes these cookies. If your browser sends the Global Privacy Control signal, we treat it as a refusal and do not ask.
+
+**Browser storage on the website.** Apart from Google Analytics cookies after your consent, the website stores only what a feature you use needs: your answer to the analytics question, and on the roadmap page the code of your sign-in link. Both are kept in your browser's local storage on that device and never sent to Google.
+
+The waitlist and roadmap forms are protected by Cloudflare Turnstile, which checks that a person sends the form using your IP address and browser signals. The waitlist and the roadmap votes are stored in a Cloudflare database.
+
+**Roadmap votes.** To vote on the public roadmap you confirm your email with a link. We do not store the address: we keep a one-way code of it (HMAC-SHA256 with a server secret) so the same email counts once, the items you voted for, and one-way codes of your sign-in links. The link's code is kept in your browser's local storage on that device.
 
 | Data | Purpose | Legal basis | Retention |
 |---|---|---|---|
@@ -117,12 +124,13 @@ We use processors that handle data on our behalf:
 
 | Processor | What it does | Data | Where |
 |---|---|---|---|
-| Vercel | Website hosting | IPs and requests to the website | USA and global network; EU Standard Contractual Clauses |
-| Cloudflare | DNS and attack protection in front of the website and the API | IPs and requests | USA and global network; EU Standard Contractual Clauses |
-| Server provider | Servers for the API, database and error reports | Account data, encrypted profile data, logs, crash reports | named before the cloud opens |
-| Backup storage | Encrypted database backups | Encrypted copies | named before the cloud opens |
-| Resend | Sends confirmation and notification emails | Email address, message text | sent from the EU (Ireland); a US company, EU Standard Contractual Clauses |
-| Zoho Mail | Mailboxes of our support, privacy and abuse addresses | Your emails to us | EU |
+| Vercel Inc. | Website hosting | IPs and requests to the website | USA and global network; EU-US Data Privacy Framework and EU Standard Contractual Clauses |
+| Cloudflare, Inc. | DNS; network protection in front of the API, error reports, statistics and update downloads; Turnstile check on website forms; storage of the waitlist and roadmap votes; storage of encrypted profile data, encrypted database backups and app updates | IPs and requests; waitlist and roadmap data (section 3.1, 3.2); encrypted copies | Backups stored in the EU; other data in the USA and global network; EU-US Data Privacy Framework and EU Standard Contractual Clauses |
+| netcup GmbH | Our server: the API, the database, crash reports (GlitchTip) and website statistics (Umami) run on it under our control | Account data, encrypted profile data, logs, crash reports, website statistics | Germany |
+| Second backup storage | A second copy of encrypted profile data | Encrypted copies | named here before it is used |
+| Resend (Plus Five Five, Inc.) | Sends confirmation and notification emails | Email address, message text, delivery status | USA; EU-US Data Privacy Framework and EU Standard Contractual Clauses |
+| Zoho Corporation B.V. | Mailboxes of our support, privacy and abuse addresses | Your emails to us | EU |
+| Google (Google Ireland Limited, Google LLC) | Google Analytics on the website, only with your consent | See section 3.1 | EU and USA; EU-US Data Privacy Framework |
 | Card payment provider | Card payments, taxes, refunds | Payment data, email, country, IP | named when connected |
 | NOWPayments | Crypto payment gateway | Invoice amount and order number; payment status, amount received, transaction id | named before crypto payments open |
 
@@ -132,7 +140,7 @@ This list is kept in this section and updated before any data is passed to a new
 
 ## 6. Transfers outside the EEA
 
-We are located in Ukraine, outside the European Economic Area, and Ukraine has no adequacy decision of the European Commission. Data you give us goes to us directly, and we protect it under the GDPR as described in this policy. Some processors are also located outside the EEA; transfers to them rely on the European Commission's Standard Contractual Clauses or an adequacy decision. Profile contents are transferred only in encrypted form.
+We are located in Ukraine, outside the European Economic Area, and Ukraine has no adequacy decision of the European Commission. Data you give us goes to us directly, and we protect it under the GDPR as described in this policy. Some processors are also located outside the EEA. Transfers to US processors rely on the EU-US Data Privacy Framework where the processor is certified under it, and on the European Commission's Standard Contractual Clauses in the processor's data processing agreement; the table in section 5 names the mechanism for each. Profile contents are transferred only in encrypted form.
 
 ## 7. Security
 

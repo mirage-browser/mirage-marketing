@@ -44,6 +44,7 @@ const ui = CONTENT_UI[locale];
       <h2 class="h">{t.footer.legal}</h2>
       <ul>
         {LEGAL_DOCS.map((doc) => <li><a href={pageHref(locale, `/legal/${doc}/`)}>{t.legal[doc]}</a></li>)}
+        <li data-consent-open hidden><a href="#consent">{t.footer.consentSettings}</a></li>
       </ul>
     </div>
     <div>

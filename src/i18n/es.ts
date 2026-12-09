@@ -44,6 +44,11 @@ export const ES_STRINGS: Pick<Strings, "meta" | "nav" | "footer" | "legal"> = {
     version: "Versión",
     updated: "Actualizado",
     draftNote: "Este documento es un borrador y puede cambiar antes de la beta pública.",
+    consentText:
+      "Este sitio cuenta las visitas sin cookies. ¿Podemos usar también Google Analytics, que instala cookies, para ver cómo se usa el sitio?",
+    consentAllow: "Permitir",
+    consentDeny: "No, gracias",
+    consentSettings: "Configuración de cookies",
   },
   legal: {
     privacy: "Política de privacidad",

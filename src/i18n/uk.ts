@@ -452,6 +452,11 @@ export const UK_STRINGS: Omit<Strings, "roadmap" | "pages" | "telemetry"> = {
     version: "Версія",
     updated: "Оновлено",
     draftNote: "Цей документ є чернеткою і може змінитися до публічної бети.",
+    consentText:
+      "Сайт рахує візити без cookies. Чи можна також увімкнути Google Analytics? Він ставить cookies, щоб бачити, як відвідувачі користуються сайтом.",
+    consentAllow: "Дозволити",
+    consentDeny: "Ні, дякую",
+    consentSettings: "Налаштування cookies",
   },
   legal: {
     privacy: "Політика конфіденційності",

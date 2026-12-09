@@ -564,6 +564,11 @@ const en = {
     version: "Version",
     updated: "Updated",
     draftNote: "This document is a draft and may change before the public beta.",
+    consentText:
+      "This site counts visits without cookies. May we also use Google Analytics, which sets cookies, to see how visitors use the site?",
+    consentAllow: "Allow",
+    consentDeny: "No thanks",
+    consentSettings: "Cookie settings",
   },
   legal: {
     privacy: "Privacy Policy",
@@ -1137,6 +1142,11 @@ const ru: Strings = {
     version: "Версия",
     updated: "Обновлено",
     draftNote: "Документ — черновик и может измениться до публичной беты.",
+    consentText:
+      "Сайт считает визиты без cookies. Можно также включить Google Analytics? Он ставит cookies, чтобы видеть, как посетители пользуются сайтом.",
+    consentAllow: "Разрешить",
+    consentDeny: "Нет, спасибо",
+    consentSettings: "Настройки cookies",
   },
   legal: {
     privacy: "Политика конфиденциальности",
