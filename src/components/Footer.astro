@@ -49,6 +49,7 @@ const ui = CONTENT_UI[locale];
     <div>
       <h2 class="h">{t.footer.contact}</h2>
       <ul>
+        <li><a href={pageHref(locale, "/about/")}>{t.footer.about}</a></li>
         <li><a href={pageHref(locale, "/support/")}>{t.nav.support}</a></li>
         <li><a href={`mailto:${contact}`}>{contact}</a></li>
         <TelegramLink wrap="li" locale={locale} place="footer" />

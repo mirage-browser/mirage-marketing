@@ -32,6 +32,7 @@ export const ES_STRINGS: Pick<Strings, "meta" | "nav" | "footer" | "legal"> = {
   footer: {
     tagline: "Navegador antidetect con perfiles cifrados de extremo a extremo.",
     telegram: "Novedades y chat en Telegram",
+    about: "Sobre el proyecto",
     legal: "Legal",
     product: "Producto",
     contact: "Contacto",
