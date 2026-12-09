@@ -29,6 +29,7 @@ export default defineConfig({
         ru: { label: "Русский", lang: "ru" },
       },
       customCss: ["./src/styles/theme.css"],
+      routeMiddleware: "./src/routeData.ts",
       // Long code lines wrap instead of scrolling sideways: a 320 px screen reads them without a
       // horizontal scroll that the keyboard cannot reach (WCAG 1.4.10, 2.1.1).
       expressiveCode: { defaultProps: { wrap: true, preserveIndent: true } },
