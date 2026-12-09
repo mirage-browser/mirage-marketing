@@ -55,6 +55,7 @@ export const PT_STRINGS: Pick<Strings, "meta" | "nav" | "footer" | "legal"> = {
     aup: "Política de Uso Aceitável",
     terms: "Termos de Serviço",
     refunds: "Política de Reembolso",
+    dpa: "Adendo de Processamento de Dados",
     "open-source": "Código aberto",
   } satisfies Record<LegalDoc, string>,
 };
@@ -774,6 +775,7 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
     aup: "O que você pode e não pode fazer com o Mirage Browser e o que acontece quando as regras são quebradas.",
     terms: "Os termos de uso do Mirage Browser, do serviço de nuvem e dos planos pagos.",
     refunds: "Quando e como o Mirage Browser reembolsa pagamentos de planos e complementos.",
+    dpa: "Como o Mirage Browser processa dados pessoais em espaços de equipe em nome de organizações (artigo 28 do GDPR).",
     "open-source":
       "Componentes open source do Mirage Browser, suas licenças e onde obter o código-fonte do núcleo do navegador.",
   },

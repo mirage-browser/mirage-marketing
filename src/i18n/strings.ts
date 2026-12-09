@@ -575,6 +575,7 @@ const en = {
     aup: "Acceptable Use Policy",
     terms: "Terms of Service",
     refunds: "Refund Policy",
+    dpa: "Data Processing Addendum",
     "open-source": "Open Source",
   } satisfies Record<LegalDoc, string>,
   legalDescriptions: {
@@ -583,6 +584,7 @@ const en = {
     aup: "What you may and may not do with Mirage Browser, and what happens when the rules are broken.",
     terms: "The terms for using Mirage Browser, its cloud service and paid plans.",
     refunds: "When and how Mirage Browser refunds payments for plans and add-ons.",
+    dpa: "How Mirage Browser processes personal data in team workspaces on behalf of organisations (GDPR Article 28).",
     "open-source":
       "Open-source components of Mirage Browser, their licences and where to get the source code of the browser core.",
   } satisfies Record<LegalDoc, string>,
@@ -1153,6 +1155,7 @@ const ru: Strings = {
     aup: "Правила использования",
     terms: "Условия обслуживания",
     refunds: "Политика возвратов",
+    dpa: "Соглашение об обработке данных",
     "open-source": "Открытый код",
   },
   legalDescriptions: {
@@ -1160,6 +1163,7 @@ const ru: Strings = {
     aup: "Что можно и нельзя делать с Mirage Browser и что бывает при нарушении правил.",
     terms: "Условия использования Mirage Browser, облачного сервиса и платных тарифов.",
     refunds: "Когда и как Mirage Browser возвращает деньги за тарифы и аддоны.",
+    dpa: "Как Mirage Browser обрабатывает персональные данные в командных пространствах по поручению организаций (ст. 28 GDPR).",
     "open-source":
       "Открытые компоненты Mirage Browser, их лицензии и где взять исходный код браузерного ядра.",
   },

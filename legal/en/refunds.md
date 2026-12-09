@@ -1,7 +1,7 @@
 ---
 title: Refund Policy
-version: 0.3.0
-updated: 2026-12-07
+version: 0.5.0
+updated: 2026-12-09
 status: draft
 ---
 
@@ -46,14 +46,23 @@ If the first payment was made from your Mirage balance, the refund returns the c
 
 Write to {{contact_email}} from your account email with the payment date and, if you like, the reason. We reply within 3 business days.
 
+- **Card (Paddle).** We ask Paddle to refund the card the payment came from, in full or in part; Paddle's receipt shows the refund. The money usually reaches the card within a few business days, depending on your bank. You can also contact Paddle about a card payment at paddle.net.
 - **Crypto.** We refund in USDT, the USD plan price on the payment date minus the network fee, to the address the payment came from. If that address belongs to an exchange that does not accept returns, confirm a new address by replying from your account email; we may ask for proof that you made the payment. We do not refund in a different currency or to a third party: this protects against fraud.
 
 After a refund the account moves to the free plan under the downgrade rules of the [Terms of Service](terms.md): cloud data above the limit is downloadable for 60 days.
 
 ## 6. Chargebacks
 
-Please write to us first: a refund through us is faster. An open chargeback suspends paid features of the account until it is resolved.
+Please write to us first: a refund through us is faster. Card disputes are handled by Paddle as the seller. An open chargeback suspends paid features of the account until it is resolved.
 
 ## 7. Mandatory consumer rights
 
-This policy does not limit rights granted by mandatory law of your country of residence. If you are a consumer in the EU or the UK, by paying you agree that access to the digital service starts immediately; section 1 still gives you 14 days to get a refund without giving a reason.
+This policy does not limit rights granted by mandatory law of your country of residence.
+
+**Right of withdrawal in the EU and the UK.** If you are a consumer there, you may withdraw from a purchase within 14 days of it without giving a reason. This covers a first payment, a new period you buy yourself and a balance top-up, but not an automatic renewal of a running subscription. At checkout you ask for access to start right after payment. If you then withdraw:
+
+- a first payment is refunded in full (section 1);
+- any other purchase is refunded minus the share of the price for the days you already had the Service;
+- an unspent top-up is refunded under section 2a, a top-up with spent credit minus the spent amount.
+
+To withdraw, send a clear statement to {{contact_email}} from your account email, for example: "I withdraw from my contract for [plan or top-up] bought on [date]. Name, account email." We confirm receipt and refund within 14 days, by the same means of payment (section 5). For card payments Paddle is the seller and its buyer terms also apply; we ask Paddle to make the refund.
