@@ -9,31 +9,32 @@ export const onRequest = defineRouteMiddleware((context) => {
   const url = new URL(context.url.pathname, site).href;
   const docsHome = new URL(route.locale ? `/docs/${route.locale}/` : "/docs/", site).href;
   const { title, description } = route.entry.data;
-  const graph = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "TechArticle",
-        headline: title,
-        ...(description ? { description } : {}),
-        inLanguage: route.lang,
-        url,
-        isPartOf: { "@type": "WebSite", name: "Mirage Browser documentation", url: docsHome },
-        publisher: { "@type": "Organization", name: "Mirage Browser", url: new URL("/", site).href },
-      },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Docs", item: docsHome },
-          ...(url === docsHome ? [] : [{ "@type": "ListItem", position: 2, name: title, item: url }]),
-        ],
-      },
-    ],
-  };
-  route.head.push({
-    tag: "script",
-    attrs: { type: "application/ld+json" },
-    // "<" escaped so a title can never close the script element.
-    content: JSON.stringify(graph).replace(/</g, "\\u003c"),
-  });
+  const objects = [
+    {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      headline: title,
+      ...(description ? { description } : {}),
+      inLanguage: route.lang,
+      url,
+      isPartOf: { "@type": "WebSite", name: "Mirage Browser documentation", url: docsHome },
+      publisher: { "@type": "Organization", name: "Mirage Browser", url: new URL("/", site).href },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Docs", item: docsHome },
+        ...(url === docsHome ? [] : [{ "@type": "ListItem", position: 2, name: title, item: url }]),
+      ],
+    },
+  ];
+  // One script per object, like the site's pages; "<" escaped so a title can never close the element.
+  for (const data of objects) {
+    route.head.push({
+      tag: "script",
+      attrs: { type: "application/ld+json" },
+      content: JSON.stringify(data).replace(/</g, "\\u003c"),
+    });
+  }
 });
