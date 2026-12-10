@@ -34,4 +34,4 @@ To restore, quit the app and put the folder back in the same place on the same c
 
 ## What leaves your computer
 
-Update checks and crash reports without personal data (you can turn crash reports off), plus what you turn on yourself: cloud sync of encrypted profiles and anonymous product statistics. See [Privacy and data](/docs/privacy/) for the details.
+Update checks, plus what you turn on yourself: crash reports without personal data, cloud sync of encrypted profiles and anonymous product statistics. See [Privacy and data](/docs/privacy/) for the details.

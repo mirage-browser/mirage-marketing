@@ -27,7 +27,7 @@ The image is published together with the public beta. Until then it is available
    sudo chown 10001 device.key
    ```
 
-   The runner works in the container as user 10001, so the file must belong to that user.
+   The runner works in the container as user 10001, so the file must belong to that user. It needs no Linux capabilities, so the file below drops them all.
 
    Keep a copy somewhere other than the server. Without this file the sealed data in the volume cannot be opened.
 
@@ -36,8 +36,11 @@ The image is published together with the public beta. Until then it is available
    ```yaml
    services:
      mirage:
-       image: mirage-headless
+       image: ghcr.io/mirage-browser/mirage-headless:v0.1.0@sha256:<digest>
        restart: unless-stopped
+       cap_drop: [ALL]
+       security_opt:
+         - no-new-privileges:true
        shm_size: 2gb
        stop_grace_period: 30s
        ports:
@@ -67,6 +70,27 @@ The image is published together with the public beta. Until then it is available
 The API now answers on `http://127.0.0.1:35000` of the server. `docker compose down` closes the browsers and saves their sessions first; give it the 30 seconds from the file above.
 
 Run one runner per data volume.
+
+## Versions, signature and updates
+
+Each release is published once as `ghcr.io/mirage-browser/mirage-headless:vX.Y.Z` and never replaced. There is no `latest` tag: put the version and its digest in `compose.yml`, as above, so the server runs exactly the image you checked. `docker buildx imagetools inspect ghcr.io/mirage-browser/mirage-headless:vX.Y.Z` prints the digest.
+
+Every image is signed by the Mirage build itself, without a stored key ([Sigstore](https://www.sigstore.dev/) keyless signing). Check that an image comes from the Mirage release workflow with [cosign](https://docs.sigstore.dev/cosign/system_config/installation/):
+
+```sh
+cosign verify ghcr.io/mirage-browser/mirage-headless@sha256:<digest> \
+  --certificate-identity-regexp '^https://github\.com/mirage-browser/mirage-app/\.github/workflows/headless-image\.yml@refs/tags/headless-v' \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com
+```
+
+The image also carries the list of its components (SBOM, SPDX) and the record of how it was built (SLSA provenance):
+
+```sh
+docker buildx imagetools inspect ghcr.io/mirage-browser/mirage-headless:vX.Y.Z --format '{{ json .SBOM }}'
+docker buildx imagetools inspect ghcr.io/mirage-browser/mirage-headless:vX.Y.Z --format '{{ json .Provenance }}'
+```
+
+To update, put the new version and digest in `compose.yml` and run `docker compose up -d`: the runner closes its browsers, saving their sessions, and the new one starts on the same volume. To roll back, put the previous version and digest back the same way. Keep a backup of the volume before a major version.
 
 ## Use it
 
@@ -123,6 +147,27 @@ export MIRAGE_LOCAL_API_URL=https://runner.example.com:35000    # TLS in the run
 Whoever holds the API key controls every profile on the runner, including its cookies and saved logins. Limit who can reach the port with a firewall as well.
 
 Selenium's `debuggerAddress` is not available from another machine: it is a port inside the container.
+
+## API keys
+
+On its first start the runner makes one key with every permission and saves it where the `mirage` command inside the container finds it (`mirage-headless key` prints it). Give scripts on other machines keys of their own, with only what they need, and take the first one away once you do not need it:
+
+```sh
+# Prints the new key once. Scopes: profiles:read, profiles:write, profiles:launch, proxies:read, proxies:write, mcp
+docker compose exec mirage mirage-headless keys create --name "scraper" --scope profiles:read --scope profiles:launch
+docker compose exec mirage mirage-headless keys list
+docker compose exec mirage mirage-headless keys revoke <id>
+```
+
+`--profile <id>` (repeat it) limits a key to those profiles. A revoked key stops working with the next request; the runner keeps running. Revoking the saved first key also removes its file, and the runner does not make a new all-powerful key on the next start.
+
+## Check its state
+
+```sh
+docker compose exec mirage mirage-headless status          # or --json for monitoring
+```
+
+It shows the version, whether the runner is signed in and its vault open, the last sync and its error, the plan and its limit, how many profiles run, the API ports and whether remote commands are on. It never shows profile names, pages, proxies or keys. With no runner running it exits with code 3.
 
 ## Sign in to your account
 

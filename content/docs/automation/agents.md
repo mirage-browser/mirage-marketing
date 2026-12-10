@@ -63,6 +63,7 @@ Restart the client. The first time it calls Mirage, the app asks **“Cursor wan
 | `snapshot`, `extract`, `screenshot` | Read the page |
 | `scroll`, `wait_for` | Scroll by screens or to an element; wait until text appears or disappears (up to 30 s). Allowed under read-only policies too |
 | `click`, `fill`, `press_key`, `select_option`, `hover` | Act on the page, if the policy lets the agent click and type. `select_option` picks dropdown options by value or label |
+| `hand_to_person` | Ask you to do a step yourself in the profile window: a captcha, a sign-in, a second factor or a payment |
 
 Clicks and typing move like a person: the cursor travels to each element along a curved path and keys come at uneven intervals, instead of jumping and typing at a machine-steady pace.
 
@@ -91,6 +92,10 @@ In a policy you can also set:
 When a step needs your answer, a card appears in **Agents → Approvals** with the action, the site and the agent's stated goal. **A** allows and **D** declines the focused card; you can add a reason the agent will see. *Allow such steps for 10 min* skips the next similar cards.
 
 Payments, credentials and access grants are confirmed one by one: there is no 10‑minute pass, and the button has to be held for a second. If nobody answers within 5 minutes, the step is declined.
+
+## Captchas and checks
+
+Mirage does not solve captchas or click through anti-bot checks. When the page shows one (reCAPTCHA, hCaptcha, Cloudflare Turnstile and the like), the agent cannot click or type on it and is told to hand the step to you. A card with the task appears in **Agents → Approvals**: pass the check yourself in the profile window, then press **Allow**. The agent takes a new look at the page and goes on. **Decline** tells it to stop. This card never gets a 10‑minute pass.
 
 ## Protected mode
 

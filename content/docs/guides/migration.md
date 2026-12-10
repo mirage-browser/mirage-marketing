@@ -1,11 +1,11 @@
 ---
-title: Move from Dolphin Anty or AdsPower
-description: Bring your profiles over from Dolphin Anty or AdsPower with their proxies, cookies, folders, tags and notes, and see what changes before you import.
+title: Move from another antidetect browser
+description: Bring your profiles over from Dolphin Anty, AdsPower, Multilogin, GoLogin or Octo Browser with their proxies, cookies, folders, tags and notes, and see what changes before you import.
 ---
 
-Mirage reads the profiles of Dolphin Anty and AdsPower and creates them in one step. Before anything is created you see how many profiles come across, what changes and what stays behind. The whole move can be undone with one button.
+Mirage reads the profiles of Dolphin Anty, AdsPower, Multilogin X, GoLogin and Octo Browser and creates them in one step. Before anything is created you see how many profiles come across, what changes and what stays behind. The whole move can be undone with one button.
 
-Open it from **Profiles**: **Move from Dolphin Anty or AdsPower…** on the empty list, or the command palette (`Ctrl+K`, type "move"). You can also drop an export file on the window.
+Open it from **Profiles**: **Move from another antidetect browser…** on the empty list, or the command palette (`Ctrl+K`, type "move"). You can also drop an export file on the window.
 
 ## From AdsPower
 
@@ -29,6 +29,18 @@ Cookies are not part of Dolphin's API. Export them in Dolphin (profile menu, **E
 
 You can also give Mirage JSON files saved from Dolphin's API (`GET /browser_profiles/{id}`), one profile or a list per file.
 
+## From Multilogin, GoLogin or Octo Browser
+
+These three keep profiles on their servers, so Mirage reads them through their APIs with a token you paste. Mirage sends the token only to that service's API host (`api.multilogin.com`, `api.gologin.com`, `app.octobrowser.net`), uses it once and does not keep it. Up to 1000 profiles are read in one go; profiles the token cannot open are counted in the preview.
+
+- Multilogin X: click “Info” at the bottom left of Multilogin and copy the API token (it works for 30 minutes), or paste an automation token. Automation needs Multilogin's Pro 10 plan or higher. The profiles you see in Multilogin come across, with their folder names.
+- GoLogin: open “API & MCP” in GoLogin's sidebar, then “API”, and create a token with “New Token”. GoLogin's API is on paid plans. Cookies come across with each profile.
+- Octo Browser: in the master account settings open the “Additional” tab and copy the API token. Octo's API is on the Base plan and above. Mirage reads 100 profiles per request to stay within Octo's request limits.
+
+What comes across: the name, notes, folder (GoLogin's other folders become tags), tags, the OS, start pages, the proxy with its login, password and change-IP link, the time zone, language and geolocation where you fixed them rather than taking them from the proxy, the WebRTC mode, and the GPU, screen, threads and memory as a hint for the new device. From GoLogin also the cookies and the Facebook account it parsed for the profile (see [Accounts](#accounts)). From Multilogin a fingerprint value counts only where its setting is “Custom”: otherwise Multilogin takes it from the proxy, and so does Mirage.
+
+Multilogin and Octo do not hand out cookies through their APIs. Export them there and drop the files on the profiles in Mirage, see [Extensions and cookies](../extensions-cookies/).
+
 ## Accounts
 
 The site login of a moved profile, its password and its 2FA key are kept encrypted on this computer with the profile. In the profile editor, **Advanced → Accounts** shows the site and the login, copies the password and shows the current 2FA code. The HUD over the profile window shows the 2FA code too; a click copies it.
@@ -44,7 +56,9 @@ Mirage does not copy the fingerprint from the file. A profile moved into Firefox
 The preview counts each of these:
 
 - 2FA keys that are not a base32 secret: keep them in your authenticator app;
-- provider-managed rotating proxies and SSH tunnels;
+- provider-managed rotating proxies (GoLogin's own proxies, Tor) and SSH tunnels;
+- SOCKS4 proxies and VPN connections: Mirage runs HTTP, HTTPS and SOCKS5 proxies;
+- GoLogin cookies the API did not hand out for a profile: export them in GoLogin;
 - AdsPower proxies given only by their number in AdsPower's proxy list;
 - cookies cut off by Excel's cell limit: export cookies separately;
 - Android and iOS devices: they become Windows, Mirage has desktop devices only for now;
