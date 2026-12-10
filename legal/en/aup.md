@@ -1,7 +1,7 @@
 ---
 title: Acceptable Use Policy
-version: 0.2.0
-updated: 2026-12-04
+version: 0.3.0
+updated: 2026-12-10
 status: draft
 ---
 
@@ -20,9 +20,11 @@ For example:
 - testing and checking websites, ads and localisation from different regions;
 - protecting privacy and separating personal and work environments;
 - collecting publicly available data in line with the law and website terms;
-- automating your own workflows, including with AI agents.
+- automating your own workflows, including with AI agents, under the policies and approvals you set for each profile.
 
 Many platforms limit the number of accounts or automation. Complying with the rules of the platforms you work on is your responsibility. Mirage does not make breaking those rules lawful.
+
+Mirage does not solve CAPTCHAs and does not get past website checks for you. When a website asks for a CAPTCHA, a sign-in, a second factor or a payment, or refuses a request, automation in Mirage stops and hands the profile to you; it does not change the proxy, fingerprint or account to try again.
 
 ## 2. Prohibited use
 
@@ -39,18 +41,22 @@ You must not use Mirage Browser, its cloud, API or SDK for:
 9. **Harassment, threats, stalking, doxxing** and sharing other people's intimate images without consent.
 10. **Trading in illegal goods and services**: drugs, unlicensed weapons, forged documents, stolen data.
 11. **Election interference** and coordinated disinformation campaigns using fake identities.
-12. **Infringing others' rights**: distributing protected content in breach of copyright, unlawful collection of personal data.
+12. **Infringing others' rights**: distributing protected content in breach of copyright; collecting personal data in bulk without a lawful basis (for example, under Articles 6, 9 and 14 of the EU General Data Protection Regulation).
 13. **Identity fraud**: opening or running accounts with stolen, bought, forged or synthetic identity documents or selfies, getting around identity checks (KYC) of banks, payment services, crypto exchanges and marketplaces, applying for loans or benefits under someone else's or an invented identity.
 14. **Networks of fake people**: running fake personas at scale, by hand, with scripts or with AI agents, to manipulate likes, reviews, ratings, recommendations, votes or public debate.
+15. **Ticket scalping**: using scripts, AI agents or many profiles to buy event tickets beyond the seller's posted limits, or to get around ticket queues, waiting rooms, purchase limits or other sales controls (for example, the US Better Online Ticket Sales Act).
+16. **Circumventing access controls**: solving or getting around CAPTCHAs, bot challenges, rate limits, paywalls, IP or account blocks and other measures a website uses to control access, including through third-party solving services, and changing proxies, fingerprints, profiles or accounts in order to continue after a website has refused access.
+17. **Ignoring a website owner**: continuing to automate a website after its owner has asked you, or us on their behalf, to stop (see section 5a).
 
 You also must not:
 
 - interfere with Mirage: attack our servers, circumvent plan limits and abuse protection, resell access to the cloud without an agreement with us;
 - create accounts in bulk to obtain trials or free quotas repeatedly;
+- disable or tamper with the app's automation safeguards (profile policies, approvals, the hand-over to a person, the categories of sites where automation is restricted) in order to do anything this policy prohibits;
 - use Mirage if the law of your country or sanctions prohibit you from doing so;
 - buy a plan if you live in, or pay from, a region where we do not take payments (see the [Terms of Service](terms.md), section 1), or on behalf of a person under sanctions.
 
-AI agents and scripts you connect to Mirage act on your behalf: this policy applies to what they do as if you did it yourself.
+AI agents and scripts you connect to Mirage act on your behalf: this policy applies to what they do as if you did it yourself. When you connect your own AI provider key to the assistant, you must also follow that provider's usage policies (for example, the Anthropic Usage Policy or the OpenAI Usage Policies); Mirage does not change or relax them.
 
 ## 3. How we learn about violations
 
@@ -79,6 +85,10 @@ If you disagree with a decision, reply to the email about it: a human will revie
 ## 5. Reporting abuse
 
 Write to {{abuse_email}}: what happened, when, links and evidence, and how to reach you. We respond to reports within 7 days. Knowingly false reports also violate this policy.
+
+## 5a. Requests from website owners
+
+If you own or operate a website and do not want it automated with Mirage, write to {{abuse_email}} from an address at the website's domain, or show us another way that you control the website, and tell us which pages and what kind of automation the request covers. We review each request within 7 days. If it is substantiated, we may add the website to a list of sites on which Mirage's automation features (scripts, the API, MCP and AI agents) stop, while people can still browse it by hand. We publish no names of users and cannot tell you who used Mirage on your website: we do not see what users do in their profiles. Requests made to harm a competitor rather than to protect a website are rejected.
 
 ## 6. Changes
 

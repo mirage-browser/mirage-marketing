@@ -236,7 +236,7 @@ const en = {
       },
       {
         q: "Can you see what I do in profiles?",
-        a: "No. Browsing traffic goes directly or through your proxy, never through us, and cloud profiles are end-to-end encrypted. Crash reports are scrubbed of addresses, paths and proxy data on your device, and you can turn them off.",
+        a: "No. Browsing traffic goes directly or through your proxy, never through us, and cloud profiles are end-to-end encrypted. Crash reports are sent only if you turn them on, and they are scrubbed of addresses, paths and proxy data on your device first.",
       },
       {
         q: "Do I need an account?",
@@ -448,9 +448,9 @@ const en = {
   telemetry: {
     title: "What the app reports",
     metaDescription:
-      "The complete list of what Mirage Browser sends: error reports you can turn off and opt-in product analytics, generated from the code.",
+      "The complete list of what Mirage Browser sends: opt-in error reports and opt-in product analytics, generated from the code.",
     lead: "Mirage sends two kinds of data, and you control both in Settings → Privacy. This list is generated from the code that validates every event, so it is always complete.",
-    crashTitle: "Error reports: on by default, can be turned off",
+    crashTitle: "Error reports: only if you turn them on",
     crashText:
       "When the app crashes or hits an error, it sends the error type, a stack trace of our own code, the app version, OS and architecture, and a random installation id. Before sending, the app replaces web addresses, file paths in your home folder, IP addresses, proxy credentials, email addresses and long tokens with ***. No crash dumps of memory are sent.",
     analyticsTitle: "Product analytics: only if you agree",
@@ -819,7 +819,7 @@ const ru: Strings = {
       },
       {
         q: "Вы видите, что я делаю в профилях?",
-        a: "Нет. Трафик сайтов идёт напрямую или через ваш прокси, не через нас, а облачные профили зашифрованы сквозным шифрованием. Отчёты о падениях очищаются от адресов, путей и данных прокси на вашем устройстве, и их можно выключить.",
+        a: "Нет. Трафик сайтов идёт напрямую или через ваш прокси, не через нас, а облачные профили зашифрованы сквозным шифрованием. Отчёты о падениях отправляются, только если вы их включите, и перед отправкой очищаются от адресов, путей и данных прокси на вашем устройстве.",
       },
       {
         q: "Нужен ли аккаунт?",
@@ -1028,9 +1028,9 @@ const ru: Strings = {
   telemetry: {
     title: "Что отправляет приложение",
     metaDescription:
-      "Полный список того, что отправляет Mirage Browser: отчёты об ошибках, которые можно выключить, и аналитика только с согласия. Сгенерирован из кода.",
+      "Полный список того, что отправляет Mirage Browser: отчёты об ошибках и аналитика, обе только с вашего согласия. Сгенерирован из кода.",
     lead: "Mirage отправляет два вида данных, оба управляются в «Настройки → Приватность». Список сгенерирован из кода, который проверяет каждое событие, поэтому он всегда полный.",
-    crashTitle: "Отчёты об ошибках: включены по умолчанию, можно выключить",
+    crashTitle: "Отчёты об ошибках: только если вы их включите",
     crashText:
       "При падении или ошибке приложение отправляет тип ошибки, стек вызовов нашего кода, версию приложения, ОС и архитектуру и случайный id установки. Перед отправкой адреса сайтов, пути в домашней папке, IP-адреса, логины и пароли прокси, почтовые адреса и длинные токены заменяются на ***. Дампы памяти не отправляются.",
     analyticsTitle: "Продуктовая аналитика: только с вашего согласия",

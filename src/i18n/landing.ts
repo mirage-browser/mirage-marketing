@@ -152,7 +152,7 @@ const en = {
       },
       {
         title: "Reports you control",
-        text: "Crash reports are cleaned of addresses, paths and proxy data on your device. Product analytics is off until you turn it on.",
+        text: "Crash reports and product analytics are both off until you turn them on. Crash reports are cleaned of addresses, paths and proxy data on your device.",
       },
     ],
     more: "What we can and cannot see, in full",
@@ -365,7 +365,7 @@ const ru: LandingStrings = {
       },
       {
         title: "Отчёты под вашим контролем",
-        text: "Отчёты об ошибках очищаются от адресов, путей и данных прокси на устройстве. Продуктовая аналитика выключена, пока вы её не включите.",
+        text: "Отчёты об ошибках и продуктовая аналитика выключены, пока вы их не включите. Отчёты очищаются от адресов, путей и данных прокси на устройстве.",
       },
     ],
     more: "Что мы видим и чего не видим, полностью",
