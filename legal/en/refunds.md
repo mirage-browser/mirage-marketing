@@ -1,7 +1,7 @@
 ---
 title: Refund Policy
-version: 0.5.0
-updated: 2026-12-09
+version: 0.6.0
+updated: 2026-12-10
 status: draft
 ---
 
@@ -24,9 +24,10 @@ If the first payment was made from your Mirage balance, the refund returns the c
 
 ## 2a. Balance top-ups
 
-- An unspent top-up can be refunded within 14 days of being credited. A top-up that has been partly spent is not refunded as money.
+- A top-up can be refunded within 14 days of being credited, also when part of it has been spent: we refund what is left of it. What you already spent from it stays spent and does not become a debt.
 - The bonus for that top-up is taken back on refund; if the bonus was already spent, its amount comes off the refund.
-- We refund in USDT the dollar amount of the top-up minus the spent bonus and the network fee, to the address the payment came from, under section 5.
+- We refund in USDT what is left of the top-up in dollars, minus the spent bonus and the network fee and never below zero, to the address the payment came from, under section 5.
+- If an unpaid invoice still holds credit from that top-up, we make the refund once the invoice is paid or expires.
 - Bonuses, referral rewards, promo credit and compensation are never refunded as money.
 - An invoice paid from the balance is refunded to the balance: the credit keeps its original expiry.
 
@@ -46,7 +47,7 @@ If the first payment was made from your Mirage balance, the refund returns the c
 
 Write to {{contact_email}} from your account email with the payment date and, if you like, the reason. We reply within 3 business days.
 
-- **Card (Paddle).** We ask Paddle to refund the card the payment came from, in full or in part; Paddle's receipt shows the refund. The money usually reaches the card within a few business days, depending on your bank. You can also contact Paddle about a card payment at paddle.net.
+- **Card (Paddle), once card payment is available.** We ask Paddle to refund the card the payment came from, in full or in part; Paddle's receipt shows the refund. The money usually reaches the card within a few business days, depending on your bank. You can also contact Paddle about a card payment at paddle.net.
 - **Crypto.** We refund in USDT, the USD plan price on the payment date minus the network fee, to the address the payment came from. If that address belongs to an exchange that does not accept returns, confirm a new address by replying from your account email; we may ask for proof that you made the payment. We do not refund in a different currency or to a third party: this protects against fraud.
 
 After a refund the account moves to the free plan under the downgrade rules of the [Terms of Service](terms.md): cloud data above the limit is downloadable for 60 days.
@@ -63,6 +64,6 @@ This policy does not limit rights granted by mandatory law of your country of re
 
 - a first payment is refunded in full (section 1);
 - any other purchase is refunded minus the share of the price for the days you already had the Service;
-- an unspent top-up is refunded under section 2a, a top-up with spent credit minus the spent amount.
+- a top-up is refunded under section 2a: what is left of it, minus the spent bonus and the network fee.
 
 To withdraw, send a clear statement to {{contact_email}} from your account email, for example: "I withdraw from my contract for [plan or top-up] bought on [date]. Name, account email." We confirm receipt and refund within 14 days, by the same means of payment (section 5). For card payments Paddle is the seller and its buyer terms also apply; we ask Paddle to make the refund.

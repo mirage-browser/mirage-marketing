@@ -1,7 +1,7 @@
 ---
 title: Terms of Service
-version: 0.9.0
-updated: 2026-12-09
+version: 0.10.0
+updated: 2026-12-10
 status: draft
 ---
 
@@ -39,7 +39,7 @@ The app includes open source components, including a browser core based on Firef
 ## 5. Plans, payment, trial
 
 - Plans, limits and prices are published on the website. The free plan requires no payment and has no time limit for as long as we offer it.
-- **Card payments: Paddle is the seller.** Where checkout offers payment by card, you buy the subscription from Paddle (Paddle.com Inc. for buyers in the USA, Paddle.com (Canada) Ltd. in Canada, Paddle.com Market Limited elsewhere), which resells it as the seller of record (Merchant of Record). Paddle shows the final price with applicable taxes before you pay, charges the card, issues the receipt and invoice, appears on your card statement and handles card refunds and chargebacks; Paddle's buyer terms apply to the payment. Card plans are paid monthly or yearly.
+- **Card payments: Paddle is the seller.** Card payment is not available yet: until checkout offers it, plans are paid with crypto. Once checkout offers payment by card, you buy the subscription from Paddle (Paddle.com Inc. for buyers in the USA, Paddle.com (Canada) Ltd. in Canada, Paddle.com Market Limited elsewhere), which resells it as the seller of record (Merchant of Record). Paddle shows the final price with applicable taxes before you pay, charges the card, issues the receipt and invoice, appears on your card statement and handles card refunds and chargebacks; Paddle's buyer terms apply to the payment. Card plans are paid monthly or yearly.
 - **Crypto payments and balance top-ups: we are the seller.** They are collected through NOWPayments (FD Transfers LLC). The network fee and the exchange rate at the moment of payment are shown on the invoice. Crypto plans are paid for three months or a year.
 - Card subscriptions renew automatically for the same period at the price then in force until you cancel. You can cancel at any time online, under Plan in the app, and keep access until the end of the paid period. A period paid with crypto or from the balance is three months or a year and does not renew by itself unless you turn on renewal from the Mirage balance (section 5a): we remind you 7, 3 and 1 days before it ends, and you extend it by paying again.
 - A new account receives a trial whose terms are shown at sign-up. One trial per person.
@@ -55,8 +55,8 @@ The app includes open source components, including a browser core based on Firef
 - **Auto-renewal from the balance.** When you turn it on (it is off by default) and the balance covers it, the period renews from the balance when it ends, with the same plan, seats and add-ons. You can turn auto-renewal off under Plan at any time. We announce an annual renewal from the balance 7 days ahead with the amount. If the balance falls short, we remind you 7, 3 and 1 days ahead and try to renew until the grace period (3 days) ends. Card subscriptions are never charged to the balance.
 - **Referral programme.** When an account you invited pays for a plan for the first time, you receive 20% of the part paid with money or bought credit, up to $50, valid for 12 months. Top-ups earn no reward. If the invited account's payment is refunded, the reward is taken back; a reward already spent becomes a debt that your next bonus credits pay off, and while it is open no new referral rewards are granted.
 - **Founders.** The first 1,000 accounts that pay for a plan get 30% off plan, seats and add-ons for 12 months from their first payment, as long as their subscription does not lapse beyond the grace period in that time. After 12 months the regular price applies. The discount does not add up with percentage promo codes: the larger one applies. If the first discounted payment is refunded within 14 days, the Founders place is released.
-- **Balance refunds.** Only an unspent top-up is refunded as money, under the [Refund Policy](refunds.md); bonuses, referral rewards, promo credit and compensation are never paid out. When an invoice paid from the balance is refunded, the credit returns to the balance with its original expiry.
-- **Account closure and suspension.** If you delete your account, the remaining balance is cancelled; you can ask for an unspent top-up to be refunded under the Refund Policy before that. If we close the account for violating the Acceptable Use Policy, the balance is cancelled unless the law requires otherwise. If we discontinue the Service, we refund unspent bought credit. While a chargeback is open on the account, top-ups are unavailable and the balance is kept until the dispute is resolved.
+- **Balance refunds.** Within 14 days, what is left of a top-up is refunded as money, minus the spent bonus and the network fee, under the [Refund Policy](refunds.md); bonuses, referral rewards, promo credit and compensation are never paid out. When an invoice paid from the balance is refunded, the credit returns to the balance with its original expiry.
+- **Account closure and suspension.** If you delete your account, the remaining balance is cancelled; you can ask for what is left of a top-up to be refunded under the Refund Policy before that. If we close the account for violating the Acceptable Use Policy, the balance is cancelled unless the law requires otherwise. If we discontinue the Service, we refund unspent bought credit. While a chargeback is open on the account, top-ups are unavailable and the balance is kept until the dispute is resolved.
 
 ## 6. Downgrades and lapsed payment
 
