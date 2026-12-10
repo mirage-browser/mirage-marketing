@@ -27,7 +27,7 @@ Headless-раннер — это Mirage без окна: тот же движо�
    sudo chown 10001 device.key
    ```
 
-   Раннер работает в контейнере от пользователя 10001, поэтому файл должен принадлежать ему.
+   Раннер работает в контейнере от пользователя 10001, поэтому файл должен принадлежать ему. Привилегии Linux раннеру не нужны, поэтому файл ниже отключает их все.
 
    Храните копию не на этом сервере. Без этого файла запечатанные данные в томе не открыть.
 
@@ -36,8 +36,11 @@ Headless-раннер — это Mirage без окна: тот же движо�
    ```yaml
    services:
      mirage:
-       image: mirage-headless
+       image: ghcr.io/mirage-browser/mirage-headless:v0.1.0@sha256:<digest>
        restart: unless-stopped
+       cap_drop: [ALL]
+       security_opt:
+         - no-new-privileges:true
        shm_size: 2gb
        stop_grace_period: 30s
        ports:
@@ -67,6 +70,27 @@ Headless-раннер — это Mirage без окна: тот же движо�
 API отвечает на `http://127.0.0.1:35000` сервера. `docker compose down` сначала закрывает браузеры и сохраняет их сессии; на это отведены 30 секунд из файла выше.
 
 На один том данных — один раннер.
+
+## Версии, подпись и обновления
+
+Каждый выпуск публикуется один раз как `ghcr.io/mirage-browser/mirage-headless:vX.Y.Z` и больше не меняется. Тега `latest` нет: впишите в `compose.yml` версию и её digest, как выше, чтобы сервер запускал ровно тот образ, который вы проверили. Digest печатает `docker buildx imagetools inspect ghcr.io/mirage-browser/mirage-headless:vX.Y.Z`.
+
+Каждый образ подписан самой сборкой Mirage, без хранимого ключа (подпись [Sigstore](https://www.sigstore.dev/) keyless). Проверить, что образ выпущен релизным workflow Mirage, можно [cosign](https://docs.sigstore.dev/cosign/system_config/installation/):
+
+```sh
+cosign verify ghcr.io/mirage-browser/mirage-headless@sha256:<digest> \
+  --certificate-identity-regexp '^https://github\.com/mirage-browser/mirage-app/\.github/workflows/headless-image\.yml@refs/tags/headless-v' \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com
+```
+
+В образе есть список компонентов (SBOM, SPDX) и запись о том, как он собран (SLSA provenance):
+
+```sh
+docker buildx imagetools inspect ghcr.io/mirage-browser/mirage-headless:vX.Y.Z --format '{{ json .SBOM }}'
+docker buildx imagetools inspect ghcr.io/mirage-browser/mirage-headless:vX.Y.Z --format '{{ json .Provenance }}'
+```
+
+Чтобы обновиться, впишите в `compose.yml` новую версию и digest и выполните `docker compose up -d`: раннер закроет браузеры, сохранив их сессии, и новый запустится на том же томе. Откат — так же, вернув прежние версию и digest. Перед мажорной версией сделайте копию тома.
 
 ## Работа
 
@@ -123,6 +147,27 @@ export MIRAGE_LOCAL_API_URL=https://runner.example.com:35000    # TLS в сам�
 Тот, у кого есть ключ API, управляет всеми профилями раннера, включая их cookie и сохранённые входы. Ограничьте доступ к порту ещё и файрволом.
 
 `debuggerAddress` для Selenium с другой машины недоступен: это порт внутри контейнера.
+
+## Ключи API
+
+При первом запуске раннер делает один ключ со всеми правами и сохраняет его там, где его находит команда `mirage` в контейнере (`mirage-headless key` печатает его). Скриптам на других машинах выдайте собственные ключи только с нужными правами, а первый отзовите, когда он больше не нужен:
+
+```sh
+# Печатает новый ключ один раз. Права: profiles:read, profiles:write, profiles:launch, proxies:read, proxies:write, mcp
+docker compose exec mirage mirage-headless keys create --name "scraper" --scope profiles:read --scope profiles:launch
+docker compose exec mirage mirage-headless keys list
+docker compose exec mirage mirage-headless keys revoke <id>
+```
+
+`--profile <id>` (можно повторять) ограничивает ключ этими профилями. Отозванный ключ перестаёт работать со следующего запроса, раннер при этом не останавливается. Если отозвать сохранённый первый ключ, его файл тоже удаляется, и при следующем запуске раннер не сделает новый ключ со всеми правами.
+
+## Состояние раннера
+
+```sh
+docker compose exec mirage mirage-headless status          # или --json для мониторинга
+```
+
+Команда показывает версию, вошёл ли раннер в аккаунт и открыто ли хранилище, последнюю синхронизацию и её ошибку, тариф и его лимит, сколько профилей запущено, порты API и включены ли удалённые команды. Имён профилей, страниц, прокси и ключей в выводе нет. Если раннер не запущен, код выхода 3.
 
 ## Вход в аккаунт
 

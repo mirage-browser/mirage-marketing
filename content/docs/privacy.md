@@ -10,11 +10,11 @@ This page summarises what leaves your computer. The [privacy policy](/legal/priv
 - The sites you visit, page contents and what you do in profiles.
 - Cookies, site storage, fingerprints, proxy settings and recordings, unless you turn on cloud sync; then they are encrypted on your device with keys we do not have.
 
-## Crash reports: on by default
+## Crash reports: only if you agree
 
 When the app crashes, it sends the error type, the stack trace of the app's own code, the app version, the operating system and an anonymous install ID. Before sending, the app removes site addresses, paths in your home folder, IP addresses, proxy logins and passwords, email addresses and long tokens. Memory dumps are never sent.
 
-Turn crash reports off in the app settings.
+Crash reports are off until you tick "Send crash reports" on the first start or in the app settings. Untick it there at any time. A crash that happens before you agree is not sent later.
 
 ## Product analytics: only if you agree
 

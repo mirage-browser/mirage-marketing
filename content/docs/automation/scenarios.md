@@ -74,7 +74,12 @@ A `target` says which element a step works with. Use the way a person would desc
 | `testId` | `data-testid` |
 | `css` | A CSS selector, when nothing else fits |
 
-`exact: true` matches the whole text only. `nth` picks the n-th match from 0; without it the first one is used.
+`exact: true` matches the whole text only. A target must match exactly one element: if it matches several (two
+"Delete" buttons, say), the step fails with "the target is ambiguous" and clicks nothing, rather than guess.
+Make the target narrower (`exact`, a `css` around it), or pick one on purpose with `nth`, counting from 0.
+
+Scenarios saved before Mirage made targets strict keep `"legacyFirstMatch": true`: their ambiguous targets still
+take the first match, and every run logs a warning. Make their targets unique, then remove the flag.
 
 ## Steps
 
@@ -143,5 +148,6 @@ Changes to the code do not go back to the scenario.
 
 - A run takes at most 100,000 steps, counting every pass of a loop.
 - `http` only goes to `http://` and `https://` addresses and reads at most 5 MB of a reply. It leaves the way the profile's browser does: through its proxy, and not at all while the proxy is down. It shares the profile's cookies for the address. A step with `direct: true` goes from this device's own IP and sends no cookies: use it only for your own services, such as a webhook on your network. No `http` step goes to this computer (`localhost`, `127.0.0.1`, `[::1]`) or to link-local addresses such as `169.254.169.254`, and every redirect is checked the same way: a page cannot use a scenario to reach the services on your computer. Addresses on your local network stay allowed.
+- A scenario never solves captchas or clicks through anti-bot checks. When a step that clicks, types or scrolls meets a page that shows one (reCAPTCHA, hCaptcha, Cloudflare Turnstile and the like), the run waits and says so in the log: pass the check yourself in the profile window, and the scenario goes on. If nobody passes it in 5 minutes, the step fails. Invisible widgets that ask nothing do not stop a run.
 - The log keeps the first 100 and the last 300 lines of a run; the app keeps the last 200 runs.
 - A scenario has at most 1,000 steps at each level and the app keeps up to 500 scenarios.

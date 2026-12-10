@@ -14,7 +14,7 @@ Mirage Browser keeps many browser profiles apart: each one has its own fingerpri
 
 - [Profiles](./guides/profiles/): create, launch, edit and check profiles, templates, trash, moving profiles to another computer and reopening them after a crash.
 - [Proxies](./guides/proxies/): add a list, check, assign to profiles and change the IP of mobile proxies.
-- [Move from Dolphin Anty or AdsPower](./guides/migration/): profiles with proxies, cookies, folders and tags, and an honest list of what changes.
+- [Move from another antidetect browser](./guides/migration/): Dolphin Anty, AdsPower, Multilogin, GoLogin and Octo Browser profiles with proxies, cookies, folders and tags, and an honest list of what changes.
 - [Extensions and cookies](./guides/extensions-cookies/): an extension library for all profiles, cookie import and export.
 - [Cloud sync](./guides/cloud/): sign in, end-to-end encrypted sync, recovery key and approving new devices.
 - [Synchronizer](./guides/synchronizer/): repeat actions from one window in many.

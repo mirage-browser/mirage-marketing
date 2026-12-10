@@ -22,6 +22,15 @@ Mirage shows how many lines it recognized, which are duplicates and which have e
 
 **Add one proxy** opens a form for a single proxy with a name, tags and a change-IP link.
 
+## Choose a provider
+
+Mirage works with any proxy you have. Where the proxy comes from is up to you, and it matters:
+
+- Residential and mobile IPs are often other people's home devices and phones. Good providers get the owners' consent, pay them and do not let traffic into their home network. Others use free apps that quietly turn phones into proxies, or infected TV boxes and routers.
+- Sites see the proxy's traffic as yours. If an IP is part of a botnet, your accounts share its reputation.
+- Ask the provider where its IPs come from and how owners agree, whether it checks its customers, how it handles abuse reports, and where it is registered. Avoid providers that cannot answer.
+- Datacenter and ISP proxies come from hosting companies and carriers, not from people's devices.
+
 ## Check proxies
 
 **Check** and **Check all** measure latency and find the exit IP, its country and city, and its type: residential, mobile or data center. The state column shows **Working**, **Slow**, **Not working** or **IP changed**.
