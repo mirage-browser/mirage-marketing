@@ -497,7 +497,7 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
       },
       {
         q: "Vocês veem o que eu faço nos perfis?",
-        a: "Não. O tráfego de navegação vai direto ou pelo seu proxy, nunca por nós, e os perfis na nuvem são criptografados de ponta a ponta. Os relatórios de falha são limpos de endereços, caminhos e dados de proxy no seu dispositivo, e você pode desligá-los.",
+        a: "Não. O tráfego de navegação vai direto ou pelo seu proxy, nunca por nós, e os perfis na nuvem são criptografados de ponta a ponta. Os relatórios de falha só são enviados se você ligá-los e, antes do envio, são limpos de endereços, caminhos e dados de proxy no seu dispositivo.",
       },
       {
         q: "Preciso de uma conta?",
@@ -667,9 +667,9 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
   telemetry: {
     title: "O que o app envia",
     metaDescription:
-      "A lista completa do que o Mirage Browser envia: relatórios de erro que você pode desligar e análise de produto opcional, gerada a partir do código.",
+      "A lista completa do que o Mirage Browser envia: relatórios de erro e análise de produto, ambos opcionais, gerada a partir do código.",
     lead: "O Mirage envia dois tipos de dados, e você controla os dois em Configurações → Privacidade. Esta lista é gerada a partir do código que valida cada evento, então está sempre completa.",
-    crashTitle: "Relatórios de erro: ligados por padrão, podem ser desligados",
+    crashTitle: "Relatórios de erro: só se você ligá-los",
     crashText:
       "Quando o app trava ou encontra um erro, ele envia o tipo do erro, o stack trace do nosso próprio código, a versão do app, o sistema e a arquitetura e um id aleatório da instalação. Antes de enviar, o app troca por *** endereços web, caminhos de arquivos na sua pasta pessoal, endereços IP, credenciais de proxy, emails e tokens longos. Nenhum dump de memória é enviado.",
     analyticsTitle: "Análise de produto: só se você concordar",
@@ -848,7 +848,7 @@ export const PT_LANDING_MAIN: Omit<LandingStrings, "nav" | "tour"> = {
       },
       {
         title: "Relatórios sob o seu controle",
-        text: "Os relatórios de falha são limpos de endereços, caminhos e dados de proxy no seu dispositivo. A análise de produto fica desligada até você ligá-la.",
+        text: "Os relatórios de falha e a análise de produto ficam desligados até você ligá-los. Os relatórios são limpos de endereços, caminhos e dados de proxy no seu dispositivo.",
       },
     ],
     more: "O que podemos e não podemos ver, por completo",

@@ -1,6 +1,6 @@
 ---
 title: Privacy Policy
-version: 0.7.1
+version: 0.8.0
 updated: 2026-12-10
 status: draft
 ---
@@ -21,7 +21,7 @@ We are established outside the European Union. The GDPR applies to us because we
 
 - **Profile contents are encrypted on your device.** Cookies, site storage, fingerprints, proxy settings, names and notes of cloud profiles and Blackbox recordings leave your device only encrypted with keys we do not have. We cannot read them, and we cannot recover them if you lose your recovery key.
 - **We do not see what you do in the browser.** Visited addresses, page contents and actions in profiles are not sent to our servers. Website traffic goes directly or through your proxy, never through us.
-- **Crash reports are on by default and scrubbed on the device** of addresses, file paths, IPs and proxy data. You can turn them off.
+- **Crash reports only if you turn them on.** They are scrubbed on the device of addresses, file paths, IPs and proxy data. You can turn them off again at any time.
 - **Product analytics only with your consent.** The list of events is public.
 - **The website counts visits without cookies.** Google Analytics, which uses cookies, runs only if you allow it in the website's banner.
 - **We do not sell data** or share it with advertising networks.
@@ -68,7 +68,7 @@ The app works without an account. In this mode profiles, proxies, the activity l
 | Data | Purpose | Legal basis | Retention |
 |---|---|---|---|
 | Update checks for the app and the browser core: version, OS, architecture, channel (stable or beta) | Deliver updates | Performance of contract | Logs up to 14 days |
-| Crash report: error type, stack trace of the app's code, version, OS and architecture, anonymous installation id; web addresses, paths in your home folder, IPs, proxy logins and passwords, email addresses and long tokens are replaced with `***` before sending; no memory dumps are sent | Find and fix bugs | Legitimate interest; can be turned off in settings | 90 days |
+| Crash report: error type, stack trace of the app's code, version, OS and architecture, anonymous installation id; web addresses, paths in your home folder, IPs, proxy logins and passwords, email addresses and long tokens are replaced with `***` before sending; no memory dumps are sent; sent only if you turned crash reports on | Find and fix bugs | Consent (including for reading the installation id stored on your device); can be withdrawn in settings | 90 days |
 | Product events, if you turned analytics on: event name, version, plan, anonymous installation id | Improve the product | Consent; can be withdrawn in settings | 13 months |
 
 You do not have to give us any personal data: the app works without an account. An account needs an email address (or a Telegram sign-in) because sign-in, recovery and the cloud depend on it; without it only local features are available.

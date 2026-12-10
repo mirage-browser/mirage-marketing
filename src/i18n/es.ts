@@ -496,7 +496,7 @@ export const ES_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
       },
       {
         q: "¿Podéis ver lo que hago en los perfiles?",
-        a: "No. El tráfico de navegación va directo o por tu proxy, nunca por nosotros, y los perfiles en la nube están cifrados de extremo a extremo. Los informes de fallos se limpian de direcciones, rutas y datos de proxy en tu dispositivo, y puedes desactivarlos.",
+        a: "No. El tráfico de navegación va directo o por tu proxy, nunca por nosotros, y los perfiles en la nube están cifrados de extremo a extremo. Los informes de fallos solo se envían si los activas y, antes de enviarse, se limpian de direcciones, rutas y datos de proxy en tu dispositivo.",
       },
       {
         q: "¿Necesito una cuenta?",
@@ -667,9 +667,9 @@ export const ES_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
   telemetry: {
     title: "Qué envía la app",
     metaDescription:
-      "La lista completa de lo que envía Mirage Browser: informes de errores que puedes desactivar y analítica de producto opcional, generada a partir del código.",
+      "La lista completa de lo que envía Mirage Browser: informes de errores y analítica de producto, ambos opcionales, generada a partir del código.",
     lead: "Mirage envía dos tipos de datos, y controlas ambos en Ajustes → Privacidad. Esta lista se genera a partir del código que valida cada evento, así que siempre está completa.",
-    crashTitle: "Informes de errores: activados por defecto, se pueden desactivar",
+    crashTitle: "Informes de errores: solo si los activas",
     crashText:
       "Cuando la app se cierra de golpe o encuentra un error, envía el tipo de error, la traza de nuestro propio código, la versión de la app, el sistema y la arquitectura, y un id aleatorio de la instalación. Antes de enviarlo, la app sustituye por *** direcciones web, rutas de archivos de tu carpeta personal, direcciones IP, credenciales de proxy, emails y tokens largos. No se envían volcados de memoria.",
     analyticsTitle: "Analítica de producto: solo si aceptas",
@@ -843,7 +843,7 @@ export const ES_LANDING_MAIN: Omit<LandingStrings, "nav" | "tour"> = {
       },
       {
         title: "Informes que controlas tú",
-        text: "Los informes de fallos se limpian de direcciones, rutas y datos de proxy en tu dispositivo. La analítica de producto está desactivada hasta que la actives.",
+        text: "Los informes de fallos y la analítica de producto están desactivados hasta que los actives. Los informes se limpian de direcciones, rutas y datos de proxy en tu dispositivo.",
       },
     ],
     more: "Qué podemos y qué no podemos ver, completo",
