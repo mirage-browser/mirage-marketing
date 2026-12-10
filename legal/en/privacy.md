@@ -1,7 +1,7 @@
 ---
 title: Privacy Policy
-version: 0.7.0
-updated: 2026-12-09
+version: 0.7.1
+updated: 2026-12-10
 status: draft
 ---
 
@@ -92,7 +92,7 @@ Cloud data of inactive free accounts (no sign-in for 12 months) is deleted after
 
 ### 3.5. Payments
 
-**Card payments (Paddle).** Where checkout offers payment by card, Paddle sells you the subscription as the seller of record (Merchant of Record) and is an independent controller of what you enter on its checkout page: card details, name, email, country, postcode or billing address and your IP address. Paddle's own privacy notice applies to that data. We send Paddle the plan, seats and add-ons, a discount if one applies, and our internal account and invoice identifiers so the payment reaches the right account; we do not send your email. We receive from Paddle the transaction and subscription identifiers, the plan, amounts, currency, and the status of payments, refunds and chargebacks. Card numbers never reach us.
+**Card payments (Paddle).** Card payment is not available yet. Once checkout offers it, Paddle sells you the subscription as the seller of record (Merchant of Record) and is an independent controller of what you enter on its checkout page: card details, name, email, country, postcode or billing address and your IP address. Paddle's own privacy notice applies to that data. We send Paddle the plan, seats and add-ons, a discount if one applies, and our internal account and invoice identifiers so the payment reaches the right account; we do not send your email. We receive from Paddle the transaction and subscription identifiers, the plan, amounts, currency, and the status of payments, refunds and chargebacks. Card numbers never reach us.
 
 **Crypto payments (NOWPayments).** For a crypto payment or a balance top-up we create an invoice at NOWPayments with the amount in US dollars, our invoice number, a description (the plan and period, or "balance top-up") and the address to return to after payment. We send no name or email. You pay on the NOWPayments page; NOWPayments receives your wallet address, IP address and anything you enter there under its own privacy policy. We receive the payment identifier, its status and the amount received. If you ask for a refund in crypto, the address you confirm for it stays in our support mailbox. Blockchain transactions are public and cannot be deleted.
 
