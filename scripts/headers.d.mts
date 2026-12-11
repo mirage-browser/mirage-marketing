@@ -10,7 +10,7 @@ export declare function securityHeaders(opts: {
   scripts: string[];
   umamiSrc?: string | undefined;
   wasm?: boolean;
-  paddle?: "sandbox" | "production";
+  paddle?: "sandbox" | "production" | "disabled";
 }): Record<string, string>;
-export declare function paymentPageCsp(dist: string): string | undefined;
+export declare function paymentPageCsp(dist: string): string;
 export declare function inlineScriptsIn(dir: string): string[];

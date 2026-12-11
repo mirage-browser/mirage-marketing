@@ -9,6 +9,7 @@ import { fileURLToPath } from "node:url";
 const TURNSTILE = "https://challenges.cloudflare.com";
 /** The GTM container loader, plus the endpoints Google Analytics and Ads tags call. */
 const GOOGLE_TAG = "https://www.googletagmanager.com";
+const PAYMENT_PAGE = "pay/index.html";
 const GOOGLE_ENDPOINTS = [
   GOOGLE_TAG,
   "https://www.google-analytics.com",
@@ -40,16 +41,18 @@ export const sha256 = (text) => `'sha256-${createHash("sha256").update(text, "ut
 export function securityHeaders({ scripts, umamiSrc, wasm = false, paddle }) {
   const umami = umamiSrc && !paddle ? new URL(umamiSrc).origin : undefined;
   const hashes = [...new Set(scripts.map(sha256))].sort();
+  const paddleEnabled = paddle === "sandbox" || paddle === "production";
+  const google = paddle ? [] : GOOGLE_ENDPOINTS;
   const prefix = paddle === "sandbox" ? "sandbox-" : "";
   const paddleCdn = `https://${prefix}cdn.paddle.com`;
   const paddleBuy = `https://${prefix}buy.paddle.com`;
-  const externalScripts = paddle ? ["https://cdn.paddle.com"] : [TURNSTILE, GOOGLE_TAG];
-  const externalStyles = paddle ? ` ${paddleCdn}` : "";
-  const externalImages = paddle ? [paddleCdn] : GOOGLE_ENDPOINTS;
-  const externalConnections = paddle
+  const externalScripts = paddleEnabled ? ["https://cdn.paddle.com"] : paddle ? [] : [TURNSTILE, GOOGLE_TAG];
+  const externalStyles = paddleEnabled ? ` ${paddleCdn}` : "";
+  const externalImages = paddleEnabled ? [paddleCdn] : google;
+  const externalConnections = paddleEnabled
     ? [`https://${prefix}api.paddle.com`, `https://${prefix}create-checkout.paddle.com`, paddleBuy, paddleCdn]
-    : GOOGLE_ENDPOINTS;
-  const frames = paddle ? `${paddleBuy} ${paddleCdn}` : TURNSTILE;
+    : google;
+  const frames = paddleEnabled ? `${paddleBuy} ${paddleCdn}` : paddle ? "'none'" : TURNSTILE;
   const csp = [
     "default-src 'self'",
     // `wasm`: the documentation search (Pagefind) compiles a WebAssembly module.
@@ -92,15 +95,17 @@ export function buildHeaders({ paymentCsp, ...opts }) {
 
 /** The payment page needs only its own hashes and the Paddle environment baked into the page. */
 export function paymentPageCsp(dist) {
-  const html = readFileSync(join(dist, "pay", "index.html"), "utf8");
-  const paddle = /data-paddle-environment="(sandbox|production)"/.exec(html)?.[1];
-  if (!paddle) return undefined;
+  const html = readFileSync(join(dist, PAYMENT_PAGE), "utf8");
+  const paddle = /data-paddle-environment="(sandbox|production)"/.exec(html)?.[1] ?? "disabled";
   return securityHeaders({ scripts: inlineScripts(html), paddle })["Content-Security-Policy"];
 }
 
-/** Bodies of every executable inline script in the HTML pages under a folder. */
+/** Bodies of executable inline scripts for the site policy. The payment page uses its own hashes. */
 export function inlineScriptsIn(dir) {
-  return htmlFiles(dir).flatMap((f) => inlineScripts(readFileSync(f, "utf8")));
+  const payment = join(dir, PAYMENT_PAGE);
+  return htmlFiles(dir)
+    .filter((f) => f !== payment)
+    .flatMap((f) => inlineScripts(readFileSync(f, "utf8")));
 }
 
 function htmlFiles(dir) {

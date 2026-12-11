@@ -1,5 +1,14 @@
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { buildHeaders, securityHeaders } from "../scripts/headers.mjs";
+import {
+  buildHeaders,
+  inlineScriptsIn,
+  paymentPageCsp,
+  securityHeaders,
+  sha256,
+} from "../scripts/headers.mjs";
 import { vercelRoutes } from "../scripts/vercel-output.mjs";
 import { loadSiteConfig } from "../src/lib/config.js";
 import { checkoutPaymentUrl } from "../src/lib/paddle-checkout.js";
@@ -74,4 +83,26 @@ it("allows only the selected Paddle environment, only on /pay/ on both hosts", (
   expect(path.test("/billing/")).toBe(false);
   expect(sandboxCsp).toContain("frame-src https://sandbox-buy.paddle.com https://sandbox-cdn.paddle.com;");
   expect(sandboxCsp).toContain("frame-ancestors 'none'");
+});
+
+it("keeps payment script hashes out of the site policy, including when checkout is disabled", () => {
+  const dir = mkdtempSync(join(tmpdir(), "mirage-payment-csp-"));
+  try {
+    const siteScripts = Array.from({ length: 22 }, (_, i) => `site${i}()`);
+    writeFileSync(join(dir, "index.html"), siteScripts.map((s) => `<script>${s}</script>`).join(""));
+    mkdirSync(join(dir, "pay"));
+    writeFileSync(join(dir, "pay", "index.html"), "<script>payment()</script>");
+    const site = securityHeaders({
+      scripts: inlineScriptsIn(dir),
+      umamiSrc: "https://stats.mirage-browser.app/stats.js",
+    })["Content-Security-Policy"]!;
+    const payment = paymentPageCsp(dir);
+    expect(`  Content-Security-Policy: ${site}`.length).toBeLessThanOrEqual(2000);
+    expect(site).not.toContain(sha256("payment()"));
+    expect(payment).toContain(sha256("payment()"));
+    expect(payment).not.toContain("paddle.com");
+    expect(payment).not.toContain("googletagmanager.com");
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
