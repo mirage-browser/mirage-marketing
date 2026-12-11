@@ -1,6 +1,6 @@
 ---
 title: Terms of Service
-version: 0.11.0
+version: 0.12.0
 updated: 2026-12-10
 status: draft
 ---
@@ -61,9 +61,9 @@ The app includes open source components, including a browser core based on Firef
 
 ## 6. Downgrades and lapsed payment
 
-If after a downgrade, the end of a trial or a lapsed payment your cloud data exceeds the new plan's limit, the excess stays available for download to local profiles for 60 days. We remind you on days 1, 30, 50 and 59, then the cloud copy of the excess is deleted. Local copies on your devices are not affected.
+If after a downgrade, the end of a trial or a lapsed payment your cloud data exceeds the new plan's limit, the excess stays available for download to local profiles for 60 days. We remind you on days 1, 30, 50 and 59. Before removing anything for a lapsed payment we check with the payment provider that the payment really did not go through; if the provider reports a payment or cannot be reached, nothing is removed until a later check confirms it. On day 60 the cloud copy of the excess is removed: it is hidden from your devices, no longer counts toward your limits, and we keep it for 30 more days. If in that time your plan has room for it again (you pay, upgrade or free up space), it comes back with its history, sharing and snapshots, the earliest removed first and as much as fits; a profile you moved to the trash does not come back. After the 30 days it is deleted for good. Local copies on your devices are not affected.
 
-Cloud data of a free account with no sign-in for 12 months is deleted after three email warnings.
+Cloud data of a free account with no sign-in for 12 months is removed after three email warnings and kept hidden for 30 days. If you or a member of your team sign in or sync in that time, it comes back; after that it is deleted.
 
 ## 7. Acceptable use
 

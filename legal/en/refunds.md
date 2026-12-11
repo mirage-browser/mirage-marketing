@@ -1,6 +1,6 @@
 ---
 title: Refund Policy
-version: 0.6.0
+version: 0.6.1
 updated: 2026-12-10
 status: draft
 ---
@@ -50,7 +50,7 @@ Write to {{contact_email}} from your account email with the payment date and, if
 - **Card (Paddle), once card payment is available.** We ask Paddle to refund the card the payment came from, in full or in part; Paddle's receipt shows the refund. The money usually reaches the card within a few business days, depending on your bank. You can also contact Paddle about a card payment at paddle.net.
 - **Crypto.** We refund in USDT, the USD plan price on the payment date minus the network fee, to the address the payment came from. If that address belongs to an exchange that does not accept returns, confirm a new address by replying from your account email; we may ask for proof that you made the payment. We do not refund in a different currency or to a third party: this protects against fraud.
 
-After a refund the account moves to the free plan under the downgrade rules of the [Terms of Service](terms.md): cloud data above the limit is downloadable for 60 days.
+After a refund the account moves to the free plan under the downgrade rules of the [Terms of Service](terms.md): cloud data above the limit is downloadable for 60 days and is then kept hidden for 30 more days before it is deleted.
 
 ## 6. Chargebacks
 

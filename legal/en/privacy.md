@@ -81,14 +81,14 @@ The anonymous installation id is a random number created at install time. It is 
 |---|---|---|---|
 | Email, password hash or linked sign-in method, two-factor settings | Sign-in and account recovery | Performance of contract | While the account exists |
 | Device list: device name, OS, last activity time, device public key | Approve new devices and protect the account | Performance of contract | Until the device is removed |
-| Encrypted profile and workspace data | Sync between devices and with your team | Performance of contract | While you keep it; data above the plan limit is download-only for 60 days, then deleted |
+| Encrypted profile and workspace data | Sync between devices and with your team | Performance of contract | While you keep it; data above the plan limit is download-only for 60 days, then hidden and kept 30 more days so it can come back, then deleted |
 | Unencrypted service metadata: identifiers, sizes, revision numbers, change times | Sync, quotas, conflict resolution | Performance of contract | Together with the data |
 | Team activity log: event type, time, identifiers, IP truncated to /24 (IPv6 /48); event details are encrypted with the workspace key | Security and audit for team administrators | Performance of contract; legitimate interest | Log period of the plan (7 days to 2 years) |
 | Sign-in sessions: IP address and browser (user agent) at sign-in | Show your active sessions and spot a stolen sign-in | Performance of contract; legitimate interest | Until the session ends or is signed out |
 | Server logs: IP, time, requested address, status code, no request bodies | Security and diagnostics | Legitimate interest | 14 days |
 | Abuse signals: sign-ups per IP, chargebacks, complaints | Protection against fraud and spam | Legitimate interest | Up to 12 months after the case is closed |
 
-Cloud data of inactive free accounts (no sign-in for 12 months) is deleted after three email warnings sent 30, 7 and 1 days in advance.
+Cloud data of inactive free accounts (no sign-in for 12 months) is removed after three email warnings sent 30, 7 and 1 days in advance. A removed cloud copy, whether above the plan limit or of an inactive account, is hidden from your devices and kept for 30 days so that it can come back; then it is deleted, unless the law requires us to keep it longer.
 
 ### 3.5. Payments
 
