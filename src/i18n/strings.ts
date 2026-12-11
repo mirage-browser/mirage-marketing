@@ -402,6 +402,12 @@ const en = {
         "Plan still not updated after an hour? Write to support from your account email. Never send card details to anyone.",
       support: "Contact support",
     },
+    pay: {
+      title: "Pay for Mirage Browser",
+      help: "If the Paddle checkout does not open, return to Mirage Browser and open the payment link again.",
+      unavailable:
+        "Card checkout is unavailable here. Return to Mirage Browser to see available payment methods.",
+    },
     notFound: {
       title: "Page not found",
       text: "The page you're looking for doesn't exist.",
@@ -981,6 +987,12 @@ const ru: Strings = {
       stuck:
         "Тариф не обновился и через час? Напишите в поддержку с почты аккаунта. Никому не присылайте данные карты.",
       support: "Написать в поддержку",
+    },
+    pay: {
+      title: "Оплата Mirage Browser",
+      help: "Если окно оплаты Paddle не открылось, вернитесь в Mirage Browser и откройте ссылку на оплату ещё раз.",
+      unavailable:
+        "Оплата картой здесь недоступна. Вернитесь в Mirage Browser, чтобы увидеть доступные способы оплаты.",
     },
     notFound: {
       title: "Страница не найдена",

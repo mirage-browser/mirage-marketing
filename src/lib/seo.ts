@@ -78,7 +78,7 @@ export const PARTIAL_PATHS: Record<PartialLocale, readonly string[]> = {
 };
 
 /** Pages without a preview image of their own: they use the site-wide one. */
-const OG_SKIP = /^\/(?:(?:ru|uk|pt|es)\/)?(?:waitlist|billing|404|docs)\//;
+const OG_SKIP = /^\/(?:(?:ru|uk|pt|es)\/)?(?:waitlist|billing|pay|404|docs)\//;
 
 /** The link preview of a page, by its address. scripts/og-images.mjs draws every /og/ image a built page names. */
 export function ogImagePath(pagePath: string): string {
@@ -110,7 +110,11 @@ export function snippet(text: string): string {
 }
 
 /** Pages that exist only in English: the legal texts are binding in English alone. */
-const ENGLISH_ONLY_PATHS: readonly string[] = ["/404/", ...LEGAL_DOCS.map((doc) => `/legal/${doc}/`)];
+const ENGLISH_ONLY_PATHS: readonly string[] = [
+  "/404/",
+  "/pay/",
+  ...LEGAL_DOCS.map((doc) => `/legal/${doc}/`),
+];
 
 /** Languages a page exists in, English first. Paths outside the index exist in English and Russian. */
 export function pageLocales(path: string): Locale[] {
@@ -124,7 +128,7 @@ export function pageHref(locale: Locale, path: string): string {
 }
 
 /** Pages that read a token from the URL or only confirm an action: never indexed. */
-export const NOINDEX_PREFIXES: readonly string[] = ["/waitlist/", "/billing/", "/404/"];
+export const NOINDEX_PREFIXES: readonly string[] = ["/waitlist/", "/billing/", "/pay/", "/404/"];
 
 export function localized(locale: Locale, path: string): string {
   return locale === "en" ? path : `/${locale}${path}`;
