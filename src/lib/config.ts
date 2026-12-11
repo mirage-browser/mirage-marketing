@@ -14,6 +14,13 @@ const envSchema = z.object({
   // Public base URL of the update bucket: channels/desktop/latest*.yml and releases/desktop/<version>/.
   MIRAGE_RELEASE_URL: z.url().startsWith("https://").optional(),
   MIRAGE_SITE_URL: z.url().optional(),
+  MIRAGE_PADDLE_CLIENT_TOKEN: z.preprocess(
+    (value) => (value === "" ? undefined : value),
+    z
+      .string()
+      .regex(/^(test|live)_[a-zA-Z0-9]+$/)
+      .optional(),
+  ),
   MIRAGE_OPERATOR_NAME: z.string().min(1).optional(),
   MIRAGE_OPERATOR_COUNTRY_EN: z.string().min(1).optional(),
   MIRAGE_OPERATOR_COUNTRY_RU: z.string().min(1).optional(),
@@ -40,6 +47,7 @@ export type SiteEnv = z.infer<typeof envSchema>;
 export interface SiteConfig {
   publish: boolean;
   siteUrl: string;
+  paddle: { environment: "sandbox" | "production"; token: string } | undefined;
   legal: Record<"en" | "ru", LegalVars>;
   turnstileSiteKey: string | undefined;
   umami: { src: string; websiteId: string } | undefined;
@@ -53,6 +61,14 @@ const PREVIEW_URL = PUBLIC_SITE_URL;
 export function loadSiteConfig(raw: Record<string, string | undefined>): SiteConfig {
   const env = envSchema.parse(raw);
   const publish = env.MIRAGE_SITE_PUBLISH === "1";
+  const token = env.MIRAGE_PADDLE_CLIENT_TOKEN;
+  const prefix = publish ? "live_" : "test_";
+  if (token && !token.startsWith(prefix)) {
+    throw new Error(`MIRAGE_PADDLE_CLIENT_TOKEN must start with ${prefix} for this build`);
+  }
+  const paddle: SiteConfig["paddle"] = token
+    ? { environment: publish ? "production" : "sandbox", token }
+    : undefined;
   const missing: string[] = [];
   const need = (key: keyof SiteEnv, preview: string): string => {
     const value = env[key];
@@ -103,6 +119,7 @@ export function loadSiteConfig(raw: Record<string, string | undefined>): SiteCon
   return {
     publish,
     siteUrl,
+    paddle,
     legal,
     turnstileSiteKey: env.MIRAGE_TURNSTILE_SITE_KEY,
     umami,

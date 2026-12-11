@@ -64,6 +64,8 @@ jobs:
           MIRAGE_SITE_PUBLISH: ${{ vars.MIRAGE_SITE_PUBLISH || '1' }}
           MIRAGE_SITE_URL: ${{ vars.MIRAGE_SITE_URL || 'https://mirage-browser.app' }}
           MIRAGE_PAYMENTS_OPEN: ${{ vars.MIRAGE_PAYMENTS_OPEN }}
+          # Even with indexing disabled this workflow deploys to Vercel production.
+          MIRAGE_PADDLE_CLIENT_TOKEN: ${{ vars.MIRAGE_SITE_PUBLISH != '0' && vars.MIRAGE_PADDLE_CLIENT_TOKEN || '' }}
           MIRAGE_OPERATOR_NAME: ${{ vars.MIRAGE_OPERATOR_NAME }}
           MIRAGE_OPERATOR_COUNTRY_EN: ${{ vars.MIRAGE_OPERATOR_COUNTRY_EN || 'Ukraine' }}
           MIRAGE_OPERATOR_COUNTRY_RU: ${{ vars.MIRAGE_OPERATOR_COUNTRY_RU || 'Украина' }}

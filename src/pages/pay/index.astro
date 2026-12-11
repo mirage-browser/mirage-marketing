@@ -1,0 +1,53 @@
+---
+import MessagePage from "../../components/MessagePage.astro";
+import { STRINGS } from "../../i18n/strings.js";
+import { siteConfig } from "../../lib/site.js";
+
+const { paddle } = siteConfig();
+const en = STRINGS.en.pages.pay;
+const ru = STRINGS.ru.pages.pay;
+---
+<MessagePage locale="en" path="/pay/" title={en.title}>
+  <p data-paddle-token={paddle?.token} data-paddle-environment={paddle?.environment}>
+    {paddle ? en.help : en.unavailable}
+  </p>
+  <p><a href="/support/">{STRINGS.en.pages.billing.support}</a></p>
+  <hr />
+  <div lang="ru">
+    <h2>{ru.title}</h2>
+    <p>{paddle ? ru.help : ru.unavailable}</p>
+    <p><a href="/ru/support/">{STRINGS.ru.pages.billing.support}</a></p>
+  </div>
+</MessagePage>
+
+<script>
+  import { checkoutPaymentUrl } from "../../lib/paddle-checkout.js";
+
+  interface PaddleWindow extends Window {
+    Paddle?: {
+      Environment: { set(environment: "sandbox"): void };
+      Initialize(options: { token: string }): void;
+    };
+  }
+
+  const config = document.querySelector<HTMLElement>("[data-paddle-token]");
+  const token = config?.dataset.paddleToken;
+  const paymentUrl = checkoutPaymentUrl(location.href);
+  if (config && token && paymentUrl) {
+    history.replaceState(history.state, "", paymentUrl);
+    const script = document.createElement("script");
+    script.src = "https://cdn.paddle.com/paddle/v2/paddle.js";
+    script.addEventListener(
+      "load",
+      () => {
+        const paddle = (window as PaddleWindow).Paddle;
+        if (!paddle) return;
+        if (config.dataset.paddleEnvironment === "sandbox") paddle.Environment.set("sandbox");
+        // Paddle opens the payment link's transaction itself when initialized.
+        paddle.Initialize({ token });
+      },
+      { once: true },
+    );
+    document.head.append(script);
+  }
+</script>

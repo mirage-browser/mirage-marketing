@@ -4,6 +4,7 @@ export declare function vercelRoutes(
   headers: Record<string, string>,
   docsCsp?: string,
   api?: string,
+  paymentCsp?: string,
 ): Record<string, unknown>[];
 
 export const IP_FUNCTION: string;

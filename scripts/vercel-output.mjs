@@ -6,7 +6,7 @@
 import { copyFileSync, cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { inlineScriptsIn, securityHeaders } from "./headers.mjs";
+import { inlineScriptsIn, paymentPageCsp, securityHeaders } from "./headers.mjs";
 
 /**
  * The waitlist and roadmap API runs on Cloudflare Pages Functions with D1 and is not ported to Vercel yet.
@@ -32,11 +32,14 @@ export function httpsOrigin(value, name = "MIRAGE_API_ORIGIN") {
  * the pages under /docs/: their search compiles WebAssembly, which the rest of the site does not allow. With `api`, the waitlist and roadmap API is served
  * from that deployment (the Cloudflare functions in functions/) under the site's own address.
  */
-export function vercelRoutes(headers, docsCsp, api) {
+export function vercelRoutes(headers, docsCsp, api, paymentCsp) {
   return [
     { src: "/(.*)", headers, continue: true },
     ...(docsCsp
       ? [{ src: "^/docs(?:/.*)?$", headers: { "Content-Security-Policy": docsCsp }, continue: true }]
+      : []),
+    ...(paymentCsp
+      ? [{ src: "^/pay/?$", headers: { "Content-Security-Policy": paymentCsp }, continue: true }]
       : []),
     // Fingerprinted assets never change under the same name.
     {
@@ -88,6 +91,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
           headers,
           docsCsp,
           httpsOrigin(process.env.MIRAGE_API_ORIGIN, "MIRAGE_API_ORIGIN"),
+          paymentPageCsp(dist),
         ),
       },
       null,

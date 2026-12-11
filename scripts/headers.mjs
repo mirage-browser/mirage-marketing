@@ -37,19 +37,29 @@ export function inlineScripts(html) {
 export const sha256 = (text) => `'sha256-${createHash("sha256").update(text, "utf8").digest("base64")}'`;
 
 /** Security headers for a set of inline script bodies and an optional Umami script URL, as name → value. */
-export function securityHeaders({ scripts, umamiSrc, wasm = false }) {
-  const umami = umamiSrc ? new URL(umamiSrc).origin : undefined;
+export function securityHeaders({ scripts, umamiSrc, wasm = false, paddle }) {
+  const umami = umamiSrc && !paddle ? new URL(umamiSrc).origin : undefined;
   const hashes = [...new Set(scripts.map(sha256))].sort();
+  const prefix = paddle === "sandbox" ? "sandbox-" : "";
+  const paddleCdn = `https://${prefix}cdn.paddle.com`;
+  const paddleBuy = `https://${prefix}buy.paddle.com`;
+  const externalScripts = paddle ? ["https://cdn.paddle.com"] : [TURNSTILE, GOOGLE_TAG];
+  const externalStyles = paddle ? ` ${paddleCdn}` : "";
+  const externalImages = paddle ? [paddleCdn] : GOOGLE_ENDPOINTS;
+  const externalConnections = paddle
+    ? [`https://${prefix}api.paddle.com`, `https://${prefix}create-checkout.paddle.com`, paddleBuy, paddleCdn]
+    : GOOGLE_ENDPOINTS;
+  const frames = paddle ? `${paddleBuy} ${paddleCdn}` : TURNSTILE;
   const csp = [
     "default-src 'self'",
     // `wasm`: the documentation search (Pagefind) compiles a WebAssembly module.
-    `script-src 'self' ${[...(wasm ? ["'wasm-unsafe-eval'"] : []), ...hashes, TURNSTILE, GOOGLE_TAG, ...(umami ? [umami] : [])].join(" ")}`,
+    `script-src 'self' ${[...(wasm ? ["'wasm-unsafe-eval'"] : []), ...hashes, ...externalScripts, ...(umami ? [umami] : [])].join(" ")}`,
     // Astro and Starlight put styles in attributes and <style> blocks.
-    "style-src 'self' 'unsafe-inline'",
-    `img-src 'self' data: ${GOOGLE_ENDPOINTS.join(" ")}`,
+    `style-src 'self' 'unsafe-inline'${externalStyles}`,
+    `img-src 'self' data: ${externalImages.join(" ")}`,
     "font-src 'self' data:",
-    `connect-src 'self'${umami ? ` ${umami}` : ""} ${GOOGLE_ENDPOINTS.join(" ")}`,
-    `frame-src ${TURNSTILE}`,
+    `connect-src 'self'${umami ? ` ${umami}` : ""} ${externalConnections.join(" ")}`,
+    `frame-src ${frames}`,
     "frame-ancestors 'none'",
     "object-src 'none'",
     "base-uri 'self'",
@@ -71,9 +81,21 @@ export function securityHeaders({ scripts, umamiSrc, wasm = false }) {
 }
 
 /** The _headers file (Cloudflare Pages) for a set of inline script bodies and an optional Umami script URL. */
-export function buildHeaders(opts) {
+export function buildHeaders({ paymentCsp, ...opts }) {
   const lines = Object.entries(securityHeaders(opts)).map(([name, value]) => `  ${name}: ${value}`);
-  return ["/*", ...lines, ""].join("\n");
+  // Pages combines overlapping rules unless the more specific rule removes the inherited header.
+  const payment = paymentCsp
+    ? ["", "/pay/", "  ! Content-Security-Policy", `  Content-Security-Policy: ${paymentCsp}`]
+    : [];
+  return ["/*", ...lines, ...payment, ""].join("\n");
+}
+
+/** The payment page needs only its own hashes and the Paddle environment baked into the page. */
+export function paymentPageCsp(dist) {
+  const html = readFileSync(join(dist, "pay", "index.html"), "utf8");
+  const paddle = /data-paddle-environment="(sandbox|production)"/.exec(html)?.[1];
+  if (!paddle) return undefined;
+  return securityHeaders({ scripts: inlineScripts(html), paddle })["Content-Security-Policy"];
 }
 
 /** Bodies of every executable inline script in the HTML pages under a folder. */
@@ -90,7 +112,11 @@ function htmlFiles(dir) {
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const dist = fileURLToPath(new URL("../dist/", import.meta.url));
   const scripts = inlineScriptsIn(dist);
-  const headers = buildHeaders({ scripts, umamiSrc: process.env.MIRAGE_UMAMI_SRC });
+  const headers = buildHeaders({
+    scripts,
+    umamiSrc: process.env.MIRAGE_UMAMI_SRC,
+    paymentCsp: paymentPageCsp(dist),
+  });
   writeFileSync(join(dist, "_headers"), headers);
   console.warn(`_headers written (${new Set(scripts.map(sha256)).size} inline script hashes)`);
 }
