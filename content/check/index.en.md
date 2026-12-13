@@ -40,6 +40,8 @@ The check lists the addresses WebRTC returned and marks whether the public one m
 
 The fingerprint values are read and shown in your browser and are not sent anywhere. To show your public IP address, country and time zone, the page makes one request to our server, because a browser cannot see its own public address. Our code does not save the address or write it to a log. To find the public address WebRTC reveals, your browser also asks a public STUN server run by Cloudflare, as it would on any site that tests for this leak. The page sets no cookies and does not keep the result. Close the tab and it is gone.
 
+To show the DNS resolvers your browser uses, the page looks up three random names under our domain, and our name server notes which resolvers asked. It keeps the resolvers' addresses, not yours, for 10 minutes so the page can read them, then deletes them. If your resolvers belong to your internet provider while you use a proxy, read [what a DNS leak is](/blog/what-is-a-dns-leak-in-proxy/).
+
 ## Why does my fingerprint matter?
 
 A fingerprint lets a site recognize a browser on a later visit even after cookies are cleared. That is useful against fraud and a problem for privacy. It also matters at work: when you keep separate browser profiles for different clients, shops or test regions, each profile should look like one ordinary, consistent device.

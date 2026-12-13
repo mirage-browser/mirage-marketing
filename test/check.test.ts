@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { probeToken } from "../src/lib/check/collect.js";
 import handler from "../scripts/vercel-ip-function.mjs";
 import {
   compareTimeZones,
@@ -39,6 +40,14 @@ describe("browser check: comparisons", () => {
     expect(compareWebrtc(["192.168.1.20", "abc.local"], "203.0.113.7")).toBe("unknown");
     expect(compareWebrtc(["2001:db8::7"], "203.0.113.7")).toBe("unknown");
     expect(compareWebrtc(["203.0.113.7"], null)).toBe("unknown");
+  });
+});
+
+describe("browser check: DNS probe", () => {
+  it("makes tokens the name server and the API accept", () => {
+    const tokens = new Set(Array.from({ length: 50 }, () => probeToken()));
+    expect(tokens.size).toBe(50);
+    for (const t of tokens) expect(t).toMatch(/^[a-z0-9]{24}$/);
   });
 });
 

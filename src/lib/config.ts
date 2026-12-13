@@ -33,6 +33,12 @@ const envSchema = z.object({
   // Self-hosted Umami: no cookies, no persistent id. Off when unset.
   MIRAGE_UMAMI_SRC: z.url().optional(),
   MIRAGE_UMAMI_WEBSITE_ID: z.uuid().optional(),
+  // The browser check's DNS probe zone, e.g. leak.mirage-browser.app; off when unset. Its
+  // results come through /api/check/dns/, which MIRAGE_DNS_CHECK_API routes to the Cloud API.
+  MIRAGE_DNS_CHECK_ZONE: z
+    .string()
+    .regex(/^(?:[a-z0-9-]+\.)+[a-z]{2,}$/)
+    .optional(),
 });
 
 export type SiteEnv = z.infer<typeof envSchema>;
@@ -46,6 +52,7 @@ export interface SiteConfig {
   telegram: Record<"en" | "ru", string | undefined>;
   stage: "waitlist" | "beta";
   releaseUrl: string | undefined;
+  dnsCheckZone: string | undefined;
 }
 
 const PREVIEW_URL = PUBLIC_SITE_URL;
@@ -109,5 +116,6 @@ export function loadSiteConfig(raw: Record<string, string | undefined>): SiteCon
     telegram,
     stage: env.MIRAGE_SITE_STAGE,
     releaseUrl: env.MIRAGE_RELEASE_URL,
+    dnsCheckZone: env.MIRAGE_DNS_CHECK_ZONE,
   };
 }

@@ -710,6 +710,7 @@ export const UK_CONTENT: Partial<ContentUi> = {
     rtcNone: "WebRTC не повернув жодної адреси",
     rtcPublic: "публічна",
     rtcLocal: "локальна",
+    dnsNone: "Жоден резолвер не дійшов до нашого DNS-сервера вчасно. Запустіть перевірку ще раз.",
   },
   useCasesTitle: "Для чого команди використовують Mirage Browser?",
   useCasesDescription:

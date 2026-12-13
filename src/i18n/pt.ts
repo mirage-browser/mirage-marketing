@@ -166,6 +166,7 @@ export const PT_CONTENT: Partial<ContentUi> = {
     rtcNone: "O WebRTC não retornou endereços",
     rtcPublic: "público",
     rtcLocal: "local",
+    dnsNone: "Nenhum resolver chegou ao nosso servidor DNS a tempo. Execute a verificação de novo.",
   },
   useCasesTitle: "Para que as equipes usam o Mirage Browser?",
   useCasesDescription:

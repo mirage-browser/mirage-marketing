@@ -40,6 +40,8 @@ La comprobación enumera las direcciones que devolvió WebRTC y marca si la púb
 
 Los valores de la huella se leen y se muestran en tu navegador y no se envían a ninguna parte. Para mostrar tu dirección IP pública, país y zona horaria, la página hace una petición a nuestro servidor, porque un navegador no puede ver su propia dirección pública. Nuestro código no guarda la dirección ni la escribe en un registro. Para encontrar la dirección pública que revela WebRTC, tu navegador también consulta un servidor STUN público de Cloudflare, como en cualquier sitio que pruebe esta fuga. La página no usa cookies y no guarda el resultado. Cierra la pestaña y desaparece.
 
+Para mostrar los resolvers DNS que usa tu navegador, la página consulta tres nombres aleatorios de nuestro dominio y nuestro servidor DNS anota qué resolvers preguntaron. Guarda las direcciones de los resolvers, no la tuya, durante 10 minutos para que la página pueda leerlas y luego las borra. Si con un proxy tus resolvers son los de tu proveedor de internet, lee [qué es una fuga de DNS](/blog/what-is-a-dns-leak-in-proxy/).
+
 ## ¿Por qué importa mi huella?
 
 Una huella permite a un sitio reconocer un navegador en una visita posterior incluso después de borrar las cookies. Eso sirve contra el fraude y es un problema para la privacidad. También importa en el trabajo: cuando mantienes perfiles de navegador separados para distintos clientes, tiendas o regiones de prueba, cada perfil debe parecer un dispositivo normal y coherente.
