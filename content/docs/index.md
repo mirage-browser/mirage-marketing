@@ -32,7 +32,7 @@ Mirage Browser keeps many browser profiles apart: each one has its own fingerpri
 
 ## Self-hosted server
 
-- [Self-hosted server](./self-hosted/): run the Mirage server on your own machine (Enterprise), back it up and update it.
+- [Self-hosted server](./self-hosted/): run the Mirage server on your own machine with a Mirage licence, back it up and update it.
 
 ## Help
 

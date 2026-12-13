@@ -346,6 +346,30 @@ Close the browser gracefully; resolves when it has exited
 - `409`: [`Problem`](#problem)
 - `503`: [`Problem`](#problem)
 
+## `POST /v1/profiles/{id}/open-urls`
+
+Open links in new tabs of the running profile; its open tabs stay
+
+| Parameter | In | Type | Required | Notes |
+|---|---|---|---|---|
+| `id` | path | `string` | yes | Min length 1. Max length 64. |
+
+**Request body**
+
+| Field | Type | Required | Notes |
+|---|---|---|---|
+| `urls` | array of `string` | yes |  |
+
+**Responses**
+
+- `200`: `object`
+- `400`: [`Problem`](#problem)
+- `401`: [`Problem`](#problem)
+- `403`: [`Problem`](#problem)
+- `404`: [`Problem`](#problem)
+- `409`: [`Problem`](#problem)
+- `503`: [`Problem`](#problem)
+
 ## `POST /v1/profiles/{id}/markers`
 
 Put a mark with an optional note in the profile's Blackbox recording
@@ -899,6 +923,7 @@ Ids of the profile's extensions in the order the browser loads them
 | `tagIds` | array of `string` | yes |  |
 | `proxyId` | `string` or `null` | yes |  |
 | `coreKind` | `string` | yes |  |
+| `os` | `"windows"`, `"macos"`, `"linux"` or `null` | yes |  |
 | `createdAt` | `string` (date-time) | yes |  |
 | `updatedAt` | `string` (date-time) | yes |  |
 | `lastLaunchedAt` | `string` (date-time) or `null` | yes |  |

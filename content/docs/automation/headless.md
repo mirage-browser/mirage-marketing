@@ -163,6 +163,8 @@ Whoever holds the API key controls every profile on the runner, including its co
 
 Selenium's `debuggerAddress` is not available from another machine: it is a port inside the container.
 
+Starting a profile through this address returns an endpoint like `wss://runner.example.com/v1/browser?token=…` (for a Chromium profile also `cdpEndpoint`, `…/v1/cdp?token=…`). Pass it to `firefox.connect` or `chromium.connectOverCDP` as it is. The token works once and waits 5 minutes for the first connection; after that, start the profile again for a new one.
+
 ## API keys
 
 On its first start the runner makes one key with every permission and saves it where the `mirage` command inside the container finds it (`mirage-headless key` prints it). Give scripts on other machines keys of their own, with only what they need, and take the first one away once you do not need it:
@@ -225,6 +227,7 @@ Only one runner can use a data volume at a time. A second one refuses to start.
 | `MIRAGE_DEVICE_KEY_FILE` | Device key file, 32 random bytes in base64. Created on the first start if missing | `/data/device.key` |
 | `MIRAGE_LISTEN_HOST`, `MIRAGE_LISTEN_PORT` | Where the runner listens for clients | `0.0.0.0`, `35000` |
 | `MIRAGE_PUBLIC_URL` | The address clients use, when it differs: a reverse proxy or a remapped port | — |
+| `MIRAGE_RELAY` | `1` reaches clients through the Mirage server when the runner has no public address (behind NAT): the runner keeps one outgoing link to the server, signed in as this device, and session addresses name the relay. TLS ends on the Mirage server, so the server can see the traffic | off |
 | `MIRAGE_TLS_CERT_FILE`, `MIRAGE_TLS_KEY_FILE` | Serve TLS with these PEM files | — |
 | `MIRAGE_ALLOW_PLAINTEXT` | `1` allows plain HTTP on a non-loopback address | `1`, because the published port decides who reaches it |
 | `MIRAGE_CORE_PATH` | Browser core for Firefox profiles | the core in the image |
