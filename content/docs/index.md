@@ -30,6 +30,10 @@ Mirage Browser keeps many browser profiles apart: each one has its own fingerpri
 - [Scenarios without code](./automation/scenarios/), including warming up profiles, [webhooks](./automation/webhooks/), the [Telegram bot](./automation/telegram/), [cloud access for scripts](./automation/cloud/) and the [headless runner and Docker](./automation/headless/).
 - [Local API reference](./reference/local-api/): REST endpoints of the desktop app for scripts and AI agents, generated from the OpenAPI document.
 
+## Self-hosted server
+
+- [Self-hosted server](./self-hosted/): run the Mirage server on your own machine (Enterprise), back it up and update it.
+
 ## Help
 
 - [Help and support](./help/): when the app does not start, antivirus warnings and where the data folder is.

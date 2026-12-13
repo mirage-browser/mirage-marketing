@@ -70,6 +70,10 @@ mirage playwright install --python   # playwright for Python, with pip
 
 It installs the Playwright version the app needs. `--dry-run` prints the command instead.
 
+## Agent skill
+
+`mirage skills install` puts Mirage's agent skill where Claude Code, Cursor and Codex look for skills; `--client` picks one, `--project <dir>` writes into that project instead of your user folders, `status` and `remove` do what they say. See [AI agents (MCP)](/docs/automation/agents/).
+
 ## In scripts
 
 - `--json` on any command prints the API answer as JSON; errors also go to stderr as JSON.

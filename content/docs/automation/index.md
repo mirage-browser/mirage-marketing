@@ -17,6 +17,7 @@ Everything you can automate in Mirage goes through the **Local API**: a small HT
 | Say in plain words what to do in a profile, with your own Anthropic key | [Assistant](/docs/automation/assistant/) |
 | Work with cloud profiles from a server while the app is closed | [Cloud access for scripts](/docs/automation/cloud/) |
 | Run profiles on a Linux server or in Docker, without the app | [Headless runner and Docker](/docs/automation/headless/) |
+| Run a farm of runners on several servers | [Runner farm runbook](/docs/automation/runner-farm/) |
 | Keep a script written for Dolphin Anty | [Move a script from Dolphin Anty](/docs/automation/dolphin/) |
 | Call the HTTP API yourself | [Local API reference](/docs/reference/local-api/) |
 

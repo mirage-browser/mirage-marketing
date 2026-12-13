@@ -17,6 +17,7 @@ description: Управляйте профилями Mirage из скрипто�
 | Сказать обычными словами, что сделать в профиле, со своим ключом Anthropic | [Ассистент](/docs/ru/automation/assistant/) |
 | Работать с облачными профилями с сервера, когда приложение закрыто | [Облачный доступ для скриптов](/docs/ru/automation/cloud/) |
 | Запускать профили на Linux-сервере или в Docker, без приложения | [Headless-раннер и Docker](/docs/ru/automation/headless/) |
+| Держать ферму раннеров на нескольких серверах | [Ферма раннеров](/docs/ru/automation/runner-farm/) |
 | Сохранить скрипт, написанный для Dolphin Anty | [Перенос скрипта из Dolphin Anty](/docs/ru/automation/dolphin/) |
 | Вызывать HTTP API напрямую | [Справочник Local API](/docs/reference/local-api/) (на английском) |
 

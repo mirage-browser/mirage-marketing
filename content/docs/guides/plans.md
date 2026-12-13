@@ -45,7 +45,7 @@ To stop a plan, do not pay the next period: it simply ends when the paid period 
 
 ## Over the limit
 
-If the account has more in the cloud than the plan allows (after a downgrade, a trial or an unpaid period), the extra cloud data stays readable and can be downloaded for 60 days. After that its cloud copy is removed. Local copies on your computers are not touched, and Mirage reminds you before the date.
+If the account has more in the cloud than the plan allows (after a downgrade, a trial or an unpaid period), the extra cloud data stays readable and can be downloaded for 60 days. After that its cloud copy is removed from view and kept for 30 more days: paying for a plan it fits into brings it back as it was, and after those 30 days it is erased. Local copies on your computers are not touched, and Mirage reminds you before the date.
 
 When you have more cloud profiles than the plan keeps, **Profiles that stay in the cloud** lets you tick which ones stay writable; **Save choice** keeps them. Until you choose, the most recently changed profiles stay.
 

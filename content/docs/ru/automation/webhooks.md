@@ -25,7 +25,7 @@ description: Как отправлять события профилей, аге
 | `profile.crashed` | Браузер профиля упал | `profile`, `reason` |
 | `profile.proxy_failed` | Запущенный профиль не смог подключиться через прокси, или прокси у него забрали | `profile`, `issue`, `failure`: `auth`, `refused`, `timeout`…, `host` |
 | `agent.approval_requested` | ИИ-агент ждёт вашего подтверждения | `profile`, `approval`: `id`, `client`, `tool`, `action`, `origin`, `classes`, `reason`, `expiresAt` |
-| `scenario.succeeded`, `scenario.failed` | Запуск сценария закончился; остановленный запуск считается невыполненным | `profile`, `run`: `id`, `scenarioId`, `scenario` (его название), `state`, `steps`, `error`, `startedAt`, `endedAt`, `batchId` (`null` вне пакетного запуска) |
+| `scenario.succeeded`, `scenario.failed` | Запуск сценария закончился; остановленный запуск считается невыполненным | `profile`, `run`: `id`, `scenarioId`, `scenario` (его название), `state`, `steps`, `error`, `startedAt`, `endedAt`, `batchId` (`null` вне пакетного запуска), `aiRestricted` (сайты, чьи правила запрещают обучать ИИ на извлечённых материалах и использовать их в ответах ИИ; пусто, если таких нет) |
 
 `profile` — это `{ "id", "name", "status", "folder", "tags" }`. В подтверждении никогда нет скриншота и полного адреса страницы: чтобы увидеть их и решить, откройте Mirage.
 
