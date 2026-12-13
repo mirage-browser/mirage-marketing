@@ -956,6 +956,7 @@ Ids of the profile's extensions in the order the browser loads them
 | `device.video` | `"auto"`, `"off"` | yes | Default `"auto"`. |
 | `deleteProtected` | `boolean` | yes | Default `false`. |
 | `proxyPool` | `string` or `null` | yes | Default `null`. |
+| `origin` | `string` or `null` | yes | Default `null`. |
 
 ### ProfileStartResult
 

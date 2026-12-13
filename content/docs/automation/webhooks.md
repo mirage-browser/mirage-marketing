@@ -25,7 +25,7 @@ The webhooks on the **This computer** tab are sent by the app on your computer. 
 | `profile.crashed` | The browser of a profile crashed | `profile`, `reason` |
 | `profile.proxy_failed` | A running profile could not connect through its proxy, or the proxy was taken away | `profile`, `issue`, `failure`: `auth`, `refused`, `timeout`…, `host` |
 | `agent.approval_requested` | An AI agent waits for your approval | `profile`, `approval`: `id`, `client`, `tool`, `action`, `origin`, `classes`, `reason`, `expiresAt` |
-| `scenario.succeeded`, `scenario.failed` | A scenario run ended; a stopped run counts as failed | `profile`, `run`: `id`, `scenarioId`, `scenario` (its name), `state`, `steps`, `error`, `startedAt`, `endedAt`, `batchId` (`null` outside a batch run) |
+| `scenario.succeeded`, `scenario.failed` | A scenario run ended; a stopped run counts as failed | `profile`, `run`: `id`, `scenarioId`, `scenario` (its name), `state`, `steps`, `error`, `startedAt`, `endedAt`, `batchId` (`null` outside a batch run), `aiRestricted` (sites whose rules keep the extracted content from training AI or feeding AI answers; empty when none) |
 
 `profile` is `{ "id", "name", "status", "folder", "tags" }`. An approval never carries the screenshot or the full address of the page: open Mirage to see them and decide.
 

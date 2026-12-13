@@ -41,6 +41,12 @@ What comes across: the name, notes, folder (GoLogin's other folders become tags)
 
 Multilogin and Octo do not hand out cookies through their APIs. Export them there and drop the files on the profiles in Mirage, see [Extensions and cookies](../extensions-cookies/).
 
+## The report and a repeat move
+
+After the move Mirage counts the profiles created in full, created without some data, moved before and not created, and lists every profile worth a look with what it is missing. If the move stops halfway (the connection drops or the plan runs out), the profiles already created stay; press **Continue** to send the rest.
+
+Mirage remembers which profile of the old browser each new one came from. Moving the same account or file again creates only the profiles that are not in Mirage yet; a profile you moved to the trash can be moved again.
+
 ## Accounts
 
 The site login of a moved profile, its password and its 2FA key are kept encrypted on this computer with the profile. In the profile editor, **Advanced → Accounts** shows the site and the login, copies the password and shows the current 2FA code. The HUD over the profile window shows the 2FA code too; a click copies it.

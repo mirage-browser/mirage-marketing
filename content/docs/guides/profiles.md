@@ -16,7 +16,9 @@ A profile is a separate browser with its own fingerprint, cookies, storage, exte
 
 A profile runs on Firefox or on Chrome. The **Browser** field of the form, the template and **Create several…** picks one; without a choice the profile is Firefox, or follows its template. The browser cannot be changed after the profile is created. The field appears once the Chrome core is offered for this computer. The Chrome core downloads in the background with the first Chrome profile; the footer and **Settings › Updates and core** show the progress. AI agents, the synchronizer and scripts through the Local API (Puppeteer, Selenium, Playwright) work with both.
 
-A profile with another OS than this computer's is easier for sites to notice. Fonts, emoji and graphics are still drawn by this computer. Pick the same OS unless you have a reason not to.
+A profile with another OS than this computer's is easier for sites to notice. Fonts, emoji and graphics are still drawn by this computer. Pick the same OS unless you have a reason not to. The form warns before it makes such a profile.
+
+Some system fonts of the other OS cannot be shown on this computer, and the self-check names them. On Linux, Mirage adds free look-alikes of the common macOS and Windows fonts, but nothing stands in for Segoe UI and Consolas. On macOS and Windows, a profile of another OS shows none of that OS's own fonts.
 
 ## Templates
 

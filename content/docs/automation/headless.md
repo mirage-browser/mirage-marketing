@@ -27,7 +27,7 @@ The image is published together with the public beta. Until then it is available
    sudo chown 10001 device.key
    ```
 
-   The runner works in the container as user 10001, so the file must belong to that user. It needs no Linux capabilities, so the file below drops them all.
+   The runner works in the container as user 10001, so the file must belong to that user. It needs no Linux capabilities and writes only to its volume and `/tmp`, so the file below drops the capabilities and makes the image read-only. See "Container limits" below.
 
    Keep a copy somewhere other than the server. Without this file the sealed data in the volume cannot be opened.
 
@@ -41,6 +41,11 @@ The image is published together with the public beta. Until then it is available
        cap_drop: [ALL]
        security_opt:
          - no-new-privileges:true
+       read_only: true
+       tmpfs:
+         - /tmp
+       pids_limit: 2048
+       mem_limit: 8g
        shm_size: 2gb
        stop_grace_period: 30s
        ports:
@@ -69,7 +74,17 @@ The image is published together with the public beta. Until then it is available
 
 The API now answers on `http://127.0.0.1:35000` of the server. `docker compose down` closes the browsers and saves their sessions first; give it the 30 seconds from the file above.
 
-Run one runner per data volume.
+Run one runner per data volume. For several servers, see the [runner farm runbook](/docs/automation/runner-farm/).
+
+### Container limits
+
+The settings in the file keep a compromised browser inside the container and the server alive:
+
+- `cap_drop: [ALL]` and `no-new-privileges`: the runner holds no Linux capabilities and cannot gain any, so a process that breaks out of a page is not root in the container.
+- `read_only: true` with `tmpfs: /tmp`: nothing can change the image's files. The runner and the browser write only to the data volume (their home directory is `/data/home`) and to `/tmp`.
+- `pids_limit` and `mem_limit`: a page that spawns processes or eats memory hits the container's ceiling, not the server's. A browser with a window takes about 170 processes and threads and 0.5–1 GB of memory on a real site; the runner itself about 40 and 0.3 GB. For N browsers at once set `pids_limit` to 200 × N + 100 and `mem_limit` to N + 1 gigabytes. The values in the file fit about 7 browsers.
+
+When a limit is too low, starting a profile fails with a browser timeout, or the container is restarted after running out of memory (`docker inspect` shows `OOMKilled`). Raise the limit rather than remove it.
 
 ## Versions, signature and updates
 
@@ -167,24 +182,26 @@ docker compose exec mirage mirage-headless keys revoke <id>
 docker compose exec mirage mirage-headless status          # or --json for monitoring
 ```
 
-It shows the version, whether the runner is signed in and its vault open, the last sync and its error, the plan and its limit, how many profiles run, the API ports and whether remote commands are on. It never shows profile names, pages, proxies or keys. With no runner running it exits with code 3.
+It shows the version, whether the runner is signed in and its vault open, the last sync and its error, the plan and its limit, how many profiles run and how many of them are cloud ones (each holds its cloud lease), how many starts succeeded, failed or crashed since the runner started, how long the last start took and the reason of the last failure, the API ports and whether remote commands are on. It never shows profile names, pages, proxies or keys. With no runner running it exits with code 3.
 
 ## Sign in to your account
 
 Run the sign-in in the running container. It needs a terminal, so use `-it`:
 
 ```sh
-docker compose exec -it mirage mirage-headless login --email you@example.com
+docker compose exec -it mirage mirage-headless login --code --name node1
 ```
 
-The runner keeps working meanwhile: the command talks to it over a socket in the data directory that only its own user can open. A stopped runner works too: `docker compose run --rm -it mirage login --email you@example.com` starts it for the sign-in and stops it after.
+The runner keeps working meanwhile: the command talks to it over a socket in the data directory that only its own user can open. A stopped runner works too: `docker compose run --rm -it mirage login --code --name node1` starts it for the sign-in and stops it after.
 
-`--google` and `--telegram` work the same way and print an address to open instead of sending a letter.
-
-1. Open the link from the letter in any browser, on any machine.
-2. The browser ends on an address that starts with `http://127.0.0.1`. On the runner's own machine that finishes the sign-in. On another machine the page does not open: copy the address from the address bar and paste it into the terminal.
+1. The terminal shows an address and a code such as `K7QD-M2XV`. Open the address in a browser on your own computer, sign in to Mirage there if you have not yet, and enter the code. The code works once, for 10 minutes.
+2. The page shows the runner's name, the IP address and the country the request came from. Connect it only if you started this sign-in yourself, on this server. Otherwise decline: someone may be trying to get you to sign in their runner.
 3. The runner then needs the keys of your account. Open Mirage on a device that is already signed in, go to the account settings and approve the new device with the 6 digits the terminal shows. If you have no such device at hand, run the command with `--recovery` and type your 24-word recovery key instead.
 4. The runner starts syncing your cloud profiles right away. If it was stopped, start it again: `docker compose up -d`. Its log says which account it works under.
+
+`--name` is how the runner appears on the confirmation page and in your account's devices; without it the runner takes the container's host name. Nothing secret is typed on the server and nothing lands in its shell history.
+
+Without a browser on your own computer, sign in with a letter instead: `login --email you@example.com` sends a link and a 6-digit code. Type the code into the terminal, or open the link in any browser: it ends on an address that starts with `http://127.0.0.1`, which you paste into the terminal. `--google` and `--telegram` print an address to open and work the same way.
 
 On a new account that never had cloud sync, the runner creates the vault itself. It shows 24 words once and asks for three of them back. Write them down and keep them away from the server: without them and without a signed-in device nobody can open your cloud data.
 
@@ -193,6 +210,10 @@ The session and the keys are stored in the data volume, sealed with the device k
 The runner receives cloud profiles by sync. To make one of its own profiles a cloud one, call the Local API: `PUT /v1/profiles/{id}/storage` with `{"storage": "cloud"}`, or `mirage.profiles.setStorage(id, "cloud")` in the SDK (`set_storage` in Python). Add `workspaceId` to put it in a team: your role there must allow adding profiles, otherwise the answer is 403 with reason `team_permission`. `{"storage": "local"}` makes it local again and takes the cloud copy away from your other devices.
 
 An image without a server set needs `MIRAGE_API_URL`, and the public keys the server signs with in `MIRAGE_ENTITLEMENT_KEYS` and `MIRAGE_REMOTE_CONFIG_KEYS`.
+
+### Your own server
+
+With a [self-hosted Mirage server](/docs/self-hosted/) that has a licence, set `MIRAGE_API_URL` to its address. The runner fetches the server's licence, checks that Mirage signed it for this address, and from then on accepts the plan the server gives, up to the API browsers in the licence. It keeps the last licence for starts without network. Without a valid licence, or 30 days after it expires, the runner works with Free limits and says why in its log.
 
 Only one runner can use a data volume at a time. A second one refuses to start.
 

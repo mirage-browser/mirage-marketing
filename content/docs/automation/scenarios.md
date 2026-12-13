@@ -130,9 +130,10 @@ Instead of writing steps by hand, record yourself doing the task in a profile wi
 
 ## Export: a file or Playwright code
 
-**Export** (`</>`) next to a scenario has three tabs:
+**Export** (`</>`) next to a scenario has four tabs:
 
 - **JSON** is the scenario file. Send it to someone, keep it in git, import it in another Mirage.
+- **Pack** is the scenario with a description of where it goes and what it does: see [Scenario packs](#scenario-packs).
 - **TypeScript** and **Python** turn the scenario into Playwright code on the [SDK](/docs/automation/sdk/). Use it when the scenario needs something steps cannot do, or to run it from your own scripts and servers.
 
 The code does what the scenario does, step by step: the same ways of finding elements, human-like input when `humanize` is on, and `{{templates}}` as variables in a `v` object. Its `run(context)` function works on any Playwright browser context; the end of the file connects to a profile by name:
@@ -144,10 +145,58 @@ MIRAGE_API_KEY=mrg_... python sign_in.py "Shop 1"      # needs mirage-browser-sd
 
 Changes to the code do not go back to the scenario.
 
+## Scenario packs
+
+A pack is a scenario file that says, before anyone installs it, which sites it opens, which addresses its `http` steps call, whether it types, clicks or reads data, and which values it asks for. A pack holds no code: only the steps described on this page.
+
+**Import** opens a pack as **Install**: who made it, whether Mirage signed it, the sites and actions, and the values marked secret. Mirage compares the steps with that description, and a pack whose steps do more than it says cannot be installed. **Install** adds the pack as a new scenario and runs nothing. An installed pack runs only within its description: a step or a redirect to a site it does not list stops the run, and it works only in the tabs it opened itself.
+
+Next to an installed scenario you see how far Mirage trusts it:
+
+- **Verified**: signed by Mirage and unchanged since.
+- **Not signed**: made on this device or by someone else. Install such packs only from people you trust.
+- **Changed here**: you edited the copy; it still runs within its description.
+- **Withdrawn**: Mirage withdrew the pack, and it does not run.
+
+A pack's secrets stay out of everything a run leaves: the run log, the variables at the end, the error, webhooks and Telegram messages show `•••` instead. When you run such a scenario, its secret fields are hidden as you type, and values the pack needs are listed before the run starts. A schedule does not keep secrets: each scheduled run takes them from the scenario on this device.
+
+**Catalog** opens Mirage's catalog of signed packs. Search by name or pick a niche; each card shows who made the pack, the sites it opens, what it does there and the values it asks for. **Install** adds it as a new scenario that does not run by itself, and **Report** tells Mirage that a pack is broken, unsafe or breaks a site's rules. Without a connection the catalog shows the copy from the last time you opened it, and installed scenarios run without it. A version Mirage took down cannot be installed again; copies already installed stay on your device.
+
+To share a scenario as a pack, open **Export** and the **Pack** tab. Values are left out of the file unless you tick **Keep the other values in the file**. Mark passwords, tokens and other secrets as secrets: they never go into the file.
+
+## When a site changes: repairs
+
+A site renames a button, and the scenario that clicked it fails. Mirage can look at the page of the failed step and suggest a fix. It only suggests: the scenario changes when you accept, and you can roll the change back.
+
+Turn it on next to **Recent runs** with **Repairs**:
+
+- **Off** (default): failed runs are not looked at.
+- **Log only**: a possible fix is written to the repair log; nothing is shown or changed. Use it to see how often repairs would help.
+- **Suggest**: open the failed run to see the fix: the old and the new element, how well it matches, and the next best match. **Accept** saves the scenario with the fix and runs use it from the next run; **Roll back** returns the previous version. A `hover` step, or a `scroll` step to an element, does not wait for you: when one element is clearly the right one, the same run tries the step once more on it. The run can then succeed; open it to accept or reject the fix for the scenario itself. Steps that click, type, choose or press never change during a run.
+
+A fix changes one step and only one of two things: the element it looks for, or how long it waits. It never changes values, variables or other steps, never picks an element by its position, and never sends a step to another site. Mirage does not suggest anything when:
+
+- the site asks for a person (a captcha, a sign-in, a refusal such as 403 or 429): a person takes over, as above;
+- the step is `if`, `waitFor`, `waitUrl` or `extract`: their failure is the answer, not a broken element;
+- the element is built from `{{variables}}` or found only by `css` or `testId`;
+- no element on the page is clearly the right one.
+
+Repairs read the page and press nothing on it; the one retry above only points at or scrolls to the element. The run log names the kind of failure, never the page's text or your values.
+
+## Site rules
+
+Before a run starts, Mirage reads the robots.txt of every site the scenario opens, through the profile's own route, and keeps it on your computer for up to 24 hours. Nothing about the sites you visit goes to the Mirage server. We show the site's machine-readable rules; this is not a legal assessment.
+
+- A run you start from the app with **Run** stops first if a site's rules warn about it: the **Site rules for this run** window lists each rule with its step and robots.txt line, and **Run anyway** goes on.
+- A schedule or a run on several profiles has nobody to ask, so a site's rules stop it; the reason is in the run's log and in the agent journal.
+- Acting on ticket sellers' pages is never automated, and on banks' and payment pages a person takes the actions.
+
+If the site is yours, or its owner agreed, choose **This is my site…** in that window, or **Add permission** under **Site permissions** on the **Scenarios** tab. Name the site, tick **Include subdomains** if they are yours too, and say why you may automate it. A permission lasts 90 days: **Extend for 90 days** renews it. Every permission you add, extend or remove goes to the agent journal.
+
 ## Limits
 
 - A run takes at most 100,000 steps, counting every pass of a loop.
 - `http` only goes to `http://` and `https://` addresses and reads at most 5 MB of a reply. It leaves the way the profile's browser does: through its proxy, and not at all while the proxy is down. It shares the profile's cookies for the address. A step with `direct: true` goes from this device's own IP and sends no cookies: use it only for your own services, such as a webhook on your network. No `http` step goes to this computer (`localhost`, `127.0.0.1`, `[::1]`) or to link-local addresses such as `169.254.169.254`, and every redirect is checked the same way: a page cannot use a scenario to reach the services on your computer. Addresses on your local network stay allowed.
-- A scenario never solves captchas or clicks through anti-bot checks. When a step that clicks, types or scrolls meets a page that shows one (reCAPTCHA, hCaptcha, Cloudflare Turnstile and the like), the run waits and says so in the log: pass the check yourself in the profile window, and the scenario goes on. If nobody passes it in 5 minutes, the step fails. Invisible widgets that ask nothing do not stop a run.
-- The log keeps the first 100 and the last 300 lines of a run; the app keeps the last 200 runs.
+- A scenario never solves captchas or clicks through anti-bot checks. When a step that clicks, types or scrolls meets a page that shows one (reCAPTCHA, hCaptcha, Cloudflare Turnstile and the like), the run waits and says so in the log: pass the check yourself in the profile window, and the scenario goes on. A checkbox widget inside a form holds only the step that sends the form (a click or a key press): the scenario types into the fields first, and goes on once the box is ticked. If nobody passes a check in 5 minutes, the step fails, and later steps of the run do not wait for that check again. Invisible widgets that ask nothing do not stop a run.
+- The log keeps the first 100 and the last 300 lines of a run; the app keeps the last 200 runs, encrypted on this device, for 30 days unless **Keep** above **Recent runs** says otherwise. **Clear history** deletes them together with their key.
 - A scenario has at most 1,000 steps at each level and the app keeps up to 500 scenarios.

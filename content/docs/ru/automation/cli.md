@@ -70,6 +70,10 @@ mirage playwright install --python   # playwright для Python через pip
 
 Ставит версию Playwright, которая нужна приложению. `--dry-run` только печатает команду.
 
+## Навык для агентов
+
+`mirage skills install` кладёт навык Mirage туда, где навыки ищут Claude Code, Cursor и Codex; `--client` выбирает один клиент, `--project <папка>` пишет в этот проект, а не в папки пользователя, `status` и `remove` делают то, что написано. Подробнее — в разделе [ИИ-агенты (MCP)](/docs/ru/automation/agents/).
+
 ## В скриптах
 
 - `--json` у любой команды печатает ответ API в JSON; ошибки тоже идут в stderr в JSON.

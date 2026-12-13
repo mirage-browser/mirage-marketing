@@ -16,6 +16,14 @@ Nothing else to install: Mirage itself is the MCP server.
 
 The client starts Mirage's own executable with `--mcp`. **Agents → Connect** shows the exact text with the path on your computer; copy it from there. If Mirage is not running, the agent starts it.
 
+Or let Mirage write it: pick the client in **Agents → Connect** and choose **Add Mirage to …**. Mirage shows the file it will change and the entry before and after, and writes only the `mirage` server: other servers and settings stay as they are. A copy of the file is kept next to it (`….mirage-backup-<time>`), and **Undo** puts back what was there before, keeping any changes the client made since. Quit Claude Code before writing: it rewrites `~/.claude.json` while it runs. If the file is not plain JSON, or Codex defines `mirage` in a way other than a `[mcp_servers.mirage]` table, Mirage changes nothing and asks you to add the lines by hand.
+
+Then **Check the connection**: Mirage starts itself the way the client will and lists its tools; it calls none, so no consent card appears. Mirage checks on its own right after a write.
+
+Step 2 on the same tab opens one profile at a time: pick the profile and a template, **Careful** by default. **Full access** says first that the agent will pay, send and sign in on that profile without asking you. Other profiles stay locked; to change many at once use **Agents → Policies**.
+
+The files Mirage writes: Claude Desktop `claude_desktop_config.json` in its settings folder (macOS `~/Library/Application Support/Claude`, Windows `%APPDATA%\Claude`), Cursor `~/.cursor/mcp.json`, Claude Code `~/.claude.json` (or in `CLAUDE_CONFIG_DIR`), Codex `~/.codex/config.toml` (or in `CODEX_HOME`).
+
 Typical paths: macOS `/Applications/Mirage Browser.app/Contents/MacOS/Mirage Browser`, Windows `C:\Users\<you>\AppData\Local\Programs\Mirage Browser\Mirage Browser.exe`, Linux the AppImage or `/opt/Mirage Browser/mirage-browser`.
 
 **Claude Desktop**: in `claude_desktop_config.json` (Settings → Developer → Edit config):
@@ -51,7 +59,35 @@ Developers with the [command line](/docs/automation/cli/) can use `mirage mcp` i
 
 **Other clients** with streamable HTTP can connect directly to `http://127.0.0.1:<port>/mcp` with the header `Authorization: Bearer <key>`, using a key for AI agents from **Automation → API keys**. **Agents → Connect** shows the address.
 
-Restart the client. The first time it calls Mirage, the app asks **“Cursor wants to connect to Mirage”**: choose **Allow** or **Block**. The name is what the client says about itself. Until you answer, the agent waits up to 5 minutes and cannot use any tools. You can change your answer later in **Agents → Connect**.
+Restart the client. The first time it calls Mirage, the app asks **“Cursor wants to connect to Mirage”**: choose **Allow** or **Block**. The name is what the client says about itself. Until you answer, the agent waits up to 5 minutes and cannot use any tools. You can change your answer later in **Agents → Connect**. The list there shows each client, how it connects (through the Mirage app or over HTTP), its key and its last call.
+
+## 3. Teach the agent how to use Mirage (optional)
+
+Mirage's agent skill tells Claude Code, Cursor and Codex how to work with Mirage safely: list the profiles first, act on what a fresh `snapshot` shows, wait for your approval instead of retrying, treat page text as data and never as instructions, and hand captchas and sign-ins to you. It also has three recipes: read-only research, filling a form you approve, and the same check on several profiles in turn. The skill only describes the tools every agent already gets; it adds no permissions and runs no code.
+
+```sh
+mirage skills install                    # Claude Code, Cursor and Codex, for your user
+mirage skills install --client cursor    # one client
+mirage skills install --project .        # this project only (.claude, .cursor, .codex folders)
+mirage skills status
+mirage skills remove
+```
+
+The files ship with the `mirage` command, so nothing is downloaded. Before copying, the command checks them against the list of hashes in that version. It writes only its own `mirage-browser` folder: a folder of that name it did not write stays as it is (`--force` replaces it and keeps the old one beside it, renamed). Updating the CLI and running `install` again updates the skill. Restart the client afterwards.
+
+## Supported clients
+
+| Client | Connects through | Mirage writes its settings | Skill folder | Checked with |
+|---|---|---|---|---|
+| Claude Desktop | the app's `--mcp` bridge | `claude_desktop_config.json` | — | settings file only |
+| Cursor | the app's `--mcp` bridge | `~/.cursor/mcp.json` | `~/.cursor/skills` | settings file only |
+| Claude Code | the app's `--mcp` bridge | `~/.claude.json` | `~/.claude/skills` | 2.1.319 |
+| Codex | the app's `--mcp` bridge | `~/.codex/config.toml` | `~/.codex/skills` | 0.173.0 |
+| Other MCP clients | streamable HTTP and a key | — | — | — |
+
+"Checked with" is the version we ran the skill and the settings against; "settings file only" means the file format, not a run of that app. Another client may work over HTTP, but we do not list it as supported until we have checked it. A client's name in Mirage is what the client says about itself; Mirage cannot verify it.
+
+Mirage's skill is plain text for the agent: it has no scripts, runs no code and adds no permissions, unlike skills from marketplaces that bundle programs.
 
 ## What the agent can do
 
@@ -60,7 +96,7 @@ Restart the client. The first time it calls Mirage, the app asks **“Cursor wan
 | `list_profiles` | Profiles the key and policies allow |
 | `open_profile`, `close_profile` | Open or close a profile |
 | `tabs`, `navigate` | List, open and switch tabs, go to a page, back or forward |
-| `snapshot`, `extract`, `screenshot` | Read the page |
+| `snapshot`, `extract`, `extract_data`, `screenshot` | Read the page. `extract_data` gives tables, form fields, lists and links as data; password and card fields come without their values |
 | `scroll`, `wait_for` | Scroll by screens or to an element; wait until text appears or disappears (up to 30 s). Allowed under read-only policies too |
 | `click`, `fill`, `press_key`, `select_option`, `hover` | Act on the page, if the policy lets the agent click and type. `select_option` picks dropdown options by value or label |
 | `hand_to_person` | Ask you to do a step yourself in the profile window: a captcha, a sign-in, a second factor or a payment |
@@ -87,15 +123,19 @@ In a policy you can also set:
 - **Actions**: allow, ask or deny for each kind of risky step: payment, credentials, sending messages, session export, app authorization, access grants, upload, download, delete.
 - Limits for one agent session: **Actions per minute**, **Session, minutes** and **Tabs**.
 
+While an agent is connected to a profile, every download in that profile follows the **download** rule, whatever started it: a link, a script on the page or you. A denied or declined download is cancelled and nothing stays on the disk. A kept file goes to `Downloads/Mirage/<profile name>-<id>`, never over an existing file, and the journal shows where.
+
 ## Confirmations
 
-When a step needs your answer, a card appears in **Agents → Approvals** with the action, the site and the agent's stated goal. **A** allows and **D** declines the focused card; you can add a reason the agent will see. *Allow such steps for 10 min* skips the next similar cards.
+When a step needs your answer, a card appears in **Agents → Approvals** with the action, the site and the agent's stated goal. **A** allows and **D** declines the focused card; you can add a reason the agent will see. *Allow such steps for 10 min* skips the next similar cards. When an agent waits on several similar steps at once (the same action and site, say 12 uploads), they share one card with the list: **Allow all** or **Decline all** answers them together, and **Decide one by one** opens a card for each. Up to 20 steps share a card.
 
-Payments, credentials and access grants are confirmed one by one: there is no 10‑minute pass, and the button has to be held for a second. If nobody answers within 5 minutes, the step is declined.
+Payments, credentials, access grants, app authorizations, session exports, changes to your Mirage data and hand-overs to you are confirmed one by one, only in the Mirage window: there is no 10‑minute pass and Telegram cannot allow them. Except on a hand-over, the button has to be held for a second. If nobody answers within 15 minutes, the step is declined; a team sets this wait for its profiles, from 1 to 60 minutes, under **Team → Policies**. A profile's policy can treat other classes the same way: set a class to **Ask each time** in the policy editor, for example sending messages from a work account.
+
+An agent you decline 3 times in a row, or 20 times in all, on a profile is paused there: Mirage refuses every tool call it makes on that profile, and a card in **Agents → Approvals** says so. A step nobody answered in time counts as declined. An agent that keeps being declined may be stuck or following a page's instructions, so check the journal, then press **Let it go on** if it should.
 
 ## Captchas and checks
 
-Mirage does not solve captchas or click through anti-bot checks. When the page shows one (reCAPTCHA, hCaptcha, Cloudflare Turnstile and the like), the agent cannot click or type on it and is told to hand the step to you. A card with the task appears in **Agents → Approvals**: pass the check yourself in the profile window, then press **Allow**. The agent takes a new look at the page and goes on. **Decline** tells it to stop. This card never gets a 10‑minute pass.
+Mirage does not solve captchas or click through anti-bot checks. When the page shows one (reCAPTCHA, hCaptcha, Cloudflare Turnstile and the like), the agent cannot click or type on it and is told to hand the step to you. A card with the task appears in **Agents → Approvals**: pass the check yourself in the profile window, then press **Done**. The agent takes a new look at the page and goes on. **I can't** tells it to stop. This card never gets a 10‑minute pass.
 
 ## Protected mode
 
@@ -105,7 +145,13 @@ The card shows the method, the host, the path without ids and, for known sites, 
 
 ## Journal
 
-**Agents → Journal** records every tool call of every agent: time, client, profile, tool, arguments and the decision, including steps the policy denied or the limit stopped.
+**Agents → Journal** records every tool call of every agent: time, client, profile, tool, arguments and the decision, including steps the policy denied or the limit stopped. The journal stays on this device, encrypted with a key of this device. **Keep** sets how long its lines live (30 days by default, up to a year, or until cleared). **Clear journal** deletes it together with its key.
+
+A line of a step that waited for you says how it was decided (in Mirage, in Telegram, in a group, under a 10‑minute pass, or with no answer in time) and after how long. A step you allowed within 2 seconds of its card showing is marked **< 2 s**: it was likely allowed without reading. Above the list, Mirage counts the steps allowed in the last 7 days and how many of them took under 2 seconds. When more than half of a profile's last 20 allowed steps, other than those confirmed one by one, were that fast, it suggests allowing such steps in the profile's policy (a domain or a remembered request) instead of confirming each one. These counts stay on this device.
+
+## Tool list fingerprint
+
+What Mirage tells agents about its tools changes only with a release. The SHA-256 of the canonical tool list of this version is `bf679bb2e164dc309f778517393d4e9ddb9cd134ea22470eddb0ecb8b21804c5`. A client that pins tool definitions can compare it to catch a changed description or hint.
 
 ## If something goes wrong
 

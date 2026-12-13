@@ -1,6 +1,6 @@
 ---
 title: The app or a profile does not start
-description: Security warnings on first launch, the AppImage without FUSE, a missing browser core, and the system keychain message on Linux.
+description: Security warnings on first launch, the AppImage without FUSE, the browser sandbox on Ubuntu 24.04+, a missing browser core, and the system keychain message on Linux.
 ---
 
 ## Windows or macOS blocks the first launch
@@ -18,6 +18,18 @@ The AppImage mounts itself with FUSE. Containers, WSL and some minimal systems h
   ```sh
   ./"Mirage Browser-"*.AppImage --appimage-extract-and-run
   ```
+
+## Ubuntu 24.04 or later: "Ubuntu does not let this copy of Mirage start the browser sandbox"
+
+Ubuntu 24.04 and later let a program use the user namespaces a browser sandbox is built on only if an AppArmor profile allows it. The `.deb` package installs that profile, and the browser cores the app starts are covered by it. An AppImage or the `.tar.gz` archive has no profile: a Chrome profile does not open and shows this message, and a Firefox profile opens with a weaker sandbox.
+
+Install the `.deb` package. Your profiles stay in the app's [data folder](/docs/help/data/) and are kept:
+
+```sh
+sudo apt install ./mirage-browser_*_amd64.deb
+```
+
+Do not start Mirage or a browser with `--no-sandbox`, and do not turn the restriction off for the whole system: both remove protection from every site you open.
 
 ## "No access to the system keychain"
 
