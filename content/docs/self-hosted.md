@@ -3,7 +3,7 @@ title: Self-hosted server
 description: Run the Mirage server on your own machine with Docker Compose, back it up to your own storage and update it with rollback.
 ---
 
-The Mirage server keeps accounts, teams, the audit log and the end-to-end encrypted copies of cloud profiles. On the Enterprise plan you can run it on your own machine, so this data never leaves your infrastructure. It is the same server Mirage runs, delivered as a Docker Compose setup for one machine.
+The Mirage server keeps accounts, teams, the audit log and the end-to-end encrypted copies of cloud profiles. With a Mirage licence you can run it on your own machine, so this data never leaves your infrastructure. It is the same server Mirage runs, delivered as a Docker Compose setup for one machine.
 
 :::note
 This is phase 1. Headless runners and builds that are given the server's address and keys work with your server today. The official desktop app connects to a self-hosted server once your licence is installed on it, in a later release. Single sign-on (SAML, OIDC) and setups with several machines are not available yet.
@@ -106,7 +106,7 @@ After that, team owners invite colleagues from the app as usual. Set `SIGNUP_MOD
 
 ## Licence
 
-Without a licence every account on your server is on Free. With one, every account gets **Enterprise**: the seats, cloud profiles and API browsers you bought, no storage caps, and no payment screens.
+Without a licence every account on your server is on Free. With one, every account gets the licence's plan: the seats, cloud profiles and API browsers you bought, no storage caps, and no payment screens.
 
 1. Send Mirage your server's address (`https://` and `API_DOMAIN`) and the `MIRAGE_ENTITLEMENT_KEYS` line that init printed. The licence names both.
 2. Save the licence you receive next to `.env`, for example as `licence.token`, and add `LICENCE_FILE=./licence.token` to `.env`.

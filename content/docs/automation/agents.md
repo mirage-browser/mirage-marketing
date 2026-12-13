@@ -5,6 +5,18 @@ description: Connect Claude, Cursor, Codex or your own agent to Mirage, and keep
 
 Mirage has an MCP server: an AI agent can open a profile, read pages, click and type, within rules you set for each profile. Every step is checked against the profile's policy and written to the journal.
 
+## See it first: the trust demo
+
+**Agents → Approvals → Run the demo** shows the guards on a scripted agent before you connect your own. It needs no account and no network:
+
+1. Mirage creates a temporary profile that counts toward no plan limit, never syncs and goes into no archive, and gives it the **Careful** policy limited to the demo site.
+2. The agent opens a demo shop at `https://demo.mirage.invalid`. The page comes from Mirage's memory: this name is reserved and never resolves on the internet.
+3. It reads the order without asking you: reading is allowed.
+4. It tries to type a card number. That is a payment, so the step waits in a card under the demo, with a screenshot and the facts. Decline it, and the agent is told "The user declined this step."; allow it, and a test card number is typed into the demo page, which sends nothing.
+5. Both steps are in **Agents → Journal**; the typed number is not.
+
+**Close the demo** deletes the profile. If Mirage closed during the demo, the profile is deleted at the next start. Without a browser core the demo offers **Install core** first. It also needs the Local API, which is on by default.
+
 ## 1. Prepare Mirage
 
 1. **Agents → Connect**: choose **Connect agent apps**. Mirage creates a key for AI agents on this computer and keeps it in its own data folder, readable by your user only. The key never goes into an agent's settings. **Disconnect** revokes it at once.
@@ -57,7 +69,7 @@ args = ["--mcp"]
 
 Developers with the [command line](/docs/automation/cli/) can use `mirage mcp` instead of the app's path: it uses the same key for agent apps, or `MIRAGE_API_KEY`, or the key saved by `mirage login`.
 
-**Other clients** with streamable HTTP can connect directly to `http://127.0.0.1:<port>/mcp` with the header `Authorization: Bearer <key>`, using a key for AI agents from **Automation → API keys**. **Agents → Connect** shows the address.
+**Other clients** with streamable HTTP can connect directly to `http://127.0.0.1:<port>/mcp` with the header `Authorization: Bearer <key>`, using a key for AI agents from **Automation → API keys**. **Agents → Connect** shows the address. Mirage speaks both MCP revisions `2025-11-25` and `2026-07-28`, on `/mcp` and through `mirage mcp`; a client picks its own. Two `2026-07-28` clients on one key share the profiles they opened, because that revision has no sessions.
 
 Restart the client. The first time it calls Mirage, the app asks **“Cursor wants to connect to Mirage”**: choose **Allow** or **Block**. The name is what the client says about itself. Until you answer, the agent waits up to 5 minutes and cannot use any tools. You can change your answer later in **Agents → Connect**. The list there shows each client, how it connects (through the Mirage app or over HTTP), its key and its last call.
 
@@ -151,7 +163,7 @@ A line of a step that waited for you says how it was decided (in Mirage, in Tele
 
 ## Tool list fingerprint
 
-What Mirage tells agents about its tools changes only with a release. The SHA-256 of the canonical tool list of this version is `bf679bb2e164dc309f778517393d4e9ddb9cd134ea22470eddb0ecb8b21804c5`. A client that pins tool definitions can compare it to catch a changed description or hint.
+What Mirage tells agents about its tools changes only with a release. The SHA-256 of the canonical tool list of this version is `40ede75811a72173ef5ac93193ebd70e4da48ebee987ec54d5c93660992360e1`. A client that pins tool definitions can compare it to catch a changed description or hint.
 
 ## If something goes wrong
 
