@@ -30,7 +30,6 @@ export const planLimitsSchema = z
     /** Ciphertext bytes of every profile snapshot chunk and workspace blob. */
     storageBytes: z.number().int().nullable(),
     maxProfileBytes: z.number().int().nullable(),
-    blackboxBytes: z.number().int().nullable(),
     /** Upload to the cloud per calendar month (UTC); every chunk counts as at least 1 MB. */
     syncUploadBytesPerMonth: z.number().int().nullable(),
     /**
@@ -56,7 +55,6 @@ export const PLAN_LIMITS: Record<PlanId, PlanLimits> = {
     cloudProfiles: 5,
     storageBytes: 1 * GB,
     maxProfileBytes: 200 * MB,
-    blackboxBytes: 512 * MB,
     syncUploadBytesPerMonth: 10 * GB,
     members: 1,
     workspaces: 1,
@@ -72,7 +70,6 @@ export const PLAN_LIMITS: Record<PlanId, PlanLimits> = {
     cloudProfiles: 50,
     storageBytes: 10 * GB,
     maxProfileBytes: 500 * MB,
-    blackboxBytes: 5 * GB,
     syncUploadBytesPerMonth: 100 * GB,
     members: 1,
     workspaces: 1,
@@ -88,7 +85,6 @@ export const PLAN_LIMITS: Record<PlanId, PlanLimits> = {
     cloudProfiles: 300,
     storageBytes: 50 * GB,
     maxProfileBytes: 1 * GB,
-    blackboxBytes: 25 * GB,
     syncUploadBytesPerMonth: 500 * GB,
     members: 3,
     workspaces: 3,
@@ -104,7 +100,6 @@ export const PLAN_LIMITS: Record<PlanId, PlanLimits> = {
     cloudProfiles: 1000,
     storageBytes: 150 * GB,
     maxProfileBytes: 2 * GB,
-    blackboxBytes: 75 * GB,
     syncUploadBytesPerMonth: 1500 * GB,
     members: 10,
     workspaces: null,

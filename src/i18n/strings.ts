@@ -510,9 +510,9 @@ const en = {
       ],
       [
         "Blackbox recordings",
-        "Only if you sync them",
+        "No, they stay on your device",
         "Encrypted on your device",
-        "Members who can view the profile",
+        "Only you, on that device",
       ],
       [
         "Sites you visit, page contents",
@@ -1090,9 +1090,9 @@ const ru: Strings = {
       ],
       [
         "Записи «Чёрного ящика»",
-        "Только если вы их синхронизируете",
+        "Нет, они остаются на вашем устройстве",
         "Зашифрованы на вашем устройстве",
-        "Участники с правом просмотра профиля",
+        "Только вы, на этом устройстве",
       ],
       [
         "Посещённые сайты, содержимое страниц",

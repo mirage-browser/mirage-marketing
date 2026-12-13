@@ -45,7 +45,7 @@ A criptografia de ponta a ponta esconde o conteúdo dos perfis, não o fato de q
 |---|---|---|
 | Cookies, armazenamento de sites, histórico | Sim | Não |
 | Nomes de perfil, tags, notas, proxies, impressões digitais | Sim | Não |
-| Gravações Blackbox (quando sincronizadas) | Sim | Não |
+| Gravações Blackbox (ficam no dispositivo, não são sincronizadas) | Sim | Não |
 | Sites visitados e conteúdo das páginas | Nunca enviado ao Mirage | Não |
 | E-mail da conta e métodos de entrada | Não | Sim |
 | Contagem de perfis, tamanhos dos blocos, horários de revisão, IDs | Não | Sim |
