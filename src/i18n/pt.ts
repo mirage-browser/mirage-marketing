@@ -729,9 +729,9 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
       ],
       [
         "Gravações Blackbox",
-        "Só se você sincronizá-las",
+        "Não, ficam no seu dispositivo",
         "Criptografadas no seu dispositivo",
-        "Membros que podem ver o perfil",
+        "Só você, nesse dispositivo",
       ],
       [
         "Sites que você visita, conteúdo das páginas",
