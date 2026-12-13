@@ -69,6 +69,13 @@
       "what": "Direcciones que el navegador revela al preparar una conexión directa de audio o vídeo.",
       "why": "Si una dirección pública aquí difiere de tu dirección IP, la página ve la dirección que hay detrás del proxy.",
       "learnMore": "/blog/what-is-a-webrtc-leak/"
+    },
+    {
+      "id": "dns",
+      "name": "Resolvers DNS",
+      "what": "Los servidores que convierten los nombres de los sitios en direcciones para este navegador.",
+      "why": "Si con un proxy aquí aparecen los resolvers de tu proveedor de internet, el proveedor ve qué sitios abres y los sitios ven una red distinta de tu dirección IP.",
+      "learnMore": "/blog/what-is-a-dns-leak-in-proxy/"
     }
   ]
 }

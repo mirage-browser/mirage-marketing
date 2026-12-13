@@ -36,8 +36,11 @@ export function inlineScripts(html) {
 
 export const sha256 = (text) => `'sha256-${createHash("sha256").update(text, "utf8").digest("base64")}'`;
 
-/** Security headers for a set of inline script bodies and an optional Umami script URL, as name → value. */
-export function securityHeaders({ scripts, umamiSrc, wasm = false }) {
+/**
+ * Security headers for a set of inline script bodies and an optional Umami script URL, as name → value.
+ * `dnsZone`: the browser check looks up names under it to see which DNS resolver answers.
+ */
+export function securityHeaders({ scripts, umamiSrc, wasm = false, dnsZone }) {
   const umami = umamiSrc ? new URL(umamiSrc).origin : undefined;
   const hashes = [...new Set(scripts.map(sha256))].sort();
   const csp = [
@@ -48,7 +51,7 @@ export function securityHeaders({ scripts, umamiSrc, wasm = false }) {
     "style-src 'self' 'unsafe-inline'",
     `img-src 'self' data: ${GOOGLE_ENDPOINTS.join(" ")}`,
     "font-src 'self' data:",
-    `connect-src 'self'${umami ? ` ${umami}` : ""} ${GOOGLE_ENDPOINTS.join(" ")}`,
+    `connect-src 'self'${umami ? ` ${umami}` : ""}${dnsZone ? ` https://*.${dnsZone}` : ""} ${GOOGLE_ENDPOINTS.join(" ")}`,
     `frame-src ${TURNSTILE}`,
     "frame-ancestors 'none'",
     "object-src 'none'",
@@ -90,7 +93,11 @@ function htmlFiles(dir) {
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const dist = fileURLToPath(new URL("../dist/", import.meta.url));
   const scripts = inlineScriptsIn(dist);
-  const headers = buildHeaders({ scripts, umamiSrc: process.env.MIRAGE_UMAMI_SRC });
+  const headers = buildHeaders({
+    scripts,
+    umamiSrc: process.env.MIRAGE_UMAMI_SRC,
+    dnsZone: process.env.MIRAGE_DNS_CHECK_ZONE,
+  });
   writeFileSync(join(dist, "_headers"), headers);
   console.warn(`_headers written (${new Set(scripts.map(sha256)).size} inline script hashes)`);
 }

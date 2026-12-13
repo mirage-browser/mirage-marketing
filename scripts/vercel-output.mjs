@@ -30,9 +30,10 @@ export function httpsOrigin(value, name = "MIRAGE_API_ORIGIN") {
 /**
  * Routes of the Vercel config for a set of security headers. `docsCsp` is the Content-Security-Policy of
  * the pages under /docs/: their search compiles WebAssembly, which the rest of the site does not allow. With `api`, the waitlist and roadmap API is served
- * from that deployment (the Cloudflare functions in functions/) under the site's own address.
+ * from that deployment (the Cloudflare functions in functions/) under the site's own address. With `dnsApi`
+ * (the Cloud API), the browser check reads the resolvers its DNS probe reached under the site's address too.
  */
-export function vercelRoutes(headers, docsCsp, api) {
+export function vercelRoutes(headers, docsCsp, api, dnsApi) {
   return [
     { src: "/(.*)", headers, continue: true },
     ...(docsCsp
@@ -47,6 +48,7 @@ export function vercelRoutes(headers, docsCsp, api) {
     // The browser check asks for the visitor's own address; an Edge Function answers.
     { src: "^/api/ip/?$", dest: IP_FUNCTION },
     ...(api ? [{ src: "^/api/((?:waitlist|roadmap)(?:/.*)?)$", dest: `${api}/api/$1` }] : []),
+    ...(dnsApi ? [{ src: "^/api/check/dns/([a-z0-9]{24})$", dest: `${dnsApi}/v1/check/dns/$1` }] : []),
     { src: "/api/(.*)", dest: API_PLACEHOLDER, status: 503 },
     // The legal texts are English only; old Russian addresses go to them.
     { src: "^/ru/legal/([^/]+)/?$", headers: { Location: "/legal/$1/" }, status: 308 },
@@ -74,7 +76,11 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   mkdirSync(fn, { recursive: true });
   copyFileSync(fileURLToPath(new URL("./vercel-ip-function.mjs", import.meta.url)), join(fn, "index.js"));
   writeFileSync(join(fn, ".vc-config.json"), JSON.stringify({ runtime: "edge", entrypoint: "index.js" }));
-  const csp = { scripts: inlineScriptsIn(dist), umamiSrc: process.env.MIRAGE_UMAMI_SRC };
+  const csp = {
+    scripts: inlineScriptsIn(dist),
+    umamiSrc: process.env.MIRAGE_UMAMI_SRC,
+    dnsZone: process.env.MIRAGE_DNS_CHECK_ZONE,
+  };
   const headers = securityHeaders(csp);
   const docsCsp = existsSync(join(dist, "docs"))
     ? securityHeaders({ ...csp, wasm: true })["Content-Security-Policy"]
@@ -88,6 +94,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
           headers,
           docsCsp,
           httpsOrigin(process.env.MIRAGE_API_ORIGIN, "MIRAGE_API_ORIGIN"),
+          httpsOrigin(process.env.MIRAGE_DNS_CHECK_API, "MIRAGE_DNS_CHECK_API"),
         ),
       },
       null,

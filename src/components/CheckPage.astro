@@ -5,6 +5,7 @@ import { CONTENT_UI } from "../i18n/content.js";
 import { checkSignals, doc } from "../lib/content/load.js";
 import { fill, formatDay, renderMarkdown } from "../lib/content/render.js";
 import { faqPageLd, pageHref } from "../lib/seo.js";
+import { siteConfig } from "../lib/site.js";
 import type { Locale } from "../lib/legal.js";
 
 interface Props {
@@ -15,7 +16,9 @@ const ui = CONTENT_UI[locale];
 const t = ui.check;
 const { meta, markdown } = doc("check", "index", locale);
 const html = await renderMarkdown(markdown, locale);
-const signals = checkSignals(locale);
+const dnsZone = siteConfig().dnsCheckZone;
+// The DNS card needs the name server: without its zone the card would only say "unavailable".
+const signals = checkSignals(locale).filter((s) => s.id !== "dns" || dnsZone);
 const jsonLd = [faqPageLd([{ question: meta.title, answer: meta.answer }])];
 ---
 <Base locale={locale} title={meta.title} description={meta.description} path="/check/" jsonLd={jsonLd}>
@@ -24,7 +27,7 @@ const jsonLd = [faqPageLd([{ question: meta.title, answer: meta.answer }])];
       <h1>{meta.title}</h1>
       <p class="lead">{meta.answer}</p>
 
-      <div class="report" data-check data-labels={JSON.stringify(t)} data-locale={locale}>
+      <div class="report" data-check data-labels={JSON.stringify(t)} data-locale={locale} data-dns-zone={dnsZone}>
         <noscript><p class="notice">{t.noscript}</p></noscript>
         <div class="verdicts" aria-live="polite">
           <h2>{t.summaryTitle}</h2>
@@ -75,6 +78,7 @@ const jsonLd = [faqPageLd([{ question: meta.title, answer: meta.answer }])];
 <script>
   import {
     canvasHash,
+    dnsResolvers,
     fonts,
     hardware,
     languages,
@@ -147,6 +151,11 @@ const jsonLd = [faqPageLd([{ question: meta.title, answer: meta.answer }])];
       .then((answer) => (answer && typeof answer.ip === "string" ? answer : null))
       .catch(() => null);
     const rtcRequest = webrtcAddresses(STUN);
+    const dnsZone = root.dataset.dnsZone;
+    if (dnsZone)
+      void dnsResolvers(dnsZone).then((found) =>
+        show("dns", found === null ? [] : found.length ? found : [label("dnsNone")]),
+      );
 
     const ip = await ipRequest;
     if (ip?.ip) {

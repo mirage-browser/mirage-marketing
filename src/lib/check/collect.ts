@@ -202,3 +202,35 @@ export function webrtcAddresses(stunUrl: string, waitMs = 3000): Promise<RtcAddr
       });
   });
 }
+
+/** A probe token: 24 characters of [a-z0-9], as the name server and the Cloud API expect. */
+export function probeToken(): string {
+  const bytes = crypto.getRandomValues(new Uint8Array(24));
+  return Array.from(bytes, (b) => "abcdefghijklmnopqrstuvwxyz0123456789"[b % 36]).join("");
+}
+
+/**
+ * DNS resolvers that look up names for this browser: three names under `zone` that only our
+ * name server knows, then the addresses it saw asking. The lookups fail on purpose (NXDOMAIN); only the
+ * question matters. Null when the answer could not be read.
+ */
+export async function dnsResolvers(zone: string, waitMs = 1500): Promise<string[] | null> {
+  const token = probeToken();
+  await Promise.all(
+    [1, 2, 3].map((n) =>
+      fetch(`https://${token}-${n}.${zone}/`, { mode: "no-cors", cache: "no-store" }).catch(() => undefined),
+    ),
+  );
+  // A resolver writes its question a moment after it asks; the name server needs that moment too.
+  await new Promise((resolve) => setTimeout(resolve, waitMs));
+  try {
+    const res = await fetch(`/api/check/dns/${token}`, { cache: "no-store" });
+    if (!res.ok) return null;
+    const body = (await res.json()) as { resolvers?: unknown };
+    return Array.isArray(body.resolvers)
+      ? body.resolvers.filter((r): r is string => typeof r === "string")
+      : null;
+  } catch {
+    return null;
+  }
+}

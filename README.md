@@ -49,6 +49,7 @@ Without configuration the build is a preview: legal pages show visible placehold
 | `MIRAGE_CONTACT_EMAIL`, `MIRAGE_PRIVACY_EMAIL`, `MIRAGE_ABUSE_EMAIL` | Mailboxes |
 | `MIRAGE_TURNSTILE_SITE_KEY` | Public Cloudflare Turnstile key |
 | `MIRAGE_UMAMI_SRC`, `MIRAGE_UMAMI_WEBSITE_ID` | Cookieless Umami analytics, optional |
+| `MIRAGE_DNS_CHECK_ZONE`, `MIRAGE_DNS_CHECK_API` | DNS leak check on `/check/`: the probe zone served by our name server and the Cloud API origin that lists the resolvers it saw; optional, the DNS card is hidden without the zone |
 
 ## Deploy
 

@@ -96,6 +96,7 @@ const en = {
     rtcNone: "WebRTC returned no addresses",
     rtcPublic: "public",
     rtcLocal: "local",
+    dnsNone: "No resolver reached our name server in time. Run the check again.",
   },
 };
 
@@ -191,6 +192,7 @@ const ru: typeof en = {
     rtcNone: "WebRTC не вернул адресов",
     rtcPublic: "публичный",
     rtcLocal: "локальный",
+    dnsNone: "Ни один резолвер не дошёл до нашего DNS-сервера вовремя. Запустите проверку ещё раз.",
   },
 };
 
