@@ -1,7 +1,7 @@
 ---
 title: Terms of Service
-version: 0.12.0
-updated: 2026-12-10
+version: 0.12.1
+updated: 2026-12-15
 status: draft
 ---
 
@@ -43,7 +43,7 @@ The app includes open source components, including a browser core based on Firef
 - **Crypto payments and balance top-ups: we are the seller.** They are collected through NOWPayments (FD Transfers LLC). The network fee and the exchange rate at the moment of payment are shown on the invoice. Crypto plans are paid for three months or a year.
 - Card subscriptions renew automatically for the same period at the price then in force until you cancel. You can cancel at any time online, under Plan in the app, and keep access until the end of the paid period. We email you 30 days before a yearly renewal, and at least once a year for a plan that renews monthly, with the plan, price, renewal date and how to turn renewal off. A period paid with crypto or from the balance is three months or a year and does not renew by itself unless you turn on renewal from the Mirage balance (section 5a): we remind you 7, 3 and 1 days before it ends, and you extend it by paying again.
 - After each payment with crypto or from the balance, and after each top-up, we email a receipt with your right of withdrawal in the EU and the UK under the [Refund Policy](refunds.md) and, for a plan that renews from the balance, the amount, the period and how to turn renewal off. For card payments Paddle sends the receipt.
-- A new account receives a trial whose terms are shown at sign-up. One trial per person.
+- New accounts start on Free. After verifying your email, you can start a trial from Plan and billing in the app if your account is eligible. One trial per person.
 - We may change prices. A new price applies from the next billing period. We announce an increase by email 30 days before it applies to your renewal, and you can cancel before then.
 - Refunds follow the [Refund Policy](refunds.md).
 

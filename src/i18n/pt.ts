@@ -408,7 +408,8 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
     days: "{n} dias",
     yes: "Sim",
     no: "Não",
-    trial: "Toda conta nova começa com {days} dias de Team, sem cartão.",
+    trial:
+      "Comece no Free. Depois de confirmar o e-mail, você pode ativar o teste do Team por {days} dias sem cartão. O teste inclui {storage} de armazenamento na nuvem.",
     allLimits: "Todos os limites, complementos e pagamento",
     addonsTitle: "Complementos",
     addonsLead: "Aumente a capacidade de um plano pago sem passar para o próximo.",
@@ -421,7 +422,7 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
       workspace_1: "+1 espaço de trabalho de equipe",
       seat_1: "+1 lugar (uma pessoa em todos os seus espaços de equipe)",
     },
-    addonCap: "Até {n} no {plan}: acima disso, o próximo plano sai mais barato.",
+    addonCap: "Até {n} pacotes no {plan}. Com essa quantidade, o Team já custa menos.",
     limitsTitle: "Todos os limites por plano",
     payForTitle: "O que você paga",
     payForLead:
@@ -457,7 +458,7 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
     steps: [
       {
         title: "Comece grátis",
-        text: "Toda conta nova recebe {trial} dias de Team sem cartão. Depois ela passa sozinha para o Free e nada é cobrado.",
+        text: "No Free, confirme seu e-mail e escolha «Experimentar Team» em Configurações → Plano e pagamento. Você pode ativar o teste de {trial} dias uma única vez, sem cartão. Se não comprar um plano, voltará ao Free sem cobranças.",
       },
       {
         title: "Escolha um plano no aplicativo",
@@ -804,7 +805,10 @@ export const PT_LANDING_MAIN: Omit<LandingStrings, "nav" | "tour"> = {
         name: "Plataformas",
         value: "Agora macOS 12+, Ubuntu 22.04+ e outros Linux x64; Windows 10 e 11 depois",
       },
-      { name: "Planos", value: "Free, Pro, Team, Agency. 14 dias de Team para toda conta nova" },
+      {
+        name: "Planos",
+        value: "Free, Pro, Team e Agency. Você começa no Free e pode ativar o teste do Team no aplicativo.",
+      },
       { name: "Status", value: "Alfa fechado por convite. Downloads públicos abrem com o beta" },
     ],
   },
@@ -894,12 +898,13 @@ export const PT_LANDING_MAIN: Omit<LandingStrings, "nav" | "tour"> = {
     savings: { title: "A cobrança anual economiza", perYear: "{amount} por ano" },
     calc: {
       title: "Quanto a sua equipe vai pagar?",
-      lead: "Informe o tamanho da equipe, os perfis na nuvem e o armazenamento de que precisa. A calculadora escolhe o plano mais barato com complementos.",
+      lead: "Compare preços pelo tamanho da equipe, pelos perfis na nuvem e pelo armazenamento. Confira à parte os limites de perfis locais, automação e espaços de trabalho. O cálculo exclui descontos pessoais.",
       profiles: "Perfis na nuvem",
       seats: "Pessoas",
       storage: "Armazenamento na nuvem, GB",
       perMonthYearly: "por mês, cobrança anual",
-      yearTotal: "{amount} por 12 meses",
+      yearTotal: "{amount} por ano",
+      quarterTotal: "{amount} por trimestre",
       result: "Opção mais barata",
       perMonth: "por mês",
       bundles: "{n} × complemento de capacidade (50 perfis, 5 GB)",

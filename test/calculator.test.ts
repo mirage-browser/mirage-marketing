@@ -12,6 +12,18 @@ describe("landing cost calculator", () => {
   });
   const fit = (over: Partial<CalcNeed>) => cheapestFit(data, need(over));
 
+  it("compares whole periods before rounding the monthly equivalent", () => {
+    const team = { cloudProfiles: 300, storageGb: 50, seats: 14 };
+    expect(fit({ ...team, yearly: true })).toMatchObject({
+      plan: "agency",
+      periodCents: 75200,
+      cents: 6267,
+      seatsCents: 1067,
+    });
+    expect(fit(team)).toMatchObject({ plan: "team", periodCents: 28500, cents: 9500 });
+    expect(fit({ ...team, seats: 50, yearly: true })).toMatchObject({ periodCents: 190400 });
+  });
+
   it("keeps small work on Free", () => {
     expect(fit({ cloudProfiles: 5 })).toMatchObject({ plan: "free", cents: 0, bundles: 0, extraSeats: 0 });
   });
@@ -35,6 +47,11 @@ describe("landing cost calculator", () => {
   });
 
   it("respects the cap on bundles and prefers the cheaper total", () => {
+    expect(fit({ cloudProfiles: 250 })).toMatchObject({ plan: "pro", bundles: 4, periodCents: 8100 });
+    for (const cloudProfiles of [251, 300]) {
+      expect(fit({ cloudProfiles })).toMatchObject({ plan: "team", bundles: 0, periodCents: 8700 });
+      expect(fit({ cloudProfiles, yearly: true })).toMatchObject({ plan: "team", periodCents: 22800 });
+    }
     // 400 cloud profiles: Pro would need 7 bundles (its cap is 5), Team needs 2.
     expect(fit({ cloudProfiles: 400 })).toMatchObject({ plan: "team", cents: 2900 + 600, bundles: 2 });
   });

@@ -11,7 +11,7 @@ demo: "team"
 
 ## ¿Qué necesito para un equipo?
 
-La sincronización en la nube activada y el plan Team o superior; mira los [precios](/pricing/). Toda cuenta nueva puede probar Team primero.
+La sincronización en la nube activada y el plan Team o superior; mira los [precios](/pricing/). Si tu cuenta cumple los requisitos, activa la prueba de Team en la aplicación tras confirmar tu correo.
 
 ## ¿Cómo invito a alguien?
 

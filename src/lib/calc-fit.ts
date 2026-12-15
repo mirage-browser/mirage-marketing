@@ -19,6 +19,7 @@ export interface CalcPlan {
 }
 
 export interface CalcData {
+  periodMonths: { quarter: number; year: number };
   /** Cloud profiles one capacity bundle adds. */
   bundleSize: number;
   /** Gigabytes of cloud storage the same bundle adds. */
@@ -38,6 +39,8 @@ export interface CalcNeed {
 
 export interface Fit {
   plan: string;
+  /** Invoice total before individual discounts. */
+  periodCents: number;
   /** Total per month; with yearly billing, the yearly total divided by twelve. */
   cents: number;
   baseCents: number;
@@ -49,7 +52,9 @@ export interface Fit {
 
 /** The cheapest plan that fits, or null when only a plan sold on request does. Ties go to the smaller plan. */
 export function cheapestFit(data: CalcData, need: CalcNeed): Fit | null {
-  const addon = (cents: number) => (need.yearly ? Math.round(cents * data.yearFactor) : cents);
+  const months = need.yearly ? data.periodMonths.year : data.periodMonths.quarter;
+  const factor = need.yearly ? data.yearFactor : 1;
+  const addon = (unit: number | null, count: number) => Math.round((unit ?? 0) * count * months * factor);
   let best: Fit | null = null;
   for (const p of data.plans) {
     const bundles = Math.max(
@@ -59,13 +64,22 @@ export function cheapestFit(data: CalcData, need: CalcNeed): Fit | null {
     if (bundles > 0 && (p.bundleCents === null || (p.bundleMax !== null && bundles > p.bundleMax))) continue;
     const extraSeats = Math.max(0, need.seats - p.members);
     if (extraSeats > 0 && p.seatCents === null) continue;
-    const baseCents = need.yearly ? Math.round(p.yearCents / 12) : p.monthCents;
-    const bundlesCents = bundles * addon(p.bundleCents ?? 0);
-    const seatsCents = extraSeats * addon(p.seatCents ?? 0);
-    const cents = baseCents + bundlesCents + seatsCents;
-    if (best === null || cents < best.cents) {
-      best = { plan: p.id, cents, baseCents, bundles, bundlesCents, extraSeats, seatsCents };
-    }
+    const base = need.yearly ? p.yearCents : p.monthCents * months;
+    const capacity = addon(p.bundleCents, bundles);
+    const seats = addon(p.seatCents, extraSeats);
+    const periodCents = base + capacity + seats;
+    if (best && periodCents >= best.periodCents) continue;
+    // Monthly equivalents can have fractional cents. Only round them for display.
+    best = {
+      plan: p.id,
+      periodCents,
+      cents: Math.round(periodCents / months),
+      baseCents: Math.round(base / months),
+      bundles,
+      bundlesCents: Math.round(capacity / months),
+      extraSeats,
+      seatsCents: Math.round(seats / months),
+    };
   }
   return best;
 }

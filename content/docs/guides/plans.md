@@ -17,7 +17,7 @@ When an action goes over a limit of your plan, the message names the limit and t
 
 ## Try Team for free
 
-The button to try Team for 14 days turns on the Team plan without a card. An email address gets one trial. During the trial, cloud storage is capped at the Pro amount. When the trial ends without a payment, the account returns to Free; see [Over the limit](#over-the-limit) for what happens to cloud data then.
+New accounts start on Free. After verifying your email, go to **Settings → Plan and billing** and select **Try Team for 14 days**. No card is needed. An eligible email address can be used once. The trial includes 10 GB of cloud storage, up to 500 MB per cloud profile and 100 GB of cloud uploads per month. Unless you buy a plan, your account returns to Free without a charge. See [Over the limit](#over-the-limit) for the effect on cloud data.
 
 ## Pay
 
@@ -34,6 +34,8 @@ Payments are not available in some regions. The free plan and your data stay ava
 ## Extras
 
 **Extras** adds capacity to a paid plan without moving to the next one: more cloud profiles with storage, more parallel API browsers, another team or another seat. Set the number with **More** and **Fewer**; the dialog shows the new total.
+
+If the same cloud capacity costs less on Team than on Pro with extra packages, you can review the Team option before paying. Check the plan, period and extras, then confirm your choice. Reviewing the offer does not start a payment.
 
 ## Change or stop a plan
 

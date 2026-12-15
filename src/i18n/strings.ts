@@ -147,7 +147,8 @@ const en = {
     days: "{n} days",
     yes: "Yes",
     no: "No",
-    trial: "Every new account starts with {days} days of Team, no card required.",
+    trial:
+      "Start on Free. After verifying your email, you can activate a {days}-day Team trial in the app without a card. The trial includes {storage} of cloud storage.",
     allLimits: "All limits, add-ons and payment",
     addonsTitle: "Add-ons",
     addonsLead: "Add capacity to a paid plan without moving to the next one.",
@@ -160,7 +161,7 @@ const en = {
       workspace_1: "+1 team workspace",
       seat_1: "+1 seat (a person across all your team workspaces)",
     } satisfies Record<AddonKind, string>,
-    addonCap: "Up to {n} on {plan}: past that the next plan is cheaper.",
+    addonCap: "Up to {n} on {plan}. At that quantity, Team already costs less.",
     limitsTitle: "All limits by plan",
     payForTitle: "What you pay for",
     payForLead: "Every feature works on every plan, including Free. Paid plans add room to grow.",
@@ -195,7 +196,7 @@ const en = {
     steps: [
       {
         title: "Start free",
-        text: "Every new account gets {trial} days of Team without a card. Then it moves to Free by itself and nothing is charged.",
+        text: "Start on Free and verify your email. In Settings → Plan and billing, choose Try Team to start your one-time {trial}-day trial without a card. Unless you buy a plan, you return to Free without a charge.",
       },
       {
         title: "Choose a plan in the app",
@@ -731,7 +732,8 @@ const ru: Strings = {
     days: "{n} дн.",
     yes: "Да",
     no: "Нет",
-    trial: "Каждый новый аккаунт начинает с {days} дней тарифа Team без карты.",
+    trial:
+      "Начните с Free. После подтверждения почты можно включить Team на {days} дней без карты. На время пробы доступно {storage} в облаке.",
     allLimits: "Все лимиты, аддоны и оплата",
     addonsTitle: "Аддоны",
     addonsLead: "Добавьте ёмкость к платному тарифу, не переходя на следующий.",
@@ -744,7 +746,7 @@ const ru: Strings = {
       workspace_1: "+1 командное рабочее пространство",
       seat_1: "+1 место (человек во всех ваших командных пространствах)",
     },
-    addonCap: "На {plan} до {n} штук: дальше следующий тариф выгоднее.",
+    addonCap: "На {plan} можно добавить до {n} пакетов. При таком количестве Team уже дешевле.",
     limitsTitle: "Все лимиты по тарифам",
     payForTitle: "За что вы платите",
     payForLead: "Все функции работают на всех тарифах, включая Free. Платные тарифы дают место для роста.",
@@ -779,7 +781,7 @@ const ru: Strings = {
     steps: [
       {
         title: "Начните бесплатно",
-        text: "Каждый новый аккаунт получает {trial} дней тарифа Team без карты. Потом он сам переходит на Free, ничего не списывается.",
+        text: "На Free подтвердите почту и выберите «Попробовать Team» в разделе «Настройки → Тариф и оплата». Пробу на {trial} дней можно включить один раз без карты. Если не купите тариф, вернётесь на Free без списаний.",
       },
       {
         title: "Выберите тариф в приложении",
