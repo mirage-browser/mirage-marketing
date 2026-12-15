@@ -1,9 +1,20 @@
-import { ADDONS, PLAN_LIMITS, PLAN_PRICES } from "../src/lib/billing.js";
+import { ADDONS, PLAN_LIMITS, PLAN_PRICES, TRIAL_DAYS } from "../src/lib/billing.js";
 import { describe, expect, it } from "vitest";
 import { STRINGS } from "../src/i18n/strings.js";
 import { PAYMENT_TERMS, addons, fill, formatBytes, plans, yearlySavingPercent } from "../src/lib/pricing.js";
 
 describe("pricing from the billing contract", () => {
+  it("describes the optional Team trial from Free in each language", () => {
+    for (const { pricing } of Object.values(STRINGS)) {
+      expect(pricing.trial).toContain("Free");
+      expect(pricing.trial).toContain("{days}");
+      expect(pricing.trial).toContain("Team");
+      expect(pricing.trial).toContain("{storage}");
+      expect(pricing.steps[0]?.text).toContain("Free");
+      expect(pricing.steps[0]?.text).toContain("{trial}");
+    }
+  });
+
   it("shows the prices and limits the server sells", () => {
     for (const p of plans()) {
       expect(p.limits).toEqual(PLAN_LIMITS[p.id]);
@@ -30,7 +41,7 @@ describe("pricing from the billing contract", () => {
     for (const strings of Object.values(STRINGS)) {
       const t = strings.pricing;
       const texts = [
-        fill(t.trial, { days: 14 }),
+        fill(t.trial, { days: TRIAL_DAYS, storage: formatBytes(PLAN_LIMITS.pro.storageBytes!, "en") }),
         ...t.steps.map((x) => fill(x.text, PAYMENT_TERMS)),
         ...t.payFor.map((x) => fill(x.text, { free: 10, devices: 3 })),
       ];

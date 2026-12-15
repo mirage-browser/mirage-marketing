@@ -5,8 +5,9 @@ import { INTL_TAG } from "../lib/locales.js";
 // without a script.
 import { STRINGS } from "../i18n/strings.js";
 import { LANDING } from "../i18n/landing.js";
-import { calcData } from "../lib/calculator.js";
-import { TRIAL_DAYS, fill, planName, plans, yearlySavingPercent } from "../lib/pricing.js";
+import { calcData, cheapestFit } from "../lib/calculator.js";
+import { PLAN_LIMITS } from "../lib/billing.js";
+import { TRIAL_DAYS, fill, formatBytes, planName, plans, yearlySavingPercent } from "../lib/pricing.js";
 import type { Locale } from "../lib/legal.js";
 
 interface Props {
@@ -18,6 +19,7 @@ const { locale, level = 2 } = Astro.props;
 const Heading = level === 1 ? "h1" : "h2";
 const t = STRINGS[locale].pricing;
 const l = LANDING[locale].pricing;
+const trialBytes = PLAN_LIMITS.pro.storageBytes;
 const nf = new Intl.NumberFormat(INTL_TAG[locale]);
 const money = (n: number) => `$${Number.isInteger(n) ? n : n.toFixed(2)}`;
 
@@ -49,6 +51,8 @@ const cards = plans().map((p) => {
 });
 
 const calc = calcData();
+const defaults = { seats: 5, cloudProfiles: 300, storageGb: 50, yearly: true };
+const initial = cheapestFit(calc, defaults);
 // What yearly billing saves over twelve monthly payments, per paid plan.
 const savings = calc.plans
   .filter((p) => p.monthCents > 0)
@@ -98,7 +102,7 @@ const calcStrings = {
       </li>
     ))}
   </ul>
-  <p class="muted small trial-note">{fill(t.trial, { days: TRIAL_DAYS })}</p>
+  <p class="muted small trial-note">{fill(t.trial, { days: TRIAL_DAYS, storage: trialBytes === null ? t.unlimited : formatBytes(trialBytes, locale) })}</p>
 
   <div class="savings" data-reveal>
     <h3>{l.savings.title}</h3>
@@ -120,14 +124,14 @@ const calcStrings = {
       <p class="muted">{l.calc.lead}</p>
       <div class="fields">
         <label for="calc-seats">{l.calc.seats}</label>
-        <input id="calc-seats" type="range" min="1" max="50" step="1" value="5" />
-        <output for="calc-seats" class="mono">5</output>
+        <input id="calc-seats" type="range" min="1" max="50" step="1" value={defaults.seats} />
+        <output for="calc-seats" class="mono">{defaults.seats}</output>
         <label for="calc-profiles">{l.calc.profiles}</label>
-        <input id="calc-profiles" type="range" min="0" max="1500" step="10" value="300" />
-        <output for="calc-profiles" class="mono">300</output>
+        <input id="calc-profiles" type="range" min="0" max="1500" step="10" value={defaults.cloudProfiles} />
+        <output for="calc-profiles" class="mono">{defaults.cloudProfiles}</output>
         <label for="calc-storage">{l.calc.storage}</label>
-        <input id="calc-storage" type="range" min="1" max="300" step="1" value="50" />
-        <output for="calc-storage" class="mono">50</output>
+        <input id="calc-storage" type="range" min="1" max="300" step="1" value={defaults.storageGb} />
+        <output for="calc-storage" class="mono">{defaults.storageGb}</output>
       </div>
       <fieldset class="calc-period">
         <legend class="visually-hidden">{l.billing}</legend>
@@ -137,10 +141,10 @@ const calcStrings = {
     </div>
     <div class="calc-out" role="status" aria-live="polite">
       <span class="cap">{l.calc.result}</span>
-      <strong class="fit">Team</strong>
-      <span class="sum"><b class="mono">$41</b> <span class="unit">{l.calc.perMonth}</span></span>
+      <strong class="fit">{initial && calcStrings.names[initial.plan]}</strong>
+      <span class="sum"><b class="mono">{initial && money(initial.cents / 100)}</b> <span class="unit">{l.calc.perMonthYearly}</span></span>
       <span class="parts muted small"></span>
-      <span class="total muted small"></span>
+      <span class="total muted small">{initial && fill(l.calc.yearTotal, { amount: money(initial.periodCents / 100) })}</span>
     </div>
   </div>
 </div>
@@ -206,7 +210,9 @@ const calcStrings = {
               best.extraSeats > 0 ? `${fill(s.extraSeats ?? "", { n: best.extraSeats })} ${dollars(best.seatsCents)}` : "",
             ];
       parts.textContent = lines.filter(Boolean).join(" + ");
-      if (yearly && best.cents > 0) total.textContent = fill(s.yearTotal ?? "", { amount: dollars(best.cents * 12) });
+      if (best.periodCents > 0) {
+        total.textContent = fill((yearly ? s.yearTotal : s.quarterTotal) ?? "", { amount: dollars(best.periodCents) });
+      }
     };
     root.addEventListener("input", update);
     // One event per page view when someone starts using the calculator, not one per slider step.

@@ -36,9 +36,9 @@
   },
   "terms": {
     "en": {
-      "version": "0.12.0",
-      "updated": "2026-12-10",
-      "sha256": "558fbf3c13b2da296377ecff491c545f4f9a37d4f86ed305322ec9da7a05ce6e"
+      "version": "0.12.1",
+      "updated": "2026-12-15",
+      "sha256": "4dbbf39da3246c1c5c200b25a1553d0bdbdbb0117ff3e381a677cec532d6b81c"
     }
   }
 }

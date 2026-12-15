@@ -1,6 +1,6 @@
 // Data for the landing's cost calculator, derived from the billing contract so every figure
 // the page shows is one the server sells. The arithmetic itself lives in calc-fit.ts.
-import { ADDONS, PLAN_LIMITS, PLAN_PRICES, type PlanId } from "./billing.js";
+import { ADDONS, PERIOD_MONTHS, PLAN_LIMITS, PLAN_PRICES, type PlanId } from "./billing.js";
 import type { CalcData } from "./calc-fit.js";
 
 export { cheapestFit, type CalcData, type CalcNeed, type CalcPlan, type Fit } from "./calc-fit.js";
@@ -13,10 +13,11 @@ export function calcData(): CalcData {
   const bundle = ADDONS.cloud_profiles_50;
   const seat = ADDONS.seat_1;
   return {
+    periodMonths: PERIOD_MONTHS,
     bundleSize: bundle.adds.cloudProfiles ?? 50,
     bundleStorageGb: (bundle.adds.storageBytes ?? 5 * GB) / GB,
     // The billing contract gives yearly add-ons the same discount as the Pro plan.
-    yearFactor: (PLAN_PRICES.pro?.year ?? 0) / ((PLAN_PRICES.pro?.month ?? 1) * 12),
+    yearFactor: (PLAN_PRICES.pro?.year ?? 0) / ((PLAN_PRICES.pro?.month ?? 1) * PERIOD_MONTHS.year),
     plans: ids.map((id) => {
       const limits = PLAN_LIMITS[id];
       const sellsBundle = (bundle.plans as readonly PlanId[]).includes(id);

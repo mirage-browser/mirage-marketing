@@ -11,7 +11,7 @@ demo: "team"
 
 ## What do I need for a team?
 
-Cloud sync turned on and the Team plan or higher; see [pricing](/pricing/). Every new account can try Team first.
+Cloud sync turned on and the Team plan or higher; see [pricing](/pricing/). Eligible Free users can start the Team trial in the app after verifying their email.
 
 ## How do I invite someone?
 

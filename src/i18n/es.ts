@@ -407,7 +407,8 @@ export const ES_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
     days: "{n} días",
     yes: "Sí",
     no: "No",
-    trial: "Cada cuenta nueva empieza con {days} días de Team, sin tarjeta.",
+    trial:
+      "Empieza con Free. Al confirmar tu correo puedes activar la prueba de Team durante {days} días sin tarjeta. Incluye {storage} de almacenamiento en la nube.",
     allLimits: "Todos los límites, complementos y pagos",
     addonsTitle: "Complementos",
     addonsLead: "Añade capacidad a un plan de pago sin pasar al siguiente.",
@@ -420,7 +421,7 @@ export const ES_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
       workspace_1: "+1 espacio de trabajo de equipo",
       seat_1: "+1 puesto (una persona en todos tus espacios de equipo)",
     },
-    addonCap: "Hasta {n} en {plan}: a partir de ahí, el siguiente plan sale más barato.",
+    addonCap: "Hasta {n} paquetes en {plan}. Con esa cantidad, Team ya cuesta menos.",
     limitsTitle: "Todos los límites por plan",
     payForTitle: "Qué pagas",
     payForLead:
@@ -456,7 +457,7 @@ export const ES_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
     steps: [
       {
         title: "Empieza gratis",
-        text: "Cada cuenta nueva recibe {trial} días de Team sin tarjeta. Después pasa sola a Free y no se cobra nada.",
+        text: "Confirma tu correo en Free y selecciona «Probar Team» en Ajustes → Plan y facturación. Puedes activar la prueba de {trial} días una sola vez, sin tarjeta. Si no compras un plan, volverás a Free sin cargos.",
       },
       {
         title: "Elige un plan en la aplicación",
@@ -801,7 +802,8 @@ export const ES_LANDING_MAIN: Omit<LandingStrings, "nav" | "tour"> = {
       },
       {
         name: "Planes",
-        value: "Free, Pro, Team, Agency. 14 días de Team para cada cuenta nueva",
+        value:
+          "Free, Pro, Team y Agency. Empiezas con Free y puedes activar la prueba de Team en la aplicación.",
       },
       { name: "Estado", value: "Alfa cerrada por invitación. Las descargas públicas se abren con la beta" },
     ],
@@ -889,12 +891,13 @@ export const ES_LANDING_MAIN: Omit<LandingStrings, "nav" | "tour"> = {
     savings: { title: "La facturación anual ahorra", perYear: "{amount} al año" },
     calc: {
       title: "¿Cuánto pagará tu equipo?",
-      lead: "Indica el tamaño del equipo, los perfiles en la nube y el almacenamiento que necesitas. La calculadora elige el plan más barato con complementos.",
+      lead: "Compara precios según el tamaño del equipo, los perfiles en la nube y el almacenamiento. Revisa aparte los límites de perfiles locales, automatización y espacios de trabajo. No se incluyen descuentos personales.",
       profiles: "Perfiles en la nube",
       seats: "Personas",
       storage: "Almacenamiento en la nube, GB",
       perMonthYearly: "al mes, facturación anual",
-      yearTotal: "{amount} por 12 meses",
+      yearTotal: "{amount} al año",
+      quarterTotal: "{amount} por trimestre",
       result: "Opción más barata",
       perMonth: "al mes",
       bundles: "{n} × complemento de capacidad (50 perfiles, 5 GB)",

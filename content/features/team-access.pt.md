@@ -11,7 +11,7 @@ demo: "team"
 
 ## Do que preciso para ter uma equipe?
 
-Sincronização na nuvem ligada e o plano Team ou superior; veja os [preços](/pricing/). Toda conta nova pode experimentar o Team primeiro.
+Sincronização na nuvem ligada e o plano Team ou superior; veja os [preços](/pricing/). Se sua conta for elegível, ative o teste do Team no aplicativo após confirmar o e-mail.
 
 ## Como convido alguém?
 
