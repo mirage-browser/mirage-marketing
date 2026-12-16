@@ -76,34 +76,49 @@ function runAudit() {
   }
 }
 
+/**
+ * The gate's verdict on one `pnpm audit --json` run: exit code and the lines to print. `failure` is why there is
+ * no report (registry unreachable, or an error in the report); strict mode, for release builds, fails on it
+ * instead of skipping.
+ * @param {{ report?: any, failure?: string, strict: boolean, allowlist: Array<any>, now?: Date }} input
+ * @returns {{ code: 0 | 1, out: string[], err: string[] }}
+ */
+export function gate({ report, failure, strict, allowlist, now = new Date() }) {
+  const why = failure ?? (report?.error ? (report.error.summary ?? report.error.code) : undefined);
+  if (why !== undefined) {
+    const msg = `Vulnerability audit skipped: ${why}.`;
+    return { code: strict ? 1 : 0, out: [], err: [msg] };
+  }
+  const { failures, accepted, warnings, unused } = evaluate(report?.advisories ?? {}, allowlist, now);
+  const out = [];
+  if (warnings.length > 0) out.push(`Moderate/low advisories (not blocking):\n  ${warnings.join("\n  ")}`);
+  if (accepted.length > 0) out.push(`Accepted by audit-allowlist.json: ${accepted.length} advisories.`);
+  if (unused.length > 0) out.push(`Allowlist entries no longer needed: ${unused.join(", ")} (remove them).`);
+  if (failures.length > 0) {
+    return {
+      code: 1,
+      out,
+      err: [
+        `Vulnerability audit failed (${failures.length}):\n  ${failures.join("\n  ")}`,
+        "Update the dependency, or accept it in scripts/audit-allowlist.json with a reason and expiry.",
+      ],
+    };
+  }
+  out.push(`Vulnerability audit passed: ${report?.metadata?.totalDependencies ?? "?"} packages.`);
+  return { code: 0, out, err: [] };
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
   let report;
+  let failure;
   try {
     report = JSON.parse(runAudit());
   } catch (err) {
-    const msg = `Vulnerability audit skipped: the registry could not be reached (${err.message.split("\n")[0]}).`;
-    if (process.env.AUDIT_STRICT === "1") {
-      console.error(msg);
-      process.exit(1);
-    }
-    console.warn(msg);
-    process.exit(0);
+    failure = `the registry could not be reached (${err.message.split("\n")[0]})`;
   }
-  if (report.error) {
-    console.warn(`Vulnerability audit skipped: ${report.error.summary ?? report.error.code}`);
-    process.exit(process.env.AUDIT_STRICT === "1" ? 1 : 0);
-  }
-  const { failures, accepted, warnings, unused } = evaluate(report.advisories ?? {}, loadAllowlist());
-  if (warnings.length > 0) console.log(`Moderate/low advisories (not blocking):\n  ${warnings.join("\n  ")}`);
-  if (accepted.length > 0) console.log(`Accepted by audit-allowlist.json: ${accepted.length} advisories.`);
-  if (unused.length > 0)
-    console.log(`Allowlist entries no longer needed: ${unused.join(", ")} (remove them).`);
-  if (failures.length > 0) {
-    console.error(`Vulnerability audit failed (${failures.length}):\n  ${failures.join("\n  ")}`);
-    console.error(
-      "Update the dependency, or accept it in scripts/audit-allowlist.json with a reason and expiry.",
-    );
-    process.exit(1);
-  }
-  console.log(`Vulnerability audit passed: ${report.metadata?.totalDependencies ?? "?"} packages.`);
+  const strict = process.env.AUDIT_STRICT === "1";
+  const { code, out, err } = gate({ report, failure, strict, allowlist: loadAllowlist() });
+  for (const line of out) console.log(line);
+  for (const line of err) console.error(line);
+  process.exit(code);
 }
