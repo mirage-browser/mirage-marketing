@@ -12,7 +12,7 @@ The image is published together with the public beta. Until then it is available
 ## What the runner does and does not do yet
 
 - It runs profiles on the Firefox-based core that ships in the image.
-- Without an account it keeps local profiles in its own data volume, within the Free limits on that machine (10 profiles, 5 browsers at a time through the API).
+- Without an account it keeps local profiles in its own data volume, within the Free limits on that machine: a few profiles and a few browsers at a time through the API (see the [pricing page](/pricing/)).
 - Signed in to a Mirage account, it syncs your cloud profiles and works within your plan. See "Sign in to your account" below.
 - Chrome profiles need a Chromium core, which is not in the image yet.
 - The image is for `linux/amd64`.

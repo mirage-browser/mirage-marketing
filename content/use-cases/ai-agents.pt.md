@@ -58,7 +58,7 @@ Os pacotes do SDK são publicados junto com a beta pública.
 
 ## Dá para testar de graça?
 
-O plano gratuito tem 10 perfis e inclui a API e o servidor MCP. O Mirage está em alfa fechada, então as versões são enviadas por convite. Veja os [preços](/pricing/).
+O plano gratuito tem {free.profiles} e inclui a API e o servidor MCP. O Mirage está em alfa fechada, então as versões são enviadas por convite. Veja os [preços](/pricing/).
 
 ## O que não devo esperar?
 

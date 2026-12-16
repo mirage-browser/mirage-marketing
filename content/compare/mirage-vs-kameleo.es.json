@@ -14,7 +14,7 @@
   ],
   "chooseMirage": [
     "En tu equipo hay personas que trabajan en los perfiles a mano. Mirage tiene roles, carpetas, un sincronizador de ventanas y el grabador de sesiones Blackbox.",
-    "Quieres un plan gratuito sin límite de tiempo. El nivel gratuito de Kameleo da 300 minutos de uso del navegador. Mirage Free tiene 10 perfiles y ningún límite de minutos.",
+    "Quieres un plan gratuito sin límite de tiempo. El nivel gratuito de Kameleo da 300 minutos de uso del navegador. Mirage Free tiene {free.profiles} y ningún límite de minutos.",
     "Quieres perfiles en la nube que el proveedor no pueda leer. Mirage los cifra en tu dispositivo y sus servidores no guardan claves.",
     "Conectas agentes de IA. Mirage tiene un servidor MCP con una política por perfil: sitios permitidos, acciones que piden tu aprobación, sin acceso a contraseñas."
   ],

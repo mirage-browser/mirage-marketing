@@ -42,8 +42,8 @@
   "mirage": {
     "engine": "Núcleo basado en Firefox, construido sobre el proyecto de código abierto Camoufox. Un núcleo basado en Chrome está en desarrollo",
     "availability": "Alfa cerrada por invitación. Las descargas públicas se abren con la beta",
-    "free": "10 perfiles, 5 de ellos en la nube, 1 puesto, API y MCP incluidos",
-    "entry": "Pro: $15 al mes o $10 al mes con pago anual, perfiles locales ilimitados, 50 perfiles en la nube, 1 puesto",
+    "free": "{free.profiles}, {free.cloudProfiles#} de ellos en la nube, {free.members}, API y MCP incluidos",
+    "entry": "Pro: $15 al mes o $10 al mes con pago anual, perfiles locales ilimitados, 50 perfiles en la nube, {pro.members}",
     "discount": "Alrededor de un tercio menos con pago anual",
     "sync": "Solo tú: los perfiles se cifran en tu dispositivo, los servidores guardan texto cifrado y no tienen las claves",
     "fits": "Quieres un núcleo basado en Firefox, perfiles en la nube que el proveedor no puede leer, y API y servidor MCP en el plan gratuito. Está en alfa cerrada, así que encaja con equipos que pueden esperar una invitación",
@@ -51,26 +51,26 @@
       {
         "name": "Free",
         "price": "$0",
-        "profiles": "10, 5 de ellos en la nube",
-        "notes": "1 puesto"
+        "profiles": "{free.profiles#}, {free.cloudProfiles#} de ellos en la nube",
+        "notes": "{free.members}"
       },
       {
         "name": "Pro",
         "price": "$15 al mes",
         "profiles": "Locales ilimitados, 50 en la nube",
-        "notes": "1 puesto"
+        "notes": "{pro.members}"
       },
       {
         "name": "Team",
         "price": "$29 al mes",
         "profiles": "Locales ilimitados, 300 en la nube",
-        "notes": "3 puestos, puesto extra $6 al mes"
+        "notes": "{team.members}, puesto extra $6 al mes"
       },
       {
         "name": "Agency",
         "price": "$79 al mes",
         "profiles": "Locales ilimitados, 1.000 en la nube",
-        "notes": "10 puestos, puesto extra $4 al mes"
+        "notes": "{agency.members}, puesto extra $4 al mes"
       }
     ]
   },

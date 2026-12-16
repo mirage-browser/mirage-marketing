@@ -40,7 +40,7 @@ Separate profiles keep separate jobs apart: each has its own cookies, proxy regi
 
 ## What are the limits?
 
-Today Mirage is a desktop app. A headless runner and a Docker image for Linux servers are coming with the public beta; until then, large fleets are better served by tools built for that. The free plan allows 5 browsers through the API at once, Pro 25 and Team 100. The first core is Firefox-based and is driven through Playwright.
+Today Mirage is a desktop app. A headless runner and a Docker image for Linux servers are coming with the public beta; until then, large fleets are better served by tools built for that. The free plan allows {free.apiBrowsers} through the API at once, Pro {pro.apiBrowsers#} and Team {team.apiBrowsers#}. The first core is Firefox-based and is driven through Playwright.
 
 ## How do I start?
 
