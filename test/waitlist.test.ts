@@ -9,6 +9,9 @@ import {
   unsubscribe,
   type WaitlistDeps,
 } from "../src/lib/waitlist/core.js";
+import { loadSiteConfig } from "../src/lib/config.js";
+import { HEADLINES } from "../src/i18n/headlines.js";
+import { HEADLINE_VARIANTS } from "../src/lib/waitlist/types.js";
 import { D1WaitlistStore } from "../src/lib/waitlist/d1-store.js";
 import { MemoryWaitlistStore } from "../src/lib/waitlist/memory-store.js";
 import type { WaitlistStore } from "../src/lib/waitlist/types.js";
@@ -121,6 +124,37 @@ describe.each(stores)("waitlist on %s store", (_name, makeStore) => {
     await expect(confirm(mailer.token("confirmUrl"), deps)).resolves.toBe("confirmed");
   });
 
+  it("keeps the headline of the first sign-up through resends and confirmation", async () => {
+    await signUp({ email: "a@b.co", locale: "en", headline: "b" }, undefined, deps);
+    now += RESEND_INTERVAL + 1;
+    await signUp({ email: "a@b.co", locale: "en", headline: "c" }, undefined, deps);
+    await confirm(mailer.token("confirmUrl"), deps);
+    await signUp({ email: "a@b.co", locale: "en", headline: "a" }, undefined, deps);
+    const stored = await deps.store.findByEmail("a@b.co");
+    expect(stored?.headline).toBe("b");
+    expect(stored?.confirmedAt).toBe(now);
+    await expect(deps.store.countConfirmed()).resolves.toBe(1);
+  });
+
+  it("leaves a sign-up from before the test without a headline, and drops unknown codes", async () => {
+    await signUp({ email: "old@b.co", locale: "en" }, undefined, deps);
+    now += RESEND_INTERVAL + 1;
+    await signUp({ email: "old@b.co", locale: "en", headline: "b" }, undefined, deps);
+    expect((await deps.store.findByEmail("old@b.co"))?.headline).toBeNull();
+    await expect(
+      signUp({ email: "new@b.co", locale: "en", headline: "<script>" }, undefined, deps),
+    ).resolves.toEqual({ ok: true });
+    expect((await deps.store.findByEmail("new@b.co"))?.headline).toBeNull();
+  });
+
+  it("forgets the headline with the address on unsubscribe", async () => {
+    await signUp({ email: "a@b.co", locale: "en", headline: "c" }, undefined, deps);
+    await confirm(mailer.token("confirmUrl"), deps);
+    await expect(unsubscribe(mailer.token("unsubscribeUrl"), deps)).resolves.toBe(true);
+    await expect(deps.store.findByEmail("a@b.co")).resolves.toBeNull();
+    await expect(deps.store.countConfirmed()).resolves.toBe(0);
+  });
+
   it("deletes the address on unsubscribe", async () => {
     await signUp({ email: "a@b.co", locale: "en" }, undefined, deps);
     const token = mailer.token("unsubscribeUrl");
@@ -190,5 +224,18 @@ describe.each(stores)("waitlist on %s store", (_name, makeStore) => {
     mailer.fail = false;
     await signUp({ email: "a@b.co", locale: "en" }, undefined, deps);
     expect(mailer.sent).toHaveLength(1);
+  });
+});
+
+describe("headline test", () => {
+  it("is off unless the build turns it on", () => {
+    expect(loadSiteConfig({}).headlineTest).toBe(false);
+    expect(loadSiteConfig({ MIRAGE_HEADLINE_TEST: "1" }).headlineTest).toBe(true);
+  });
+
+  it("has every alternative in English and Russian, and the page title as variant a", () => {
+    const alternatives = HEADLINE_VARIANTS.filter((v) => v !== "a");
+    for (const copy of Object.values(HEADLINES)) expect(Object.keys(copy).sort()).toEqual(alternatives);
+    expect(Object.keys(HEADLINES).sort()).toEqual(["en", "ru"]);
   });
 });

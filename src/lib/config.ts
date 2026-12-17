@@ -14,6 +14,9 @@ const envSchema = z.object({
   MIRAGE_CARD_PAYMENTS: z.enum(["0", "1"]).default("0"),
   // "beta" and "stable" make "Download free" the main action once MIRAGE_RELEASE_URL has installers
   // (src/lib/release.ts); "stable" drops the beta wording from the download page.
+  // Headline test on the home page (src/i18n/headlines.ts): each page view shows one variant at random,
+  // with nothing stored on the device, and a sign-up keeps the variant it was shown. Off by default.
+  MIRAGE_HEADLINE_TEST: z.enum(["0", "1"]).default("0"),
   MIRAGE_SITE_STAGE: z.enum(["waitlist", "beta", "stable"]).default("waitlist"),
   // Public base URL of the update bucket: channels/desktop/latest*.yml and releases/desktop/<version>/.
   MIRAGE_RELEASE_URL: z.url().startsWith("https://").optional(),
@@ -58,6 +61,7 @@ export interface SiteConfig {
   releaseUrl: string | undefined;
   dnsCheckZone: string | undefined;
   cardPayments: boolean;
+  headlineTest: boolean;
 }
 
 const PREVIEW_URL = PUBLIC_SITE_URL;
@@ -123,5 +127,6 @@ export function loadSiteConfig(raw: Record<string, string | undefined>): SiteCon
     releaseUrl: env.MIRAGE_RELEASE_URL,
     dnsCheckZone: env.MIRAGE_DNS_CHECK_ZONE,
     cardPayments: env.MIRAGE_CARD_PAYMENTS === "1",
+    headlineTest: env.MIRAGE_HEADLINE_TEST === "1",
   };
 }

@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { hashToken, newId, newToken } from "./tokens.js";
 import {
+  HEADLINE_VARIANTS,
   PLATFORMS,
   USE_CASES,
   WAITLIST_LOCALES,
@@ -29,6 +30,8 @@ export const signUpSchema = z.object({
   locale: z.enum(WAITLIST_LOCALES),
   useCase: z.enum(USE_CASES).nullable().default(null),
   platform: z.enum(PLATFORMS).nullable().default(null),
+  // Analytics only: an unknown code is dropped rather than costing the person their sign-up.
+  headline: z.enum(HEADLINE_VARIANTS).nullable().default(null).catch(null),
   // Honeypot: a field hidden from people. Bots fill it in.
   website: z.string().max(0).optional(),
   humanToken: z.string().max(4096).optional(),
@@ -115,6 +118,7 @@ export async function signUp(
     locale: input.locale,
     useCase: input.useCase,
     platform: input.platform,
+    headline: existing ? existing.headline : input.headline,
     createdAt: existing?.createdAt ?? now,
     confirmTokenHash: await hashToken(confirmToken),
     confirmSentAt: now,

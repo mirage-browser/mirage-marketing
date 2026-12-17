@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { CONTENT_UI } from "../src/i18n/content.js";
+import { HEADLINES } from "../src/i18n/headlines.js";
 import { LANDING } from "../src/i18n/landing.js";
 import { STRINGS } from "../src/i18n/strings.js";
 import { ROADMAP_ITEMS } from "../src/lib/roadmap/items.js";
@@ -43,6 +44,7 @@ describe("site copy follows the compliance copy rules", () => {
       ...strings(STRINGS, "STRINGS"),
       ...strings(LANDING, "LANDING"),
       ...strings(CONTENT_UI, "CONTENT_UI"),
+      ...strings(HEADLINES, "HEADLINES"),
       ...strings(ROADMAP_ITEMS, "ROADMAP"),
     ];
     const hits = all.filter(([, text]) => BANNED.some((re) => re.test(text))).map(([p, t]) => `${p}: ${t}`);

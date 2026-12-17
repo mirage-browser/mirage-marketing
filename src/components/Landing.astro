@@ -14,6 +14,7 @@ import WaitlistForm from "./WaitlistForm.astro";
 import WhatsNew from "./WhatsNew.astro";
 import { STRINGS } from "../i18n/strings.js";
 import { LANDING } from "../i18n/landing.js";
+import { HEADLINES } from "../i18n/headlines.js";
 import { TOUR_ROWS } from "../lib/app-shots.js";
 import { COMPETITOR_PRICES, assertFreshPrices } from "../lib/competitors.js";
 import { fill } from "../lib/pricing.js";
@@ -54,6 +55,8 @@ const ICONS = [
 const sdkDocs = docsHref(locale, "automation/sdk/");
 // The feature page behind each tile of the features grid, in the same order.
 const TILE_PAGES = ["cloud-sync", "", "automation-sdk", "ai-agents-mcp", "synchronizer", "session-recordings"];
+// Alternatives to the title while the headline test runs in this language (src/i18n/headlines.ts).
+const headlines = siteConfig().headlineTest && locale in HEADLINES ? HEADLINES[locale as keyof typeof HEADLINES] : undefined;
 const tileHref = (i: number) => (TILE_PAGES[i] ? pageHref(locale, `/features/${TILE_PAGES[i]}/`) : pageHref(locale, "/pricing/"));
 ---
 <section class="hero">
@@ -61,7 +64,23 @@ const tileHref = (i: number) => (TILE_PAGES[i] ? pageHref(locale, `/features/${T
   <div class="wrap pitch">
     <div class="headline">
       <span class="badge"><i class="live"></i>{t.hero.badge}</span>
-      <h1>{t.hero.title}</h1>
+      <h1 data-headlines={headlines && JSON.stringify(headlines)}>{t.hero.title}</h1>
+      {
+        headlines && (
+          // Runs before the first paint, so the swap moves no layout. One variant per page view, stored
+          // nowhere: the form reads it from <html data-headline> and the sign-up keeps it.
+          <script is:inline>
+            (() => {
+              const h1 = document.currentScript.previousElementSibling;
+              const alternatives = JSON.parse(h1.dataset.headlines);
+              const variants = ["a", ...Object.keys(alternatives)];
+              const variant = variants[Math.floor(Math.random() * variants.length)];
+              if (variant !== "a") h1.textContent = alternatives[variant];
+              document.documentElement.dataset.headline = variant;
+            })();
+          </script>
+        )
+      }
     </div>
     <div class="offer">
       <p class="lead">{t.hero.lead}</p>
@@ -287,6 +306,12 @@ const tileHref = (i: number) => (TILE_PAGES[i] ? pageHref(locale, `/features/${T
 </section>
 
 <script>
+  import { track } from "../lib/track.js";
+
+  // Headline test: Umami gets the variant shown and nothing else (no address, no token).
+  const headline = document.documentElement.dataset.headline;
+  if (headline) track("headline-view", { variant: headline });
+
   // The waitlist size, once it is worth showing: the API answers null below its threshold.
   const waiting = document.querySelector<HTMLElement>("[data-waiting]");
   if (waiting) {

@@ -83,6 +83,8 @@ describe("sitemap and robots", () => {
         locale,
       ).toEqual(waitlist);
     }
+    // The alternates (and the language switch that reads them) name every language on these pages.
+    for (const path of waitlist) expect(pageLocales(path), path).toEqual([...LOCALES]);
   });
 
   it("gives each page its locales and x-default as alternates", () => {

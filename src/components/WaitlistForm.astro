@@ -118,6 +118,8 @@ import TelegramLink from "./TelegramLink.astro";
         locale: data.locale,
         useCase: data.useCase || null,
         platform: data.platform || null,
+        // The home-page headline this visitor saw, while the headline test runs.
+        headline: document.documentElement.dataset.headline ?? null,
         website: data.website,
         humanToken: data["cf-turnstile-response"],
       };

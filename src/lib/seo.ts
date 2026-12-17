@@ -115,6 +115,8 @@ const ENGLISH_ONLY_PATHS: readonly string[] = ["/404/", ...LEGAL_DOCS.map((doc) 
 /** Languages a page exists in, English first. Paths outside the index exist in English and Russian. */
 export function pageLocales(path: string): Locale[] {
   if (ENGLISH_ONLY_PATHS.includes(path)) return ["en"];
+  // The waitlist pages exist in every language (a test checks it): its emails link to the form's language.
+  if (path.startsWith("/waitlist/")) return [...LOCALES];
   return LOCALES.filter((locale) => (isFullLocale(locale) ? true : PARTIAL_PATHS[locale].includes(path)));
 }
 

@@ -31,7 +31,8 @@ export const PT_STRINGS: Pick<Strings, "meta" | "nav" | "footer" | "legal"> = {
     skip: "Pular para o conteúdo",
   },
   footer: {
-    tagline: "Navegador antidetect com perfis criptografados de ponta a ponta.",
+    tagline:
+      "Navegador multiperfil para equipes: perfis isolados, criptografia de ponta a ponta e automação controlada.",
     telegram: "Novidades e chat no Telegram",
     about: "Sobre o projeto",
     legal: "Documentos legais",
@@ -689,7 +690,7 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
     lead: "O Mirage envia dois tipos de dados, e você controla os dois em Configurações → Privacidade. Esta lista é gerada a partir do código que valida cada evento, então está sempre completa.",
     crashTitle: "Relatórios de erro: só se você ligá-los",
     crashText:
-      "Quando o app trava ou encontra um erro, ele envia o tipo do erro, o stack trace do nosso próprio código, a versão do app, o sistema e a arquitetura e um id aleatório da instalação. Antes de enviar, o app troca por *** endereços web, caminhos de arquivos na sua pasta pessoal, endereços IP, credenciais de proxy, emails e tokens longos. Nenhum dump de memória é enviado.",
+      "Quando o app trava ou encontra um erro, ele envia o tipo e a mensagem do erro, o stack trace do nosso próprio código, a versão do app, o sistema e a arquitetura e um id aleatório da instalação. Antes de enviar, o app troca por *** endereços web, caminhos de arquivos na sua pasta pessoal, endereços IP, credenciais de proxy, emails e tokens longos. Nenhum dump de memória é enviado.",
     analyticsTitle: "Análise de produto: só se você concordar",
     analyticsText:
       "Se você ligar a análise, o app envia os eventos abaixo em lotes, com a versão do app, a plataforma, o canal de atualização, o plano e o id aleatório da instalação. Os horários são arredondados para baixo até a hora. Os eventos não têm texto livre nem identificadores de perfis, sites ou contas.",
