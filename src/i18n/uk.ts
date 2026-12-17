@@ -333,6 +333,8 @@ export const UK_STRINGS: Omit<Strings, "roadmap" | "pages" | "telemetry"> = {
   download: {
     betaLead:
       "Mirage Browser у відкритій беті. Завантажте безкоштовно для своєї системи та звірте контрольну суму SHA-256 перед встановленням.",
+    stableLead:
+      "Завантажте Mirage Browser безкоштовно для своєї системи та звірте контрольну суму SHA-256 перед встановленням.",
     version: "Версія",
     checksums: "Контрольні суми SHA-256 усіх файлів",
     yours: "Ваша система",

@@ -9,8 +9,9 @@ import { legalVarsSchema, type LegalVars } from "./legal.js";
 const envSchema = z.object({
   MIRAGE_SITE_PUBLISH: z.enum(["0", "1"]).default("0"),
   MIRAGE_PAYMENTS_OPEN: z.enum(["0", "1"]).default("0"),
-  // "beta" makes "Download free" the main action once MIRAGE_RELEASE_URL has installers (src/lib/release.ts).
-  MIRAGE_SITE_STAGE: z.enum(["waitlist", "beta"]).default("waitlist"),
+  // "beta" and "stable" make "Download free" the main action once MIRAGE_RELEASE_URL has installers
+  // (src/lib/release.ts); "stable" drops the beta wording from the download page.
+  MIRAGE_SITE_STAGE: z.enum(["waitlist", "beta", "stable"]).default("waitlist"),
   // Public base URL of the update bucket: channels/desktop/latest*.yml and releases/desktop/<version>/.
   MIRAGE_RELEASE_URL: z.url().startsWith("https://").optional(),
   MIRAGE_SITE_URL: z.url().optional(),
@@ -50,7 +51,7 @@ export interface SiteConfig {
   turnstileSiteKey: string | undefined;
   umami: { src: string; websiteId: string } | undefined;
   telegram: Record<"en" | "ru", string | undefined>;
-  stage: "waitlist" | "beta";
+  stage: SiteEnv["MIRAGE_SITE_STAGE"];
   releaseUrl: string | undefined;
   dnsCheckZone: string | undefined;
 }

@@ -411,6 +411,8 @@ const en = {
   download: {
     betaLead:
       "Mirage Browser is in public beta. Download it free for your system and check the SHA-256 checksum before you install.",
+    stableLead:
+      "Download Mirage Browser free for your system and check the SHA-256 checksum before you install.",
     version: "Version",
     checksums: "SHA-256 checksums of every file",
     yours: "Your system",
@@ -991,6 +993,8 @@ const ru: Strings = {
   download: {
     betaLead:
       "Mirage Browser в открытой бете. Скачайте бесплатно для своей системы и сверьте контрольную сумму SHA-256 перед установкой.",
+    stableLead:
+      "Скачайте Mirage Browser бесплатно для своей системы и сверьте контрольную сумму SHA-256 перед установкой.",
     version: "Версия",
     checksums: "Контрольные суммы SHA-256 всех файлов",
     yours: "Ваша система",
