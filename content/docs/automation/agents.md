@@ -67,7 +67,7 @@ command = "/Applications/Mirage Browser.app/Contents/MacOS/Mirage Browser"
 args = ["--mcp"]
 ```
 
-Developers with the [command line](/docs/automation/cli/) can use `mirage mcp` instead of the app's path: it uses the same key for agent apps, or `MIRAGE_API_KEY`, or the key saved by `mirage login`.
+Developers with the [command line](/docs/automation/cli/) can use `mirage mcp` instead of the app's path: it uses the same key for agent apps, or `MIRAGE_API_KEY`, or the key saved by `mirage login`. To check the setup without asking for consent or opening a profile, run `mirage mcp --check`: it names the app's address, the key and the tools an agent gets, or says why it can't (the app is not running, or the key lacks the mcp scope).
 
 **Other clients** with streamable HTTP can connect directly to `http://127.0.0.1:<port>/mcp` with the header `Authorization: Bearer <key>`, using a key for AI agents from **Automation → API keys**. **Agents → Connect** shows the address. Mirage speaks both MCP revisions `2025-11-25` and `2026-07-28`, on `/mcp` and through `mirage mcp`; a client picks its own. Two `2026-07-28` clients on one key share the profiles they opened, because that revision has no sessions.
 
@@ -119,6 +119,8 @@ The agent keeps working in its own tab when you open or close other tabs. When a
 
 Text from pages reaches the agent marked as untrusted content, so the agent can tell it apart from your instructions.
 
+Which tool to read a page with: `snapshot` for anything the agent will act on (its `ref` values go to `click`, `fill` and the others), `extract_data` for tables, forms and lists, `extract` for plain text, and `screenshot` only when the task needs to see the page. A screenshot is many times larger for the model than the snapshot. A `ref` holds only for the page it was read from: when the element is gone or the tab has loaded another page, the step is refused at once with "take a new snapshot".
+
 ## Policies
 
 A policy is set per profile. Templates are copied, so editing one profile's policy changes only that profile.
@@ -136,6 +138,20 @@ In a policy you can also set:
 - Limits for one agent session: **Actions per minute**, **Session, minutes** and **Tabs**.
 
 While an agent is connected to a profile, every download in that profile follows the **download** rule, whatever started it: a link, a script on the page or you. A denied or declined download is cancelled and nothing stays on the disk. A kept file goes to `Downloads/Mirage/<profile name>-<id>`, never over an existing file, and the journal shows where.
+
+### Check a draft before saving
+
+In the policy editor, **Check on history** compares the draft with the profile's current policy on the agent steps this device keeps for that profile. Nothing runs: no browser, network, agent, model or confirmation, and the draft is not saved. **Save** stays a separate step.
+
+The summary sorts every step into one group: fewer confirmations, stricter, unchanged, not enough data, or not covered by page rules. It compares only the first check on the page: the read-only switch, the domain list and the action rules, including "Ask each time". Where a link or form leads, later request checks, 10-minute passes, a person's answer, the limits and the session are not part of it, so the number of changed steps is not the number of future confirmations. No difference does not mean the whole policy is safe.
+
+- Steps that ended in an error or the rate limit, steps without a web page address and steps refused before their effects were known are counted as not enough data. So is a step where one side would allow an action that is always confirmed (payment, credentials, session export, app authorization, access grants).
+- Navigation, held requests, downloads, keys and other tools are not covered by page rules.
+- The summary lists the limits, recording and protected mode the draft changes as not checked.
+- The device keeps the last 5,000 journal lines of all profiles in memory, on every plan. If that memory is full, older steps of the profile may be missing, and the summary says so.
+- The check works for a lasting profile kept on this device that already has a policy. Without one, agents cannot use the profile and there is nothing to compare with.
+
+Any change to the draft clears the summary; close it or edit and check again.
 
 ## Confirmations
 

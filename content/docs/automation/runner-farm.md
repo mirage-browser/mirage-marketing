@@ -139,7 +139,7 @@ Change a script's key without stopping it: make a new key with the same permissi
 
 ## Take a node away, or when one is compromised
 
-To retire a node: stop its runner, remove the node under **Devices** in your account settings, and delete its volume and key.
+To retire a node: stop its runner, remove the node under **Devices** in your account settings (or from another node: `mirage-headless devices revoke <id>`), and delete its volume and key.
 
 If a node may be compromised (someone else got into the server, its key or its backup):
 

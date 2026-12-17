@@ -39,6 +39,13 @@ mirage cloud profiles update <id> --status "Прогрев"
 mirage cloud profiles trash <id>
 ```
 
+SSH-сервер тоже подходит как прокси профиля. Закрытый ключ берётся из файла, пароль ключа из переменной окружения `MIRAGE_SSH_PASSPHRASE`, поэтому ни то ни другое не попадает в командную строку. `--host-key` — отпечаток ключа сервера от провайдера. Без него приложение попросит подтвердить ключ, прежде чем профиль выйдет в сеть.
+
+```sh
+mirage cloud profiles update <id> --proxy ssh://user@ssh.example.com:22 --key-file ~/.ssh/id_ed25519 \
+  --host-key SHA256:…
+```
+
 На TypeScript:
 
 ```ts

@@ -15,12 +15,19 @@ Mirage never hands the proxy to the browser directly. Each profile talks to a lo
 - `host:port:user:pass`
 - `user:pass@host:port`
 - `socks5://user:pass@host:port`, `http://…`, `https://…`
+- `ssh://user:pass@host:port` for an SSH server (see below)
 
 A change-IP link for a mobile proxy goes in square brackets at the end of the line: `host:port:user:pass[https://example.com/change?key=…]`.
 
 Mirage shows how many lines it recognized, which are duplicates and which have errors, with the line number and the reason. **Type when not given** sets the protocol for lines without a scheme. **Skip duplicates** leaves out proxies you already have. **Check after adding** checks the new ones at once.
 
 **Add one proxy** opens a form for a single proxy with a name, tags and a change-IP link.
+
+## VPN: WireGuard and VLESS
+
+**Add VPN (WireGuard, VLESS…)** in the **Add** menu takes a WireGuard `.conf` file, a `vless://`, `vmess://`, `trojan://` or `ss://` link, or Xray JSON with one outbound. Paste it or use **Open file…**. Before anything is saved, Mirage shows the format and the server, marks WireGuard and VLESS as **Recommended** and the other protocols as **Experimental**, and names the lines of the file it does not run, such as `PostUp`.
+
+Each profile behind a VPN gets a tunnel of its own, without administrator rights and without changing this computer's network. If the tunnel closes, the profile's connections are blocked until you start it again; they never go direct. OpenVPN files and files that send only part of the traffic through the VPN are refused with the reason. The VPN's keys are kept like proxy passwords.
 
 ## Choose a provider
 
@@ -30,6 +37,14 @@ Mirage works with any proxy you have. Where the proxy comes from is up to you, a
 - Sites see the proxy's traffic as yours. If an IP is part of a botnet, your accounts share its reputation.
 - Ask the provider where its IPs come from and how owners agree, whether it checks its customers, how it handles abuse reports, and where it is registered. Avoid providers that cannot answer.
 - Datacenter and ISP proxies come from hosting companies and carriers, not from people's devices.
+
+## SSH servers
+
+Any SSH server you can log in to works as a proxy. Add it with **Add one proxy**, type SSH. **Sign in with** is either **Password** or **Private key**: paste an OpenSSH or PEM key or choose the file, with its passphrase if it has one. The key is stored encrypted, like proxy passwords.
+
+Mirage checks the server's identity before it sends any login. After you add the server, **Show the server key** shows its SHA256 fingerprint. Compare it with the one your provider gave you and press **Trust this key**. If you already have the fingerprint, put it in **Server key fingerprint** when adding the server. Until a key is trusted, profiles behind the server do not start.
+
+If the server later shows a different key, profiles behind it stop connecting and the proxy form shows the new key. Press **Trust the new key** only if your provider really replaced the server. Pages travel through the SSH connection as TCP tunnels; names are resolved on the server, and UDP is not sent.
 
 ## Check proxies
 

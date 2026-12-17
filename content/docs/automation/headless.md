@@ -178,6 +178,45 @@ docker compose exec mirage mirage-headless keys revoke <id>
 
 `--profile <id>` (repeat it) limits a key to those profiles. A revoked key stops working with the next request; the runner keeps running. Revoking the saved first key also removes its file, and the runner does not make a new all-powerful key on the next start.
 
+### Integration keys
+
+Keys of the [Cloud REST API](/docs/automation/cloud-rest-api/) (`mrgi_…`) can be made on a runner signed in to your account too, the same way as in the app. A key that may run profiles gets a grant signed by this runner: by default it lets the key start and stop profiles on this runner only.
+
+```sh
+# Prints the new key once. Scopes: profiles:read, labels:write, profiles:run
+docker compose exec mirage mirage-headless integration-keys create --name "zapier" --scope profiles:read --scope profiles:run
+docker compose exec mirage mirage-headless integration-keys list
+docker compose exec mirage mirage-headless integration-keys revoke <id>
+```
+
+`--device <id>` (repeat it) names other devices of the account instead, `--kind profile.start` limits what the key may do, `--workspace <id>` makes it in a team's workspace, `--expires 2027-06-30` ends it earlier. `--session` lets the key get `profile.session` browser addresses, which Mirage's server sees: add it only if you trust the server with that. Commands run only on devices that take them (`MIRAGE_INTEGRATION_COMMANDS=1`); revoking a key cancels its waiting commands.
+
+### Scripts that send commands
+
+The `mirage` CLI on a script's machine can start and stop cloud profiles on this runner with commands it signs (`mirage cloud remote start <profile> --device <id>`), once the runner takes them (`MIRAGE_REMOTE_COMMANDS=1`). Connect the CLI from the runner, without the app:
+
+```sh
+docker compose exec mirage mirage-headless automata connect --name "ci"
+# prints: mirage cloud enroll mrge_… --url https://…   run it on the script's machine,
+# then type here the 6 digits the CLI shows
+docker compose exec mirage mirage-headless automata list
+docker compose exec mirage mirage-headless automata revoke <device id>
+docker compose exec mirage mirage-headless commands
+```
+
+`commands` lists the commands this runner received, newest first: when, what, which profile, who sent it (a device or an integration key) and the outcome with its reason. A revoked CLI's commands are not taken.
+
+### The account's devices
+
+A runner signed in to your account sees its devices and can take another one out of it, for a farm without the app:
+
+```sh
+docker compose exec mirage mirage-headless devices list
+docker compose exec mirage mirage-headless devices revoke <id>
+```
+
+A revoked device is signed out of the cloud at once and your other devices get new keys, so it reads nothing new. A runner that opened the account with the recovery key can revoke devices only 24 hours later. If the account has a vault passphrase, add `--passphrase-stdin` and pipe it in (for example `printf %s "$PHRASE" | docker compose exec -T mirage mirage-headless devices revoke <id> --passphrase-stdin`): without it the revoke would turn the passphrase off.
+
 ## Check its state
 
 ```sh
@@ -227,12 +266,13 @@ Only one runner can use a data volume at a time. A second one refuses to start.
 | `MIRAGE_DEVICE_KEY_FILE` | Device key file, 32 random bytes in base64. Created on the first start if missing | `/data/device.key` |
 | `MIRAGE_LISTEN_HOST`, `MIRAGE_LISTEN_PORT` | Where the runner listens for clients | `0.0.0.0`, `35000` |
 | `MIRAGE_PUBLIC_URL` | The address clients use, when it differs: a reverse proxy or a remapped port | — |
-| `MIRAGE_RELAY` | `1` reaches clients through the Mirage server when the runner has no public address (behind NAT): the runner keeps one outgoing link to the server, signed in as this device, and session addresses name the relay. TLS ends on the Mirage server, so the server can see the traffic | off |
+| `MIRAGE_RELAY` | `1` reaches clients through the Mirage server when the runner has no public address (behind NAT): the runner keeps one outgoing link to the server, signed in as this device, and session addresses name the relay. TLS ends on the Mirage server, so the server can see the traffic. While the link is up, the runner shows **Through the Mirage server** in Settings › Account › Devices. A session whose client sends and receives nothing for 5 minutes is closed, and each session's start and end, without its token, is recorded on the Mirage server against this device. `e2e` goes through the relay too, but TLS ends on the runner: the server sees how much passes and when, not what. Clients open such sessions with the Node SDK, which checks the runner's fingerprint; `mirage-headless relay-tls` prints it and `mirage-headless relay-tls rotate` makes a new key | off |
 | `MIRAGE_TLS_CERT_FILE`, `MIRAGE_TLS_KEY_FILE` | Serve TLS with these PEM files | — |
 | `MIRAGE_ALLOW_PLAINTEXT` | `1` allows plain HTTP on a non-loopback address | `1`, because the published port decides who reaches it |
 | `MIRAGE_CORE_PATH` | Browser core for Firefox profiles | the core in the image |
 | `MIRAGE_API_URL` | The Mirage server to sign in to. `https://` only | set when the image is built |
 | `MIRAGE_REMOTE_COMMANDS` | `1`: start and stop profiles on [commands](/docs/automation/remote-commands/) that other devices of the account sign; `0`: do not take them, they expire on the server | off |
+| `MIRAGE_INTEGRATION_COMMANDS` | `1`: start and stop profiles on commands of [integration keys](/docs/automation/cloud-rest-api/), within the grant the app signed; `0`: do not take them | off |
 | `MIRAGE_XVFB` | `0` turns the virtual display off; every profile then starts headless, whatever the call asked | on |
 
 If you publish the port under another number, for example `-p 127.0.0.1:8080:35000`, set `MIRAGE_PUBLIC_URL=http://127.0.0.1:8080`: the runner refuses requests that name an address it does not know.

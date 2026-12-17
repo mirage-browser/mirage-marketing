@@ -1,7 +1,7 @@
 ---
 title: Refund Policy
-version: 0.6.1
-updated: 2026-12-10
+version: 0.7.0
+updated: 2026-12-17
 status: draft
 ---
 
@@ -30,6 +30,7 @@ If the first payment was made from your Mirage balance, the refund returns the c
 - If an unpaid invoice still holds credit from that top-up, we make the refund once the invoice is paid or expires.
 - Bonuses, referral rewards, promo credit and compensation are never refunded as money.
 - An invoice paid from the balance is refunded to the balance: the credit keeps its original expiry.
+- Pay as you go charges (storage and uploads past the plan) pay for what was already stored or uploaded and are not refunded, except in the cases in section 3; an upload that never completes is returned to the balance by itself.
 
 ## 3. When we always refund
 

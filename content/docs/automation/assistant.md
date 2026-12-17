@@ -7,7 +7,7 @@ The assistant does in your profiles what you wrote in plain words: it opens page
 
 ## What to know first
 
-- Your requests and what the assistant reads on pages (text, screenshots) go from your computer to the service whose key you saved. Mirage's server takes no part and does not see them.
+- Your requests and what the assistant reads on pages go from your computer to the service whose key you saved. Mirage's server takes no part and does not see them. Pages go as text; screenshots go only if you tick **Show pages to the assistant as pictures**.
 - Every request costs money on your account at the service. The number of tokens it took is shown under the answer.
 - The assistant works only in profiles that have an agent policy. A profile without one is closed to it, as to any other agent.
 - Before the steps the policy names (paying, typing a password, sending messages and others) the assistant waits for your approval.
@@ -51,6 +51,8 @@ At an OpenAI-compatible service, type another name in **Model** and press **Use 
 ## Limit what one request spends
 
 **Limit per request** sets how many tokens one request may use, input and output together: 300,000 by default. The request stops when it has used them and says so; whatever it did up to then stays done. Page pictures cost the most, so a long task on many pages needs a higher limit. The window shows the tokens a request took under its steps.
+
+**Show pages to the assistant as pictures** is off at first. Off, the assistant reads pages by their structure and data: it is cheaper, and no picture of a page leaves your computer. Tick it when a task needs to see the page, for example a chart or a picture without text.
 
 ## Give the assistant a profile
 

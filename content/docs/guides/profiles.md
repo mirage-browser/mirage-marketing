@@ -26,11 +26,29 @@ A template stores the browser, OS, proxy rule, settings, extensions, folder and 
 
 The proxy rule can be one proxy, no proxy, or **Proxies by tag**. With a tag, each new profile gets the least used proxy that has the tag. Every profile made from a template gets its own device fingerprint.
 
+### Bring profiles up to date with a template
+
+A changed template does not change profiles made from it. **Compare with profiles…** in a template's menu shows the local profiles of this computer made from it and how their start pages and tags differ from the template now. Nothing is picked for you: tick, per profile, the box in **Start pages** (the template's pages replace the profile's, in the template's order) or in **Tags** (the template's missing tags are added, the profile's own stay). Try it on one profile first if you like.
+
+The confirmation names how many profiles change and what. Device, proxy, cookies, session, extensions and notes stay; no browser starts, and new start pages open at the next launch. A running profile, one changed after the comparison, or one in a read-only cloud copy is skipped and named in the result. Up to 1000 profiles change in one round.
+
+Undo is in the notice for 30 seconds and in **Action history** for 7 days, also after a restart. Undo skips a profile whose pages or tags were changed again since and says how many it kept as they are. Comparing and undo are free on every plan.
+
 ## Launch and stop
 
 The ▶ button in the **Launch** column starts a profile. A profile that is still starting can be stopped too. If the launch fails, the reason appears next to the button.
 
 If the browser core is missing or was damaged by antivirus software, a **Reinstall core** button appears there as well. See [Antivirus removed or blocked a file](../../help/antivirus/).
+
+### How many more fit in memory
+
+Before launching many profiles at once, select them and choose **More** › **Estimate memory…** (or search for it with Ctrl+K). Estimating launches nothing. The window shows how many profiles are selected, how many are already open and how many can be estimated, then the free memory, your threshold from **Settings** › **Launching profiles** and the room above it.
+
+The number of profiles that fit is a range. It comes from the recent launches of each browser core on this computer that had the computer to themselves. A core needs three such launches before Mirage gives a number. Until then the window offers to launch one named profile, which adds a measurement. With the free memory check turned off, or when memory cannot be read, there is no estimate, and launching works as usual.
+
+Under **First group** you can untick profiles; you cannot add one. **Launch ticked** starts only the ticked ones, after Mirage checks memory and access again. An estimate can be confirmed once, within 30 seconds. If it has expired, the profiles changed or free memory dropped, nothing starts and a new estimate appears to confirm. One group takes at most 1 000 profiles.
+
+The started profiles leave the selection, and the rest stay selected for the next estimate. If a profile of the group fails to open, or you cancel the launch, the ones that did not open come back into the selection. If you selected something else in the meantime, they do not. Cancelling closes no browser that has already opened.
 
 ## Edit a profile
 
@@ -48,7 +66,7 @@ The editor warns about values that contradict each other. Examples are a time zo
 
 **Self-check** in a profile's menu shows what a site sees: IP and place, platform and screen, WebRTC. It also lists every inconsistency and explains why it matters. **Check inside the browser** starts the profile in the background. A local check page then confirms that the browser really applies the profile's values, that WebRTC does not leak this computer's IP, and that canvas, audio and WebGL draw the same way as last time. The check page runs on this computer and sends nothing out.
 
-The **Consistency** column shows the score of the last self-check of each profile, 0–100: higher is better.
+The **Consistency** column shows the score of the last self-check of each profile, 0–100: higher is better. To repeat the check on a page of your own and read its levels, see [Check a profile on your own page](../check-page/).
 
 ## Organize the list
 
@@ -72,6 +90,14 @@ To bring logins from another browser or a password manager into a profile, start
 **Move to trash** keeps a profile for 30 days, then deletes it with its data. Running profiles are not moved: stop them first. In the **Trash** filter you can **Restore** a profile or **Delete forever**. **Empty trash** removes everything in it at once.
 
 **Protect from deletion** in a profile's settings keeps it out of the trash: a bulk action, a script or the Local API skips it and says so, and a shield marks it in the list. Scripts can turn protection on (`deleteProtected: true`), but only Mirage turns it off.
+
+### Check before a large cleanup
+
+Select profiles, then **More** › **Disk space** (or search for it with Ctrl+K). The window shows how much room each local profile and its Blackbox recordings take on this computer; measuring changes nothing, and moving profiles to the trash frees no space until they are deleted for good.
+
+Under **Change these profiles**, **Add to favorites** and **Move to the trash** first check the whole selection, rows off screen included. You see how many profiles change, which ones stay and why (already a favorite, open, or protected from deletion), and for the trash how many days profiles stay there. Nothing changes until you confirm, and a check holds for five minutes. One action changes at most 1 000 profiles: select fewer if Mirage asks you to.
+
+After the change, **Undo** puts it back within 30 seconds, and the history keeps it longer. Undoing a move to the trash leaves a profile you restored and trashed again since. **Select the ones left** makes the open or protected profiles the selection, so you can check them again; nothing is repeated on its own.
 
 ## Move profiles to another computer
 

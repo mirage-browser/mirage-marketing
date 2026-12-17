@@ -13,6 +13,7 @@ Mirage Browser keeps many browser profiles apart: each one has its own fingerpri
 ## Work in the app
 
 - [Profiles](./guides/profiles/): create, launch, edit and check profiles, templates, trash, moving profiles to another computer and reopening them after a crash.
+- [Check a profile on your own page](./guides/check-page/): repeat the self-check on a page you host, read its levels, and see where such checks stop.
 - [Proxies](./guides/proxies/): add a list, check, assign to profiles and change the IP of mobile proxies.
 - [Move from another antidetect browser](./guides/migration/): Dolphin Anty, AdsPower, Multilogin, GoLogin and Octo Browser profiles with proxies, cookies, folders and tags, and an honest list of what changes.
 - [Extensions and cookies](./guides/extensions-cookies/): an extension library for all profiles, cookie import and export.
