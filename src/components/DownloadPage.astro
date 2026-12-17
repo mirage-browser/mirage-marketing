@@ -2,6 +2,7 @@
 import { pageHref } from "../lib/seo.js";
 import Base from "../layouts/Base.astro";
 import DocsLinks from "./DocsLinks.astro";
+import { CONTENT_UI } from "../i18n/content.js";
 import { STRINGS } from "../i18n/strings.js";
 import type { Locale } from "../lib/legal.js";
 import { siteReleases } from "../lib/release.js";
@@ -55,6 +56,7 @@ const releases = await siteReleases();
       ))}
       <h2>{t.download.verifyTitle}</h2>
       <p>{t.download.verifyText}</p>
+      <p><a href={pageHref(locale, "/changelog/")}>{CONTENT_UI[locale].changelogNav}</a></p>
       <DocsLinks locale={locale} title={t.download.guidesTitle} paths={["install/", "help/startup/", "help/antivirus/", "updates/"]} />
     </div>
   </section>
