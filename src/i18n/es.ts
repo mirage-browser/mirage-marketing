@@ -31,7 +31,8 @@ export const ES_STRINGS: Pick<Strings, "meta" | "nav" | "footer" | "legal"> = {
     skip: "Saltar al contenido",
   },
   footer: {
-    tagline: "Navegador antidetect con perfiles cifrados de extremo a extremo.",
+    tagline:
+      "Navegador multiperfil para equipos: perfiles aislados, cifrado de extremo a extremo y automatización controlada.",
     telegram: "Novedades y chat en Telegram",
     about: "Sobre el proyecto",
     legal: "Legal",
@@ -689,7 +690,7 @@ export const ES_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
     lead: "Mirage envía dos tipos de datos, y controlas ambos en Ajustes → Privacidad. Esta lista se genera a partir del código que valida cada evento, así que siempre está completa.",
     crashTitle: "Informes de errores: solo si los activas",
     crashText:
-      "Cuando la app se cierra de golpe o encuentra un error, envía el tipo de error, la traza de nuestro propio código, la versión de la app, el sistema y la arquitectura, y un id aleatorio de la instalación. Antes de enviarlo, la app sustituye por *** direcciones web, rutas de archivos de tu carpeta personal, direcciones IP, credenciales de proxy, emails y tokens largos. No se envían volcados de memoria.",
+      "Cuando la app se cierra de golpe o encuentra un error, envía el tipo y el mensaje del error, la traza de nuestro propio código, la versión de la app, el sistema y la arquitectura, y un id aleatorio de la instalación. Antes de enviarlo, la app sustituye por *** direcciones web, rutas de archivos de tu carpeta personal, direcciones IP, credenciales de proxy, emails y tokens largos. No se envían volcados de memoria.",
     analyticsTitle: "Analítica de producto: solo si aceptas",
     analyticsText:
       "Si activas la analítica, la app envía los eventos de abajo por lotes, con la versión de la app, la plataforma, el canal de actualización, el plan y el id aleatorio de la instalación. Las horas se redondean hacia abajo a la hora entera. Los eventos no llevan texto libre ni identificadores de perfiles, sitios o cuentas.",

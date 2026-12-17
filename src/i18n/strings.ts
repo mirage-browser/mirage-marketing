@@ -470,7 +470,7 @@ const en = {
     lead: "Mirage sends two kinds of data, and you control both in Settings → Privacy. This list is generated from the code that validates every event, so it is always complete.",
     crashTitle: "Error reports: only if you turn them on",
     crashText:
-      "When the app crashes or hits an error, it sends the error type, a stack trace of our own code, the app version, OS and architecture, and a random installation id. Before sending, the app replaces web addresses, file paths in your home folder, IP addresses, proxy credentials, email addresses and long tokens with ***. No crash dumps of memory are sent.",
+      "When the app crashes or hits an error, it sends the error type and message, a stack trace of our own code, the app version, OS and architecture, and a random installation id. Before sending, the app replaces web addresses, file paths in your home folder, IP addresses, proxy credentials, email addresses and long tokens with ***. No crash dumps of memory are sent.",
     analyticsTitle: "Product analytics: only if you agree",
     analyticsText:
       "If you turn analytics on, the app sends the events below in batches with the app version, platform, update channel, plan and the random installation id. Times are rounded down to the hour. Events have no free text and no identifiers of profiles, sites or accounts.",
@@ -569,7 +569,8 @@ const en = {
     report: "Found a vulnerability? Write to",
   },
   footer: {
-    tagline: "Antidetect browser with end-to-end encrypted profiles.",
+    tagline:
+      "Multi-profile browser for teams: isolated profiles, end-to-end encryption, controlled automation.",
     telegram: "News and chat in Telegram",
     about: "About",
     legal: "Legal",
@@ -1066,7 +1067,7 @@ const ru: Strings = {
     lead: "Mirage отправляет два вида данных, оба управляются в «Настройки → Приватность». Список сгенерирован из кода, который проверяет каждое событие, поэтому он всегда полный.",
     crashTitle: "Отчёты об ошибках: только если вы их включите",
     crashText:
-      "При падении или ошибке приложение отправляет тип ошибки, стек вызовов нашего кода, версию приложения, ОС и архитектуру и случайный id установки. Перед отправкой адреса сайтов, пути в домашней папке, IP-адреса, логины и пароли прокси, почтовые адреса и длинные токены заменяются на ***. Дампы памяти не отправляются.",
+      "При падении или ошибке приложение отправляет тип и текст ошибки, стек вызовов нашего кода, версию приложения, ОС и архитектуру и случайный id установки. Перед отправкой адреса сайтов, пути в домашней папке, IP-адреса, логины и пароли прокси, почтовые адреса и длинные токены заменяются на ***. Дампы памяти не отправляются.",
     analyticsTitle: "Продуктовая аналитика: только с вашего согласия",
     analyticsText:
       "Если вы включите аналитику, приложение отправляет события ниже пакетами вместе с версией приложения, платформой, каналом обновлений, тарифом и случайным id установки. Время округляется вниз до часа. В событиях нет свободного текста и идентификаторов профилей, сайтов или аккаунтов.",
@@ -1165,7 +1166,8 @@ const ru: Strings = {
     report: "Нашли уязвимость? Напишите на",
   },
   footer: {
-    tagline: "Антидетект-браузер с профилями под сквозным шифрованием.",
+    tagline:
+      "Мультипрофильный браузер для команд: изолированные профили, сквозное шифрование, управляемая автоматизация.",
     telegram: "Новости и чат в Telegram",
     about: "О проекте",
     legal: "Документы",
