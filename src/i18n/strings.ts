@@ -146,7 +146,7 @@ const en = {
     days: "{n} days",
     yes: "Yes",
     no: "No",
-    trial: "Every new account starts with {days} days of Team, no card required.",
+    trial: "Every new account can try Team for {days} days, no card required.",
     allLimits: "All limits, add-ons and payment",
     addonsTitle: "Add-ons",
     addonsLead: "Add capacity to a paid plan without moving to the next one.",
@@ -194,7 +194,7 @@ const en = {
     steps: [
       {
         title: "Start free",
-        text: "Every new account gets {trial} days of Team without a card. Then it moves to Free by itself and nothing is charged.",
+        text: "Every new account starts on Free. When you are ready, turn on {trial} days of Team in the app, without a card. When they end, the account goes back to Free by itself and nothing is charged.",
       },
       {
         title: "Choose a plan in the app",
@@ -217,6 +217,23 @@ const en = {
         text: "After the end you keep the plan for {grace} more days. Then the account moves to Free: nothing is deleted at once, and cloud profiles over the new limit stay downloadable for {overlimit} days.",
       },
     ],
+    // Shown instead of the crypto-only steps once card payments open (MIRAGE_CARD_PAYMENTS=1).
+    card: {
+      choose: {
+        title: "Choose a plan in the app",
+        text: "In Settings → Plan and billing pick a plan, add-ons and the period: a month or a year by card, 3 months or a year in crypto. You need a Mirage account with a confirmed email.",
+      },
+      pay: {
+        title: "Pay by card or in crypto",
+        text: "Card payments go through Paddle, which sells the plan as merchant of record: it adds the sales tax or VAT of your country and emails the receipt. Crypto goes through NOWPayments in USDT or another coin and counts once the network confirms it, usually within 30 minutes.",
+      },
+      extend: {
+        title: "Renewal",
+        text: "A plan paid by card renews by itself at the end of each period until you turn renewal off in the app; the Paddle customer portal changes the card and keeps the invoices. A plan paid in crypto renews only from your Mirage balance, if you turn that on; we email you from {reminder} days before it ends.",
+      },
+      refundsText:
+        "A first payment is refunded within 14 days: to the card it came from, or in USDT minus the network fee. Details are in the",
+    },
     payStatus: "Payments open with the public beta. Until then nothing is charged.",
     refunds: "Refund Policy",
     refundsText:
@@ -410,6 +427,8 @@ const en = {
   download: {
     betaLead:
       "Mirage Browser is in public beta. Download it free for your system and check the SHA-256 checksum before you install.",
+    stableLead:
+      "Download Mirage Browser free for your system and check the SHA-256 checksum before you install.",
     version: "Version",
     checksums: "SHA-256 checksums of every file",
     yours: "Your system",
@@ -728,7 +747,7 @@ const ru: Strings = {
     days: "{n} дн.",
     yes: "Да",
     no: "Нет",
-    trial: "Каждый новый аккаунт начинает с {days} дней тарифа Team без карты.",
+    trial: "Каждый новый аккаунт может попробовать Team {days} дней без карты.",
     allLimits: "Все лимиты, аддоны и оплата",
     addonsTitle: "Аддоны",
     addonsLead: "Добавьте ёмкость к платному тарифу, не переходя на следующий.",
@@ -776,7 +795,7 @@ const ru: Strings = {
     steps: [
       {
         title: "Начните бесплатно",
-        text: "Каждый новый аккаунт получает {trial} дней тарифа Team без карты. Потом он сам переходит на Free, ничего не списывается.",
+        text: "Каждый новый аккаунт начинает с Free. Когда будете готовы, включите {trial} дней тарифа Team в приложении, без карты. Когда они закончатся, аккаунт сам вернётся на Free, ничего не списывается.",
       },
       {
         title: "Выберите тариф в приложении",
@@ -799,6 +818,22 @@ const ru: Strings = {
         text: "После окончания тариф действует ещё {grace} дня. Затем аккаунт переходит на Free: сразу ничего не удаляется, облачные профили сверх нового лимита можно скачать ещё {overlimit} дней.",
       },
     ],
+    card: {
+      choose: {
+        title: "Выберите тариф в приложении",
+        text: "В «Настройки → Тариф и оплата» выберите тариф, аддоны и период: месяц или год картой, 3 месяца или год криптовалютой. Нужен аккаунт Mirage с подтверждённой почтой.",
+      },
+      pay: {
+        title: "Оплатите картой или криптовалютой",
+        text: "Карту принимает Paddle: он продаёт тариф как продавец (merchant of record), добавляет налог с продаж или НДС вашей страны и присылает квитанцию. Криптовалюта идёт через NOWPayments в USDT или другой монете и засчитывается, когда сеть подтвердит платёж, обычно в течение 30 минут.",
+      },
+      extend: {
+        title: "Продление",
+        text: "Тариф, оплаченный картой, продлевается сам в конце каждого периода, пока вы не выключите продление в приложении; в кабинете покупателя Paddle можно сменить карту и скачать счета. Тариф, оплаченный криптовалютой, продлевается только с баланса Mirage, если вы это включили; за {reminder} дней до конца мы начинаем присылать напоминания.",
+      },
+      refundsText:
+        "Первый платёж возвращаем в течение 14 дней: на карту, с которой он пришёл, или в USDT за вычетом комиссии сети. Подробнее — в",
+    },
     payStatus: "Оплата откроется с публичной бетой. До этого ничего не списывается.",
     refunds: "Политике возвратов",
     refundsText: "Первый платёж возвращаем в течение 14 дней, в USDT за вычетом комиссии сети. Подробнее — в",
@@ -988,6 +1023,8 @@ const ru: Strings = {
   download: {
     betaLead:
       "Mirage Browser в открытой бете. Скачайте бесплатно для своей системы и сверьте контрольную сумму SHA-256 перед установкой.",
+    stableLead:
+      "Скачайте Mirage Browser бесплатно для своей системы и сверьте контрольную сумму SHA-256 перед установкой.",
     version: "Версия",
     checksums: "Контрольные суммы SHA-256 всех файлов",
     yours: "Ваша система",
