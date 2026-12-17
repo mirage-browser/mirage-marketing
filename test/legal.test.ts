@@ -43,6 +43,12 @@ describe("placeholders", () => {
 });
 
 describe("site config", () => {
+  it("knows the 1.0 stage besides the waitlist and the beta", () => {
+    expect(loadSiteConfig({}).stage).toBe("waitlist");
+    expect(loadSiteConfig({ MIRAGE_SITE_STAGE: "stable" }).stage).toBe("stable");
+    expect(() => loadSiteConfig({ MIRAGE_SITE_STAGE: "1.0" })).toThrow();
+  });
+
   it("uses visible placeholders in preview builds", () => {
     const config = loadSiteConfig({});
     expect(config.publish).toBe(false);

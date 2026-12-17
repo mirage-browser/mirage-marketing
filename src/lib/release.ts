@@ -1,4 +1,4 @@
-// Desktop installers for the beta download page, read at build time from the update bucket that
+// Desktop installers for the download page, read at build time from the update bucket that
 // mirage-app's release tool writes:
 //   channels/desktop/latest<suffix>.yml                         electron-updater feed, gives the version
 //   releases/desktop/<version>/SHA256SUMS<-platform>.txt         checksum and file name of every installer
@@ -83,17 +83,17 @@ export async function loadReleases(baseUrl: string, fetchImpl: Fetch): Promise<P
 let cached: Promise<PlatformRelease[]> | undefined;
 
 /**
- * Releases the download buttons point to: only in a beta build (MIRAGE_SITE_STAGE=beta) with a
+ * Releases the download buttons point to: only in a beta or stable build (MIRAGE_SITE_STAGE) with a
  * release bucket (MIRAGE_RELEASE_URL). Empty otherwise, which keeps the waitlist.
  */
 export function siteReleases(): Promise<PlatformRelease[]> {
   cached ??= (async () => {
     const { stage, releaseUrl } = siteConfig();
-    if (stage !== "beta" || !releaseUrl) return [];
+    if (stage === "waitlist" || !releaseUrl) return [];
     const fetchWithTimeout: Fetch = (url) => fetch(url, { signal: AbortSignal.timeout(10_000) });
     const releases = await loadReleases(releaseUrl, fetchWithTimeout);
     if (releases.length === 0)
-      console.warn(`beta build: no installers under ${releaseUrl}, keeping the waitlist`);
+      console.warn(`${stage} build: no installers under ${releaseUrl}, keeping the waitlist`);
     return releases;
   })();
   return cached;

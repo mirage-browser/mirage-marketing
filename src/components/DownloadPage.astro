@@ -6,6 +6,7 @@ import { CONTENT_UI } from "../i18n/content.js";
 import { STRINGS } from "../i18n/strings.js";
 import type { Locale } from "../lib/legal.js";
 import { siteReleases } from "../lib/release.js";
+import { siteConfig } from "../lib/site.js";
 
 interface Props {
   locale: Locale;
@@ -13,6 +14,7 @@ interface Props {
 const { locale } = Astro.props;
 const t = STRINGS[locale];
 const releases = await siteReleases();
+const lead = siteConfig().stage === "stable" ? t.download.stableLead : t.download.betaLead;
 ---
 <Base locale={locale} title={t.download.title} description={t.download.metaDescription} path="/download/">
   <section>
@@ -27,7 +29,7 @@ const releases = await siteReleases();
         </>
       ) : (
         <>
-          <p class="lead">{t.download.betaLead}</p>
+          <p class="lead">{lead}</p>
           <div class="platforms">
             {releases.map((r) => (
               <div class="card platform" data-platform={r.platform}>

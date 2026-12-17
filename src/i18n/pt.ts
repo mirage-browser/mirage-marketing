@@ -631,6 +631,8 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
   download: {
     betaLead:
       "O Mirage Browser está em beta aberto. Baixe grátis para o seu sistema e confira o checksum SHA-256 antes de instalar.",
+    stableLead:
+      "Baixe o Mirage Browser grátis para o seu sistema e confira o checksum SHA-256 antes de instalar.",
     version: "Versão",
     checksums: "Checksums SHA-256 de todos os arquivos",
     yours: "Seu sistema",
