@@ -6,6 +6,7 @@ import type { Locale } from "../lib/legal.js";
 import { ES_LANDING, ES_LANDING_MAIN } from "./es.js";
 import { PT_LANDING, PT_LANDING_MAIN } from "./pt.js";
 import { UK_LANDING } from "./uk.js";
+import { count, FREE_PROFILES, PACK_GB, PACK_PROFILES } from "./plan-figures.js";
 
 const en = {
   nav: {
@@ -14,7 +15,10 @@ const en = {
   },
   stats: [
     { title: "Encrypted on your device", text: "Our servers store ciphertext only" },
-    { title: "10 free profiles", text: "With every feature, the API and MCP" },
+    {
+      title: `${count("en", FREE_PROFILES, { one: "free profile", other: "free profiles" })}`,
+      text: "With every feature, the API and MCP",
+    },
     { title: "API on every plan", text: "Playwright, SDK, CLI and MCP" },
     { title: "macOS and Linux first", text: "Windows later. Local profiles work without an account" },
   ],
@@ -208,7 +212,7 @@ const en = {
       quarterTotal: "{amount} for 3 months",
       result: "Cheapest fit",
       perMonthQuarterly: "per month, billed every 3 months",
-      bundles: "{n} × capacity add-on (50 profiles, 5 GB)",
+      bundles: `{n} × capacity add-on (${count("en", PACK_PROFILES, { one: "profile", other: "profiles" })}, ${PACK_GB} GB)`,
       extraSeats: "{n} extra seats",
       free: "Free plan covers this",
       enterprise: "More than Agency holds: write to us",
@@ -236,7 +240,10 @@ const ru: LandingStrings = {
   },
   stats: [
     { title: "Шифрование на устройстве", text: "На наших серверах только шифротекст" },
-    { title: "10 профилей бесплатно", text: "Со всеми функциями, API и MCP" },
+    {
+      title: `${count("ru", FREE_PROFILES, { one: "профиль", few: "профиля", many: "профилей", other: "профиля" })} бесплатно`,
+      text: "Со всеми функциями, API и MCP",
+    },
     { title: "API на любом тарифе", text: "Playwright, SDK, CLI и MCP" },
     { title: "Сначала macOS и Linux", text: "Windows позже. Локальные профили работают без аккаунта" },
   ],
@@ -424,7 +431,7 @@ const ru: LandingStrings = {
       quarterTotal: "{amount} за 3 месяца",
       result: "Самый выгодный вариант",
       perMonthQuarterly: "в месяц при оплате за 3 месяца",
-      bundles: "{n} × пакет ёмкости (50 профилей, 5 ГБ)",
+      bundles: `{n} × пакет ёмкости (${count("ru", PACK_PROFILES, { one: "профиль", few: "профиля", many: "профилей", other: "профиля" })}, ${PACK_GB} ГБ)`,
       extraSeats: "доп. мест: {n}",
       free: "Хватит бесплатного тарифа",
       enterprise: "Больше, чем вмещает Agency: напишите нам",

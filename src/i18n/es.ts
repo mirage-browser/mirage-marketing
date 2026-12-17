@@ -5,12 +5,12 @@ import type { ContentUi } from "./content.js";
 import type { DemoStrings } from "./demos.js";
 import type { LandingStrings } from "./landing.js";
 import type { Strings, WaitlistPages } from "./strings.js";
+import { count, FREE_CLOUD_PROFILES, FREE_PROFILES, PACK_GB, PACK_PROFILES } from "./plan-figures.js";
 
 export const ES_STRINGS: Pick<Strings, "meta" | "nav" | "footer" | "legal"> = {
   meta: {
     title: "Mirage Browser: navegador antidetect con perfiles cifrados",
-    description:
-      "Perfiles de navegador aislados para equipos y automatización. Sincronización en la nube cifrada de extremo a extremo, 10 perfiles gratis con todas las funciones, API y MCP para agentes de IA.",
+    description: `Perfiles de navegador aislados para equipos y automatización. Sincronización en la nube cifrada de extremo a extremo, ${count("es", FREE_PROFILES, { one: "perfil gratis", other: "perfiles gratis" })} con todas las funciones, API y MCP para agentes de IA.`,
     ogLocale: "es_ES",
   },
   nav: {
@@ -297,7 +297,7 @@ export const ES_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
   hero: {
     badge: "En desarrollo · alfa cerrada pronto",
     title: "Navegador antidetect para cientos de perfiles. Las claves solo las tienes tú.",
-    lead: "Mirage Browser es un navegador antidetect para equipos y automatización: perfiles aislados sobre un núcleo basado en Firefox, sincronización en la nube con cifrado de extremo a extremo, un plan gratuito con 10 perfiles y todas las funciones, y API y servidor MCP para agentes de IA desde el primer día.",
+    lead: `Mirage Browser es un navegador antidetect para equipos y automatización: perfiles aislados sobre un núcleo basado en Firefox, sincronización en la nube con cifrado de extremo a extremo, un plan gratuito con ${count("es", FREE_PROFILES, { one: "perfil", other: "perfiles" })} y todas las funciones, y API y servidor MCP para agentes de IA desde el primer día.`,
     primary: "Unirse a la lista de espera",
     secondary: "Ver precios",
     note: "Primero macOS y Linux, Windows después. Solo hace falta un email.",
@@ -311,7 +311,7 @@ export const ES_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
       },
       {
         title: "Un plan gratuito con el que se puede trabajar",
-        text: "10 perfiles, 5 de ellos en la nube, la API y el MCP. Pagas por la escala, no por funciones básicas.",
+        text: `${count("es", FREE_PROFILES, { one: "perfil", other: "perfiles" })}, ${FREE_CLOUD_PROFILES} de ellos en la nube, la API y el MCP. Pagas por la escala, no por funciones básicas.`,
       },
       {
         title: "Automatización desde el primer día",
@@ -383,9 +383,8 @@ export const ES_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
   },
   pricing: {
     title: "Precios",
-    metaDescription:
-      "Planes y límites de Mirage Browser: plan gratuito con 10 perfiles, Pro con perfiles ilimitados, Team y Agency, puestos, complementos, pago en cripto.",
-    lead: "Free cubre 10 perfiles con todas las funciones. Solo pagas por escala: más perfiles, nube, personas y navegadores en paralelo. Precios preliminares; se fijan antes de la beta pública.",
+    metaDescription: `Planes y límites de Mirage Browser: plan gratuito con ${count("es", FREE_PROFILES, { one: "perfil", other: "perfiles" })}, Pro con perfiles ilimitados, Team y Agency, puestos, complementos, pago en cripto.`,
+    lead: `Free cubre ${count("es", FREE_PROFILES, { one: "perfil", other: "perfiles" })} con todas las funciones. Solo pagas por escala: más perfiles, nube, personas y navegadores en paralelo. Precios preliminares; se fijan antes de la beta pública.`,
     perMonth: "/ mes",
     yearly: "facturación anual",
     onRequest: "Bajo pedido",
@@ -415,7 +414,7 @@ export const ES_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
     addonPrice: "Precio",
     addonPlans: "Planes",
     addons: {
-      cloud_profiles_50: "+50 perfiles en la nube y +5 GB de almacenamiento",
+      cloud_profiles_50: `+${count("es", PACK_PROFILES, { one: "perfil en la nube", other: "perfiles en la nube" })} y +${PACK_GB} GB de almacenamiento`,
       api_browsers_50: "+50 navegadores API/MCP en paralelo",
       workspace_1: "+1 espacio de trabajo de equipo",
       seat_1: "+1 puesto (una persona en todos tus espacios de equipo)",
@@ -804,7 +803,10 @@ export const ES_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
 export const ES_LANDING_MAIN: Omit<LandingStrings, "nav" | "tour"> = {
   stats: [
     { title: "Cifrado en tu dispositivo", text: "Nuestros servidores solo guardan texto cifrado" },
-    { title: "10 perfiles gratis", text: "Con todas las funciones, la API y el MCP" },
+    {
+      title: `${count("es", FREE_PROFILES, { one: "perfil gratis", other: "perfiles gratis" })}`,
+      text: "Con todas las funciones, la API y el MCP",
+    },
     { title: "API en todos los planes", text: "Playwright, SDK, CLI y MCP" },
     { title: "Primero macOS y Linux", text: "Windows después. Los perfiles locales funcionan sin cuenta" },
   ],
@@ -918,7 +920,7 @@ export const ES_LANDING_MAIN: Omit<LandingStrings, "nav" | "tour"> = {
       quarterTotal: "{amount} por 3 meses",
       result: "Opción más barata",
       perMonthQuarterly: "al mes, facturación cada 3 meses",
-      bundles: "{n} × complemento de capacidad (50 perfiles, 5 GB)",
+      bundles: `{n} × complemento de capacidad (${count("es", PACK_PROFILES, { one: "perfil", other: "perfiles" })}, ${PACK_GB} GB)`,
       extraSeats: "{n} puestos extra",
       free: "El plan gratuito lo cubre",
       enterprise: "Más de lo que cabe en Agency: escríbenos",
