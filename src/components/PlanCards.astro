@@ -1,5 +1,6 @@
 ---
 import { INTL_TAG } from "../lib/locales.js";
+import { siteConfig } from "../lib/site.js";
 // Plan cards and the cost calculator of the landing. Prices and limits come from the billing
 // contract through lib/pricing.ts; the monthly/yearly switch is two radio buttons and CSS, so it works
 // without a script.
@@ -18,6 +19,11 @@ const { locale, level = 2 } = Astro.props;
 const Heading = level === 1 ? "h1" : "h2";
 const t = STRINGS[locale].pricing;
 const l = LANDING[locale].pricing;
+// The short period: a month by card once card payments open, 3 months in crypto until then (same price a month).
+const { cardPayments } = siteConfig();
+const short = cardPayments
+  ? { label: l.monthlyCard, note: l.monthlyNoteCard }
+  : { label: l.monthly, note: l.monthlyNote };
 const nf = new Intl.NumberFormat(INTL_TAG[locale]);
 const money = (n: number) => `$${Number.isInteger(n) ? n : n.toFixed(2)}`;
 
@@ -75,7 +81,7 @@ const initial = describeFit(
     </div>
     <fieldset class="period">
       <legend class="visually-hidden">{l.billing}</legend>
-      <label><input type="radio" name="period" value="month" /><span>{l.monthly}</span></label>
+      <label><input type="radio" name="period" value="month" /><span>{short.label}</span></label>
       <label><input type="radio" name="period" value="year" checked /><span>{l.yearly} <em>{fill(l.save, { saving: yearlySavingPercent() })}</em></span></label>
     </fieldset>
   </div>
@@ -94,7 +100,7 @@ const initial = describeFit(
           <p class="price"><span class="amount">$0</span><span class="per">{l.forever}</span></p>
         ) : (
           <>
-            <p class="price by-month"><span class="amount">{money(p.monthly)}</span><span class="per">{l.perMonth}{" "}<br />{l.monthlyNote}</span></p>
+            <p class="price by-month"><span class="amount">{money(p.monthly)}</span><span class="per">{l.perMonth}{" "}<br />{short.note}</span></p>
             <p class="price by-year"><span class="amount">{money(p.yearlyMonthly ?? p.monthly)}</span><span class="per">{l.perMonth}{" "}<br />{l.yearlyNote}</span></p>
           </>
         )}

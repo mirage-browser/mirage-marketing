@@ -479,6 +479,22 @@ export const ES_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
         text: "Tras el final conservas el plan {grace} días más. Luego la cuenta pasa a Free: no se borra nada de inmediato y los perfiles en la nube por encima del nuevo límite se pueden descargar durante {overlimit} días.",
       },
     ],
+    card: {
+      choose: {
+        title: "Elige un plan en la aplicación",
+        text: "En Ajustes → Plan y facturación elige un plan, complementos y el periodo: un mes o un año con tarjeta, 3 meses o un año en cripto. Necesitas una cuenta de Mirage con el email confirmado.",
+      },
+      pay: {
+        title: "Paga con tarjeta o en cripto",
+        text: "Los pagos con tarjeta pasan por Paddle, que vende el plan como merchant of record: añade el impuesto sobre ventas o el IVA de tu país y te envía el recibo. Las cripto pasan por NOWPayments en USDT u otra moneda y cuentan cuando la red confirma el pago, normalmente en 30 minutos.",
+      },
+      extend: {
+        title: "Renovación",
+        text: "Un plan pagado con tarjeta se renueva solo al final de cada periodo hasta que desactives la renovación en la aplicación; en el portal de cliente de Paddle cambias la tarjeta y descargas las facturas. Un plan pagado en cripto solo se renueva desde tu saldo de Mirage, si lo activas; te escribimos desde {reminder} días antes del final.",
+      },
+      refundsText:
+        "El primer pago se reembolsa en un plazo de 14 días: a la tarjeta de la que vino, o en USDT menos la comisión de la red. Detalles en la",
+    },
     payStatus: "Los pagos se abren con la beta pública. Hasta entonces no se cobra nada.",
     refunds: "Política de Reembolsos",
     refundsText:
@@ -868,6 +884,8 @@ export const ES_LANDING_MAIN: Omit<LandingStrings, "nav" | "tour"> = {
     perMonth: "/ mes",
     yearlyNote: "al mes, facturación anual",
     monthlyNote: "al mes, facturación cada 3 meses",
+    monthlyCard: "Mensual",
+    monthlyNoteCard: "al mes: mensual con tarjeta, cada 3 meses en cripto",
     blurbs: {
       free: "Para probarlo todo y para trabajos pequeños",
       pro: "Para una persona con muchos perfiles",

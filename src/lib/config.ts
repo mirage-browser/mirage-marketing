@@ -9,6 +9,9 @@ import { legalVarsSchema, type LegalVars } from "./legal.js";
 const envSchema = z.object({
   MIRAGE_SITE_PUBLISH: z.enum(["0", "1"]).default("0"),
   MIRAGE_PAYMENTS_OPEN: z.enum(["0", "1"]).default("0"),
+  // Card payments through Paddle are open: the pricing page then offers a month or a year by card next to
+  // crypto. Off until the card partner approves the account.
+  MIRAGE_CARD_PAYMENTS: z.enum(["0", "1"]).default("0"),
   // "beta" and "stable" make "Download free" the main action once MIRAGE_RELEASE_URL has installers
   // (src/lib/release.ts); "stable" drops the beta wording from the download page.
   MIRAGE_SITE_STAGE: z.enum(["waitlist", "beta", "stable"]).default("waitlist"),
@@ -54,6 +57,7 @@ export interface SiteConfig {
   stage: SiteEnv["MIRAGE_SITE_STAGE"];
   releaseUrl: string | undefined;
   dnsCheckZone: string | undefined;
+  cardPayments: boolean;
 }
 
 const PREVIEW_URL = PUBLIC_SITE_URL;
@@ -118,5 +122,6 @@ export function loadSiteConfig(raw: Record<string, string | undefined>): SiteCon
     stage: env.MIRAGE_SITE_STAGE,
     releaseUrl: env.MIRAGE_RELEASE_URL,
     dnsCheckZone: env.MIRAGE_DNS_CHECK_ZONE,
+    cardPayments: env.MIRAGE_CARD_PAYMENTS === "1",
   };
 }

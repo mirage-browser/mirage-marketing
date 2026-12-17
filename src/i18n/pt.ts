@@ -480,6 +480,22 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
         text: "Depois do fim você mantém o plano por mais {grace} dias. Então a conta passa para o Free: nada é apagado de imediato, e os perfis na nuvem acima do novo limite podem ser baixados por {overlimit} dias.",
       },
     ],
+    card: {
+      choose: {
+        title: "Escolha um plano no aplicativo",
+        text: "Em Configurações → Plano e pagamento escolha um plano, complementos e o período: um mês ou um ano no cartão, 3 meses ou um ano em cripto. Você precisa de uma conta Mirage com o email confirmado.",
+      },
+      pay: {
+        title: "Pague no cartão ou em cripto",
+        text: "Pagamentos com cartão passam pela Paddle, que vende o plano como merchant of record: ela soma o imposto sobre vendas ou o IVA do seu país e envia o recibo por email. Cripto passa pela NOWPayments em USDT ou outra moeda e conta quando a rede confirma o pagamento, normalmente em até 30 minutos.",
+      },
+      extend: {
+        title: "Renovação",
+        text: "Um plano pago no cartão renova sozinho no fim de cada período até você desligar a renovação no aplicativo; no portal do cliente da Paddle você troca o cartão e baixa as faturas. Um plano pago em cripto só renova pelo saldo do Mirage, se você ativar; enviamos lembretes a partir de {reminder} dias antes do fim.",
+      },
+      refundsText:
+        "O primeiro pagamento é reembolsado em até 14 dias: no cartão de onde veio, ou em USDT menos a taxa da rede. Detalhes na",
+    },
     payStatus: "Os pagamentos abrem com o beta público. Até lá nada é cobrado.",
     refunds: "Política de Reembolso",
     refundsText:
@@ -873,6 +889,8 @@ export const PT_LANDING_MAIN: Omit<LandingStrings, "nav" | "tour"> = {
     perMonth: "/ mês",
     yearlyNote: "por mês, cobrança anual",
     monthlyNote: "por mês, cobrança a cada 3 meses",
+    monthlyCard: "Mensal",
+    monthlyNoteCard: "por mês: mensal no cartão, a cada 3 meses em cripto",
     blurbs: {
       free: "Para experimentar tudo e para trabalhos pequenos",
       pro: "Para uma pessoa com muitos perfis",
