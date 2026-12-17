@@ -147,7 +147,7 @@ const en = {
     days: "{n} days",
     yes: "Yes",
     no: "No",
-    trial: "Every new account starts with {days} days of Team, no card required.",
+    trial: "Every new account can try Team for {days} days, no card required.",
     allLimits: "All limits, add-ons and payment",
     addonsTitle: "Add-ons",
     addonsLead: "Add capacity to a paid plan without moving to the next one.",
@@ -195,7 +195,7 @@ const en = {
     steps: [
       {
         title: "Start free",
-        text: "Every new account gets {trial} days of Team without a card. Then it moves to Free by itself and nothing is charged.",
+        text: "Every new account starts on Free. When you are ready, turn on {trial} days of Team in the app, without a card. When they end, the account goes back to Free by itself and nothing is charged.",
       },
       {
         title: "Choose a plan in the app",
@@ -733,7 +733,7 @@ const ru: Strings = {
     days: "{n} дн.",
     yes: "Да",
     no: "Нет",
-    trial: "Каждый новый аккаунт начинает с {days} дней тарифа Team без карты.",
+    trial: "Каждый новый аккаунт может попробовать Team {days} дней без карты.",
     allLimits: "Все лимиты, аддоны и оплата",
     addonsTitle: "Аддоны",
     addonsLead: "Добавьте ёмкость к платному тарифу, не переходя на следующий.",
@@ -781,7 +781,7 @@ const ru: Strings = {
     steps: [
       {
         title: "Начните бесплатно",
-        text: "Каждый новый аккаунт получает {trial} дней тарифа Team без карты. Потом он сам переходит на Free, ничего не списывается.",
+        text: "Каждый новый аккаунт начинает с Free. Когда будете готовы, включите {trial} дней тарифа Team в приложении, без карты. Когда они закончатся, аккаунт сам вернётся на Free, ничего не списывается.",
       },
       {
         title: "Выберите тариф в приложении",

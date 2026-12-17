@@ -162,6 +162,29 @@ export function addonMonthCents(kind: AddonKind, plan: PlanId): number {
   return spec.planMonthCents?.[plan] ?? spec.monthCents;
 }
 
+/**
+ * Price of a plan with add-ons for one period, in cents. Each add-on line is rounded once for the whole
+ * period, and a yearly add-on gets the same discount as the Pro plan; the server bills exactly this.
+ */
+export function priceCents(
+  plan: PlanId,
+  period: BillingPeriod,
+  addons: readonly { kind: AddonKind; quantity: number }[] = [],
+): number | null {
+  const prices = PLAN_PRICES[plan];
+  if (!prices) return null;
+  const months = PERIOD_MONTHS[period];
+  const base = period === "year" ? prices.year : prices.month * months;
+  const factor = period === "year" ? (PLAN_PRICES.pro?.year ?? 0) / ((PLAN_PRICES.pro?.month ?? 1) * 12) : 1;
+  return (
+    base +
+    addons.reduce(
+      (sum, a) => sum + Math.round(addonMonthCents(a.kind, plan) * a.quantity * months * factor),
+      0,
+    )
+  );
+}
+
 export const TRIAL_DAYS = 14;
 /** A seat is one person on up to this many devices online at once. */
 export const SEAT_DEVICES = 3;

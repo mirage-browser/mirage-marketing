@@ -145,7 +145,7 @@ export const UK_STRINGS: Omit<Strings, "roadmap" | "pages" | "telemetry"> = {
     days: "{n} дн.",
     yes: "Так",
     no: "Ні",
-    trial: "Кожен новий акаунт отримує {days} днів Team, без картки.",
+    trial: "Кожен новий акаунт може спробувати Team {days} днів, без картки.",
     allLimits: "Усі ліміти, пакети та оплата",
     addonsTitle: "Пакети",
     addonsLead: "Додайте ємність до платного тарифу, не переходячи на наступний.",
@@ -194,7 +194,7 @@ export const UK_STRINGS: Omit<Strings, "roadmap" | "pages" | "telemetry"> = {
     steps: [
       {
         title: "Почніть безплатно",
-        text: "Кожен новий акаунт отримує {trial} днів тарифу Team без картки. Потім він сам переходить на Free, нічого не списується.",
+        text: "Кожен новий акаунт починає з Free. Коли будете готові, увімкніть {trial} днів тарифу Team у застосунку, без картки. Коли вони закінчаться, акаунт сам повернеться на Free, нічого не списується.",
       },
       {
         title: "Оберіть тариф у застосунку",
@@ -671,8 +671,9 @@ export const UK_LANDING: LandingStrings = {
       storage: "Хмарне сховище, ГБ",
       perMonthYearly: "на місяць при оплаті за рік",
       yearTotal: "{amount} за 12 місяців",
+      quarterTotal: "{amount} за 3 місяці",
       result: "Найвигідніший варіант",
-      perMonth: "на місяць",
+      perMonthQuarterly: "на місяць при оплаті за 3 місяці",
       bundles: "{n} × пакет ємності (50 профілів, 5 ГБ)",
       extraSeats: "додаткових місць: {n}",
       free: "Вистачить безплатного тарифу",

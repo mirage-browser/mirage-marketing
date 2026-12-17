@@ -407,7 +407,7 @@ export const ES_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
     days: "{n} días",
     yes: "Sí",
     no: "No",
-    trial: "Cada cuenta nueva empieza con {days} días de Team, sin tarjeta.",
+    trial: "Cada cuenta nueva puede probar Team durante {days} días, sin tarjeta.",
     allLimits: "Todos los límites, complementos y pagos",
     addonsTitle: "Complementos",
     addonsLead: "Añade capacidad a un plan de pago sin pasar al siguiente.",
@@ -456,7 +456,7 @@ export const ES_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
     steps: [
       {
         title: "Empieza gratis",
-        text: "Cada cuenta nueva recibe {trial} días de Team sin tarjeta. Después pasa sola a Free y no se cobra nada.",
+        text: "Cada cuenta nueva empieza en Free. Cuando quieras, activa {trial} días de Team en la app, sin tarjeta. Al terminar, la cuenta vuelve sola a Free y no se cobra nada.",
       },
       {
         title: "Elige un plan en la aplicación",
@@ -897,8 +897,9 @@ export const ES_LANDING_MAIN: Omit<LandingStrings, "nav" | "tour"> = {
       storage: "Almacenamiento en la nube, GB",
       perMonthYearly: "al mes, facturación anual",
       yearTotal: "{amount} por 12 meses",
+      quarterTotal: "{amount} por 3 meses",
       result: "Opción más barata",
-      perMonth: "al mes",
+      perMonthQuarterly: "al mes, facturación cada 3 meses",
       bundles: "{n} × complemento de capacidad (50 perfiles, 5 GB)",
       extraSeats: "{n} puestos extra",
       free: "El plan gratuito lo cubre",

@@ -5,7 +5,7 @@ import { INTL_TAG } from "../lib/locales.js";
 // without a script.
 import { STRINGS } from "../i18n/strings.js";
 import { LANDING } from "../i18n/landing.js";
-import { calcData } from "../lib/calculator.js";
+import { calcData, cheapestFit, describeFit, type CalcStrings } from "../lib/calculator.js";
 import { TRIAL_DAYS, fill, planName, plans, yearlySavingPercent } from "../lib/pricing.js";
 import type { Locale } from "../lib/legal.js";
 
@@ -56,10 +56,16 @@ const savings = calc.plans
     name: planName(p.id as Parameters<typeof planName>[0]),
     saved: (p.monthCents * 12 - p.yearCents) / 100,
   }));
-const calcStrings = {
+const calcStrings: CalcStrings = {
   ...l.calc,
   names: Object.fromEntries(calc.plans.map((p) => [p.id, planName(p.id as Parameters<typeof planName>[0])])),
 };
+// The figures the page shows before its script runs, for the sliders' starting values below.
+const initial = describeFit(
+  cheapestFit(calc, { seats: 5, cloudProfiles: 300, storageGb: 50, period: "year" }),
+  "year",
+  calcStrings,
+);
 ---
 <div class="pricing">
   <div class="head">
@@ -131,44 +137,41 @@ const calcStrings = {
       </div>
       <fieldset class="calc-period">
         <legend class="visually-hidden">{l.billing}</legend>
-        <label><input type="radio" name="calc-period" value="month" /> <span>{l.monthly}</span></label>
+        <label><input type="radio" name="calc-period" value="quarter" /> <span>{l.monthly}</span></label>
         <label><input type="radio" name="calc-period" value="year" checked /> <span>{l.yearly}</span></label>
       </fieldset>
     </div>
     <div class="calc-out" role="status" aria-live="polite">
       <span class="cap">{l.calc.result}</span>
-      <strong class="fit">Team</strong>
-      <span class="sum"><b class="mono">$41</b> <span class="unit">{l.calc.perMonth}</span></span>
-      <span class="parts muted small"></span>
-      <span class="total muted small"></span>
+      <strong class="fit">{initial.plan}</strong>
+      <span class="sum" hidden={initial.amount === null}><b class="mono">{initial.amount}</b> <span class="unit">{initial.unit}</span></span>
+      <span class="parts muted small">{initial.parts}</span>
+      <span class="total muted small">{initial.total}</span>
     </div>
   </div>
 </div>
 
 <script>
-  import { cheapestFit, type CalcData } from "../lib/calc-fit.js";
+  import { cheapestFit, describeFit, type CalcData, type CalcStrings } from "../lib/calc-fit.js";
   import { track } from "../lib/track.js";
 
   for (const input of document.querySelectorAll<HTMLInputElement>('input[name="period"]')) {
     input.addEventListener("change", () => track("pricing-period", { period: input.value }));
   }
 
-  const fill = (text: string, values: Record<string, string | number>) =>
-    Object.entries(values).reduce((out, [key, value]) => out.replace(`{${key}}`, String(value)), text);
-  const dollars = (cents: number) => `$${cents % 100 === 0 ? cents / 100 : (cents / 100).toFixed(2)}`;
-
   for (const root of document.querySelectorAll<HTMLElement>("[data-calc]")) {
     const data = JSON.parse(root.dataset.calc ?? "{}") as CalcData;
-    const s = JSON.parse(root.dataset.strings ?? "{}") as Record<string, string> & { names: Record<string, string> };
+    const s = JSON.parse(root.dataset.strings ?? "{}") as CalcStrings;
     const ranges = [...root.querySelectorAll<HTMLInputElement>('input[type="range"]')];
     const [seats, profiles, storage] = ranges;
     const periods = [...root.querySelectorAll<HTMLInputElement>('input[name="calc-period"]')];
     const fit = root.querySelector<HTMLElement>(".fit");
     const sum = root.querySelector<HTMLElement>(".sum");
+    const amount = sum?.querySelector("b");
     const unit = root.querySelector<HTMLElement>(".unit");
     const parts = root.querySelector<HTMLElement>(".parts");
     const total = root.querySelector<HTMLElement>(".total");
-    if (!seats || !profiles || !storage || !fit || !sum || !unit || !parts || !total) continue;
+    if (!seats || !profiles || !storage || !fit || !sum || !amount || !unit || !parts || !total) continue;
 
     const update = () => {
       for (const input of ranges) {
@@ -177,36 +180,20 @@ const calcStrings = {
         const output = input.nextElementSibling;
         if (output instanceof HTMLOutputElement) output.value = input.value;
       }
-      const yearly = periods.some((p) => p.checked && p.value === "year");
-      const best = cheapestFit(data, {
+      const period = periods.some((p) => p.checked && p.value === "year") ? "year" : "quarter";
+      const need = {
         seats: Number(seats.value),
         cloudProfiles: Number(profiles.value),
         storageGb: Number(storage.value),
-        yearly,
-      });
-      total.textContent = "";
-      if (!best) {
-        fit.textContent = "Agency+";
-        sum.hidden = true;
-        parts.textContent = s.enterprise ?? "";
-        return;
-      }
-      const name = s.names[best.plan] ?? best.plan;
-      fit.textContent = name;
-      sum.hidden = false;
-      const amount = sum.querySelector("b");
-      if (amount) amount.textContent = dollars(best.cents);
-      unit.textContent = (yearly ? s.perMonthYearly : s.perMonth) ?? "";
-      const lines =
-        best.cents === 0
-          ? [s.free ?? ""]
-          : [
-              `${name} ${dollars(best.baseCents)}`,
-              best.bundles > 0 ? `${fill(s.bundles ?? "", { n: best.bundles })} ${dollars(best.bundlesCents)}` : "",
-              best.extraSeats > 0 ? `${fill(s.extraSeats ?? "", { n: best.extraSeats })} ${dollars(best.seatsCents)}` : "",
-            ];
-      parts.textContent = lines.filter(Boolean).join(" + ");
-      if (yearly && best.cents > 0) total.textContent = fill(s.yearTotal ?? "", { amount: dollars(best.cents * 12) });
+        period,
+      } as const;
+      const text = describeFit(cheapestFit(data, need), period, s);
+      fit.textContent = text.plan;
+      sum.hidden = text.amount === null;
+      amount.textContent = text.amount ?? "";
+      unit.textContent = text.unit;
+      parts.textContent = text.parts;
+      total.textContent = text.total;
     };
     root.addEventListener("input", update);
     // One event per page view when someone starts using the calculator, not one per slider step.
