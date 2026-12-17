@@ -86,7 +86,7 @@ for id in $(mirage profiles list --all --json | jq -r '.profiles[].id'); do
 done
 ```
 
-`mirage mcp` подключает ИИ-агентов: см. [ИИ-агенты (MCP)](/docs/ru/automation/agents/).
+`mirage mcp` подключает ИИ-агентов: см. [ИИ-агенты (MCP)](/docs/ru/automation/agents/). `mirage mcp --check` проверяет приложение, ключ и инструменты агента без запроса согласия; `--json` — для скриптов.
 
 ## Облачный доступ
 

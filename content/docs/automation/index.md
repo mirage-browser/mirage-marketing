@@ -16,6 +16,7 @@ Everything you can automate in Mirage goes through the **Local API**: a small HT
 | Get a Telegram message and decide an agent's step from the chat | [Telegram bot](/docs/automation/telegram/) |
 | Say in plain words what to do in a profile, with your own Anthropic key | [Assistant](/docs/automation/assistant/) |
 | Work with cloud profiles from a server while the app is closed | [Cloud access for scripts](/docs/automation/cloud/) |
+| List, label, start and stop cloud profiles from Zapier, Make or curl, without content | [Cloud REST API with integration keys](/docs/automation/cloud-rest-api/) |
 | Run profiles on a Linux server or in Docker, without the app | [Headless runner and Docker](/docs/automation/headless/) |
 | Run a farm of runners on several servers | [Runner farm runbook](/docs/automation/runner-farm/) |
 | Keep a script written for Dolphin Anty | [Move a script from Dolphin Anty](/docs/automation/dolphin/) |

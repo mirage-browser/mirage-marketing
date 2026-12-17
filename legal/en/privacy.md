@@ -1,7 +1,7 @@
 ---
 title: Privacy Policy
-version: 0.8.0
-updated: 2026-12-10
+version: 0.9.0
+updated: 2026-12-16
 status: draft
 ---
 
@@ -57,7 +57,8 @@ The email address itself passes through our email provider only to deliver the l
 
 | Data | Purpose | Legal basis | Retention |
 |---|---|---|---|
-| Email address, language, optional answer to "what will you use Mirage for", time of sign-up and confirmation | Send an invitation to the alpha or beta and launch news | Consent | Until you unsubscribe, or until 6 months after the 1.0 launch |
+| Email address, language, the system you want the build for, optional answer to "what will you use Mirage for", time of sign-up and confirmation | Send an invitation to the alpha or beta and launch news | Consent | Until you unsubscribe, or until 6 months after the 1.0 launch |
+| While we compare home-page headlines: which headline you saw (a single letter) | Count confirmed sign-ups per headline | Legitimate interest (choosing the clearest description of the product) | Deleted with the address |
 
 Sign-up is confirmed by email (double opt-in). Unconfirmed addresses are deleted after 30 days. You can unsubscribe with the link in any email or by writing to {{privacy_email}}.
 
@@ -68,8 +69,8 @@ The app works without an account. In this mode profiles, proxies, the activity l
 | Data | Purpose | Legal basis | Retention |
 |---|---|---|---|
 | Update checks for the app and the browser core: version, OS, architecture, channel (stable or beta) | Deliver updates | Performance of contract | Logs up to 14 days |
-| Crash report: error type, stack trace of the app's code, version, OS and architecture, anonymous installation id; web addresses, paths in your home folder, IPs, proxy logins and passwords, email addresses and long tokens are replaced with `***` before sending; no memory dumps are sent; sent only if you turned crash reports on | Find and fix bugs | Consent (including for reading the installation id stored on your device); can be withdrawn in settings | 90 days |
-| Product events, if you turned analytics on: event name, version, plan, anonymous installation id | Improve the product | Consent; can be withdrawn in settings | 13 months |
+| Crash report: error type and message, stack trace of the app's code, version, OS and architecture, anonymous installation id; web addresses, paths in your home folder, IPs, proxy logins and passwords, email addresses and long tokens are replaced with `***` before sending; no memory dumps are sent; sent only if you turned crash reports on | Find and fix bugs | Consent (including for reading the installation id stored on your device); can be withdrawn in settings | Up to 90 days |
+| Product events, if you turned analytics on: event name and its properties (values from fixed lists and rounded counts, never free text, addresses or profile data), the hour it happened, app version, OS, update channel, plan, anonymous installation id | Improve the product | Consent; can be withdrawn in settings | 13 months |
 
 You do not have to give us any personal data: the app works without an account. An account needs an email address (or a Telegram sign-in) because sign-in, recovery and the cloud depend on it; without it only local features are available.
 
@@ -92,7 +93,7 @@ Cloud data of inactive free accounts (no sign-in for 12 months) is removed after
 
 ### 3.5. Payments
 
-**Card payments (Paddle).** Card payment is not available yet. Once checkout offers it, Paddle sells you the subscription as the seller of record (Merchant of Record) and is an independent controller of what you enter on its checkout page: card details, name, email, country, postcode or billing address and your IP address. Paddle's own privacy notice applies to that data. We send Paddle the plan, seats and add-ons, a discount if one applies, and our internal account and invoice identifiers so the payment reaches the right account; we do not send your email. We receive from Paddle the transaction and subscription identifiers, the plan, amounts, currency, and the status of payments, refunds and chargebacks. Card numbers never reach us.
+**Card payments (Paddle).** Card payment is not available yet. Once checkout offers it, Paddle sells you the subscription as the seller of record (Merchant of Record) and is an independent controller of what you enter on its checkout page: card details, name, email, country, postcode or billing address and your IP address. Paddle's own privacy notice applies to that data. We send Paddle the plan, seats and add-ons, a discount if one applies, our internal account and invoice identifiers so the payment reaches the right account, and your account email: Paddle keeps one customer record per email address, so we use it to find your record there or create one, and the checkout, receipts and Paddle's customer portal are tied to it. We receive from Paddle the transaction and subscription identifiers, the plan, amounts, currency, and the status of payments, refunds and chargebacks. Card numbers never reach us.
 
 **Crypto payments (NOWPayments).** For a crypto payment or a balance top-up we create an invoice at NOWPayments with the amount in US dollars, our invoice number, a description (the plan and period, or "balance top-up") and the address to return to after payment. We send no name or email. You pay on the NOWPayments page; NOWPayments receives your wallet address, IP address and anything you enter there under its own privacy policy. We receive the payment identifier, its status and the amount received. If you ask for a refund in crypto, the address you confirm for it stays in our support mailbox. Blockchain transactions are public and cannot be deleted.
 
@@ -159,7 +160,7 @@ Profile contents are encrypted on the device (end-to-end), connections use TLS. 
 
 You can: get a copy of your data, correct it, delete your account and data, restrict processing, object to processing based on legitimate interest, receive your data in a machine-readable format, withdraw consent (this does not affect processing before withdrawal), and complain to the supervisory authority of your country (in Ukraine, the Ukrainian Parliament Commissioner for Human Rights).
 
-**Right to object.** You may object at any time, on grounds relating to your situation, to processing based on legitimate interest, such as crash reports and website statistics. We then stop unless we have compelling legitimate grounds or need the data to establish or defend legal claims. Crash reports can be turned off in the app at once.
+**Right to object.** You may object at any time, on grounds relating to your situation, to processing based on legitimate interest, such as website statistics. We then stop unless we have compelling legitimate grounds or need the data to establish or defend legal claims. Crash reports and product analytics are sent only with your consent: turning them off in the app withdraws it at once.
 
 Most of this is available in the app: export and delete profiles, delete the account, turn off crash reports and analytics. For anything else write to {{privacy_email}}; we reply within one month. If a request is complex we may take two more months and tell you why within the first month. Deletion is carried out 7 days after you ask, so you can cancel it. Then account data is removed from the live database, and from backups when they expire (30 days). Payment records, pseudonymous team log entries and public keys that your teammates' workspaces refer to stay as long as the law or those workspaces need them.
 

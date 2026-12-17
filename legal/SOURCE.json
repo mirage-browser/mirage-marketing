@@ -22,23 +22,23 @@
   },
   "privacy": {
     "en": {
-      "version": "0.8.0",
-      "updated": "2026-12-10",
-      "sha256": "f4f712b7baf4077f274ebfe9df501fef904154a4b1228212f5abfe246fac98d3"
+      "version": "0.9.0",
+      "updated": "2026-12-16",
+      "sha256": "24f72b2c65f607cf1f00613f890d4dc1040f1bd6782f7f0cdb8598f57ff648e4"
     }
   },
   "refunds": {
     "en": {
-      "version": "0.6.1",
-      "updated": "2026-12-10",
-      "sha256": "95fb3fe91fdf91bb5248868e6a9c9d30df592675c88d617570831b7f79eb6601"
+      "version": "0.7.0",
+      "updated": "2026-12-17",
+      "sha256": "2cb38a34dd914717fe880e7a94ea8808395b7943b39c21322d0cb95afca902e3"
     }
   },
   "terms": {
     "en": {
-      "version": "0.12.0",
-      "updated": "2026-12-10",
-      "sha256": "558fbf3c13b2da296377ecff491c545f4f9a37d4f86ed305322ec9da7a05ce6e"
+      "version": "0.13.0",
+      "updated": "2026-12-17",
+      "sha256": "31bcea6e16b1e92343d8a60be2af1876fd312a39967513a1dfeed90adb4ee90a"
     }
   }
 }

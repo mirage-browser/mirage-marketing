@@ -86,7 +86,7 @@ for id in $(mirage profiles list --all --json | jq -r '.profiles[].id'); do
 done
 ```
 
-`mirage mcp` connects AI agents: see [AI agents (MCP)](/docs/automation/agents/).
+`mirage mcp` connects AI agents: see [AI agents (MCP)](/docs/automation/agents/). `mirage mcp --check` checks the app, the key and the tools an agent gets, without asking for consent; add `--json` for scripts.
 
 ## Cloud access
 

@@ -184,6 +184,19 @@ A fix changes one step and only one of two things: the element it looks for, or 
 
 Repairs read the page and press nothing on it; the one retry above only points at or scrolls to the element. The run log names the kind of failure, never the page's text or your values.
 
+When no element is clearly the right one, the assistant's model can choose instead. Tick **Let the assistant's model choose** next to **Repairs**; it is available once a key is saved in **Agents › Assistant**, and the choice goes to that service on that key. The model sees up to 10 elements of the page by role and name, never field values, addresses or your secrets, and may answer only with one of them or with none. Its choice is a suggestion like any other, marked as the model's: nothing changes until you accept it, and a step that clicks or types is never retried with it. At most 100 choices a day are asked, and no more once they cost $1 that day; past that, or when the service fails, the repair suggests nothing.
+
+## Why a run failed: compare two runs
+
+A run failed where an earlier one succeeded. Open the failed run under **Recent runs** and press **Compare runs**, or use the button next to the list to pick any two runs.
+
+- **Latest earlier success (found automatically)** (the default) looks back through the runs kept on this device for the newest successful run of the same scenario version on the same profile, and says how many runs it looked at.
+- Or choose a run by hand. Runs of another version of the scenario, of another profile, or made before Mirage started recording versions, can't be chosen: the list says why.
+
+The result shows the last step both runs finished and the first place they parted: a step one run started and the other did not, a different branch of an `if`, another pass of a loop, or one run ending early. Places are step numbers, passes and branches, never the text of steps or your values. When the run log has a gap in the middle (very long runs keep the beginning and the end), Mirage says so instead of guessing.
+
+A difference shows where the runs parted, not why. Comparing reads the history only: nothing runs again and nothing is sent. Members who may only run profiles of a team can't compare runs.
+
 ## Site rules
 
 Before a run starts, Mirage reads the robots.txt of every site the scenario opens, through the profile's own route, and keeps it on your computer for up to 24 hours. Nothing about the sites you visit goes to the Mirage server. We show the site's machine-readable rules; this is not a legal assessment.

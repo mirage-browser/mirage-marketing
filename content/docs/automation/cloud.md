@@ -39,6 +39,13 @@ mirage cloud profiles update <id> --status "Warm-up"
 mirage cloud profiles trash <id>
 ```
 
+An SSH server works as a profile's proxy too. Its private key comes from a file, the key's passphrase from the `MIRAGE_SSH_PASSPHRASE` environment variable, so neither shows up in the command line. `--host-key` is the server key fingerprint your provider gave. Without it, the app asks you to confirm the key before the profile goes online.
+
+```sh
+mirage cloud profiles update <id> --proxy ssh://user@ssh.example.com:22 --key-file ~/.ssh/id_ed25519 \
+  --host-key SHA256:…
+```
+
 From TypeScript:
 
 ```ts

@@ -16,6 +16,7 @@ description: Управляйте профилями Mirage из скрипто�
 | Получать сообщения в Telegram и решать шаг агента из чата | [Telegram-бот](/docs/ru/automation/telegram/) |
 | Сказать обычными словами, что сделать в профиле, со своим ключом Anthropic | [Ассистент](/docs/ru/automation/assistant/) |
 | Работать с облачными профилями с сервера, когда приложение закрыто | [Облачный доступ для скриптов](/docs/ru/automation/cloud/) |
+| Видеть, помечать, запускать и останавливать облачные профили из Zapier, Make или curl, без содержимого | [Облачный REST API и ключи интеграций](/docs/ru/automation/cloud-rest-api/) |
 | Запускать профили на Linux-сервере или в Docker, без приложения | [Headless-раннер и Docker](/docs/ru/automation/headless/) |
 | Держать ферму раннеров на нескольких серверах | [Ферма раннеров](/docs/ru/automation/runner-farm/) |
 | Сохранить скрипт, написанный для Dolphin Anty | [Перенос скрипта из Dolphin Anty](/docs/ru/automation/dolphin/) |

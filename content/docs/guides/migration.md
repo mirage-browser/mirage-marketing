@@ -51,7 +51,9 @@ Mirage remembers which profile of the old browser each new one came from. Moving
 
 The site login of a moved profile, its password and its 2FA key are kept encrypted on this computer with the profile. In the profile editor, **Advanced → Accounts** shows the site and the login, copies the password and shows the current 2FA code. The HUD over the profile window shows the 2FA code too; a click copies it.
 
-At the first launch on the Firefox core the password goes into the browser's saved passwords, so the site's sign-in form fills itself. The Chrome core does not take saved passwords from Mirage yet: copy the password from the editor. **Forget these accounts** removes them from Mirage; passwords the browser already saved stay there. A `.mirage` file carries them only when you include saved passwords. They are not part of a cloud profile yet.
+At the next launch the password goes into the browser's saved passwords, so the site's sign-in form fills itself. On the Chrome core this happens once the profile has been opened at least once (the browser makes its password store on the first start), and on Windows only with Mirage's build of the core; until then, copy the password from the editor. **Forget these accounts** removes them from Mirage; passwords the browser already saved stay there. A `.mirage` file carries them only when you include saved passwords.
+
+In a cloud profile the accounts stay on this computer until you turn on **Keep in the cloud for this profile's editors** in the **Accounts** section. Then your other computers and teammates who can edit the profile get the logins, passwords and 2FA codes, encrypted end to end. Teammates who can only run or view the profile never receive them: the server refuses to send them. If someone's access drops to run or view, Mirage deletes the copy their computer got from the cloud. **Forget these accounts** with the switch on removes them for every editor. Turning the switch off removes the cloud copy; computers that already received the accounts keep them, so change the passwords if that matters.
 
 ## What changes
 
@@ -62,7 +64,7 @@ Mirage does not copy the fingerprint from the file. A profile moved into Firefox
 The preview counts each of these:
 
 - 2FA keys that are not a base32 secret: keep them in your authenticator app;
-- provider-managed rotating proxies (GoLogin's own proxies, Tor) and SSH tunnels;
+- provider-managed rotating proxies (GoLogin's own proxies, Tor);
 - SOCKS4 proxies and VPN connections: Mirage runs HTTP, HTTPS and SOCKS5 proxies;
 - GoLogin cookies the API did not hand out for a profile: export them in GoLogin;
 - AdsPower proxies given only by their number in AdsPower's proxy list;

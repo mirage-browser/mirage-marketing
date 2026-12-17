@@ -48,9 +48,32 @@ Depending on their role, a member may see a team profile without its saved passw
 
 A cloud profile is open on one device at a time, for team profiles too: if a colleague has it open, Mirage asks to close it there first.
 
+To see what you may do with a profile and why, select it and choose **More › Why do I have this access?**. Mirage asks the team and shows your access (view, launch, edit or full control), when it checked, and where it comes from: your role managing every profile, or access given to you, your role or your group on the profile or on a folder above it. If several of these apply, taking one away leaves the others. Launch access does not promise a free window: the profile may be open on another device. If Mirage could not check, that does not mean you lost access; choose **Check again**. A profile kept only on your device is not shared with any team, so team access does not apply to it.
+
+## Team rules and protection
+
+The owner or an admin with the Settings right sets the team's rules on the **Policies** tab. They bind members who cannot change them; the owner and admins are not bound. Mirage keeps the last rules it received on each device, so they hold without the network, and checks them every time, from the app, the Local API, scripts and the assistant alike:
+
+- **Block export**: no profile archive, cookie or password export, no saved copy, and a team profile cannot leave the team.
+- **Hide proxies**: members do not see the address, login and password of the team's proxies; profiles still run through them.
+- **Lock extensions**: no installing, removing or updating extensions in the team's profiles.
+- **Block developer tools**: developer tools stay closed in the team's profiles; a core that cannot keep them closed does not start.
+- **Block real camera and microphone**: the team's profiles never get this computer's camera and microphone.
+- **Profiles running at once per member**: the next launch over the limit is refused.
+
+An action a rule closes says **Team rule** in the menu and the command palette before you choose it. Choosing it explains which rule closed it and who can change it, instead of starting the action. Until a device has received the team's rules at least once, export of the team's profiles stays closed, and the menu says it waits for them: connect to the internet. A rule does not take back copies made before it: what was already exported stays where it is.
+
+On the **Security** tab the owner can **Require a second factor from every member** (TOTP or a passkey) and list the **Addresses members may connect from**. A member without a second factor keeps access for a week, then loses access to the team until they add one; a member outside the list cannot open the team from there. Both limit the team only: signing in and your own profiles keep working. Only the owner changes these settings, right after signing in again.
+
+## Check a member's access
+
+If you manage members, or administer a group, choose the shield button next to a member in the team’s member list. Mirage lists the team's profiles on this device and chooses all that one check can take (300 on Team, 1,000 on Agency; Free and Pro have no member check). **Check** shows, for each profile, what the member can do now and what stays if only their personal access on that profile is taken away. Nothing changes there. To change access, use the key button on a row: it opens **Team access…**, and when you close it Mirage checks again and says whether the result **Matches the forecast**.
+
 ## Remove a member
 
 Choose **Remove** next to the member. They lose access at once, and the team key changes, so they cannot read anything new. Whatever they already downloaded stays on their devices.
+
+If you manage profiles, **Hand their access to** gives another member every profile and folder the person had access of their own to. After **Remove** Mirage shows what each step did: how many access entries were handed on (or that there was nothing to hand), and whether the person is still in this team, read afresh from the team's signed member list with the time of the check. If an answer was lost on the way, Mirage says it does not know and sends nothing again: **Check again** only reads. A suspended member is still a member. The report is about this team only; it cannot vouch for copies made earlier, the person's own devices or their sign-ins to other services. If you may read the team's activity log, **Open the activity log** leads there.
 
 ## Leave or delete a team
 
