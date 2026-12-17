@@ -58,7 +58,7 @@ The SDK packages are published together with the public beta.
 
 ## Is it free to try?
 
-The free plan has 10 profiles and includes the API and the MCP server. Mirage is in closed alpha, so builds are sent by invitation. See [pricing](/pricing/).
+The free plan has {free.profiles} and includes the API and the MCP server. Mirage is in closed alpha, so builds are sent by invitation. See [pricing](/pricing/).
 
 ## What should I not expect?
 

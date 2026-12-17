@@ -40,7 +40,7 @@ Perfis separados mantêm trabalhos separados: cada um tem seus cookies, sua regi
 
 ## Quais são os limites?
 
-Hoje o Mirage é um app de desktop. Um executor headless e uma imagem Docker para servidores Linux chegam com o beta público; até lá, frotas grandes são mais bem atendidas por ferramentas feitas para isso. O plano gratuito permite 5 navegadores pela API ao mesmo tempo, o Pro 25 e o Team 100. O primeiro núcleo é baseado no Firefox e é controlado pelo Playwright.
+Hoje o Mirage é um app de desktop. Um executor headless e uma imagem Docker para servidores Linux chegam com o beta público; até lá, frotas grandes são mais bem atendidas por ferramentas feitas para isso. O plano gratuito permite {free.apiBrowsers} pela API ao mesmo tempo, o Pro {pro.apiBrowsers#} e o Team {team.apiBrowsers#}. O primeiro núcleo é baseado no Firefox e é controlado pelo Playwright.
 
 ## Como começo?
 
