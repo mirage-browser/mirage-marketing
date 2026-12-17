@@ -65,6 +65,7 @@ jobs:
           MIRAGE_SITE_URL: ${{ vars.MIRAGE_SITE_URL || 'https://mirage-browser.app' }}
           MIRAGE_PAYMENTS_OPEN: ${{ vars.MIRAGE_PAYMENTS_OPEN }}
           MIRAGE_CARD_PAYMENTS: ${{ vars.MIRAGE_CARD_PAYMENTS }}
+          MIRAGE_HEADLINE_TEST: ${{ vars.MIRAGE_HEADLINE_TEST }}
           MIRAGE_OPERATOR_NAME: ${{ vars.MIRAGE_OPERATOR_NAME }}
           MIRAGE_OPERATOR_COUNTRY_EN: ${{ vars.MIRAGE_OPERATOR_COUNTRY_EN || 'Ukraine' }}
           MIRAGE_OPERATOR_COUNTRY_RU: ${{ vars.MIRAGE_OPERATOR_COUNTRY_RU || 'Украина' }}

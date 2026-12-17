@@ -49,13 +49,25 @@ Without configuration the build is a preview: legal pages show visible placehold
 | `MIRAGE_CONTACT_EMAIL`, `MIRAGE_PRIVACY_EMAIL`, `MIRAGE_ABUSE_EMAIL` | Mailboxes |
 | `MIRAGE_TURNSTILE_SITE_KEY` | Public Cloudflare Turnstile key |
 | `MIRAGE_UMAMI_SRC`, `MIRAGE_UMAMI_WEBSITE_ID` | Cookieless Umami analytics, optional |
+| `MIRAGE_HEADLINE_TEST=1` | Headline test on the home page, optional (see below) |
 | `MIRAGE_DNS_CHECK_ZONE`, `MIRAGE_DNS_CHECK_API` | DNS leak check on `/check/`: the probe zone served by our name server and the Cloud API origin that lists the resolvers it saw; optional, the DNS card is hidden without the zone |
+
+### Headline test
+
+With `MIRAGE_HEADLINE_TEST=1` the English and Russian home pages show one of three titles per page view: `a` is `hero.title`, `b` and `c` are in `src/i18n/headlines.ts`. Nothing is stored on the device. Umami gets a `headline-view` event with the variant only, and a waitlist sign-up keeps the variant it was shown: asking for a new link never changes it, and sign-ups from before the test have none. Confirmed sign-ups per variant:
+
+```sh
+pnpm exec wrangler d1 execute mirage-site --remote --command \
+  "SELECT headline, COUNT(*) AS confirmed FROM waitlist WHERE confirmed_at IS NOT NULL AND headline IS NOT NULL GROUP BY headline"
+```
+
+Umami counts views only where it loads, but the variant is drawn the same way for every visitor, so the ratio of confirmations to views still compares the variants.
 
 ## Deploy
 
 `.github/workflows/deploy.yml` builds the site on every push to `main` and uploads the prebuilt output to Vercel (`pnpm vercel:output` writes `.vercel/output` with the security headers and the CSP script hashes). It needs the secret `VERCEL_TOKEN` in the `production` environment of the repository; the variables from the table above are read from the same environment. Never commit a token or a key.
 
-On Vercel the `/api/*` routes answer 503 `not_configured` until the waitlist and roadmap functions are ported from Cloudflare Pages Functions: the forms say that the list opens soon and collect nothing.
+The waitlist and roadmap functions in `functions/` run on Cloudflare Pages with a D1 database (`.github/workflows/api-deploy.yml` applies `migrations/` and deploys them). Vercel forwards `/api/waitlist` and `/api/roadmap` to `MIRAGE_API_ORIGIN`; without it those routes answer 503 `not_configured` and the forms say that the list opens soon.
 
 The documentation under `/docs/` is a Starlight project in `docs-site/`; its pages are Markdown files in `content/docs/` (English at the top, Russian in `ru/`). `pnpm build` builds it first and the site serves the result. Keep the paths of these files stable: the application's help links and an outside check read them. Do not edit them here: the source is `docs/user/` in the app's repository, which changes together with the app. The app's `docs-publish` workflow builds a cleaned copy on every change there and opens or updates a pull request from the `docs-sync` branch; merge that pull request instead of copying by hand.
 
