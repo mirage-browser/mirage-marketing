@@ -1,7 +1,16 @@
 import { ADDONS, PLAN_LIMITS, PLAN_PRICES } from "../src/lib/billing.js";
 import { describe, expect, it } from "vitest";
 import { STRINGS } from "../src/i18n/strings.js";
-import { PAYMENT_TERMS, addons, fill, formatBytes, plans, yearlySavingPercent } from "../src/lib/pricing.js";
+import { loadSiteConfig } from "../src/lib/config.js";
+import {
+  PAYMENT_TERMS,
+  addons,
+  fill,
+  formatBytes,
+  paymentCopy,
+  plans,
+  yearlySavingPercent,
+} from "../src/lib/pricing.js";
 
 describe("pricing from the billing contract", () => {
   it("shows the prices and limits the server sells", () => {
@@ -32,6 +41,7 @@ describe("pricing from the billing contract", () => {
       const texts = [
         fill(t.trial, { days: 14 }),
         ...t.steps.map((x) => fill(x.text, PAYMENT_TERMS)),
+        ...paymentCopy(t, true).steps.map((x) => fill(x.text, PAYMENT_TERMS)),
         ...t.payFor.map((x) => fill(x.text, { free: 10, devices: 3 })),
       ];
       for (const text of texts) expect(text).not.toMatch(/\{\w+\}/);
@@ -41,5 +51,26 @@ describe("pricing from the billing contract", () => {
   it("formats storage in the page language", () => {
     expect(formatBytes(512 * 1024 ** 2, "en")).toBe("512 MB");
     expect(formatBytes(1024 ** 3, "ru")).toBe("1 ГБ");
+  });
+
+  it("offers a card only once card payments open", () => {
+    expect(loadSiteConfig({}).cardPayments).toBe(false);
+    expect(loadSiteConfig({ MIRAGE_CARD_PAYMENTS: "1" }).cardPayments).toBe(true);
+    for (const strings of Object.values(STRINGS)) {
+      const t = strings.pricing;
+      const crypto = paymentCopy(t, false);
+      const card = paymentCopy(t, true);
+      // Crypto only: the steps as they are, nothing about a card partner or renewal by card.
+      expect(crypto.steps).toEqual(t.steps);
+      expect(crypto.refundsText).toBe(t.refundsText);
+      expect(JSON.stringify(crypto)).not.toMatch(/Paddle/);
+      // With cards: same number of steps, the first and the last ones kept, choose/pay/renew by card.
+      expect(card.steps).toHaveLength(t.steps.length);
+      expect(card.steps[0]).toEqual(t.steps[0]);
+      expect(card.steps.at(-1)).toEqual(t.steps.at(-1));
+      expect(card.steps.slice(1, 4)).toEqual([t.card.choose, t.card.pay, t.card.extend]);
+      expect(card.refundsText).toBe(t.card.refundsText);
+      expect(JSON.stringify(card)).toMatch(/Paddle/);
+    }
   });
 });

@@ -119,3 +119,29 @@ export function formatBytes(bytes: number, locale: Locale): string {
 export function fill(text: string, vars: Record<string, string | number>): string {
   return text.replace(/\{(\w+)\}/g, (m, k: string) => (k in vars ? String(vars[k]) : m));
 }
+
+interface PaymentStep {
+  title: string;
+  text: string;
+}
+
+/**
+ * The steps of "How payment works". While plans are paid in crypto only, the page promises no card and no
+ * automatic renewal; once card payments open, the steps that choose, pay and renew a plan say how a card does
+ * it, and the refund line names the card.
+ */
+export function paymentCopy(
+  t: {
+    steps: readonly PaymentStep[];
+    refundsText: string;
+    card: { choose: PaymentStep; pay: PaymentStep; extend: PaymentStep; refundsText: string };
+  },
+  cardPayments: boolean,
+): { steps: PaymentStep[]; refundsText: string } {
+  if (!cardPayments) return { steps: [...t.steps], refundsText: t.refundsText };
+  const [start, , , , ...rest] = t.steps;
+  return {
+    steps: [...(start ? [start] : []), t.card.choose, t.card.pay, t.card.extend, ...rest],
+    refundsText: t.card.refundsText,
+  };
+}

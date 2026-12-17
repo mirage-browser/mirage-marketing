@@ -3,7 +3,16 @@
 import { ADDONS, PLAN_LIMITS, PLAN_PRICES, type PlanId } from "./billing.js";
 import type { CalcData } from "./calc-fit.js";
 
-export { cheapestFit, type CalcData, type CalcNeed, type CalcPlan, type Fit } from "./calc-fit.js";
+export {
+  cheapestFit,
+  describeFit,
+  type CalcData,
+  type CalcNeed,
+  type CalcPeriod,
+  type CalcPlan,
+  type CalcStrings,
+  type Fit,
+} from "./calc-fit.js";
 
 const GB = 1024 ** 3;
 

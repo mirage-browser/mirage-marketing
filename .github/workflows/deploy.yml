@@ -64,6 +64,7 @@ jobs:
           MIRAGE_SITE_PUBLISH: ${{ vars.MIRAGE_SITE_PUBLISH || '1' }}
           MIRAGE_SITE_URL: ${{ vars.MIRAGE_SITE_URL || 'https://mirage-browser.app' }}
           MIRAGE_PAYMENTS_OPEN: ${{ vars.MIRAGE_PAYMENTS_OPEN }}
+          MIRAGE_CARD_PAYMENTS: ${{ vars.MIRAGE_CARD_PAYMENTS }}
           MIRAGE_OPERATOR_NAME: ${{ vars.MIRAGE_OPERATOR_NAME }}
           MIRAGE_OPERATOR_COUNTRY_EN: ${{ vars.MIRAGE_OPERATOR_COUNTRY_EN || 'Ukraine' }}
           MIRAGE_OPERATOR_COUNTRY_RU: ${{ vars.MIRAGE_OPERATOR_COUNTRY_RU || 'Украина' }}
@@ -81,6 +82,10 @@ jobs:
           MIRAGE_RELEASE_URL: ${{ vars.MIRAGE_RELEASE_URL }}
           # Origin of the Cloudflare deployment with the waitlist and roadmap functions.
           MIRAGE_API_ORIGIN: ${{ vars.MIRAGE_API_ORIGIN || 'https://mirage-site-7k0.pages.dev' }}
+          # DNS leak check on /check/: the probe zone and the API that reports which resolver asked.
+          # Both empty = the card stays hidden and the page never contacts the zone.
+          MIRAGE_DNS_CHECK_ZONE: ${{ vars.MIRAGE_DNS_CHECK_ZONE }}
+          MIRAGE_DNS_CHECK_API: ${{ vars.MIRAGE_DNS_CHECK_API }}
         run: |
           # An unset repository variable arrives as an empty string, which the site config rejects.
           for name in $(compgen -e MIRAGE_); do [ -n "${!name}" ] || unset "$name"; done

@@ -406,7 +406,7 @@ export const ES_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
     days: "{n} días",
     yes: "Sí",
     no: "No",
-    trial: "Cada cuenta nueva empieza con {days} días de Team, sin tarjeta.",
+    trial: "Cada cuenta nueva puede probar Team durante {days} días, sin tarjeta.",
     allLimits: "Todos los límites, complementos y pagos",
     addonsTitle: "Complementos",
     addonsLead: "Añade capacidad a un plan de pago sin pasar al siguiente.",
@@ -455,7 +455,7 @@ export const ES_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
     steps: [
       {
         title: "Empieza gratis",
-        text: "Cada cuenta nueva recibe {trial} días de Team sin tarjeta. Después pasa sola a Free y no se cobra nada.",
+        text: "Cada cuenta nueva empieza en Free. Cuando quieras, activa {trial} días de Team en la app, sin tarjeta. Al terminar, la cuenta vuelve sola a Free y no se cobra nada.",
       },
       {
         title: "Elige un plan en la aplicación",
@@ -478,6 +478,22 @@ export const ES_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
         text: "Tras el final conservas el plan {grace} días más. Luego la cuenta pasa a Free: no se borra nada de inmediato y los perfiles en la nube por encima del nuevo límite se pueden descargar durante {overlimit} días.",
       },
     ],
+    card: {
+      choose: {
+        title: "Elige un plan en la aplicación",
+        text: "En Ajustes → Plan y facturación elige un plan, complementos y el periodo: un mes o un año con tarjeta, 3 meses o un año en cripto. Necesitas una cuenta de Mirage con el email confirmado.",
+      },
+      pay: {
+        title: "Paga con tarjeta o en cripto",
+        text: "Los pagos con tarjeta pasan por Paddle, que vende el plan como merchant of record: añade el impuesto sobre ventas o el IVA de tu país y te envía el recibo. Las cripto pasan por NOWPayments en USDT u otra moneda y cuentan cuando la red confirma el pago, normalmente en 30 minutos.",
+      },
+      extend: {
+        title: "Renovación",
+        text: "Un plan pagado con tarjeta se renueva solo al final de cada periodo hasta que desactives la renovación en la aplicación; en el portal de cliente de Paddle cambias la tarjeta y descargas las facturas. Un plan pagado en cripto solo se renueva desde tu saldo de Mirage, si lo activas; te escribimos desde {reminder} días antes del final.",
+      },
+      refundsText:
+        "El primer pago se reembolsa en un plazo de 14 días: a la tarjeta de la que vino, o en USDT menos la comisión de la red. Detalles en la",
+    },
     payStatus: "Los pagos se abren con la beta pública. Hasta entonces no se cobra nada.",
     refunds: "Política de Reembolsos",
     refundsText:
@@ -630,6 +646,8 @@ export const ES_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
   download: {
     betaLead:
       "Mirage Browser está en beta abierta. Descárgalo gratis para tu sistema y comprueba el checksum SHA-256 antes de instalarlo.",
+    stableLead:
+      "Descarga Mirage Browser gratis para tu sistema y comprueba el checksum SHA-256 antes de instalarlo.",
     version: "Versión",
     checksums: "Checksums SHA-256 de todos los archivos",
     yours: "Tu sistema",
@@ -868,6 +886,8 @@ export const ES_LANDING_MAIN: Omit<LandingStrings, "nav" | "tour"> = {
     perMonth: "/ mes",
     yearlyNote: "al mes, facturación anual",
     monthlyNote: "al mes, facturación cada 3 meses",
+    monthlyCard: "Mensual",
+    monthlyNoteCard: "al mes: mensual con tarjeta, cada 3 meses en cripto",
     blurbs: {
       free: "Para probarlo todo y para trabajos pequeños",
       pro: "Para una persona con muchos perfiles",
@@ -897,8 +917,9 @@ export const ES_LANDING_MAIN: Omit<LandingStrings, "nav" | "tour"> = {
       storage: "Almacenamiento en la nube, GB",
       perMonthYearly: "al mes, facturación anual",
       yearTotal: "{amount} por 12 meses",
+      quarterTotal: "{amount} por 3 meses",
       result: "Opción más barata",
-      perMonth: "al mes",
+      perMonthQuarterly: "al mes, facturación cada 3 meses",
       bundles: `{n} × complemento de capacidad (${count("es", PACK_PROFILES, { one: "perfil", other: "perfiles" })}, ${PACK_GB} GB)`,
       extraSeats: "{n} puestos extra",
       free: "El plan gratuito lo cubre",

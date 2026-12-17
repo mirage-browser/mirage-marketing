@@ -5,7 +5,16 @@ import Base from "../layouts/Base.astro";
 import PlanCards from "./PlanCards.astro";
 import PricingTable from "./PricingTable.astro";
 import { STRINGS } from "../i18n/strings.js";
-import { PAYMENT_TERMS, PLAN_ORDER, SEAT_DEVICES, addons, fill, planName, plans } from "../lib/pricing.js";
+import {
+  PAYMENT_TERMS,
+  PLAN_ORDER,
+  SEAT_DEVICES,
+  addons,
+  fill,
+  paymentCopy,
+  planName,
+  plans,
+} from "../lib/pricing.js";
 import type { Locale } from "../lib/legal.js";
 
 interface Props {
@@ -17,7 +26,8 @@ const t = s.pricing;
 const list = addons();
 const free = plans().find((p) => p.id === PLAN_ORDER[0]);
 const payForVars = { free: free?.limits.profiles ?? 0, devices: SEAT_DEVICES };
-const { siteUrl } = siteConfig();
+const { siteUrl, cardPayments } = siteConfig();
+const payment = paymentCopy(t, cardPayments);
 const jsonLd = [
   softwareLd({
     siteUrl: new URL("/", siteUrl).href,
@@ -93,7 +103,7 @@ const jsonLd = [
     <div class="wrap">
       <h2>{t.payTitle}</h2>
       <ol class="steps" role="list">
-        {t.steps.map((step, i) => (
+        {payment.steps.map((step, i) => (
           <li class="card">
             <span class="num mono" aria-hidden="true">{i + 1}</span>
             <h3>{step.title}</h3>
@@ -101,7 +111,7 @@ const jsonLd = [
           </li>
         ))}
       </ol>
-      <p>{t.refundsText} <a href={pageHref(locale, "/legal/refunds/")}>{t.refunds}</a>.</p>
+      <p>{payment.refundsText} <a href={pageHref(locale, "/legal/refunds/")}>{t.refunds}</a>.</p>
     </div>
   </section>
 </Base>
