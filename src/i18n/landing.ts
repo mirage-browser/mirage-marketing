@@ -174,6 +174,8 @@ const en = {
     perMonth: "/ mo",
     yearlyNote: "per month, billed yearly",
     monthlyNote: "per month, billed every 3 months",
+    monthlyCard: "Monthly",
+    monthlyNoteCard: "per month: monthly by card, every 3 months in crypto",
     blurbs: {
       free: "To try everything and for small work",
       pro: "For one person with many profiles",
@@ -388,6 +390,8 @@ const ru: LandingStrings = {
     perMonth: "/ мес",
     yearlyNote: "в месяц при оплате за год",
     monthlyNote: "в месяц при оплате за 3 месяца",
+    monthlyCard: "Месяц",
+    monthlyNoteCard: "в месяц: картой помесячно, криптовалютой за 3 месяца",
     blurbs: {
       free: "Попробовать всё и для небольшой работы",
       pro: "Одному человеку с большим числом профилей",
