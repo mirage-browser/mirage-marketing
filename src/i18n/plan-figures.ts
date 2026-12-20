@@ -1,6 +1,6 @@
 // Plan figures the copy quotes. Copy never writes a limit itself (CLAUDE.md): it takes the number from
 // src/lib/billing.ts here, so a new Free limit or a new add-on size changes every sentence that names it.
-import { ADDONS, PLAN_LIMITS, type PlanId } from "../lib/billing.js";
+import { ADDONS, PLAN_LIMITS, TRIAL_DAYS, type PlanId } from "../lib/billing.js";
 
 const GB = 1024 ** 3;
 
@@ -19,6 +19,8 @@ export const FREE_CLOUD_PROFILES = limit(PLAN_LIMITS.free.cloudProfiles, "free.c
 export const PACK_PROFILES = limit(capacity.cloudProfiles, "cloud_profiles_50.cloudProfiles");
 /** Gigabytes of storage one capacity add-on brings. */
 export const PACK_GB = limit(capacity.storageBytes, "cloud_profiles_50.storageBytes") / GB;
+/** Gigabytes of cloud storage during the Team trial: the server gives the Pro amount, not the Team one. */
+export const TRIAL_GB = limit(PLAN_LIMITS.pro.storageBytes, "pro.storageBytes") / GB;
 
 type Forms = Partial<Record<Intl.LDMLPluralRule, string>> & { other: string };
 
@@ -59,6 +61,17 @@ const SEATS: Record<Locale, Forms> = {
   pt: { one: "assento", other: "assentos" },
   es: { one: "puesto", other: "puestos" },
 };
+
+const DAYS: Record<Locale, Forms> = {
+  en: { one: "day", other: "days" },
+  ru: { one: "день", few: "дня", many: "дней", other: "дня" },
+  uk: { one: "день", few: "дні", many: "днів", other: "дня" },
+  pt: { one: "dia", other: "dias" },
+  es: { one: "día", other: "días" },
+};
+
+/** The length of the Team trial with the word for days the language needs: "14 days", "14 дней". */
+export const trialDays = (locale: Locale): string => count(locale, TRIAL_DAYS, DAYS[locale]);
 
 const NOUNS = { profiles: PROFILES, cloudProfiles: PROFILES, apiBrowsers: BROWSERS, members: SEATS } as const;
 

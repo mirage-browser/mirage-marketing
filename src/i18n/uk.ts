@@ -7,7 +7,15 @@ import type { ContentUi } from "./content.js";
 import type { DemoStrings } from "./demos.js";
 import type { LandingStrings } from "./landing.js";
 import type { Strings, WaitlistPages } from "./strings.js";
-import { count, FREE_CLOUD_PROFILES, FREE_PROFILES, PACK_GB, PACK_PROFILES } from "./plan-figures.js";
+import {
+  count,
+  FREE_CLOUD_PROFILES,
+  FREE_PROFILES,
+  PACK_GB,
+  PACK_PROFILES,
+  TRIAL_GB,
+  trialDays,
+} from "./plan-figures.js";
 
 export const UK_STRINGS: Omit<Strings, "roadmap" | "pages" | "telemetry"> = {
   meta: {
@@ -144,7 +152,7 @@ export const UK_STRINGS: Omit<Strings, "roadmap" | "pages" | "telemetry"> = {
     days: "{n} дн.",
     yes: "Так",
     no: "Ні",
-    trial: "Кожен новий акаунт може спробувати Team {days} днів, без картки.",
+    trial: `Після підтвердження пошти Team можна ввімкнути на ${trialDays("uk")} у «Налаштування → Тариф і оплата»: один раз на адресу, без картки. Хмара в пробному періоді — ${TRIAL_GB} ГБ, як на Pro.`,
     allLimits: "Усі ліміти, пакети та оплата",
     addonsTitle: "Пакети",
     addonsLead: "Додайте ємність до платного тарифу, не переходячи на наступний.",
@@ -157,7 +165,7 @@ export const UK_STRINGS: Omit<Strings, "roadmap" | "pages" | "telemetry"> = {
       workspace_1: "+1 командний простір",
       seat_1: "+1 місце (людина в усіх ваших командних просторах)",
     } satisfies Record<AddonKind, string>,
-    addonCap: "До {n} на {plan}: далі наступний тариф дешевший.",
+    addonCap: "До {n} на {plan}: при {n} штуках {next} вже дешевший.",
     limitsTitle: "Усі ліміти за тарифами",
     payForTitle: "За що ви платите",
     payForLead:
@@ -596,7 +604,7 @@ export const UK_LANDING: LandingStrings = {
       },
       {
         name: "Тарифи",
-        value: "Free, Pro, Team, Agency. 14 днів Team для кожного нового акаунта",
+        value: `Free, Pro, Team, Agency. Team безплатно на ${trialDays("uk")}: пробний період вмикається в застосунку`,
       },
       { name: "Статус", value: "Закрита альфа за запрошеннями. Публічні завантаження відкриються з бетою" },
     ],

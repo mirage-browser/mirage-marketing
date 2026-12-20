@@ -5,7 +5,15 @@ import type { ContentUi } from "./content.js";
 import type { DemoStrings } from "./demos.js";
 import type { LandingStrings } from "./landing.js";
 import type { Strings, WaitlistPages } from "./strings.js";
-import { count, FREE_CLOUD_PROFILES, FREE_PROFILES, PACK_GB, PACK_PROFILES } from "./plan-figures.js";
+import {
+  count,
+  FREE_CLOUD_PROFILES,
+  FREE_PROFILES,
+  PACK_GB,
+  PACK_PROFILES,
+  TRIAL_GB,
+  trialDays,
+} from "./plan-figures.js";
 
 export const PT_STRINGS: Pick<Strings, "meta" | "nav" | "footer" | "legal"> = {
   meta: {
@@ -408,7 +416,7 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
     days: "{n} dias",
     yes: "Sim",
     no: "Não",
-    trial: "Toda conta nova pode experimentar o Team por {days} dias, sem cartão.",
+    trial: `Com o email confirmado, ative o Team por ${trialDays("pt")} em Configurações → Plano e pagamento: uma vez por endereço e sem cartão. Durante o teste a nuvem guarda ${TRIAL_GB} GB, como no Pro.`,
     allLimits: "Todos os limites, complementos e pagamento",
     addonsTitle: "Complementos",
     addonsLead: "Aumente a capacidade de um plano pago sem passar para o próximo.",
@@ -421,7 +429,7 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
       workspace_1: "+1 espaço de trabalho de equipe",
       seat_1: "+1 lugar (uma pessoa em todos os seus espaços de equipe)",
     },
-    addonCap: "Até {n} no {plan}: acima disso, o próximo plano sai mais barato.",
+    addonCap: "Até {n} no {plan}: com {n}, o {next} já sai mais barato.",
     limitsTitle: "Todos os limites por plano",
     payForTitle: "O que você paga",
     payForLead:
@@ -825,7 +833,10 @@ export const PT_LANDING_MAIN: Omit<LandingStrings, "nav" | "tour"> = {
         name: "Plataformas",
         value: "Agora macOS 12+, Ubuntu 22.04+ e outros Linux x64; Windows 10 e 11 depois",
       },
-      { name: "Planos", value: "Free, Pro, Team, Agency. 14 dias de Team para toda conta nova" },
+      {
+        name: "Planos",
+        value: `Free, Pro, Team, Agency. Team grátis por ${trialDays("pt")}: o teste é ativado no app`,
+      },
       { name: "Status", value: "Alfa fechado por convite. Downloads públicos abrem com o beta" },
     ],
   },
