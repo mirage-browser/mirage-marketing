@@ -8,7 +8,15 @@ import type { Platform, UseCase } from "../lib/waitlist/types.js";
 import { ES_MAIN, ES_PAGES, ES_STRINGS } from "./es.js";
 import { PT_MAIN, PT_PAGES, PT_STRINGS } from "./pt.js";
 import { UK_EXTRA, UK_PAGES, UK_STRINGS } from "./uk.js";
-import { count, FREE_CLOUD_PROFILES, FREE_PROFILES, PACK_GB, PACK_PROFILES } from "./plan-figures.js";
+import {
+  count,
+  FREE_CLOUD_PROFILES,
+  FREE_PROFILES,
+  PACK_GB,
+  PACK_PROFILES,
+  TRIAL_GB,
+  trialDays,
+} from "./plan-figures.js";
 
 const en = {
   meta: {
@@ -146,7 +154,7 @@ const en = {
     days: "{n} days",
     yes: "Yes",
     no: "No",
-    trial: "Every new account can try Team for {days} days, no card required.",
+    trial: `After you confirm your email, turn on Team for ${trialDays("en")} in Settings → Plan and billing: once per address, no card required. During the trial cloud storage is ${TRIAL_GB} GB, as on Pro.`,
     allLimits: "All limits, add-ons and payment",
     addonsTitle: "Add-ons",
     addonsLead: "Add capacity to a paid plan without moving to the next one.",
@@ -159,7 +167,7 @@ const en = {
       workspace_1: "+1 team workspace",
       seat_1: "+1 seat (a person across all your team workspaces)",
     } satisfies Record<AddonKind, string>,
-    addonCap: "Up to {n} on {plan}: past that the next plan is cheaper.",
+    addonCap: "Up to {n} on {plan}: at {n}, {next} already costs less.",
     limitsTitle: "All limits by plan",
     payForTitle: "What you pay for",
     payForLead: "Every feature works on every plan, including Free. Paid plans add room to grow.",
@@ -748,7 +756,7 @@ const ru: Strings = {
     days: "{n} дн.",
     yes: "Да",
     no: "Нет",
-    trial: "Каждый новый аккаунт может попробовать Team {days} дней без карты.",
+    trial: `После подтверждения почты Team можно включить на ${trialDays("ru")} в «Настройки → Тариф и оплата»: один раз на адрес, без карты. Облако в пробе — ${TRIAL_GB} ГБ, как на Pro.`,
     allLimits: "Все лимиты, аддоны и оплата",
     addonsTitle: "Аддоны",
     addonsLead: "Добавьте ёмкость к платному тарифу, не переходя на следующий.",
@@ -761,7 +769,7 @@ const ru: Strings = {
       workspace_1: "+1 командное рабочее пространство",
       seat_1: "+1 место (человек во всех ваших командных пространствах)",
     },
-    addonCap: "На {plan} до {n} штук: дальше следующий тариф выгоднее.",
+    addonCap: "На {plan} до {n} штук: при {n} штуках {next} уже дешевле.",
     limitsTitle: "Все лимиты по тарифам",
     payForTitle: "За что вы платите",
     payForLead: "Все функции работают на всех тарифах, включая Free. Платные тарифы дают место для роста.",

@@ -87,7 +87,8 @@ export interface AddonView {
   /** Set when the price depends on the plan, as for an extra seat. */
   prices: { plan: PlanId; monthly: number }[] | null;
   plans: PlanId[];
-  caps: { plan: PlanId; max: number }[];
+  /** The most a plan sells; at that many the next plan (`next`) costs no more (test/pricing.test.ts). */
+  caps: { plan: PlanId; max: number; next: PlanId }[];
 }
 
 export function addons(): AddonView[] {
@@ -102,7 +103,10 @@ export function addons(): AddonView[] {
       plans: a.plans.filter(isListed),
       caps: Object.entries(a.maxQuantity)
         .filter(([plan]) => isListed(plan as PlanId))
-        .map(([plan, max]) => ({ plan: plan as PlanId, max: max ?? 0 })),
+        .flatMap(([plan, max]) => {
+          const next = PLAN_ORDER[PLAN_ORDER.indexOf(plan as (typeof PLAN_ORDER)[number]) + 1];
+          return next ? [{ plan: plan as PlanId, max: max ?? 0, next }] : [];
+        }),
     };
   });
 }

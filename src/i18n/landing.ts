@@ -6,7 +6,7 @@ import type { Locale } from "../lib/legal.js";
 import { ES_LANDING, ES_LANDING_MAIN } from "./es.js";
 import { PT_LANDING, PT_LANDING_MAIN } from "./pt.js";
 import { UK_LANDING } from "./uk.js";
-import { count, FREE_PROFILES, PACK_GB, PACK_PROFILES } from "./plan-figures.js";
+import { count, FREE_PROFILES, PACK_GB, PACK_PROFILES, trialDays } from "./plan-figures.js";
 
 const en = {
   nav: {
@@ -111,7 +111,10 @@ const en = {
         name: "Platforms",
         value: "macOS 12+, Ubuntu 22.04+ and other Linux x64 now; Windows 10 and 11 later",
       },
-      { name: "Plans", value: "Free, Pro, Team, Agency. 14 days of Team for every new account" },
+      {
+        name: "Plans",
+        value: `Free, Pro, Team, Agency. Team free for ${trialDays("en")}: you turn it on in the app`,
+      },
       { name: "Status", value: "Closed alpha by invitation. Public downloads open with the beta" },
     ],
   },
@@ -336,7 +339,10 @@ const ru: LandingStrings = {
         name: "Платформы",
         value: "Сейчас macOS 12+, Ubuntu 22.04+ и другой Linux x64; Windows 10 и 11 позже",
       },
-      { name: "Тарифы", value: "Free, Pro, Team, Agency. 14 дней Team каждому новому аккаунту" },
+      {
+        name: "Тарифы",
+        value: `Free, Pro, Team, Agency. Team бесплатно на ${trialDays("ru")}: проба включается в приложении`,
+      },
       { name: "Статус", value: "Закрытая альфа по приглашениям. Публичные загрузки откроются с бетой" },
     ],
   },

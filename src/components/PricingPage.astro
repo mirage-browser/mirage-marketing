@@ -83,7 +83,7 @@ const jsonLd = [
               <tr>
                 <td>
                   {t.addons[a.kind]}
-                  {a.caps.map((c) => <div class="muted small">{fill(t.addonCap, { n: c.max, plan: planName(c.plan) })}</div>)}
+                  {a.caps.map((c) => <div class="muted small">{fill(t.addonCap, { n: c.max, plan: planName(c.plan), next: planName(c.next) })}</div>)}
                 </td>
                 <td>
                   {a.prices

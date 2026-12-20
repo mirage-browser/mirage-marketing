@@ -1,4 +1,4 @@
-import { ADDONS, PLAN_LIMITS, PLAN_PRICES } from "../src/lib/billing.js";
+import { ADDONS, PLAN_LIMITS, PLAN_PRICES, priceCents } from "../src/lib/billing.js";
 import { describe, expect, it } from "vitest";
 import { STRINGS } from "../src/i18n/strings.js";
 import { loadSiteConfig } from "../src/lib/config.js";
@@ -45,6 +45,17 @@ describe("pricing from the billing contract", () => {
         ...t.payFor.map((x) => fill(x.text, { free: 10, devices: 3 })),
       ];
       for (const text of texts) expect(text).not.toMatch(/\{\w+\}/);
+    }
+  });
+
+  it("caps an add-on where the next plan already costs no more, as the cap note says", () => {
+    const caps = addons().flatMap((a) => a.caps.map((c) => ({ ...c, kind: a.kind })));
+    expect(caps.length).toBeGreaterThan(0);
+    for (const c of caps) {
+      for (const period of ["month", "year"] as const) {
+        const capped = priceCents(c.plan, period, [{ kind: c.kind, quantity: c.max }]) ?? 0;
+        expect(capped).toBeGreaterThanOrEqual(priceCents(c.next, period) ?? Infinity);
+      }
     }
   });
 

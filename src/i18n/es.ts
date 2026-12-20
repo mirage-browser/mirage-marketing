@@ -5,7 +5,15 @@ import type { ContentUi } from "./content.js";
 import type { DemoStrings } from "./demos.js";
 import type { LandingStrings } from "./landing.js";
 import type { Strings, WaitlistPages } from "./strings.js";
-import { count, FREE_CLOUD_PROFILES, FREE_PROFILES, PACK_GB, PACK_PROFILES } from "./plan-figures.js";
+import {
+  count,
+  FREE_CLOUD_PROFILES,
+  FREE_PROFILES,
+  PACK_GB,
+  PACK_PROFILES,
+  TRIAL_GB,
+  trialDays,
+} from "./plan-figures.js";
 
 export const ES_STRINGS: Pick<Strings, "meta" | "nav" | "footer" | "legal"> = {
   meta: {
@@ -407,7 +415,7 @@ export const ES_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
     days: "{n} días",
     yes: "Sí",
     no: "No",
-    trial: "Cada cuenta nueva puede probar Team durante {days} días, sin tarjeta.",
+    trial: `Con el email confirmado, activa Team durante ${trialDays("es")} en Ajustes → Plan y facturación: una vez por dirección y sin tarjeta. Durante la prueba la nube guarda ${TRIAL_GB} GB, como en Pro.`,
     allLimits: "Todos los límites, complementos y pagos",
     addonsTitle: "Complementos",
     addonsLead: "Añade capacidad a un plan de pago sin pasar al siguiente.",
@@ -420,7 +428,7 @@ export const ES_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
       workspace_1: "+1 espacio de trabajo de equipo",
       seat_1: "+1 puesto (una persona en todos tus espacios de equipo)",
     },
-    addonCap: "Hasta {n} en {plan}: a partir de ahí, el siguiente plan sale más barato.",
+    addonCap: "Hasta {n} en {plan}: con {n}, {next} ya sale más barato.",
     limitsTitle: "Todos los límites por plan",
     payForTitle: "Qué pagas",
     payForLead:
@@ -822,7 +830,7 @@ export const ES_LANDING_MAIN: Omit<LandingStrings, "nav" | "tour"> = {
       },
       {
         name: "Planes",
-        value: "Free, Pro, Team, Agency. 14 días de Team para cada cuenta nueva",
+        value: `Free, Pro, Team, Agency. Team gratis durante ${trialDays("es")}: la prueba se activa en la app`,
       },
       { name: "Estado", value: "Alfa cerrada por invitación. Las descargas públicas se abren con la beta" },
     ],
