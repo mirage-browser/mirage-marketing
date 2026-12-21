@@ -3,9 +3,10 @@
 import { parseFrontmatter } from "@astrojs/markdown-remark";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { TRANSLATIONS } from "../../docs-site/src/lib/locales.js";
 
-/** Languages the documentation has besides English at the root (docs-site/astro.config.ts). */
-const DOCS_LOCALES = ["ru", "es", "pt"];
+/** Languages the documentation has besides English at the root. */
+const DOCS_LOCALES = Object.keys(TRANSLATIONS);
 
 export const HAS_DOCS = existsSync(join(process.cwd(), "docs-dist"));
 

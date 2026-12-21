@@ -1,11 +1,19 @@
+import sitemap from "@astrojs/sitemap";
 import starlight from "@astrojs/starlight";
 import { defineConfig, passthroughImageService } from "astro/config";
+import { globSync } from "node:fs";
+import { TRANSLATIONS, translatedPages } from "./src/lib/locales.js";
 import rehypeScrollableTables from "./src/lib/rehype-scrollable-tables.mjs";
 
 // The site serves the docs under /docs/ (scripts/merge-docs.mjs), so canonical links and the sitemap use
 // the site's own address. Previews are not indexed, like the site.
 const site = process.env.MIRAGE_SITE_URL ?? "https://mirage-browser.app";
 const publish = process.env.MIRAGE_SITE_PUBLISH === "1";
+const { isFallback } = translatedPages(
+  globSync("**/*.md", { cwd: new URL("../content/docs/", import.meta.url) }).map((file) =>
+    file.replaceAll("\\", "/").replace(/\.md$/, ""),
+  ),
+);
 
 export default defineConfig({
   site,
@@ -18,6 +26,11 @@ export default defineConfig({
   // Wide tables scroll inside a focusable region.
   markdown: { rehypePlugins: [rehypeScrollableTables] },
   integrations: [
+    // Starlight's own sitemap without the untranslated copies: it would list each English page three times.
+    sitemap({
+      filter: (page) => !isFallback(new URL(page).pathname.replace(/^\/docs/, "")),
+      i18n: { defaultLocale: "root", locales: { root: "en", ...TRANSLATIONS } },
+    }),
     starlight({
       title: "Mirage Browser",
       description: "Guides and API reference for Mirage Browser.",
@@ -26,9 +39,9 @@ export default defineConfig({
       defaultLocale: "root",
       locales: {
         root: { label: "English", lang: "en" },
-        ru: { label: "Русский", lang: "ru" },
-        es: { label: "Español", lang: "es" },
-        pt: { label: "Português", lang: "pt-BR" },
+        ru: { label: "Русский", lang: TRANSLATIONS.ru },
+        es: { label: "Español", lang: TRANSLATIONS.es },
+        pt: { label: "Português", lang: TRANSLATIONS.pt },
       },
       customCss: ["./src/styles/theme.css"],
       routeMiddleware: "./src/routeData.ts",
@@ -58,6 +71,7 @@ export default defineConfig({
             "guides/recordings",
             "guides/teams",
             "guides/plans",
+            "guides/check-page",
           ],
         },
         {
@@ -79,10 +93,17 @@ export default defineConfig({
             "automation/connectors",
             "automation/telegram",
             "automation/cloud",
+            "automation/cloud-rest-api",
             "automation/remote-commands",
             "automation/headless",
+            "automation/runner-farm",
             "automation/dolphin",
           ],
+        },
+        {
+          label: "Self-hosted server",
+          translations: { ru: "Свой сервер", es: "Servidor propio", pt: "Servidor próprio" },
+          items: ["self-hosted"],
         },
         {
           label: "Reference",
