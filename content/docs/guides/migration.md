@@ -25,7 +25,7 @@ Mirage sends the token only to `dolphin-anty-api.com`, uses it once and does not
 
 What comes across: the name, tags, the main website as a tag, the note, the status, the OS, start pages, the proxy with its login, password and change-IP link, and the account login and password (see [Accounts](#accounts)).
 
-Cookies are not part of Dolphin's API. Export them in Dolphin (profile menu, **Export cookies**) and drop the files on the profiles in Mirage, see [Extensions and cookies](../extensions-cookies/).
+Cookies are not part of Dolphin's API. Export them in Dolphin (profile menu, **Export cookies**) and drop the files on the profiles in Mirage, see [Extensions and cookies](/docs/guides/extensions-cookies/).
 
 You can also give Mirage JSON files saved from Dolphin's API (`GET /browser_profiles/{id}`), one profile or a list per file.
 
@@ -39,7 +39,7 @@ These three keep profiles on their servers, so Mirage reads them through their A
 
 What comes across: the name, notes, folder (GoLogin's other folders become tags), tags, the OS, start pages, the proxy with its login, password and change-IP link, the time zone, language and geolocation where you fixed them rather than taking them from the proxy, the WebRTC mode, and the GPU, screen, threads and memory as a hint for the new device. From GoLogin also the cookies and the Facebook account it parsed for the profile (see [Accounts](#accounts)). From Multilogin a fingerprint value counts only where its setting is “Custom”: otherwise Multilogin takes it from the proxy, and so does Mirage.
 
-Multilogin and Octo do not hand out cookies through their APIs. Export them there and drop the files on the profiles in Mirage, see [Extensions and cookies](../extensions-cookies/).
+Multilogin and Octo do not hand out cookies through their APIs. Export them there and drop the files on the profiles in Mirage, see [Extensions and cookies](/docs/guides/extensions-cookies/).
 
 ## The report and a repeat move
 

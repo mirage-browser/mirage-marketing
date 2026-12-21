@@ -38,7 +38,7 @@ Undo is in the notice for 30 seconds and in **Action history** for 7 days, also 
 
 The ▶ button in the **Launch** column starts a profile. A profile that is still starting can be stopped too. If the launch fails, the reason appears next to the button.
 
-If the browser core is missing or was damaged by antivirus software, a **Reinstall core** button appears there as well. See [Antivirus removed or blocked a file](../../help/antivirus/).
+If the browser core is missing or was damaged by antivirus software, a **Reinstall core** button appears there as well. See [Antivirus removed or blocked a file](/docs/help/antivirus/).
 
 ### How many more fit in memory
 
@@ -55,7 +55,7 @@ The started profiles leave the selection, and the rest stay selected for the nex
 Click a profile's name to open the editor. Changes to the fingerprint, place and WebRTC reach a running profile at its next launch.
 
 - **General**: name, folder, color, tags, notes and start pages (up to 20 addresses, opened at every launch).
-- **Proxy**: the profile's proxy, and the IP, location, time zone and language the profile claims, taken from the last check of the proxy. See [Proxies](../proxies/).
+- **Proxy**: the profile's proxy, and the IP, location, time zone and language the profile claims, taken from the last check of the proxy. See [Proxies](/docs/guides/proxies/).
 - **Fingerprint**: the OS and the device. Devices are recorded from real computers, so their parameters fit together and are not edited one by one. **Generate new** picks another device. Sites then see a different computer, and logins tied to the old one may ask for verification again.
 - **Advanced**: your own time zone, language and coordinates, which win over the proxy's. WebRTC is either **Through the proxy** (sites see the proxy's IP) or **Off**. Under **Manual device values** you can set the screen, CPU threads, media devices, canvas, WebGL, Do Not Track and Global Privacy Control. Each value is marked safe, with care or risky.
 - **Extensions**: add-ons from the shared extension library.
@@ -79,7 +79,7 @@ The preview runs Chrome's engine, not Safari. WebKit rendering, the on-screen ke
 
 **Self-check** in a profile's menu shows what a site sees: IP and place, platform and screen, WebRTC. It also lists every inconsistency and explains why it matters. **Check inside the browser** starts the profile in the background. A local check page then confirms that the browser really applies the profile's values, that WebRTC does not leak this computer's IP, and that canvas, audio and WebGL draw the same way as last time. The check page runs on this computer and sends nothing out. Audio is usually the same in all your Firefox profiles. That does not link them: every Firefox on the same kind of processor gives that value.
 
-The **Consistency** column shows the score of the last self-check of each profile, 0–100: higher is better. To repeat the check on a page of your own and read its levels, see [Check a profile on your own page](../check-page/).
+The **Consistency** column shows the score of the last self-check of each profile, 0–100: higher is better. To repeat the check on a page of your own and read its levels, see [Check a profile on your own page](/docs/guides/check-page/).
 
 ## Profile history
 
