@@ -76,6 +76,8 @@ cloud.profiles.update(p.id, status="Warm-up")
 
 The apps pick up the changes on their next sync. A profile created by a script gets its fingerprint in the app from the OS you chose and a random seed, the same way on every device.
 
+An Android phone runs in Chrome only: `--os android --browser chrome` on the command line, `{ os: "android", coreKind: "chromium" }` from TypeScript, `os="android", core_kind="chromium"` from Python. Without Chrome the script gets an error and nothing is written. The app picks the phone model from the seed.
+
 ## Revoke
 
 In **Cloud access for scripts**, click **Revoke access** next to the script. Its key stops at once. If you own or manage the workspace, its encryption key changes too, so the copy the script holds opens nothing new.

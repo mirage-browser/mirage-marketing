@@ -61,3 +61,19 @@ These limits were checked against the synchronizer itself; plan the work so the 
 - **File upload.** The file you pick in the leading window is not passed to the other windows. Choose the file in each window yourself.
 - **Frames from another site in Chrome profiles.** In Chrome profiles, clicks and typing inside a frame that comes from another site (an embedded payment form, sign-in or captcha) are not repeated.
 - **Covered elements.** If a banner or panel covers the element in a window, that window pauses instead of clicking the banner. Close the banner in that window and press **Retry**.
+
+## Type into one window as a person would
+
+Sometimes one window needs a text typed by hand, at a human pace, without the synchronizer repeating it in the others. Right-click a running profile in the list and choose **Type into the window…**.
+
+1. In the profile's window, click into the text field.
+2. In the dialog, write or paste the text and press **Type**. Mirage presses the keys in that window at the profile's pace; the other windows of a synchronizer session do not repeat them.
+3. Typing stops for good when the field loses focus, its tab hides or closes, or you press **Stop typing**. The dialog says how many characters went in; the rest is dropped and never typed later.
+
+To move text inside one window, select it there and press **Copy selection from the window**, then click the target field and press **Type from the buffer**. The buffer belongs to that window only: it is kept in memory until the profile closes, never in the system clipboard, and **Clear the buffer** empties it at once. A password field's text is never copied.
+
+Mirage asks before typing a text longer than 500 characters. If Black Box records the profile, it says so first: the typed text would be in the recording, masked by the recording's own rules.
+
+The pace is set under **Settings** → **Typing pace**: **Pace** and, optionally, **Characters per minute**. A profile can have its own pace in its editor; it is kept only on this device and is not part of the profile's identity.
+
+What it does not do yet: it refuses a text with line breaks for a one-line field, a disabled or read-only field, and a window that a script, an agent or a synchronizer session drives. Letters of the US keyboard layout go in as key presses; other letters, emoji and tabs go in the way an input method enters them.

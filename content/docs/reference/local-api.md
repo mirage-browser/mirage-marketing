@@ -9,6 +9,7 @@ REST API of the Mirage desktop app on 127.0.0.1. Authenticate with `Authorizatio
 
 - Version: `1`
 - Base URL: `http://127.0.0.1:{port}`
+- Or the app's Unix socket, when **Automation → Local API → Connection** is *Unix socket* (macOS, Linux): `unix:<dataDir>/automation/local-api.sock`, owner-only, no TCP port; send `Host: localhost`. The SDKs and the CLI take it as `unix:/path/to/local-api.sock`.
 - Authentication: `Authorization: Bearer <key>` on every request.
 
 ## `GET /v1/`
@@ -80,6 +81,7 @@ Create a local profile with its browser (`coreKind`), OS, proxy, folder, tags, n
 | `settings.device.video` | `"auto"`, `"off"` | no |  |
 | `settings.deleteProtected` | `boolean` | no |  |
 | `settings.proxyPool` | `string` or `null` | no |  |
+| `settings.iphonePreview` | `object` or `null` | no |  |
 
 **Responses**
 
@@ -142,6 +144,7 @@ Change name, notes, status, proxy, folder or tags; only the fields present chang
 | `settings.device.video` | `"auto"`, `"off"` | no |  |
 | `settings.deleteProtected` | `boolean` | no |  |
 | `settings.proxyPool` | `string` or `null` | no |  |
+| `settings.iphonePreview` | `object` or `null` | no |  |
 
 **Responses**
 
@@ -364,7 +367,7 @@ The site rules come first, as for any run without a person: a robots.txt refusal
 
 **Responses**
 
-- `200`: `object`
+- `200`: [`OpenUrlsResult`](#openurlsresult)
 - `400`: [`Problem`](#problem)
 - `401`: [`Problem`](#problem)
 - `403`: [`Problem`](#problem)
@@ -587,7 +590,7 @@ The extension library with access, versions and how many profiles use each
 
 ## `POST /v1/extensions`
 
-Add an extension from Firefox Add-ons (page, slug, id or guid), Chrome Web Store (page or id) or a link to an .xpi or .crx; the same extension added again replaces its version. Refusals say why in `reason`
+Add an extension from Firefox Add-ons (page, slug, id or guid), Chrome Web Store (page or id) or a link to an .xpi or .crx; the same extension added again replaces its version, unless the new build may reach more: then it waits (`held`, `extension.pending`) until a person allows it in Mirage. Refusals say why in `reason`
 
 **Request body**
 
@@ -680,7 +683,7 @@ Remove an extension from the library and from every profile
 
 ## `POST /v1/extensions/{id}/update`
 
-Install the newest Firefox Add-ons version now; profiles get it at their next launch
+Install the newest store version now; profiles get it at their next launch. A version that may reach more waits for consent in Mirage (`updated: false`, `extension.pending`)
 
 | Parameter | In | Type | Required | Notes |
 |---|---|---|---|---|
@@ -806,6 +809,7 @@ Ids of the profile's extensions in the order the browser loads them
 | `sha256` | `string` | yes |  |
 | `size` | `integer` | yes | Min 0. |
 | `profiles` | `integer` | yes | Min 0. |
+| `pending` | `object` or `null` | yes |  |
 | `createdAt` | `string` (date-time) | yes |  |
 | `updatedAt` | `string` (date-time) | yes |  |
 
@@ -815,6 +819,7 @@ Ids of the profile's extensions in the order the browser loads them
 |---|---|---|---|
 | `extension` | [`Extension`](#extension) | yes |  |
 | `replaced` | `boolean` | yes |  |
+| `held` | `boolean` | yes |  |
 
 ### ExtensionDeleteResult
 
@@ -902,6 +907,12 @@ Ids of the profile's extensions in the order the browser loads them
 | `markerId` | `string` | yes |  |
 | `at` | `number` | yes |  |
 | `screenshot` | `boolean` | yes |  |
+
+### OpenUrlsResult
+
+| Field | Type | Required | Notes |
+|---|---|---|---|
+| `opened` | `integer` | yes | Min 0. |
 
 ### Problem
 
@@ -992,6 +1003,7 @@ Ids of the profile's extensions in the order the browser loads them
 | `deleteProtected` | `boolean` | yes | Default `false`. |
 | `proxyPool` | `string` or `null` | yes | Default `null`. |
 | `origin` | `string` or `null` | yes | Default `null`. |
+| `iphonePreview` | `object` or `null` | yes | Default `null`. |
 
 ### ProfileStartResult
 

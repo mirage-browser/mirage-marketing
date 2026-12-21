@@ -47,7 +47,7 @@ Each event is a `POST` with JSON:
 
 Headers: `mirage-event` is the type, `mirage-delivery` is the delivery's id, and `mirage-signature` is `t=<unix time>,v1=<signature>`.
 
-Answer with any 2xx code within 10 seconds. Otherwise Mirage sends the same event again, with the same `id`, after 10 seconds, 30 seconds, 2 minutes and so on, for about 24 hours while the app is open. Drop an event whose `id` you have already seen.
+Answer with any 2xx code within 10 seconds. Otherwise Mirage sends the same event again, with the same `id`, after 10 seconds, 30 seconds, 2 minutes and so on, for about 24 hours while the app is open. Drop an event whose `id` you have already seen; the Mirage Trigger node for n8n does it for you ([Connectors](/docs/automation/connectors/)).
 
 ## Check the signature
 
@@ -73,7 +73,7 @@ If you manage automation in a team, the **Webhooks** card has a tab for that tea
 
 The server cannot read profile, folder or member names: they are encrypted. So team events carry ids, the type, the time and who did it. Look the names up by id with the [SDK](/docs/automation/sdk/) on a computer with Mirage, or use this computer's webhooks.
 
-The server calls `https://` addresses on the internet only: it refuses private network addresses and does not follow redirects.
+The server calls `https://` addresses on the internet only: it refuses private network addresses and does not follow redirects. A self-hosted server started with `WEBHOOKS_ALLOW_PRIVATE=true` also calls `http://` and addresses in its own network; the webhook dialog then accepts them.
 
 | Event | When | `data` besides `workspaceId` and `actor` |
 |---|---|---|

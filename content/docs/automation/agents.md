@@ -179,7 +179,7 @@ A line of a step that waited for you says how it was decided (in Mirage, in Tele
 
 ## Tool list fingerprint
 
-What Mirage tells agents about its tools changes only with a release. The SHA-256 of the canonical tool list of this version is `40ede75811a72173ef5ac93193ebd70e4da48ebee987ec54d5c93660992360e1`. A client that pins tool definitions can compare it to catch a changed description or hint.
+What Mirage tells agents about its tools changes only with a release. The SHA-256 of the canonical tool list of this version is `463d23546624802cf5ce32389ca50606c9f29cb3580924f671b84596f0555346`. A client that pins tool definitions can compare it to catch a changed description or hint.
 
 ## If something goes wrong
 

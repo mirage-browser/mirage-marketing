@@ -1,6 +1,6 @@
 ---
 title: Assistant
-description: How to tell Mirage in plain words what to do in a profile and have a model do it with your own API key, at Anthropic or at a service with an OpenAI-compatible API.
+description: Tell Mirage in plain words what to do in a profile and have a model do it with your own API key, from Anthropic or any OpenAI-compatible service.
 ---
 
 The assistant does in your profiles what you wrote in plain words: it opens pages, reads them, clicks and fills in. A model does the work with your own API key: Claude at Anthropic, or a model at any service with an OpenAI-compatible API (OpenAI, OpenRouter, Ollama or LM Studio on this computer). You pay the service directly and Mirage adds nothing on top.

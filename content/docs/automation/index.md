@@ -28,6 +28,14 @@ Open **Automation** in Mirage. The **Local API** card shows whether it is on and
 
 By default the port is random and changes when the app restarts. The SDKs and the CLI find it on their own: the app writes the address to a file only your user can read. If another tool needs a fixed address, set **Fixed port** (1024–65535).
 
+### Unix socket instead of a port
+
+On macOS and Linux you can set **Connection** to **Unix socket**. The Local API then opens no network port at all and listens on a file, `<data folder>/automation/local-api.sock`, that only your user account can open. Use it where a port is taken or not allowed, or where several apps must not see each other: an agent's sandbox, a container, a shared machine. Web pages cannot reach a socket.
+
+The SDKs, the CLI and `mirage mcp` find the socket on their own. To name it yourself, pass `unix:/path/to/local-api.sock` as `--url`, `MIRAGE_LOCAL_API_URL` or `baseUrl` (`base_url`). Playwright gets a `ws+unix://…` address from start, and `connect()` and `connectOverCDP()` take it as it is. When the socket's path has a space (macOS keeps it under «Application Support»), that address names a link to the socket in the temp folder, removed when the API stops. With `curl`: `curl --unix-socket /path/to/local-api.sock -H "Authorization: Bearer $MIRAGE_API_KEY" http://localhost/v1/`.
+
+On the socket, Dolphin Anty compatibility and the debugger port (`debugger: true`) are not available: both are TCP ports by nature. Windows keeps 127.0.0.1 for now.
+
 ## 2. Create an API key
 
 Under **API keys**, choose **Create key**:
