@@ -54,6 +54,7 @@ The image is published together with the public beta. Until then it is available
          - mirage-data:/data
        environment:
          MIRAGE_DEVICE_KEY_FILE: /run/secrets/mirage_device_key
+         MIRAGE_ACCEPT_AUP: "<policy version>"
        secrets:
          - mirage_device_key
 
@@ -64,6 +65,8 @@ The image is published together with the public beta. Until then it is available
      mirage_device_key:
        file: ./device.key
    ```
+
+   `MIRAGE_ACCEPT_AUP` is the version of the [Acceptable Use Policy](https://mirage-browser.app/legal/aup/) you read and accept, as the page shows it. Profiles start only once the current version is accepted; when the policy changes, the runner's log names the new version and starting a profile answers `aup_not_accepted` until you set it.
 
 3. Start it and take the API key the runner made on its first start:
 
@@ -273,6 +276,7 @@ Only one runner can use a data volume at a time. A second one refuses to start.
 | `MIRAGE_API_URL` | The Mirage server to sign in to. `https://` only | set when the image is built |
 | `MIRAGE_REMOTE_COMMANDS` | `1`: start and stop profiles on [commands](/docs/automation/remote-commands/) that other devices of the account sign; `0`: do not take them, they expire on the server | off |
 | `MIRAGE_INTEGRATION_COMMANDS` | `1`: start and stop profiles on commands of [integration keys](/docs/automation/cloud-rest-api/), within the grant the app signed; `0`: do not take them | off |
+| `MIRAGE_ACCEPT_AUP` | The version of the Acceptable Use Policy you accept. Without the current one profiles do not start | — |
 | `MIRAGE_XVFB` | `0` turns the virtual display off; every profile then starts headless, whatever the call asked | on |
 
 If you publish the port under another number, for example `-p 127.0.0.1:8080:35000`, set `MIRAGE_PUBLIC_URL=http://127.0.0.1:8080`: the runner refuses requests that name an address it does not know.

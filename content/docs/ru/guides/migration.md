@@ -1,6 +1,6 @@
 ---
 title: Перенос из другого антидетект-браузера
-description: Перенесите профили из Dolphin Anty, AdsPower, Multilogin, GoLogin или Octo Browser с прокси, cookies, папками, тегами и заметками и посмотрите до импорта, что изменится.
+description: Перенос профилей из Dolphin Anty, AdsPower, Multilogin, GoLogin или Octo Browser с прокси, cookies, папками и тегами и просмотр до импорта.
 ---
 
 Mirage читает профили Dolphin Anty, AdsPower, Multilogin X, GoLogin и Octo Browser и создаёт их за один шаг. До создания видно, сколько профилей переносится, что изменится и что не переносится. Весь перенос отменяется одной кнопкой.

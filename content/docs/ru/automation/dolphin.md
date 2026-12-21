@@ -3,7 +3,7 @@ title: Перенос скрипта из Dolphin Anty
 description: Как за пять минут запустить с Mirage скрипт, написанный для локального API Dolphin Anty, и что в нём меняется.
 ---
 
-Mirage умеет отвечать на те немногие эндпоинты Dolphin Anty, через которые скрипты управляют профилями. Запросы в скрипте остаются прежними: меняются адрес, токен и одна строка подключения Playwright.
+Mirage умеет отвечать на эндпоинты Dolphin Anty, через которые скрипты управляют профилями, их cookies и прокси. Запросы в скрипте остаются прежними: меняются адрес, токен и одна строка подключения Playwright.
 
 ## 1. Включите совместимость
 
@@ -24,11 +24,14 @@ Mirage умеет отвечать на те немногие эндпоинты
 | `GET /v1.0/browser_profiles/{id}/stop` | без изменений |
 | `POST https://dolphin-anty-api.com/browser_profiles` с `name`, `platform`, `notes` | `POST http://localhost:3001/browser_profiles`; в ответе `browserProfileId` |
 | `DELETE https://dolphin-anty-api.com/browser_profiles/{id}` | `DELETE http://localhost:3001/browser_profiles/{id}` (в корзину) |
+| `GET`, `POST https://dolphin-anty-api.com/proxy`, `PATCH`, `DELETE …/proxy/{id}` | то же на `http://localhost:3001/proxy`; JSON или форма, как в Dolphin |
+| `POST http://localhost:3001/v1.0/cookies/import` с `cookies` и `profileId` | без изменений |
+| `GET https://sync.dolphin-anty-api.com/?actionType=getCookies&browserProfileId={id}` | `GET http://localhost:3001/?actionType=getCookies&browserProfileId={id}` |
 | `chromium.connectOverCDP(\`ws://127.0.0.1:${port}${wsEndpoint}\`)` | без изменений для Chrome-профиля; `firefox.connect(…)` для Firefox-профиля |
 
 В ответе на запуск есть `automation.browser` — ядро, на котором работает профиль:
 
-- `chromium` (Chrome-профили): `automation.wsEndpoint` — адрес CDP, поэтому `chromium.connectOverCDP`, `puppeteer.connect({ browserWSEndpoint })` и другие CDP-клиенты работают как с Dolphin, с любой версией Playwright или Puppeteer. `automation.debuggerAddress` (только с `&debugger=1` в адресе запуска) нужен для Selenium (см. [SDK](/docs/automation/sdk/#chrome-профили-puppeteer-selenium-и-cdp)).
+- `chromium` (Chrome-профили): `automation.wsEndpoint` — адрес CDP, поэтому `chromium.connectOverCDP`, `puppeteer.connect({ browserWSEndpoint })` и другие CDP-клиенты работают как с Dolphin, с любой версией Playwright или Puppeteer. `automation.debuggerAddress` (только с `&debugger=1` в адресе запуска) нужен для Selenium (см. [SDK](/docs/ru/automation/sdk/#chrome-профили-puppeteer-selenium-и-cdp)).
 - `firefox` (Firefox-профили): `automation.wsEndpoint` — адрес Playwright. Подключайтесь через `firefox.connect`; минорная версия вашего Playwright должна совпадать с `automation.playwrightVersion`.
 
 `automation.wsUrl` в обоих случаях — адрес целиком.
@@ -54,7 +57,9 @@ await fetch(`${base}/v1.0/browser_profiles/${data[0].id}/stop`);
 - id профилей — это id Mirage (строки), а не числа.
 - В списке те же поля страниц, что у Dolphin (`data`, `current_page`, `last_page`, `per_page`, `total`). У профиля есть `id`, `name`, `notes`, `tags`, `status`, `proxy` и `running`.
 - Создание берёт `name`, `platform` (`windows`, `macos`, `linux`) и `notes`. Поля отпечатка Dolphin не используются: Mirage даёт каждому профилю реальное устройство этой платформы. Для создания и удаления нужен ключ с правом *Создавать и менять профили*; запущенный профиль не удаляется.
-- Остальные эндпоинты Dolphin (прокси, cookies, отпечатки) отвечают `501` с `"success": false` и ссылкой сюда. Для них используйте [Local API Mirage](/docs/reference/local-api/) или SDK.
+- Прокси: в списке те же поля страниц и `query`. Создание и изменение берут `type`, `host`, `port`, `login`, `password`, `name` и `changeIpUrl`; ответ — `{ "success": true, "data": <прокси> }`. Пароль и ссылку смены IP Mirage не отдаёт никогда: вместо них у прокси `hasPassword` и `hasChangeIpUrl`. `socks4` не поддерживается; зато в Mirage есть `https`, `ssh` и VPN. Для чтения прокси нужен ключ с правом *Видеть прокси*, для изменения — *Менять прокси* у ключа без ограничения профилями.
+- Cookies: импорт заменяет cookie с тем же доменом, путём и именем и оставляет остальные; `getCookies` отвечает `{ "success": true, "data": [...] }` в формате Dolphin (EditThisCookie). Для обоих нужно право *Создавать и менять профили*. Cookies профиля с политикой агента и любой ключ агента отклоняются с `403`, как в Local API.
+- `export-cookies` (файлы в «Загрузки»), Cookie Robot, local storage, отпечатки и прочие эндпоинты Dolphin отвечают `501` с `"success": false` и ссылкой сюда. Вместо них — `getCookies`, [Local API Mirage](/docs/reference/local-api/) или SDK.
 - Puppeteer и Selenium работают только с Chrome-профилями. Для Firefox-профиля используйте Playwright.
 - Отпечаток и прокси профиля остаются за Mirage: CDP-команды, которые их меняют (`Emulation.setUserAgentOverride`, `Browser.setProxy` и подобные), отклоняются с понятным сообщением, а остальной скрипт продолжает работать.
 - Вместо входа можно передавать `Authorization: Bearer <ключ>` в каждом запросе.

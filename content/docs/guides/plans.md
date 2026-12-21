@@ -66,12 +66,14 @@ When you have more cloud profiles than the plan keeps, **Profiles that stay in t
 ## Promo codes and invitations
 
 - **Promo code**: enter the **Code** and **Apply**. A code gives either a plan for some days or a discount on the next payment.
-- **Invite friends** shows your invitation code. When someone who signed up with it pays for the first time, you get 20% of what they paid, up to $50, as credit for 12 months. The credit pays part of your next crypto invoice.
+- **Invite friends** shows your invitation code. When someone who signed up with it pays for a plan for the first time, you get 20% of the part paid with money or bought balance, up to $50, as credit for 12 months. A balance top-up earns nothing by itself. The credit pays part of your next crypto invoice.
 - **Were you invited? Enter the code** accepts an invitation code in the first 30 days after sign-up, before the first payment.
 
 ## Founders
 
-The first paying customers get the Founders discount, −30% on the plan and its extras, for as long as the plan keeps going. The badge **Founders −30%** shows it. If the plan lapses for longer than the grace period after a failed or missing payment, the discount is gone for good.
+The first 1,000 accounts that pay for a plan get the Founders discount: −30% on the plan and its extras for 12 months from the first payment. The badge **Founders −30%** shows it, and the page names the date the discount applies until. After that date the regular price applies.
+
+If the plan lapses for longer than the grace period during those 12 months, the discount ends early and does not come back.
 
 ## Refunds
 

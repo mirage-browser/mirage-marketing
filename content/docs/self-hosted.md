@@ -182,7 +182,7 @@ Practise a restore on a spare machine at least every quarter: a backup that was 
 
 ## Update
 
-Each release names the new image with its digest. Update with:
+Each release names the new image with its digest. First copy the files of the release's `deploy/self-hosted` folder over yours. Keep your `Caddyfile` if you changed it; `.env` and `secrets/` are not in the folder and stay as they are. Then update with:
 
 ```sh
 ./mirage-selfhost.sh update ghcr.io/mirage-browser/mirage-server:v1.1.0@sha256:…
@@ -191,6 +191,8 @@ Each release names the new image with its digest. Update with:
 The command makes a backup, downloads the image, updates the database, restarts the server and waits until it is healthy. If the new version does not come up, it goes back to the previous image on its own and says at which step it failed. `.update-history` lists every attempt. Database changes in a release never break the version before it, so going back is safe. You can skip versions: changes are applied in order.
 
 To go back by hand, run `update` with the previous image.
+
+Before the backup, `update` also repairs a known mistake in a `Caddyfile` from before 20 December 2026. The line `header_up -X-Forwarded-For` made the server see Caddy's address for every client, so limits per address counted all clients together and team address lists did not work. The command removes that line, keeps your previous file as `Caddyfile.before-<time>` and restarts Caddy. If Caddy does not start with the changed file, the command puts your file back and stops before anything else changes. `check` reports such a line as a failure. It also warns when the `Caddyfile` has no `log` block with `ip_mask` at the top. Copy that block from the release's `Caddyfile`, so that Caddy's error lines keep only the client's network and not the full address.
 
 ## Security
 

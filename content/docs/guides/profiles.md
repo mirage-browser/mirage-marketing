@@ -62,11 +62,35 @@ Click a profile's name to open the editor. Changes to the fingerprint, place and
 
 The editor warns about values that contradict each other. Examples are a time zone of another country than the proxy's, coordinates far from the proxy's exit, or a portrait screen. **Fix: back to auto** resets such a value. **Next launch parameters** lists exactly what the browser core receives.
 
+### Preview at iPhone sizes
+
+On the **Fingerprint** tab of a Chrome profile, **iPhone size** lays pages out at an iPhone's size and pixel ratio, with touch instead of the mouse. Use it to see whether a form or a menu of your site fits a phone. The editor shows the **Page size** in CSS pixels, the **Pixel ratio** and the **Engine** that draws the page.
+
+- **Portrait** and **Landscape** turn the phone. A running profile turns at once: its tabs are not reloaded, so typed text stays. A new size applies at the next launch.
+- A page without a `<meta name="viewport">` tag is laid out 980 pixels wide and scaled down, as on an iPhone.
+- The User-Agent and the OS of the profile stay as they are: this is a layout preview, not an iPhone identity.
+- In a window smaller than the phone the picture is scaled down so the whole page shows; the page keeps the iPhone's size. The scale follows a resized window within a second.
+- A Firefox profile cannot have it: Firefox cannot emulate a touch screen in its tabs. The editor says so before anything starts.
+- **Off: an ordinary window** turns it off.
+
+The preview runs Chrome's engine, not Safari. WebKit rendering, the on-screen keyboard covering a bottom button, safe areas around the notch and system gestures are not reproduced. Check those in Safari on an iPhone before a release.
+
 ## Self-check
 
-**Self-check** in a profile's menu shows what a site sees: IP and place, platform and screen, WebRTC. It also lists every inconsistency and explains why it matters. **Check inside the browser** starts the profile in the background. A local check page then confirms that the browser really applies the profile's values, that WebRTC does not leak this computer's IP, and that canvas, audio and WebGL draw the same way as last time. The check page runs on this computer and sends nothing out.
+**Self-check** in a profile's menu shows what a site sees: IP and place, platform and screen, WebRTC. It also lists every inconsistency and explains why it matters. **Check inside the browser** starts the profile in the background. A local check page then confirms that the browser really applies the profile's values, that WebRTC does not leak this computer's IP, and that canvas, audio and WebGL draw the same way as last time. The check page runs on this computer and sends nothing out. Audio is usually the same in all your Firefox profiles. That does not link them: every Firefox on the same kind of processor gives that value.
 
 The **Consistency** column shows the score of the last self-check of each profile, 0–100: higher is better. To repeat the check on a page of your own and read its levels, see [Check a profile on your own page](../check-page/).
+
+## Profile history
+
+**History** in a profile's menu, or the **History** button in its editor, shows what happened to the profile, newest first. It gathers four sources in one list:
+
+- **This device**: launches, automation, exports and changes made here. They stay on this computer; a row marked **Not sent to the team yet** reaches the team journal at the next sync.
+- **Team journal**: what every member did with a team profile, as the server keeps it. Roles with the right to view the journal see these rows, by default the owner, admins and managers; a role without the right to view the journal sees a note that says so instead. How long the journal keeps rows depends on the team's plan.
+- **Version history** and **Settings versions**: saved versions of the profile's files and of its settings. **Details** shows what a settings version changed.
+- **Black Box**: recordings of the profile's sessions. A recording stays on the device that made it.
+
+Filter by **Type**, **Source**, **Member** (team profiles) and period. A row links to what proves it: **Open recording** jumps to that moment, **Open in agent journal** to the agent's line, **Open in version history** to the version. A link marked **by time** was matched by time within the same run of the profile, because the event did not name the recording. When the recording or the agent line is on another device or was deleted, the row says so instead of a link. Details sealed with a team key version this device does not have are marked as sealed; that is not the same as lacking the right to see them.
 
 ## Organize the list
 

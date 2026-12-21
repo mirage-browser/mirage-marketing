@@ -1,6 +1,6 @@
 ---
 title: Move from another antidetect browser
-description: Bring your profiles over from Dolphin Anty, AdsPower, Multilogin, GoLogin or Octo Browser with their proxies, cookies, folders, tags and notes, and see what changes before you import.
+description: Move profiles from Dolphin Anty, AdsPower, Multilogin, GoLogin or Octo Browser with proxies, cookies, folders and tags, and preview the import first.
 ---
 
 Mirage reads the profiles of Dolphin Anty, AdsPower, Multilogin X, GoLogin and Octo Browser and creates them in one step. Before anything is created you see how many profiles come across, what changes and what stays behind. The whole move can be undone with one button.

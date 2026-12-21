@@ -65,6 +65,14 @@ An action a rule closes says **Team rule** in the menu and the command palette b
 
 On the **Security** tab the owner can **Require a second factor from every member** (TOTP or a passkey) and list the **Addresses members may connect from**. A member without a second factor keeps access for a week, then loses access to the team until they add one; a member outside the list cannot open the team from there. Both limit the team only: signing in and your own profiles keep working. Only the owner changes these settings, right after signing in again.
 
+### Company sign-in
+
+No plan from Free to Agency includes company sign-in: [write to us](/support/) and we turn it on for your team. People then sign in with their work account at the company's identity provider (OpenID Connect: Okta, Microsoft Entra ID, Google Workspace, Keycloak and others). On the **Security** tab, under **Company sign-in**, the owner or an admin with the Settings right enters the provider's address, client ID and secret and the role new people get, then sends people the link shown there (**Copy link**). The owner can also turn on **Only company sign-in**: members then reach the team only after signing in through the company, while the owner keeps their own way in.
+
+A person opens the link, or chooses **Sign in through your company** on the sign-in screen and pastes it, and signs in at the company's page in the browser. Their first sign-in asks to join the team: once cloud sync is on, the Team screen shows a safety number to read out to an admin, who compares it under **Invitations** and lets the person in, as with an e-mail invitation. The team sees the address the company's provider gave, marked **Company**: the company chose it, Mirage did not confirm it.
+
+Every hour Mirage asks the company's provider whether it still knows each person who came in through it. When the company turns someone off, or the provider has not confirmed them for a day, that person loses access to the team at once, even in an app that is already open, and the member list marks them "Company sign-in ended". They get back in by signing in through the company again; the team log records both. If the provider is down, the owner still signs in their own way and can turn the rule or the connection off.
+
 ## Check a member's access
 
 If you manage members, or administer a group, choose the shield button next to a member in the team’s member list. Mirage lists the team's profiles on this device and chooses all that one check can take (300 on Team, 1,000 on Agency; Free and Pro have no member check). **Check** shows, for each profile, what the member can do now and what stays if only their personal access on that profile is taken away. Nothing changes there. To change access, use the key button on a row: it opens **Team access…**, and when you close it Mirage checks again and says whether the result **Matches the forecast**.

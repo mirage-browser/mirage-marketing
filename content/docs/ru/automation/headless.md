@@ -54,6 +54,7 @@ Headless-раннер — это Mirage без окна: тот же движо�
          - mirage-data:/data
        environment:
          MIRAGE_DEVICE_KEY_FILE: /run/secrets/mirage_device_key
+         MIRAGE_ACCEPT_AUP: "<версия правил>"
        secrets:
          - mirage_device_key
 
@@ -64,6 +65,8 @@ Headless-раннер — это Mirage без окна: тот же движо�
      mirage_device_key:
        file: ./device.key
    ```
+
+   `MIRAGE_ACCEPT_AUP` — версия [правил использования](https://mirage-browser.app/legal/aup/), которые вы прочитали и принимаете, как она указана на странице. Профили запускаются только с принятой текущей версией; когда правила меняются, журнал раннера называет новую версию, и запуск профиля отвечает `aup_not_accepted`, пока вы её не укажете.
 
 3. Запустите и возьмите ключ API, который раннер создал при первом запуске:
 
@@ -120,7 +123,7 @@ mirage profiles start "Shop 1"      # печатает адрес для Playwri
 
 Команда `mirage` есть и внутри контейнера, уже с ключом: `docker compose exec mirage mirage profiles list`.
 
-Всё из разделов [SDK](/docs/ru/automation/sdk/), [командная строка](/docs/ru/automation/cli/) и [справочник Local API](/docs/ru/reference/local-api/) работает так же.
+Всё из разделов [SDK](/docs/ru/automation/sdk/), [командная строка](/docs/ru/automation/cli/) и [справочник Local API](/docs/reference/local-api/) работает так же.
 
 ### С окном или без
 
@@ -273,6 +276,7 @@ docker compose exec -it mirage mirage-headless login --code --name node1
 | `MIRAGE_API_URL` | Сервер Mirage, в аккаунт которого входит раннер. Только `https://` | задаётся при сборке образа |
 | `MIRAGE_REMOTE_COMMANDS` | `1`: запускать и останавливать профили по [командам](/docs/ru/automation/remote-commands/), подписанным другими устройствами аккаунта; `0`: не брать их, они истекают на сервере | выключено |
 | `MIRAGE_INTEGRATION_COMMANDS` | `1`: запускать и останавливать профили по командам [ключей интеграций](/docs/ru/automation/cloud-rest-api/), в рамках разрешения, подписанного приложением; `0`: не брать их | выключено |
+| `MIRAGE_ACCEPT_AUP` | Версия правил использования, которую вы принимаете. Без текущей профили не запускаются | — |
 | `MIRAGE_XVFB` | `0` отключает виртуальный дисплей; тогда каждый профиль запускается без окна, что бы ни просил вызов | включён |
 
 Если вы публикуете порт под другим номером, например `-p 127.0.0.1:8080:35000`, задайте `MIRAGE_PUBLIC_URL=http://127.0.0.1:8080`: раннер отклоняет запросы с адресом, которого не знает.

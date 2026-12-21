@@ -1,6 +1,6 @@
 ---
 title: Runner farm runbook
-description: Run several headless runners on your own servers — one node per runner, TLS and a firewall in front, capacity, backups, rolling updates, monitoring, API keys and what to do when a node is compromised.
+description: "Several headless runners on your own servers: one runner per node, TLS and a firewall, capacity, backups, rolling updates, monitoring and API keys."
 ---
 
 This page is for running more than one [headless runner](/docs/automation/headless/): a farm of Linux servers that start Mirage profiles for your scripts. The steps here are checked by a script in the Mirage repository (the farm runbook test): two nodes on clean containers behind Caddy with TLS, scoped keys and refusals, Playwright through TLS, a backup restored into a new volume and an update node by node.

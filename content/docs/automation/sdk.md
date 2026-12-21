@@ -49,6 +49,8 @@ MIRAGE_API_KEY=mrg_… npx tsx script.ts
 | `profiles.start(id, { headless, automation })` | Start; with `automation` the answer has a one-time `wsEndpoint` |
 | `profiles.stop(id)` | Stop |
 | `profiles.connect(id, { headless })` | Start if needed and connect Playwright (Firefox or Chromium, by the profile): `{ browser, context, profile }` |
+| `profiles.openUrls(id, urls)` | Open 1–50 links (http(s) or `about:blank`) in new tabs of the running profile: `{ opened }`. The [site rules](/docs/automation/scenarios/#site-rules) apply first |
+| `profiles.setStorage(id, "cloud" \| "local", workspaceId)` | Make the profile cloud (personal or a team workspace) or local again |
 | `profiles.mark(id, text)` | Put a mark with a note in the profile's [recording](/docs/guides/recordings/) |
 | `proxies.list`, `get`, `create`, `import`, `update`, `delete`, `check`, `changeIp` | The proxy manager |
 | `extensions.list`, `get`, `search`, `add`, `setAutoUpdate`, `update`, `delete`, `install(id, profileIds)`, `uninstall(id, profileIds)`, `ofProfile(profileId)` | The [extension library](/docs/guides/extensions-cookies/) |
@@ -77,7 +79,7 @@ mirage.profiles.stop(profile["id"])
 
 With `async_playwright()` the same call returns a coroutine: `session = await mirage.profiles.connect(profile["id"], pw)`.
 
-Methods mirror the TypeScript SDK in snake case: `profiles.create(name, os=, folder_id=, tag_ids=)`, `profiles.update(id, name=, notes=, status=, proxy_id=, folder_id=, tag_ids=, settings=)`, `profiles.settings(id)`, `profiles.import_cookies(id, text)`, `profiles.export_cookies(id, format=)`, `profiles.delete(id)`, `proxies.import_list(text, ...)`, `proxies.change_ip(id)`. Answers are dictionaries typed with `TypedDict`.
+Methods mirror the TypeScript SDK in snake case: `profiles.create(name, os=, folder_id=, tag_ids=)`, `profiles.update(id, name=, notes=, status=, proxy_id=, folder_id=, tag_ids=, settings=)`, `profiles.settings(id)`, `profiles.import_cookies(id, text)`, `profiles.export_cookies(id, format=)`, `profiles.delete(id)`, `profiles.open_urls(id, urls)`, `profiles.set_storage(id, storage, workspace_id=)`, `profiles.mark(id, text)`, `proxies.import_list(text, ...)`, `proxies.change_ip(id)`. Answers are dictionaries typed with `TypedDict`.
 
 ## Human-like input
 
@@ -165,7 +167,7 @@ What to know:
 
 ## How the SDK finds the app
 
-1. `baseUrl` (`base_url`) passed to `new Mirage()`.
+1. `baseUrl` (`base_url`) passed to `new Mirage()`: `http://127.0.0.1:<port>`, or `unix:/path/to/local-api.sock` when the app listens on its [Unix socket](/docs/automation/#unix-socket-instead-of-a-port).
 2. The `MIRAGE_LOCAL_API_URL` environment variable.
 3. The address file the app writes while the Local API is on. If the app keeps its data in a non-standard folder, set `MIRAGE_USER_DATA_DIR`.
 
