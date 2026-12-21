@@ -111,6 +111,8 @@ async function check(path, colorScheme) {
     const { violations, incomplete } = await page.evaluate(async (values) => {
       const { violations, incomplete } = await window.axe.run(document, {
         runOnly: { type: "tag", values },
+        // Not a WCAG criterion, but people with a screen reader move through a page by its headings.
+        rules: { "heading-order": { enabled: true } },
         resultTypes: ["violations", "incomplete"],
       });
       return { violations, incomplete };
