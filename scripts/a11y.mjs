@@ -2,7 +2,7 @@
 // Accessibility check of the built site and documentation: every HTML page in dist/ goes through
 // axe-core (WCAG 2.0, 2.1 and 2.2, levels A and AA) in the light and dark theme, at 1280 px and at 320 px, and at
 // 320 px the page must not scroll sideways (WCAG 1.4.10). Run after `pnpm build`:
-//   pnpm a11y          one page of each template in each language (CI)
+//   pnpm a11y          one page of each template in each language, and every page at 320 px (CI)
 //   pnpm a11y --all    every page
 //   pnpm a11y /pricing/ /docs/    only these pages
 // Needs a Chromium for Playwright (`pnpm exec playwright install chromium` once).
@@ -93,7 +93,8 @@ function flattenBackgrounds() {
   document.head.append(pseudo);
 }
 
-async function check(path, colorScheme) {
+/** Runs axe at each of `widths`, then checks that the page does not scroll sideways at 320 px. */
+async function check(path, colorScheme, widths) {
   const context = await browser.newContext({
     viewport: { width: WIDTHS[0], height: 800 },
     colorScheme,
@@ -104,9 +105,11 @@ async function check(path, colorScheme) {
   // Third-party scripts (analytics, the captcha) are not part of the page under test.
   await page.route(/^https?:\/\/(?!127\.0\.0\.1)/, (route) => route.abort());
   await page.goto(base + path, { waitUntil: "load" });
-  await page.evaluate(flattenBackgrounds);
-  await page.addScriptTag({ content: axeSource });
-  for (const width of WIDTHS) {
+  if (widths.length > 0) {
+    await page.evaluate(flattenBackgrounds);
+    await page.addScriptTag({ content: axeSource });
+  }
+  for (const width of widths) {
     await page.setViewportSize({ width, height: 800 });
     const { violations, incomplete } = await page.evaluate(async (values) => {
       const { violations, incomplete } = await window.axe.run(document, {
@@ -123,17 +126,25 @@ async function check(path, colorScheme) {
       for (const node of v.nodes)
         if (!allowed(v.id, node.target.join(" ")))
           note(`${v.id}: ${node.target.join(" ")}: ${v.help}`, where);
-    if (width === 320) {
-      const extra = await page.evaluate(
-        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-      );
-      if (extra > 1) note(`reflow: the page scrolls sideways by ${extra}px at 320px`, where);
-    }
   }
+  await page.setViewportSize({ width: 320, height: 800 });
+  const extra = await page.evaluate(async () => {
+    // Right after a resize some pages are still laid out for the old width: wait for two frames.
+    for (let i = 0; i < 2; i++) await new Promise((done) => window.requestAnimationFrame(done));
+    return document.documentElement.scrollWidth - document.documentElement.clientWidth;
+  });
+  if (extra > 1) note(`reflow: the page scrolls sideways by ${extra}px at 320px`, `${path} ${colorScheme}`);
   await context.close();
 }
 
-const queue = list.flatMap((path) => ["light", "dark"].map((colorScheme) => [path, colorScheme]));
+const queue = [
+  ...list.flatMap((path) => ["light", "dark"].map((colorScheme) => [path, colorScheme, WIDTHS])),
+  // Whether a page scrolls sideways depends on its content, not on its template, and is quick to see.
+  ...(named.length > 0 ? [] : pages(root))
+    .filter((path) => !list.includes(path))
+    .map((path) => [path, "dark", []]),
+];
+const total = new Set(queue.map(([path]) => path)).size;
 // One worker per core: the time goes into axe, which keeps a core busy.
 await Promise.all(
   Array.from({ length: availableParallelism() }, async () => {
@@ -143,7 +154,9 @@ await Promise.all(
 await browser.close();
 close();
 
-console.log(`${list.length} pages checked, contrast not measured for ${unmeasured} texts`);
+console.log(
+  `${list.length} pages through axe, ${total} at 320 px, contrast not measured for ${unmeasured} texts`,
+);
 if (found.size > 0) {
   for (const [key, where] of found)
     console.error(

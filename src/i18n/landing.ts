@@ -417,7 +417,7 @@ const ru: LandingStrings = {
       local: "Локальные профили без лимита",
       cloud: "{n} облачных профилей",
       cloudUnlimited: "Облачные профили по договору",
-      seats: "{n} мест включено",
+      seats: "Мест включено: {n}",
       seatOne: "Для одного человека",
       api: "{n} параллельных браузеров API/MCP",
       apiUnlimited: "Браузеры API/MCP по договору",
