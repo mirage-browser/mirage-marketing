@@ -1,0 +1,51 @@
+name: Live version
+
+# Every morning: is the live site built from the current main? A failed deploy leaves the old site up, and
+# nobody sees it from outside. While the site is behind, one issue stays open; it closes once it catches up.
+on:
+  schedule:
+    - cron: "41 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+      - name: Compare the live site with main
+        id: compare
+        env:
+          MIRAGE_SITE_URL: ${{ vars.MIRAGE_SITE_URL || 'https://mirage-browser.app' }}
+        run: |
+          code=0
+          node scripts/live-version.mjs > report.md || code=$?
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+          # 1 = behind; anything else that is not 0 is a broken check and fails the job.
+          [ "$code" -le 1 ] || exit "$code"
+          echo "behind=$code" >> "$GITHUB_OUTPUT"
+      - name: Open or close the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BEHIND: ${{ steps.compare.outputs.behind }}
+          TITLE: The live site is behind main
+        run: |
+          open=$(gh issue list --state open --author app/github-actions --limit 100 --json number,title \
+            --jq "map(select(.title == \"$TITLE\"))[0].number // empty")
+          if [ "$BEHIND" = 1 ] && [ -z "$open" ]; then
+            gh issue create --title "$TITLE" --body-file report.md
+          elif [ "$BEHIND" = 1 ]; then
+            gh issue edit "$open" --body-file report.md
+          elif [ -n "$open" ]; then
+            gh issue close "$open" --comment "The site has caught up with main."
+          fi
