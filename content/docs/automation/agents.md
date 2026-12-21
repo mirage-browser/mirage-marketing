@@ -26,7 +26,7 @@ Nothing else to install: Mirage itself is the MCP server.
 
 ## 2. Add Mirage to your client
 
-The client starts Mirage's own executable with `--mcp`. **Agents → Connect** shows the exact text with the path on your computer; copy it from there. If Mirage is not running, the agent starts it.
+The client starts Mirage's own executable with `--mcp`. **Agents → Connect** shows the exact text with the path on your computer; copy it from there. If Mirage is not running, the agent starts it. On Linux the text also has `--ozone-platform=headless`: some clients, Codex among them, start a server without telling it the display, and without this flag it would exit at once. Such a client cannot open Mirage's window either, so start Mirage first.
 
 Or let Mirage write it: pick the client in **Agents → Connect** and choose **Add Mirage to …**. Mirage shows the file it will change and the entry before and after, and writes only the `mirage` server: other servers and settings stay as they are. A copy of the file is kept next to it (`….mirage-backup-<time>`), and **Undo** puts back what was there before, keeping any changes the client made since. Quit Claude Code before writing: it rewrites `~/.claude.json` while it runs. If the file is not plain JSON, or Codex defines `mirage` in a way other than a `[mcp_servers.mirage]` table, Mirage changes nothing and asks you to add the lines by hand.
 
@@ -89,15 +89,15 @@ The files ship with the `mirage` command, so nothing is downloaded. Before copyi
 
 ## Supported clients
 
-| Client | Connects through | Mirage writes its settings | Skill folder | Checked with |
-|---|---|---|---|---|
-| Claude Desktop | the app's `--mcp` bridge | `claude_desktop_config.json` | — | settings file only |
-| Cursor | the app's `--mcp` bridge | `~/.cursor/mcp.json` | `~/.cursor/skills` | settings file only |
-| Claude Code | the app's `--mcp` bridge | `~/.claude.json` | `~/.claude/skills` | 2.1.319 |
-| Codex | the app's `--mcp` bridge | `~/.codex/config.toml` | `~/.codex/skills` | 0.173.0 |
-| Other MCP clients | streamable HTTP and a key | — | — | — |
+| Client | Connects through | Mirage writes its settings | Connection checked with | Skill folder | Skill found by |
+|---|---|---|---|---|---|
+| Claude Desktop | the app's `--mcp` bridge | `claude_desktop_config.json` | settings file only | — | — |
+| Cursor | the app's `--mcp` bridge | `~/.cursor/mcp.json` | settings file only | `~/.cursor/skills` | not checked |
+| Claude Code | the app's `--mcp` bridge | `~/.claude.json` | 2.1.354, Linux x64 | `~/.claude/skills` | 2.1.319 |
+| Codex | the app's `--mcp` bridge | `~/.codex/config.toml` | 0.179.0, Linux x64 | `~/.codex/skills` | 0.173.0 |
+| Other MCP clients | streamable HTTP and a key | — | — | — | — |
 
-"Checked with" is the version we ran the skill and the settings against; "settings file only" means the file format, not a run of that app. Another client may work over HTTP, but we do not list it as supported until we have checked it. A client's name in Mirage is what the client says about itself; Mirage cannot verify it.
+A version under "Connection checked with" went through all of this as an installed program: the settings written and undone, the first call blocked and then allowed, a profile with a policy opened and one without refused, both answers in the journal. "Settings file only" means we checked the file format, not a run of that app. We have not run the clients against Mirage on macOS or Windows yet. Another client may work over HTTP, but we do not list it as supported until we have checked it. A client's name in Mirage is what the client says about itself; Mirage cannot verify it.
 
 Mirage's skill is plain text for the agent: it has no scripts, runs no code and adds no permissions, unlike skills from marketplaces that bundle programs.
 
