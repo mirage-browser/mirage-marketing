@@ -100,4 +100,4 @@ To repeat the control example, use a new profile with no proxy, an OS other than
 - Public checkers (CreepJS, BrowserScan, Pixelscan and others) change their tests and scores without notice. Mirage uses their results as signals to compare builds over time, not as a pass mark.
 - Results from one computer apply to that computer. Graphics, sound devices and fonts differ between machines, so a profile checked on a Mac can show other values on a Windows PC.
 
-See also [Profiles](../profiles/) for the self-check in the app.
+See also [Profiles](/docs/guides/profiles/) for the self-check in the app.

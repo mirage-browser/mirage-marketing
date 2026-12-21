@@ -48,4 +48,4 @@ Several files go to the profiles whose names match the file names. Choose whethe
 
 Select a profile and choose **More › Export cookies…** to save its cookies for all sites or the sites you pick, in JSON, Netscape cookies.txt or Base64. **Copy** puts them on the clipboard; **Save file** writes a file.
 
-A cookie file opens the accounts of the profile. Keep it safe and do not send it to anyone. To move whole profiles with their fingerprint and data, use [encrypted export](../profiles/#move-profiles-to-another-computer) instead.
+A cookie file opens the accounts of the profile. Keep it safe and do not send it to anyone. To move whole profiles with their fingerprint and data, use [encrypted export](/docs/guides/profiles/#move-profiles-to-another-computer) instead.

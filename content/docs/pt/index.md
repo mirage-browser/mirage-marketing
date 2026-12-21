@@ -7,13 +7,13 @@ O Mirage Browser mantém vários perfis de navegador separados: cada um tem sua 
 
 ## Comece por aqui
 
-- [Instalar o Mirage Browser](./install/) no Windows, macOS ou Linux, incluindo os avisos que as primeiras versões exibem.
+- [Instalar o Mirage Browser](/docs/pt/install/) no Windows, macOS ou Linux, incluindo os avisos que as primeiras versões exibem.
 - [Atualizações e canais](/docs/updates/): como o aplicativo se atualiza sozinho e como voltar do beta para o estável.
 
 ## Trabalhe no aplicativo
 
 - [Perfis](/docs/guides/profiles/): criar, abrir, editar e verificar perfis, modelos, lixeira, mover perfis para outro computador e reabri-los após uma falha.
-- [Proxies](./guides/proxies/): adicionar uma lista, verificar, atribuir a perfis e trocar o IP de proxies móveis.
+- [Proxies](/docs/pt/guides/proxies/): adicionar uma lista, verificar, atribuir a perfis e trocar o IP de proxies móveis.
 - [Migrar do Dolphin Anty ou do AdsPower](/docs/guides/migration/): perfis com proxies, cookies, pastas e tags, e uma lista honesta do que muda.
 - [Extensões e cookies](/docs/guides/extensions-cookies/): uma biblioteca de extensões para todos os perfis, importação e exportação de cookies.
 - [Sincronização na nuvem](/docs/guides/cloud/): entrar, sincronização com criptografia de ponta a ponta, chave de recuperação e aprovação de novos dispositivos.
