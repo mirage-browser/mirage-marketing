@@ -18,7 +18,7 @@ import {
 export const PT_STRINGS: Pick<Strings, "meta" | "nav" | "footer" | "legal"> = {
   meta: {
     title: "Mirage Browser: navegador antidetect com perfis criptografados",
-    description: `Perfis de navegador isolados para equipes e automação. Sincronização na nuvem com criptografia de ponta a ponta, ${count("pt", FREE_PROFILES, { one: "perfil grátis", other: "perfis grátis" })} com todos os recursos, API e MCP para agentes de IA.`,
+    description: `Perfis de navegador isolados para equipes e automação. Sincronização na nuvem com criptografia de ponta a ponta, ${count("pt", FREE_PROFILES, { one: "perfil grátis", other: "perfis grátis" })} com API e MCP para agentes de IA.`,
     ogLocale: "pt_BR",
   },
   nav: {
@@ -304,7 +304,7 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
   hero: {
     badge: "Em desenvolvimento · alfa fechado em breve",
     title: "Navegador antidetect para centenas de perfis. Chaves só com você.",
-    lead: `O Mirage Browser é um navegador antidetect para equipes e automação: perfis isolados em um núcleo baseado no Firefox, sincronização na nuvem com criptografia de ponta a ponta, um plano gratuito com ${count("pt", FREE_PROFILES, { one: "perfil", other: "perfis" })} e todos os recursos, e API e servidor MCP para agentes de IA desde o primeiro dia.`,
+    lead: `O Mirage Browser é um navegador antidetect para equipes e automação: perfis isolados em um núcleo baseado no Firefox, sincronização na nuvem com criptografia de ponta a ponta, um plano gratuito com ${count("pt", FREE_PROFILES, { one: "perfil", other: "perfis" })}, e API e servidor MCP para agentes de IA desde o primeiro dia.`,
     primary: "Entrar na lista de espera",
     secondary: "Ver preços",
     note: "Primeiro macOS e Linux, Windows depois. Basta um email para se inscrever.",
@@ -394,7 +394,7 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
   pricing: {
     title: "Preços",
     metaDescription: `Planos e limites do Mirage Browser: plano gratuito com ${count("pt", FREE_PROFILES, { one: "perfil", other: "perfis" })}, Pro com perfis ilimitados, Team e Agency, lugares, complementos, pagamento em cripto.`,
-    lead: `O Free cobre ${count("pt", FREE_PROFILES, { one: "perfil", other: "perfis" })} com todos os recursos. Você paga só pela escala: mais perfis, nuvem, pessoas e navegadores em paralelo. Preços preliminares; serão fixados antes do beta público.`,
+    lead: `O Free cobre ${count("pt", FREE_PROFILES, { one: "perfil", other: "perfis" })} e tudo o que você precisa para trabalhar por conta própria. Você paga pela escala: mais perfis, nuvem, pessoas e navegadores em paralelo. Preços preliminares; serão fixados antes do beta público.`,
     perMonth: "/ mês",
     yearly: "cobrança anual",
     onRequest: "Sob consulta",
@@ -433,7 +433,7 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
     limitsTitle: "Todos os limites por plano",
     payForTitle: "O que você paga",
     payForLead:
-      "Todos os recursos funcionam em todos os planos, inclusive no Free. Os planos pagos dão espaço para crescer.",
+      "O Free inclui tudo o que você precisa para trabalhar por conta própria. Os planos pagos dão espaço para crescer, e o Team acrescenta pessoas e papéis próprios.",
     payFor: [
       {
         title: "Perfis",
@@ -819,7 +819,7 @@ export const PT_LANDING_MAIN: Omit<LandingStrings, "nav" | "tour"> = {
     { title: "Criptografado no seu dispositivo", text: "Nossos servidores guardam só texto cifrado" },
     {
       title: `${count("pt", FREE_PROFILES, { one: "perfil grátis", other: "perfis grátis" })}`,
-      text: "Com todos os recursos, a API e o MCP",
+      text: "Com a API local e o MCP",
     },
     { title: "API em todos os planos", text: "Playwright, SDK, CLI e MCP" },
     { title: "Primeiro macOS e Linux", text: "Windows depois. Perfis locais funcionam sem conta" },
