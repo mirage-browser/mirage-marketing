@@ -17,7 +17,7 @@ const en = {
     { title: "Encrypted on your device", text: "Our servers store ciphertext only" },
     {
       title: `${count("en", FREE_PROFILES, { one: "free profile", other: "free profiles" })}`,
-      text: "With every feature, the API and MCP",
+      text: "With the local API and MCP",
     },
     { title: "API on every plan", text: "Playwright, SDK, CLI and MCP" },
     { title: "macOS and Linux first", text: "Windows later. Local profiles work without an account" },
@@ -245,7 +245,7 @@ const ru: LandingStrings = {
     { title: "Шифрование на устройстве", text: "На наших серверах только шифротекст" },
     {
       title: `${count("ru", FREE_PROFILES, { one: "профиль", few: "профиля", many: "профилей", other: "профиля" })} бесплатно`,
-      text: "Со всеми функциями, API и MCP",
+      text: "С локальным API и MCP",
     },
     { title: "API на любом тарифе", text: "Playwright, SDK, CLI и MCP" },
     { title: "Сначала macOS и Linux", text: "Windows позже. Локальные профили работают без аккаунта" },

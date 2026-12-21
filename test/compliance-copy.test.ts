@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
+import { ABOUT } from "../src/i18n/about.js";
 import { CONTENT_UI } from "../src/i18n/content.js";
 import { HEADLINES } from "../src/i18n/headlines.js";
 import { LANDING } from "../src/i18n/landing.js";
 import { STRINGS } from "../src/i18n/strings.js";
+import { PLAN_LIMITS } from "../src/lib/billing.js";
 import { ROADMAP_ITEMS } from "../src/lib/roadmap/items.js";
 
 // Phrases the site must not use: merchants of record
@@ -49,6 +51,14 @@ describe("site copy follows the compliance copy rules", () => {
     ];
     const hits = all.filter(([, text]) => BANNED.some((re) => re.test(text))).map(([p, t]) => `${p}: ${t}`);
     expect(hits).toEqual([]);
+  });
+
+  it("does not promise every feature on the free plan while custom roles start with a paid one", () => {
+    expect(PLAN_LIMITS.free.flexibleRoles).toBe(false);
+    const EVERY =
+      /(with|has|and) every feature|every feature works|вс(е|еми) функци|(усі|усіма) функці|todas las funciones|todos os recursos/i;
+    const all = [...strings(STRINGS, "STRINGS"), ...strings(LANDING, "LANDING"), ...strings(ABOUT, "ABOUT")];
+    expect(all.filter(([, text]) => EVERY.test(text)).map(([p, t]) => `${p}: ${t}`)).toEqual([]);
   });
 
   it("promises no card payments or automatic renewal while plans are paid in crypto only", () => {
