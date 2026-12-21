@@ -1,16 +1,20 @@
-/* global window, document -- these lines run inside the page under test. */
+/* global window, document, getComputedStyle -- these lines run inside the page under test. */
 // Accessibility check of the built site and documentation: every HTML page in dist/ goes through
 // axe-core (WCAG 2.0, 2.1 and 2.2, levels A and AA) in the light and dark theme, at 1280 px and at 320 px, and at
 // 320 px the page must not scroll sideways (WCAG 1.4.10). Run after `pnpm build`:
 //   pnpm a11y          one page of each template in each language (CI)
 //   pnpm a11y --all    every page
+//   pnpm a11y /pricing/ /docs/    only these pages
 // Needs a Chromium for Playwright (`pnpm exec playwright install chromium` once).
 import { chromium } from "@playwright/test";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { createRequire } from "node:module";
+import { availableParallelism } from "node:os";
 import { join, relative } from "node:path";
 import { distRoot, serveDist } from "./static-server.mjs";
 
+/** One load serves both widths: the layout follows the viewport through CSS. */
+const WIDTHS = [1280, 320];
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 /**
  * Known false positives, each with its reason. Starlight's search button is named "Search" and also shows its
@@ -41,6 +45,8 @@ const { base, close } = await serveDist(root);
 const browser = await chromium.launch();
 /** Violation → where it was seen. */
 const found = new Map();
+/** Texts whose contrast axe could not work out, over all pages, themes and widths. */
+let unmeasured = 0;
 const note = (key, where) => found.set(key, [...(found.get(key) ?? []), where]);
 /**
  * One page of each template: pages that share a parent (/blog/x/, /blog/y/) are one template, so the first
@@ -58,39 +64,84 @@ function sample(paths) {
   });
 }
 const LOCALE_PREFIXES = new Set(["ru", "uk", "pt", "es"]);
-const list = process.argv.includes("--all") ? pages(root) : sample(pages(root).sort());
-for (const path of list) {
-  for (const colorScheme of /** @type {const} */ (["light", "dark"])) {
-    for (const width of [1280, 320]) {
-      const context = await browser.newContext({ viewport: { width, height: 800 }, colorScheme });
-      const page = await context.newPage();
-      // Third-party scripts (analytics, the captcha) are not part of the page under test.
-      await page.route(/^https?:\/\/(?!127\.0\.0\.1)/, (route) => route.abort());
-      await page.goto(base + path, { waitUntil: "load" });
-      await page.addScriptTag({ content: axeSource });
-      const result = await page.evaluate(
-        (values) => window.axe.run(document, { runOnly: { type: "tag", values } }),
-        TAGS,
+const args = process.argv.slice(2);
+const named = args.filter((arg) => arg !== "--all");
+const list = named.length > 0 ? named : args.includes("--all") ? pages(root) : sample(pages(root).sort());
+
+/**
+ * Runs in the page. axe skips the contrast of any text that has a gradient or a pseudo-element behind it, and
+ * the page glow is behind nearly all of the text of the site. So gradients become flat colours before the
+ * check: a surface takes the lightest solid colour of its gradient on a dark page and the darkest on a light
+ * one, the worst case for its text; a translucent glow goes away.
+ */
+function flattenBackgrounds() {
+  const luminance = (c) => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  const dark = getComputedStyle(document.documentElement).colorScheme === "dark";
+  for (const el of document.querySelectorAll("body, body *")) {
+    const style = getComputedStyle(el);
+    if (!style.backgroundImage.includes("gradient(")) continue;
+    const solid = [...style.backgroundImage.matchAll(/rgb\([^)]+\)/g)]
+      // A line drawn in the colour of the text is an underline, not a surface.
+      .filter(([color]) => color !== style.color)
+      .map(([color]) => ({ color, value: luminance(color.match(/[\d.]+/g).map(Number)) }))
+      .sort((a, b) => (dark ? b.value - a.value : a.value - b.value));
+    el.style.setProperty("background-image", "none", "important");
+    if (solid.length > 0) el.style.setProperty("background-color", solid[0].color, "important");
+  }
+  const pseudo = document.createElement("style");
+  pseudo.textContent = "*::before, *::after { background-image: none !important; }";
+  document.head.append(pseudo);
+}
+
+async function check(path, colorScheme) {
+  const context = await browser.newContext({
+    viewport: { width: WIDTHS[0], height: 800 },
+    colorScheme,
+    // Blocks fade in on scroll; halfway through, their text has less contrast than it ends up with.
+    reducedMotion: "reduce",
+  });
+  const page = await context.newPage();
+  // Third-party scripts (analytics, the captcha) are not part of the page under test.
+  await page.route(/^https?:\/\/(?!127\.0\.0\.1)/, (route) => route.abort());
+  await page.goto(base + path, { waitUntil: "load" });
+  await page.evaluate(flattenBackgrounds);
+  await page.addScriptTag({ content: axeSource });
+  for (const width of WIDTHS) {
+    await page.setViewportSize({ width, height: 800 });
+    const { violations, incomplete } = await page.evaluate(async (values) => {
+      const { violations, incomplete } = await window.axe.run(document, {
+        runOnly: { type: "tag", values },
+        resultTypes: ["violations", "incomplete"],
+      });
+      return { violations, incomplete };
+    }, TAGS);
+    unmeasured += incomplete.find((v) => v.id === "color-contrast")?.nodes.length ?? 0;
+    const where = `${path} ${colorScheme} ${width}px`;
+    for (const v of violations)
+      for (const node of v.nodes)
+        if (!allowed(v.id, node.target.join(" ")))
+          note(`${v.id}: ${node.target.join(" ")}: ${v.help}`, where);
+    if (width === 320) {
+      const extra = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
       );
-      const where = `${path} ${colorScheme} ${width}px`;
-      for (const v of result.violations)
-        for (const node of v.nodes)
-          if (!allowed(v.id, node.target.join(" ")))
-            note(`${v.id}: ${node.target.join(" ")}: ${v.help}`, where);
-      if (width === 320) {
-        const extra = await page.evaluate(
-          () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-        );
-        if (extra > 1) note(`reflow: the page scrolls sideways by ${extra}px at 320px`, where);
-      }
-      await context.close();
+      if (extra > 1) note(`reflow: the page scrolls sideways by ${extra}px at 320px`, where);
     }
   }
+  await context.close();
 }
+
+const queue = list.flatMap((path) => ["light", "dark"].map((colorScheme) => [path, colorScheme]));
+// One worker per core: the time goes into axe, which keeps a core busy.
+await Promise.all(
+  Array.from({ length: availableParallelism() }, async () => {
+    for (let job = queue.shift(); job; job = queue.shift()) await check(...job);
+  }),
+);
 await browser.close();
 close();
 
-console.log(`${list.length} pages checked`);
+console.log(`${list.length} pages checked, contrast not measured for ${unmeasured} texts`);
 if (found.size > 0) {
   for (const [key, where] of found)
     console.error(
