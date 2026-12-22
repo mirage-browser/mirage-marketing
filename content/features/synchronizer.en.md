@@ -32,11 +32,11 @@ We measured it on our own test page with 12 buttons: six clicks in each of seven
 
 | The other window | Mirage | Same coordinates |
 |---|---|---|
-| Shows the same page | right button, 12 of 12 | right button, 10 of 12 |
-| Has a narrower page | right button, 12 of 12 | right button, 2 of 12 |
-| Is scrolled to another place | right button, 12 of 12 | empty space, 12 of 12 |
-| Draws the buttons late | right button, 12 of 12 | empty space, 12 of 12 |
-| Has another tab in front | right button, 12 of 12 | empty space, 12 of 12 |
+| Shows the same page | correct button, 12 of 12 | correct button, 10 of 12 |
+| Has a narrower page | correct button, 12 of 12 | correct button, 2 of 12 |
+| Is scrolled to another place | correct button, 12 of 12 | empty space, 12 of 12 |
+| Draws the buttons late | correct button, 12 of 12 | empty space, 12 of 12 |
+| Has another tab in front | correct button, 12 of 12 | empty space, 12 of 12 |
 | Has a banner over the buttons | paused, 12 of 12 | the banner, 12 of 12 |
 | Does not have this tab | paused, 12 of 12 | wrong place, 10 of 12 |
 
