@@ -20,7 +20,7 @@ Profiles live in a team workspace. A teammate opens a shared profile and is alre
 |---|---|
 | Roles | Decide who can create, edit, launch and share profiles. Flexible roles start on the Team plan |
 | Folders and tags | Group profiles by client or project and give access by folder |
-| Blackbox recorder | An encrypted record of pages, clicks and network errors in a session, if you turn it on |
+| Black Box recorder | An encrypted record of pages, clicks and network errors in a session, if you turn it on |
 
 ## Can Mirage read our clients' sessions?
 

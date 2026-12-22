@@ -124,11 +124,11 @@ Conditions for `if`: `exists` and `visible` with a target, `urlContains`, `equal
 
 **Record** on the Scenarios card records what you do in a profile and turns it into steps. Pick a profile and press **Start recording**: a stopped profile opens in a window. Do the task in it, then press **Done** on the card. Mirage shows the scenario: pages as `open` and `waitUrl`, clicks, ticks and choices as `click`, `check` and `select`, and the text you typed as `fill` steps whose values are variables. Check it, fix the JSON if needed, and **Save scenario**. The **TypeScript** and **Python** tabs show the same steps as Playwright code.
 
-Passwords and other hidden fields are not recorded: their variables stay empty. If the [Blackbox](/docs/guides/recordings/) already records the profile, the scenario is taken from its recording, starting when you pressed **Start recording**; without its DOM recording typed text is not available and fields become empty variables. **Cancel** stops recording without a scenario.
+Passwords and other hidden fields are not recorded: their variables stay empty. If [Black Box](/docs/guides/recordings/) already records the profile, the scenario is taken from its recording, starting when you pressed **Start recording**; without its DOM recording typed text is not available and fields become empty variables. **Cancel** stops recording without a scenario.
 
 ## From a recording
 
-Instead of writing steps by hand, record yourself doing the task in a profile with the [Blackbox](/docs/guides/recordings/) on, then press **Make a scenario** in the recording's player. See [Turn a recording into a scenario](/docs/guides/recordings/#turn-a-recording-into-a-scenario).
+Instead of writing steps by hand, record yourself doing the task in a profile with [Black Box](/docs/guides/recordings/) on, then press **Make a scenario** in the recording's player. See [Turn a recording into a scenario](/docs/guides/recordings/#turn-a-recording-into-a-scenario).
 
 ## Export: a file or Playwright code
 

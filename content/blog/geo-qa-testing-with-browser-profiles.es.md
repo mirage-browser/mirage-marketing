@@ -56,7 +56,7 @@ Cuando necesitas probar una primera visita limpia sin cookies previas, la [líne
 
 ## ¿Cómo comparten los equipos de QA evidencias de errores y entornos?
 
-Guardar los perfiles regionales en un espacio compartido de Mirage permite que cada ingeniero reproduzca fallos exactamente bajo los mismos ajustes en lugar de copiar listas largas de flags de Chrome en los tickets. Cuando aparece un error de diseño o de checkout, la grabación Blackbox de Mirage captura páginas, clics y errores de red en un registro cifrado que puedes adjuntar a la incidencia.
+Guardar los perfiles regionales en un espacio compartido de Mirage permite que cada ingeniero reproduzca fallos exactamente bajo los mismos ajustes en lugar de copiar listas largas de flags de Chrome en los tickets. Cuando aparece un error de diseño o de checkout, la caja negra de Mirage captura páginas, clics y errores de red en un registro cifrado que puedes adjuntar a la incidencia.
 
 ## ¿Cuáles son los límites prácticos del geo QA basado en perfiles?
 

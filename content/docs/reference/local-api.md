@@ -377,7 +377,7 @@ The site rules come first, as for any run without a person: a robots.txt refusal
 
 ## `POST /v1/profiles/{id}/markers`
 
-Put a mark with an optional note in the profile's Blackbox recording
+Put a mark with an optional note in the profile's Black Box recording
 
 The mark appears on the recording's timeline with a screenshot of the active page. 404 when the profile is not being recorded.
 

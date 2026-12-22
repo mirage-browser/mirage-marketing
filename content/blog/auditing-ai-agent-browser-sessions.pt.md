@@ -1,8 +1,8 @@
 ---
 slug: "auditing-ai-agent-browser-sessions"
 title: "Como auditar o que um agente de IA fez num navegador?"
-description: "O chat do modelo omite requisições de rede e chamadas negadas. Combine um diário MCP com gravações criptografadas Blackbox para auditar sessões."
-answer: "Não confie só no resumo do chat de um agente de IA, pois ele omite requisições em segundo plano, redirecionamentos e tentativas bloqueadas. Combine um diário de chamadas MCP — hora, cliente, perfil, ferramenta, argumentos e decisão — com uma gravação criptografada Blackbox de páginas, cliques, capturas e HAR."
+description: "O chat do modelo omite requisições de rede e chamadas negadas. Combine um diário MCP com gravações criptografadas da caixa-preta para auditar sessões."
+answer: "Não confie só no resumo do chat de um agente de IA, pois ele omite requisições em segundo plano, redirecionamentos e tentativas bloqueadas. Combine um diário de chamadas MCP — hora, cliente, perfil, ferramenta, argumentos e decisão — com uma gravação criptografada da caixa-preta com páginas, cliques, capturas e HAR."
 published: "2026-12-07"
 updated: "2026-12-07"
 tags: ["ai-agents", "mcp", "security", "recordings"]
@@ -34,9 +34,9 @@ Uma trilha de auditoria começa na fronteira entre o cliente e o navegador. No M
 
 Entradas negadas e expiradas costumam ser o sinal mais claro numa revisão: mostram se um agente sondou domínios não permitidos ou tentou uma ação restrita como exportar uma sessão ou enviar credenciais.
 
-## O que as gravações criptografadas de sessão Blackbox acrescentam?
+## O que as gravações criptografadas da caixa-preta acrescentam?
 
-O diário MCP responde *o que o agente pediu ao navegador para fazer*. Gravações criptografadas de sessão Blackbox respondem *o que a página e a rede realmente fizeram*.
+O diário MCP responde *o que o agente pediu ao navegador para fazer*. Gravações criptografadas da caixa-preta respondem *o que a página e a rede realmente fizeram*.
 
 Quando a gravação está ativada para um perfil ou modelo no Mirage, o player alinha tudo numa única linha do tempo:
 
@@ -58,7 +58,7 @@ Leia mais em [gravações de sessão](/features/session-recordings/) e [O que é
 
 ## Como campos sensíveis são tratados dentro das gravações?
 
-Trilhas de auditoria não devem criar um segundo vazamento de segurança. No Mirage, senhas e números de cartão de crédito são mascarados dentro do navegador, e **Ocultar os valores de todos os campos** oculta os demais campos de formulário quando ativado. Cada gravação Blackbox é criptografada com a chave do dispositivo local e nunca sai do seu computador, e **Salvar HAR** oculta cabeçalhos `Cookie`, `Set-Cookie` e `Authorization` a menos que você marque explicitamente **Com cookies e tokens**.
+Trilhas de auditoria não devem criar um segundo vazamento de segurança. No Mirage, senhas e números de cartão de crédito são mascarados dentro do navegador, e **Ocultar os valores de todos os campos** oculta os demais campos de formulário quando ativado. Cada gravação da caixa-preta é criptografada com a chave do dispositivo local e nunca sai do seu computador, e **Salvar HAR** oculta cabeçalhos `Cookie`, `Set-Cookie` e `Authorization` a menos que você marque explicitamente **Com cookies e tokens**.
 
 ## De onde vêm esses fatos?
 

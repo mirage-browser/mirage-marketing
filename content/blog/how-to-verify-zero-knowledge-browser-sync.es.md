@@ -45,7 +45,7 @@ El cifrado de extremo a extremo oculta el contenido de los perfiles, no el hecho
 |---|---|---|
 | Cookies, almacenamiento de sitios, historial | Sí | No |
 | Nombres de perfil, etiquetas, notas, proxies, huellas | Sí | No |
-| Grabaciones Blackbox (se quedan en tu dispositivo, no se sincronizan) | Sí | No |
+| Grabaciones de la caja negra (se quedan en tu dispositivo, no se sincronizan) | Sí | No |
 | Sitios que visitas y contenido de páginas | Nunca se envía a Mirage | No |
 | Correo de la cuenta y métodos de acceso | No | Sí |
 | Número de perfiles, tamaños de fragmentos, horas de revisión, IDs | No | Sí |

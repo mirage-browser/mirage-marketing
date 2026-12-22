@@ -21,7 +21,7 @@ Os perfis ficam num espaço de trabalho da equipe. O colega abre um perfil compa
 |---|---|
 | Papéis | Definem quem pode criar, editar, iniciar e compartilhar perfis. Papéis flexíveis começam no plano Team |
 | Pastas e tags | Agrupam perfis por cliente ou projeto e dão acesso por pasta |
-| Gravador Blackbox | Um registro criptografado de páginas, cliques e erros de rede numa sessão, se você ativá-lo |
+| Gravador Caixa-preta | Um registro criptografado de páginas, cliques e erros de rede numa sessão, se você ativá-lo |
 
 ## O Mirage consegue ler as sessões dos nossos clientes?
 

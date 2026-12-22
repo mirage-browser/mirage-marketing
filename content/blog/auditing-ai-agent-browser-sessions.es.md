@@ -1,8 +1,8 @@
 ---
 slug: "auditing-ai-agent-browser-sessions"
 title: "¿Cómo auditar qué hizo un agente de IA en un navegador?"
-description: "El chat del modelo omite peticiones de red y llamadas denegadas. Combina un diario MCP con grabaciones cifradas Blackbox para auditar sesiones."
-answer: "No dependas solo del resumen del chat de un agente de IA, porque omite peticiones de red en segundo plano, redirecciones e intentos bloqueados. Combina un diario de llamadas MCP —hora, cliente, perfil, herramienta, argumentos y decisión— con una grabación cifrada Blackbox de páginas, clics, capturas y HAR."
+description: "El chat del modelo omite peticiones de red y llamadas denegadas. Combina un diario MCP con grabaciones cifradas de la caja negra para auditar sesiones."
+answer: "No dependas solo del resumen del chat de un agente de IA, porque omite peticiones de red en segundo plano, redirecciones e intentos bloqueados. Combina un diario de llamadas MCP —hora, cliente, perfil, herramienta, argumentos y decisión— con una grabación cifrada de la caja negra con páginas, clics, capturas y HAR."
 published: "2026-12-07"
 updated: "2026-12-07"
 tags: ["ai-agents", "mcp", "security", "recordings"]
@@ -34,9 +34,9 @@ Una pista de auditoría empieza en la frontera entre el cliente y el navegador. 
 
 Las entradas denegadas y caducadas suelen ser la señal más clara en una revisión: muestran si un agente sondeó dominios no permitidos o intentó una acción restringida como exportar una sesión o enviar credenciales.
 
-## ¿Qué añaden las grabaciones cifradas de sesión Blackbox?
+## ¿Qué añaden las grabaciones cifradas de la caja negra?
 
-El diario MCP responde *qué pidió el agente que hiciera el navegador*. Las grabaciones cifradas de sesión Blackbox responden *qué hicieron realmente la página y la red*.
+El diario MCP responde *qué pidió el agente que hiciera el navegador*. Las grabaciones cifradas de la caja negra responden *qué hicieron realmente la página y la red*.
 
 Cuando la grabación está activada en un perfil o plantilla en Mirage, el reproductor alinea todo en una sola línea de tiempo:
 
@@ -58,7 +58,7 @@ Lee más en [grabaciones de sesión](/features/session-recordings/) y [¿Qué es
 
 ## ¿Cómo se tratan los campos sensibles dentro de las grabaciones?
 
-Las pistas de auditoría no deben crear una segunda fuga de seguridad. En Mirage, las contraseñas y los números de tarjetas bancarias se enmascaran dentro del navegador, y **Ocultar los valores de todos los campos** oculta el resto de campos de formulario cuando está activado. Cada grabación Blackbox se cifra con la clave del dispositivo local y nunca sale de tu equipo, y **Guardar HAR** oculta las cabeceras `Cookie`, `Set-Cookie` y `Authorization` salvo que marques explícitamente **Con cookies y tokens**.
+Las pistas de auditoría no deben crear una segunda fuga de seguridad. En Mirage, las contraseñas y los números de tarjetas bancarias se enmascaran dentro del navegador, y **Ocultar los valores de todos los campos** oculta el resto de campos de formulario cuando está activado. Cada grabación de la caja negra se cifra con la clave del dispositivo local y nunca sale de tu equipo, y **Guardar HAR** oculta las cabeceras `Cookie`, `Set-Cookie` y `Authorization` salvo que marques explícitamente **Con cookies y tokens**.
 
 ## ¿De dónde salen estos datos?
 

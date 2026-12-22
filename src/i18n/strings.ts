@@ -74,7 +74,7 @@ const en = {
         text: "Repeat one window's actions across dozens of profiles, built into the browser core rather than bolted on as an extension.",
       },
       {
-        title: "Blackbox session recorder",
+        title: "Black Box session recorder",
         text: "See what happened in a profile after the fact: an encrypted record of pages, clicks and network errors, stored where you choose.",
       },
     ],
@@ -536,7 +536,7 @@ const en = {
         "Members who can run the profile",
       ],
       [
-        "Blackbox recordings",
+        "Black Box recordings",
         "No, they stay on your device",
         "Encrypted on your device",
         "Only you, on that device",

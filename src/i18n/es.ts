@@ -334,7 +334,7 @@ export const ES_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
         text: "Repite las acciones de una ventana en decenas de perfiles, integrado en el núcleo del navegador y no añadido como extensión.",
       },
       {
-        title: "Grabador de sesiones Blackbox",
+        title: "Grabador de sesiones Caja negra",
         text: "Mira después qué pasó en un perfil: un registro cifrado de páginas, clics y errores de red, guardado donde tú elijas.",
       },
     ],
@@ -754,7 +754,7 @@ export const ES_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
         "Miembros que pueden abrir el perfil",
       ],
       [
-        "Grabaciones Blackbox",
+        "Grabaciones de la caja negra",
         "No, se quedan en tu dispositivo",
         "Cifradas en tu dispositivo",
         "Solo tú, en ese dispositivo",
@@ -836,7 +836,7 @@ export const ES_LANDING_MAIN: Omit<LandingStrings, "nav" | "tour"> = {
   },
   features: {
     kicker: "Qué hay dentro",
-    tags: ["Cifrado", "Plan gratuito", "Automatización", "Agentes de IA", "Sincronizador", "Blackbox"],
+    tags: ["Cifrado", "Plan gratuito", "Automatización", "Agentes de IA", "Sincronizador", "Caja negra"],
     all: "Cada función en su propia página",
     tryKicker: "Pruébalo aquí",
   },

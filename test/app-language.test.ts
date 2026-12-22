@@ -3,6 +3,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { CROPS, shotImage, WINDOWS, type CropShot } from "../src/lib/app-shots.js";
 import { LOCALES } from "../src/lib/locales.js";
+import { ROADMAP_ITEMS } from "../src/lib/roadmap/items.js";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 
@@ -57,5 +58,30 @@ describe("the app speaks every language of the site", () => {
         .map((label) => `${name}: ${label}`);
     });
     expect(english).toEqual([]);
+  });
+
+  it("calls the recorder by the name it has in the app", () => {
+    const names = {
+      en: "Black Box",
+      ru: "«Чёрный ящик»",
+      uk: "«Чорна скринька»",
+      es: "Caja negra",
+      pt: "Caixa-preta",
+    };
+    const articles = ["blog", "features", "use-cases", "compare"].flatMap((dir) =>
+      readdirSync(`${root}content/${dir}`).map((name) => `content/${dir}/${name}`),
+    );
+    const wrong = articles.flatMap((file) => {
+      const locale = /\.(\w+)\.(?:md|json)$/.exec(file)?.[1];
+      return [...readFileSync(root + file, "utf8").matchAll(/black[ -]?box/gi)]
+        .filter(([word]) => locale !== "en" || word !== names.en)
+        .map(([word]) => `${file}: ${word}, not ${names[locale as keyof typeof names]}`);
+    });
+    expect(wrong).toEqual([]);
+    const recorder = ROADMAP_ITEMS.find((item) => item.id === "blackbox");
+    for (const locale of LOCALES) {
+      const bare = names[locale].replace(/[«»]/g, "");
+      expect(recorder?.title[locale]).toContain(bare);
+    }
   });
 });
