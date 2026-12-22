@@ -49,6 +49,8 @@ MIRAGE_API_KEY=mrg_… npx tsx script.ts
 | `profiles.start(id, { headless, automation })` | Запуск; с `automation` в ответе одноразовый `wsEndpoint` |
 | `profiles.stop(id)` | Остановка |
 | `profiles.connect(id, { headless })` | Запустить при необходимости и подключить Playwright (Firefox или Chromium, по профилю): `{ browser, context, profile }` |
+| `profiles.openUrls(id, urls)` | Открыть 1–50 ссылок (http(s) или `about:blank`) в новых вкладках запущенного профиля: `{ opened }`. Сначала проверяются [правила сайтов](/docs/ru/automation/scenarios/#правила-сайтов) |
+| `profiles.setStorage(id, "cloud" \| "local", workspaceId)` | Сделать профиль облачным (личное или командное пространство) или снова локальным |
 | `profiles.mark(id, text)` | Поставить отметку с заметкой в [записи](/docs/ru/guides/recordings/) профиля |
 | `proxies.list`, `get`, `create`, `import`, `update`, `delete`, `check`, `changeIp` | Менеджер прокси |
 | `extensions.list`, `get`, `search`, `add`, `setAutoUpdate`, `update`, `delete`, `install(id, profileIds)`, `uninstall(id, profileIds)`, `ofProfile(profileId)` | [Библиотека расширений](/docs/ru/guides/extensions-cookies/) |
@@ -77,7 +79,7 @@ mirage.profiles.stop(profile["id"])
 
 С `async_playwright()` тот же вызов возвращает корутину: `session = await mirage.profiles.connect(profile["id"], pw)`.
 
-Методы повторяют TypeScript SDK в snake_case: `profiles.create(name, os=, folder_id=, tag_ids=)`, `profiles.update(id, name=, notes=, status=, proxy_id=, folder_id=, tag_ids=, settings=)`, `profiles.settings(id)`, `profiles.import_cookies(id, text)`, `profiles.export_cookies(id, format=)`, `profiles.delete(id)`, `proxies.import_list(text, ...)`, `proxies.change_ip(id)`. Ответы — словари с типами `TypedDict`.
+Методы повторяют TypeScript SDK в snake_case: `profiles.create(name, os=, folder_id=, tag_ids=)`, `profiles.update(id, name=, notes=, status=, proxy_id=, folder_id=, tag_ids=, settings=)`, `profiles.settings(id)`, `profiles.import_cookies(id, text)`, `profiles.export_cookies(id, format=)`, `profiles.delete(id)`, `profiles.open_urls(id, urls)`, `profiles.set_storage(id, storage, workspace_id=)`, `profiles.mark(id, text)`, `proxies.import_list(text, ...)`, `proxies.change_ip(id)`. Ответы — словари с типами `TypedDict`.
 
 ## «Человеческий» ввод
 
@@ -166,7 +168,7 @@ driver.service.stop()  # отключается, профиль остаётся
 ## Как SDK находит приложение
 
 1. `baseUrl` (`base_url`) в `new Mirage()`.
-2. Переменная окружения `MIRAGE_LOCAL_API_URL`.
+2. Переменная окружения `MIRAGE_LOCAL_API_URL`. Адрес — `http://127.0.0.1:<порт>` или `unix:/путь/к/local-api.sock`, когда приложение слушает [Unix-сокет](/docs/ru/automation/#unix-сокет-вместо-порта).
 3. Файл с адресом, который приложение пишет, пока Local API включён. Если приложение хранит данные в нестандартной папке, задайте `MIRAGE_USER_DATA_DIR`.
 
 Ключ передаётся только в заголовке `Authorization`. Переменные прокси вроде `HTTPS_PROXY` для Local API не используются, так что ключ не покидает компьютер.

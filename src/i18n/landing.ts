@@ -6,7 +6,7 @@ import type { Locale } from "../lib/legal.js";
 import { ES_LANDING, ES_LANDING_MAIN } from "./es.js";
 import { PT_LANDING, PT_LANDING_MAIN } from "./pt.js";
 import { UK_LANDING } from "./uk.js";
-import { count, FREE_PROFILES, PACK_GB, PACK_PROFILES } from "./plan-figures.js";
+import { count, FREE_PROFILES, PACK_GB, PACK_PROFILES, trialDays } from "./plan-figures.js";
 
 const en = {
   nav: {
@@ -17,7 +17,7 @@ const en = {
     { title: "Encrypted on your device", text: "Our servers store ciphertext only" },
     {
       title: `${count("en", FREE_PROFILES, { one: "free profile", other: "free profiles" })}`,
-      text: "With every feature, the API and MCP",
+      text: "With the local API and MCP",
     },
     { title: "API on every plan", text: "Playwright, SDK, CLI and MCP" },
     { title: "macOS and Linux first", text: "Windows later. Local profiles work without an account" },
@@ -111,13 +111,16 @@ const en = {
         name: "Platforms",
         value: "macOS 12+, Ubuntu 22.04+ and other Linux x64 now; Windows 10 and 11 later",
       },
-      { name: "Plans", value: "Free, Pro, Team, Agency. 14 days of Team for every new account" },
+      {
+        name: "Plans",
+        value: `Free, Pro, Team, Agency. Team free for ${trialDays("en")}: you turn it on in the app`,
+      },
       { name: "Status", value: "Closed alpha by invitation. Public downloads open with the beta" },
     ],
   },
   features: {
     kicker: "What is inside",
-    tags: ["Encryption", "Free plan", "Automation", "AI agents", "Synchronizer", "Blackbox"],
+    tags: ["Encryption", "Free plan", "Automation", "AI agents", "Synchronizer", "Black Box"],
     all: "Every feature on its own page",
     tryKicker: "Try it here",
   },
@@ -242,7 +245,7 @@ const ru: LandingStrings = {
     { title: "Шифрование на устройстве", text: "На наших серверах только шифротекст" },
     {
       title: `${count("ru", FREE_PROFILES, { one: "профиль", few: "профиля", many: "профилей", other: "профиля" })} бесплатно`,
-      text: "Со всеми функциями, API и MCP",
+      text: "С локальным API и MCP",
     },
     { title: "API на любом тарифе", text: "Playwright, SDK, CLI и MCP" },
     { title: "Сначала macOS и Linux", text: "Windows позже. Локальные профили работают без аккаунта" },
@@ -336,13 +339,16 @@ const ru: LandingStrings = {
         name: "Платформы",
         value: "Сейчас macOS 12+, Ubuntu 22.04+ и другой Linux x64; Windows 10 и 11 позже",
       },
-      { name: "Тарифы", value: "Free, Pro, Team, Agency. 14 дней Team каждому новому аккаунту" },
+      {
+        name: "Тарифы",
+        value: `Free, Pro, Team, Agency. Team бесплатно на ${trialDays("ru")}: проба включается в приложении`,
+      },
       { name: "Статус", value: "Закрытая альфа по приглашениям. Публичные загрузки откроются с бетой" },
     ],
   },
   features: {
     kicker: "Что внутри",
-    tags: ["Шифрование", "Бесплатный тариф", "Автоматизация", "ИИ-агенты", "Синхронизатор", "Blackbox"],
+    tags: ["Шифрование", "Бесплатный тариф", "Автоматизация", "ИИ-агенты", "Синхронизатор", "Чёрный ящик"],
     all: "Каждая возможность на своей странице",
     tryKicker: "Попробуйте здесь",
   },
@@ -411,7 +417,7 @@ const ru: LandingStrings = {
       local: "Локальные профили без лимита",
       cloud: "{n} облачных профилей",
       cloudUnlimited: "Облачные профили по договору",
-      seats: "{n} мест включено",
+      seats: "Мест включено: {n}",
       seatOne: "Для одного человека",
       api: "{n} параллельных браузеров API/MCP",
       apiUnlimited: "Браузеры API/MCP по договору",

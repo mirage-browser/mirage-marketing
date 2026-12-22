@@ -51,7 +51,7 @@ Quando você exporta cookies em JSON, Netscape `cookies.txt` ou Base64 — veja 
 2. O servidor recebe o cookie de sessão, **ou** a SPA inicializa e procura em `localStorage` / `IndexedDB` pelo JWT ou token do dispositivo.
 3. Como esses armazenamentos estão vazios no perfil novo, o frontend assume que o usuário saiu, apaga o cookie ou dispara um novo login com pedido de MFA.
 
-Arquivos de cookies continuam úteis para sessões clássicas e transferências rápidas via **More › Import cookies…** ou `mirage cookies import` — leia mais em [extensões, cookies e senhas](/features/extensions-cookies-passwords/). Só não espere que um arquivo de cookies carregue tokens de Web Storage ou IndexedDB.
+Arquivos de cookies continuam úteis para sessões clássicas e transferências rápidas via **Mais › Importar cookies…** ou `mirage cookies import` — leia mais em [extensões, cookies e senhas](/features/extensions-cookies-passwords/). Só não espere que um arquivo de cookies carregue tokens de Web Storage ou IndexedDB.
 
 ## Quando você deve sincronizar ou fazer backup do diretório completo do perfil?
 

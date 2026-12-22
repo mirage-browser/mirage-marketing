@@ -54,6 +54,7 @@ Headless-раннер — это Mirage без окна: тот же движо�
          - mirage-data:/data
        environment:
          MIRAGE_DEVICE_KEY_FILE: /run/secrets/mirage_device_key
+         MIRAGE_ACCEPT_AUP: "<версия правил>"
        secrets:
          - mirage_device_key
 
@@ -64,6 +65,8 @@ Headless-раннер — это Mirage без окна: тот же движо�
      mirage_device_key:
        file: ./device.key
    ```
+
+   `MIRAGE_ACCEPT_AUP` — версия [правил использования](https://mirage-browser.app/legal/aup/), которые вы прочитали и принимаете, как она указана на странице. Профили запускаются только с принятой текущей версией; когда правила меняются, журнал раннера называет новую версию, и запуск профиля отвечает `aup_not_accepted`, пока вы её не укажете.
 
 3. Запустите и возьмите ключ API, который раннер создал при первом запуске:
 
@@ -120,7 +123,7 @@ mirage profiles start "Shop 1"      # печатает адрес для Playwri
 
 Команда `mirage` есть и внутри контейнера, уже с ключом: `docker compose exec mirage mirage profiles list`.
 
-Всё из разделов [SDK](/docs/ru/automation/sdk/), [командная строка](/docs/ru/automation/cli/) и [справочник Local API](/docs/ru/reference/local-api/) работает так же.
+Всё из разделов [SDK](/docs/ru/automation/sdk/), [командная строка](/docs/ru/automation/cli/) и [справочник Local API](/docs/reference/local-api/) работает так же.
 
 ### С окном или без
 
@@ -178,6 +181,51 @@ docker compose exec mirage mirage-headless keys revoke <id>
 
 `--profile <id>` (можно повторять) ограничивает ключ этими профилями. Отозванный ключ перестаёт работать со следующего запроса, раннер при этом не останавливается. Если отозвать сохранённый первый ключ, его файл тоже удаляется, и при следующем запуске раннер не сделает новый ключ со всеми правами.
 
+### ИИ-агенты
+
+[ИИ-агент](/docs/ru/automation/agents/) подключается к раннеру по MCP со своим ключом, по адресу раннера с путём `/mcp`:
+
+```sh
+docker compose exec mirage mirage-headless keys create --name "agent" --actor mcp --scope mcp --scope profiles:read --scope profiles:launch
+```
+
+То, что приложение спрашивает в окне, раннер спрашивает в командной строке. Когда агент ждёт, об этом есть строка в журнале раннера. Пока вы не ответите, агент ничего не получит:
+
+```sh
+# 1. Новый клиент ждёт вашего ответа до 5 минут. Имя клиент называет сам.
+docker compose exec mirage mirage-headless agents clients
+docker compose exec mirage mirage-headless agents clients allow <id клиента>   # или block, forget
+
+# 2. Профиль закрыт для агентов, пока у него нет политики: шаблона и списка сайтов.
+docker compose exec mirage mirage-headless agents policies                      # шаблоны и назначения
+docker compose exec mirage mirage-headless agents policies set careful --profile <id профиля> --domain shop.example.com
+docker compose exec mirage mirage-headless agents policies clear --profile <id профиля>
+
+# 3. Шаг, о котором политика велит спросить, ждёт до 15 минут.
+docker compose exec mirage mirage-headless agents steps
+docker compose exec mirage mirage-headless agents steps allow <id шага>         # --for-10-minutes: тот же сайт и вид шага
+docker compose exec mirage mirage-headless agents steps decline <id шага> --reason "не тот магазин"
+```
+
+`steps` показывает то же, что карточка в приложении, но без снимка: агента, действие, сайт, почему шаг ждёт и что о нём говорит агент. Последнее — слова агента, а не факт. Шаги с пометкой `one by one` (оплата, пароли, выдача доступа) нельзя разрешить на 10 минут. После нескольких отказов агент встаёт на паузу: `steps` его показывает, а `agents steps resume --key <id ключа> --profile <id профиля>` даёт продолжить. Списки принимают `--json`.
+
+Эти команды работают только на самом сервере, у пользователя, под которым работает раннер. Ключом API ответить агенту нельзя. Поэтому не запускайте агента там под этим же пользователем и не давайте ему доступ к Docker: с командной строкой на раннере он ответит себе сам.
+
+### ИИ-агенты: вход вместо ключа
+
+Некоторые клиенты MCP не умеют передавать ключ, только входить по OAuth. Для них задайте `MIRAGE_MCP_OAUTH=1`. Нужен `MIRAGE_PUBLIC_URL` с адресом `https://`, то есть TLS в обратном прокси или в самом раннере.
+
+Укажите в клиенте адрес `https://runner.example.com/mcp`. Он откроет в вашем браузере страницу раннера. Проверьте, кто просит доступ и куда уйдёт ответ, введите ключ API раннера с правом `mcp` и нажмите **Allow**. Клиент ключа не увидит. Он получит профили этого ключа и только через `/mcp`, а запускать и останавливать их сможет, если это может ключ и вы оставили отметку. Сделайте для этого отдельный ключ и вводите его только на адресе своего раннера.
+
+Клиент всё равно ждёт `agents clients allow`, политики и шаги работают так же. Вход действует, пока клиент им пользуется (не дольше 30 дней без обращений), вы его не завершили и не отозвали ключ:
+
+```sh
+docker compose exec mirage mirage-headless agents sign-ins
+docker compose exec mirage mirage-headless agents sign-ins end <id>
+```
+
+У клиента должен быть опубликован [документ с его описанием](https://datatracker.ietf.org/doc/draft-ietf-oauth-client-id-metadata-document/) (Client ID Metadata Document). Раннер скачивает его сам, поэтому ему нужен выход в интернет. Клиент без такого документа подключается с ключом.
+
 ### Ключи интеграций
 
 Ключи [облачного REST API](/docs/ru/automation/cloud-rest-api/) (`mrgi_…`) можно сделать и на раннере, вошедшем в ваш аккаунт, так же, как в приложении. Ключ с правом запускать профили получает разрешение, подписанное этим раннером: по умолчанию ключ может запускать и останавливать профили только на этом раннере.
@@ -216,6 +264,20 @@ docker compose exec mirage mirage-headless devices revoke <id>
 ```
 
 Отозванное устройство сразу выходит из облака, а ваши остальные устройства получают новые ключи, так что ничего нового оно не прочитает. Раннер, открывший аккаунт ключом восстановления, может отзывать устройства только через 24 часа. Если у аккаунта есть пароль хранилища, добавьте `--passphrase-stdin` и передайте его через канал (например, `printf %s "$PHRASE" | docker compose exec -T mirage mirage-headless devices revoke <id> --passphrase-stdin`): без него отзыв выключит пароль.
+
+### Вебхуки
+
+Раннер может вызвать ваш адрес, когда на нём что-то происходит: ИИ-агент ждёт ответа, профиль упал, сценарий закончился. [События и подпись](/docs/ru/automation/webhooks/#события) те же, что в приложении.
+
+```sh
+# Печатает секрет подписи один раз. Без --event на адрес приходят все события.
+docker compose exec mirage mirage-headless webhooks add https://n8n.example.com/webhook/mirage --event agent.approval_requested
+docker compose exec mirage mirage-headless webhooks list          # что настроено и чем закончился последний вызов
+docker compose exec mirage mirage-headless webhooks test <id>     # отправляет webhook.test; код выхода 1, если его не приняли
+docker compose exec mirage mirage-headless webhooks off <id>      # или on, rotate (новый секрет), remove
+```
+
+Шаг агента ждёт 15 минут, поэтому отправляйте `agent.approval_requested` туда, где вы увидите его сразу. О новом клиенте MCP, который ждёт первого разрешения, события нет: о нём есть строка в журнале. В контейнере `localhost` — это сам контейнер.
 
 ## Состояние раннера
 
@@ -266,6 +328,7 @@ docker compose exec -it mirage mirage-headless login --code --name node1
 | `MIRAGE_DEVICE_KEY_FILE` | Файл ключа устройства, 32 случайных байта в base64. Создаётся при первом запуске, если его нет | `/data/device.key` |
 | `MIRAGE_LISTEN_HOST`, `MIRAGE_LISTEN_PORT` | Где раннер принимает клиентов | `0.0.0.0`, `35000` |
 | `MIRAGE_PUBLIC_URL` | Адрес, по которому обращаются клиенты, если он другой: обратный прокси или переназначенный порт | — |
+| `MIRAGE_MCP_OAUTH` | `1` разрешает [ИИ-агентам входить](#ии-агенты-вход-вместо-ключа) по OAuth вместо ключа. Нужен `MIRAGE_PUBLIC_URL` с `https://` | выключено |
 | `MIRAGE_RELAY` | `1` — клиенты приходят через сервер Mirage, если у раннера нет публичного адреса (за NAT): раннер держит одно исходящее соединение с сервером от имени этого устройства, а адреса сессий указывают на ретранслятор. TLS заканчивается на сервере Mirage, поэтому сервер видит трафик. Пока соединение открыто, раннер помечен **Через сервер Mirage** в «Настройки › Аккаунт › Устройства». Сессия, в которой клиент 5 минут ничего не отправляет и не получает, закрывается; начало и конец каждой сессии, без токена, записываются на сервере Mirage за этим устройством. `e2e` — тоже через ретранслятор, но TLS заканчивается на раннере: сервер видит объём и время, но не содержимое. Клиенты открывают такие сессии через Node SDK, который проверяет отпечаток раннера; `mirage-headless relay-tls` печатает его, `mirage-headless relay-tls rotate` делает новый ключ | выкл. |
 | `MIRAGE_TLS_CERT_FILE`, `MIRAGE_TLS_KEY_FILE` | Отдавать TLS с этими PEM-файлами | — |
 | `MIRAGE_ALLOW_PLAINTEXT` | `1` разрешает открытый HTTP на не-loopback адресе | `1`: кто достанет до порта, решает его публикация |
@@ -273,6 +336,8 @@ docker compose exec -it mirage mirage-headless login --code --name node1
 | `MIRAGE_API_URL` | Сервер Mirage, в аккаунт которого входит раннер. Только `https://` | задаётся при сборке образа |
 | `MIRAGE_REMOTE_COMMANDS` | `1`: запускать и останавливать профили по [командам](/docs/ru/automation/remote-commands/), подписанным другими устройствами аккаунта; `0`: не брать их, они истекают на сервере | выключено |
 | `MIRAGE_INTEGRATION_COMMANDS` | `1`: запускать и останавливать профили по командам [ключей интеграций](/docs/ru/automation/cloud-rest-api/), в рамках разрешения, подписанного приложением; `0`: не брать их | выключено |
+| `MIRAGE_ACCEPT_AUP` | Версия правил использования, которую вы принимаете. Без текущей профили не запускаются | — |
+| `MIRAGE_OPENH264` | `1`: скачать с сервера Cisco OpenH264 Video Codec provided by Cisco Systems, Inc. и дать его Firefox-профилям для видеосвязи в H.264; `0`: не скачивать и не использовать. Лицензия лежит в `/usr/share/doc/mirage` | включено |
 | `MIRAGE_XVFB` | `0` отключает виртуальный дисплей; тогда каждый профиль запускается без окна, что бы ни просил вызов | включён |
 
 Если вы публикуете порт под другим номером, например `-p 127.0.0.1:8080:35000`, задайте `MIRAGE_PUBLIC_URL=http://127.0.0.1:8080`: раннер отклоняет запросы с адресом, которого не знает.

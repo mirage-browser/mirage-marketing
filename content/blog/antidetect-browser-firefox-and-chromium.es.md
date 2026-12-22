@@ -39,7 +39,7 @@ El motor se elige al crear el perfil y no se puede cambiar después. Una huella 
 
 Con honestidad: no está publicado. La aplicación está lista para él: perfiles, arranque, proxies, grabaciones, el agente y las conexiones de Puppeteer están hechos para ambos motores. El núcleo en sí tiene que compilarse desde el código fuente con nuestros cambios y superar las pruebas en Linux, Windows y macOS. Hasta entonces, todos los perfiles de Mirage funcionan con Firefox, y un flujo que no puede prescindir de extensiones de Chrome o de Puppeteer necesita por ahora un producto basado en Chromium.
 
-Cuando se publique, el campo **Browser** de **New profile** ofrecerá Chrome, y el primer perfil Chrome descargará el núcleo en segundo plano.
+Cuando se publique, el campo **Navegador** de **Nuevo perfil** ofrecerá Chrome, y el primer perfil Chrome descargará el núcleo en segundo plano.
 
 ## ¿Qué núcleo elijo cuando estén los dos?
 

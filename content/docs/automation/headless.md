@@ -54,6 +54,7 @@ The image is published together with the public beta. Until then it is available
          - mirage-data:/data
        environment:
          MIRAGE_DEVICE_KEY_FILE: /run/secrets/mirage_device_key
+         MIRAGE_ACCEPT_AUP: "<policy version>"
        secrets:
          - mirage_device_key
 
@@ -64,6 +65,8 @@ The image is published together with the public beta. Until then it is available
      mirage_device_key:
        file: ./device.key
    ```
+
+   `MIRAGE_ACCEPT_AUP` is the version of the [Acceptable Use Policy](https://mirage-browser.app/legal/aup/) you read and accept, as the page shows it. Profiles start only once the current version is accepted; when the policy changes, the runner's log names the new version and starting a profile answers `aup_not_accepted` until you set it.
 
 3. Start it and take the API key the runner made on its first start:
 
@@ -178,6 +181,51 @@ docker compose exec mirage mirage-headless keys revoke <id>
 
 `--profile <id>` (repeat it) limits a key to those profiles. A revoked key stops working with the next request; the runner keeps running. Revoking the saved first key also removes its file, and the runner does not make a new all-powerful key on the next start.
 
+### AI agents
+
+An [AI agent](/docs/automation/agents/) connects to the runner over MCP with a key of its own, at `/mcp` of the runner's address:
+
+```sh
+docker compose exec mirage mirage-headless keys create --name "agent" --actor mcp --scope mcp --scope profiles:read --scope profiles:launch
+```
+
+What the app asks in its window, the runner asks on the command line. Its log says when an agent waits. The agent gets nothing until you answer:
+
+```sh
+# 1. A new client waits for your yes, up to 5 minutes. The name is what the client says about itself.
+docker compose exec mirage mirage-headless agents clients
+docker compose exec mirage mirage-headless agents clients allow <client id>     # or block, forget
+
+# 2. A profile is closed to agents until it has a policy: a template, and the sites it may use.
+docker compose exec mirage mirage-headless agents policies                      # templates and what is set
+docker compose exec mirage mirage-headless agents policies set careful --profile <profile id> --domain shop.example.com
+docker compose exec mirage mirage-headless agents policies clear --profile <profile id>
+
+# 3. A step the policy asks about waits up to 15 minutes.
+docker compose exec mirage mirage-headless agents steps
+docker compose exec mirage mirage-headless agents steps allow <step id>         # --for-10-minutes for the same site and kind of step
+docker compose exec mirage mirage-headless agents steps decline <step id> --reason "wrong shop"
+```
+
+`steps` shows what the app's card shows, without the picture: the agent, the action, the site, why it waits, and what the agent says about it. The last is the agent's word, not a fact. Steps marked `one by one` (paying, passwords, giving access) cannot be allowed for 10 minutes. After several refusals the agent is paused; `steps` lists it, and `agents steps resume --key <key id> --profile <profile id>` lets it go on. The lists take `--json`.
+
+These commands work only on the server itself, for the user the runner works under. No API key can answer an agent. So do not run the agent there as that user or give it access to Docker: with a shell on the runner it could answer its own questions.
+
+### AI agents: sign in instead of a key
+
+Some MCP clients cannot send a key, only sign in with OAuth. Set `MIRAGE_MCP_OAUTH=1` for them. It needs `MIRAGE_PUBLIC_URL` with an `https://` address, so TLS in a reverse proxy or in the runner.
+
+Give the client the address `https://runner.example.com/mcp`. It opens the runner's page in your browser. Check who asks and where the answer goes, enter an API key of the runner with the `mcp` scope, and choose **Allow**. The client never sees the key. It gets the key's profiles, for `/mcp` only, and may start and stop them only if the key can and you left that ticked. Make a key for this and enter it only on your runner's address.
+
+The client still waits for `agents clients allow`, and policies and steps work as above. It stays signed in until it is unused for 30 days, you end the sign-in, or you revoke the key:
+
+```sh
+docker compose exec mirage mirage-headless agents sign-ins
+docker compose exec mirage mirage-headless agents sign-ins end <id>
+```
+
+The client has to publish a [Client ID Metadata Document](https://datatracker.ietf.org/doc/draft-ietf-oauth-client-id-metadata-document/); the runner downloads it, so it needs to reach the internet. A client that does not have one connects with a key.
+
 ### Integration keys
 
 Keys of the [Cloud REST API](/docs/automation/cloud-rest-api/) (`mrgi_…`) can be made on a runner signed in to your account too, the same way as in the app. A key that may run profiles gets a grant signed by this runner: by default it lets the key start and stop profiles on this runner only.
@@ -216,6 +264,20 @@ docker compose exec mirage mirage-headless devices revoke <id>
 ```
 
 A revoked device is signed out of the cloud at once and your other devices get new keys, so it reads nothing new. A runner that opened the account with the recovery key can revoke devices only 24 hours later. If the account has a vault passphrase, add `--passphrase-stdin` and pipe it in (for example `printf %s "$PHRASE" | docker compose exec -T mirage mirage-headless devices revoke <id> --passphrase-stdin`): without it the revoke would turn the passphrase off.
+
+### Webhooks
+
+The runner can call an address when something happens on it: an AI agent waits for your answer, a profile crashed, a scenario ended. The [events and the signature](/docs/automation/webhooks/#events) are the same as in the app.
+
+```sh
+# Prints the signing secret once. Without --event the address gets every event.
+docker compose exec mirage mirage-headless webhooks add https://n8n.example.com/webhook/mirage --event agent.approval_requested
+docker compose exec mirage mirage-headless webhooks list          # what is set and how the last call went
+docker compose exec mirage mirage-headless webhooks test <id>     # sends webhook.test, exit code 1 if it was not taken
+docker compose exec mirage mirage-headless webhooks off <id>      # or on, rotate (a new secret), remove
+```
+
+An agent's step waits 15 minutes, so send `agent.approval_requested` to where you see it at once. A new MCP client that waits for its first yes has no event: look for it in the log. In a container `localhost` is the container itself.
 
 ## Check its state
 
@@ -266,6 +328,7 @@ Only one runner can use a data volume at a time. A second one refuses to start.
 | `MIRAGE_DEVICE_KEY_FILE` | Device key file, 32 random bytes in base64. Created on the first start if missing | `/data/device.key` |
 | `MIRAGE_LISTEN_HOST`, `MIRAGE_LISTEN_PORT` | Where the runner listens for clients | `0.0.0.0`, `35000` |
 | `MIRAGE_PUBLIC_URL` | The address clients use, when it differs: a reverse proxy or a remapped port | — |
+| `MIRAGE_MCP_OAUTH` | `1` lets [AI agents sign in](#ai-agents-sign-in-instead-of-a-key) with OAuth instead of a key. Needs `MIRAGE_PUBLIC_URL` with `https://` | off |
 | `MIRAGE_RELAY` | `1` reaches clients through the Mirage server when the runner has no public address (behind NAT): the runner keeps one outgoing link to the server, signed in as this device, and session addresses name the relay. TLS ends on the Mirage server, so the server can see the traffic. While the link is up, the runner shows **Through the Mirage server** in Settings › Account › Devices. A session whose client sends and receives nothing for 5 minutes is closed, and each session's start and end, without its token, is recorded on the Mirage server against this device. `e2e` goes through the relay too, but TLS ends on the runner: the server sees how much passes and when, not what. Clients open such sessions with the Node SDK, which checks the runner's fingerprint; `mirage-headless relay-tls` prints it and `mirage-headless relay-tls rotate` makes a new key | off |
 | `MIRAGE_TLS_CERT_FILE`, `MIRAGE_TLS_KEY_FILE` | Serve TLS with these PEM files | — |
 | `MIRAGE_ALLOW_PLAINTEXT` | `1` allows plain HTTP on a non-loopback address | `1`, because the published port decides who reaches it |
@@ -273,6 +336,8 @@ Only one runner can use a data volume at a time. A second one refuses to start.
 | `MIRAGE_API_URL` | The Mirage server to sign in to. `https://` only | set when the image is built |
 | `MIRAGE_REMOTE_COMMANDS` | `1`: start and stop profiles on [commands](/docs/automation/remote-commands/) that other devices of the account sign; `0`: do not take them, they expire on the server | off |
 | `MIRAGE_INTEGRATION_COMMANDS` | `1`: start and stop profiles on commands of [integration keys](/docs/automation/cloud-rest-api/), within the grant the app signed; `0`: do not take them | off |
+| `MIRAGE_ACCEPT_AUP` | The version of the Acceptable Use Policy you accept. Without the current one profiles do not start | — |
+| `MIRAGE_OPENH264` | `1`: download OpenH264 Video Codec provided by Cisco Systems, Inc. from Cisco and let Firefox profiles use it for H.264 video calls; `0`: do not. Its licence is in `/usr/share/doc/mirage` | on |
 | `MIRAGE_XVFB` | `0` turns the virtual display off; every profile then starts headless, whatever the call asked | on |
 
 If you publish the port under another number, for example `-p 127.0.0.1:8080:35000`, set `MIRAGE_PUBLIC_URL=http://127.0.0.1:8080`: the runner refuses requests that name an address it does not know.

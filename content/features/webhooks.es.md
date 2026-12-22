@@ -17,16 +17,16 @@ demo: "webhooks"
 | `profile.proxy_failed` | Un perfil en marcha no pudo conectarse por su proxy |
 | `agent.approval_requested` | Un agente de IA espera tu decisión |
 | `scenario.succeeded`, `scenario.failed` | Terminó una ejecución de escenario |
-| `webhook.test` | Pulsaste **Send a test** |
+| `webhook.test` | Pulsaste **Enviar una prueba** |
 
 Los webhooks de equipo, enviados por el servidor de Mirage aunque todas las aplicaciones estén cerradas, añaden altas y bajas de miembros, carpetas y reservas de perfiles.
 
 ## ¿Cómo añado uno?
 
-1. Abre **Automation › Webhooks** y elige **Add webhook**.
+1. Abre **Automatización › Webhooks** y elige **Añadir webhook**.
 2. Pega la dirección: un nodo Webhook en n8n, un Custom webhook en Make, Catch Hook en Zapier o tu servidor. `http://localhost:5678/webhook/…` para n8n en la misma máquina también funciona.
 3. Elige los eventos y copia el secreto. Se muestra una sola vez.
-4. Pulsa **Send a test** y mira **Recent deliveries**.
+4. Pulsa **Enviar una prueba** y mira **Entregas recientes**.
 
 ## ¿Cómo es un evento?
 

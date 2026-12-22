@@ -3,8 +3,8 @@ slug: "human-in-the-loop-browser-agents"
 title: "Como criar controles human-in-the-loop para agentes no navegador?"
 seoTitle: "Controles human-in-the-loop para agentes de navegador"
 description: "Como montar controles human-in-the-loop para um agente de navegador: domínios permitidos, classes de ação, modo protegido, trava de 1 s e Telegram."
-answer: "Controles human-in-the-loop eficazes ficam no navegador, não no prompt do modelo. Combine listas de domínios permitidos, regras por ação para gastos, credenciais e mensagens, e modo protegido para requisições da página. Exija segurar o botão por um segundo em passos críticos e expire em cinco minutos."
-updated: "2026-12-07"
+answer: "Controles human-in-the-loop eficazes ficam no navegador, não no prompt do modelo. Combine listas de domínios permitidos, regras por ação para gastos, credenciais e mensagens, e modo protegido para requisições da página. Exija segurar o botão por um segundo em passos críticos e expire em 15 minutos."
+updated: "2026-12-22"
 published: "2026-12-07"
 tags: ["ai-agents", "mcp", "security"]
 author: "Mirage Browser"
@@ -18,17 +18,18 @@ No Mirage Browser, o texto da página chega ao agente marcado como não confiáv
 
 ## Como listas de domínios e modelos reduzem o raio de impacto?
 
-Todo perfil que o agente pode tocar recebe sua própria política; perfis sem política continuam fechados. Começar de um modelo (**Careful**, **Read only** ou **Full access**) copia essas regras só para aquele perfil, então apertar uma tarefa nunca afrouxa outra.
+Todo perfil que o agente pode tocar recebe sua própria política; perfis sem política continuam fechados. Começar de um modelo (**Cuidadoso**, **Somente leitura** ou **Acesso total**) copia essas regras só para aquele perfil, então apertar uma tarefa nunca afrouxa outra.
 
-1. Liste apenas os sites necessários à tarefa em **Allowed domains**, um por linha — curingas como `*.example.com` incluem subdomínios.
-2. Defina **Other domains** como perguntar ou negar, para que um link perdido ou redirecionamento não leve o agente a um lugar inesperado.
-3. Adicione limites de sessão para **Actions per minute**, **Session, minutes** e **Tabs** para que um loop confuso pare sozinho.
+1. Liste apenas os sites necessários à tarefa em **Domínios permitidos**, um por linha — curingas como `*.example.com` incluem subdomínios.
+2. Defina **Outros domínios** como perguntar ou negar, para que um link perdido ou redirecionamento não leve o agente a um lugar inesperado.
+3. Deixe ligado **Perguntar antes de novos sites**: um site fora da tarefa aguarda sua permissão, e bancos e serviços de saúde conhecidos ficam fechados se não estiverem na lista.
+4. Adicione limites de sessão para **Ações por minuto**, **Sessão, minutos** e **Abas** para que um loop confuso pare sozinho.
 
 ## Quais classes de ação devem permitir, perguntar ou negar?
 
-Nem toda ação merece uma interrupção. A navegação rotineira num site liberado deve fluir, enquanto passos irreversíveis ou sensíveis param numa barreira. O Mirage divide ações arriscadas no navegador em nove classes, cada uma definida como **allow**, **ask** ou **deny**:
+Nem toda ação merece uma interrupção. A navegação rotineira num site liberado deve fluir, enquanto passos irreversíveis ou sensíveis param numa barreira. O Mirage divide ações arriscadas no navegador em nove classes, cada uma definida como **Permitir**, **Perguntar** ou **Negar**:
 
-| Classe de ação | Padrão típico (Careful) | Regra recomendada em produção |
+| Classe de ação | Padrão típico (Cuidadoso) | Regra recomendada em produção |
 |---|---|---|
 | Pagamento | Perguntar | Perguntar (nunca liberar automático) |
 | Credenciais | Perguntar | Perguntar (nunca liberar automático) |
@@ -44,22 +45,22 @@ Quando ações de baixo risco fluem sem avisos constantes, as pessoas realmente 
 
 Um agente enganado por uma página nem sempre precisa de um clique suspeito: ele pode acionar o próprio JavaScript da página para disparar uma requisição `POST`, `PUT` ou `DELETE` direto. Verificações no nível do clique não enxergariam o que essa requisição altera.
 
-Com o **modo protegido** ligado enquanto um agente está conectado, o Mirage retém toda requisição da página que altera estado (qualquer coisa além de `GET`) e mostra um cartão com o método HTTP, host, caminho sem IDs e nome da operação. Em plataformas de anúncios e redes sociais conhecidas, leituras passam normalmente, enquanto ações como lançar uma campanha ou subir um orçamento ficam sempre retidas. Se um endpoint seguro disparar com frequência, *Always allow this request* salva em **Allowed requests** do perfil, que você pode limpar a qualquer hora.
+Com o **modo protegido** ligado enquanto um agente está conectado, o Mirage retém toda requisição da página que altera estado (qualquer coisa além de `GET`) e mostra um cartão com o método HTTP, host, caminho sem IDs e nome da operação. Em plataformas de anúncios e redes sociais conhecidas, leituras passam normalmente, enquanto ações como lançar uma campanha ou subir um orçamento ficam sempre retidas. Se um endpoint seguro disparar com frequência, *Sempre permitir esta solicitação* salva em **Solicitações permitidas** do perfil, que você pode limpar a qualquer hora.
 
 ## Como evitar fadiga de aprovações sem travar o trabalho real?
 
-A fadiga de aprovações acontece quando todo passo menor abre uma caixa de diálogo: humanos entram no piloto automático e aprovam sem ler. O Mirage separa pausas rotineiras de travas críticas em **Agents › Approvals**:
+A fadiga de aprovações acontece quando todo passo menor abre uma caixa de diálogo: humanos entram no piloto automático e aprovam sem ler. O Mirage separa pausas rotineiras de travas críticas em **Agentes › Aprovações**:
 
 - Cada cartão informa a **ação**, o **site** e o **objetivo declarado pelo agente**. Pressione `A` para permitir ou `D` para recusar com uma observação que volta direto para o agente.
-- Para passos repetidos de baixo risco, *Allow such steps for 10 min* deixa a execução terminar sem interromper a todo momento.
+- Para passos repetidos de baixo risco, *Permitir passos assim por 10 min* deixa a execução terminar sem interromper a todo momento.
 - Para **pagamentos, credenciais e concessões de acesso**, não existe passe de 10 minutos: cada ação é confirmada uma por uma **segurando o botão por um segundo**, forçando uma pausa deliberada.
-- Qualquer pedido sem resposta **expira e é recusado automaticamente após cinco minutos**, falhando para o lado seguro se você se ausentar.
+- Qualquer pedido sem resposta **expira e é recusado automaticamente após 15 minutos** (uma equipe pode definir de 1 a 60), falhando para o lado seguro se você se ausentar.
 
 ## Como alertas no Telegram e o diário fecham o ciclo?
 
-Você não precisa ficar olhando para a tela do computador enquanto o agente trabalha. Conecte um [bot do Telegram](/features/telegram-bot/) para receber avisos de passos em espera no celular: cada alerta traz o botão **Decline**, e ativar **Allow agent steps from Telegram** adiciona **Allow once** (exigindo nomes de site e perfil nas mensagens para conferir o que aprova). Pagamentos, trocas de credenciais e concessões de acesso nunca podem ser aprovados pelo Telegram — para esses, você precisa abrir o próprio Mirage.
+Você não precisa ficar olhando para a tela do computador enquanto o agente trabalha. Conecte um [bot do Telegram](/features/telegram-bot/) para receber avisos de passos em espera no celular: cada alerta traz o botão **Recusar**, e ativar **Permitir passos de agentes pelo Telegram** adiciona **Allow once** (exigindo nomes de site e perfil nas mensagens para conferir o que aprova). Pagamentos, trocas de credenciais e concessões de acesso nunca podem ser aprovados pelo Telegram — para esses, você precisa abrir o próprio Mirage.
 
-Cada decisão — permitida por política, retida em **Agents › Approvals**, recusada pelo Telegram com seu nome do Telegram ou barrada por limite — é registrada em **Agents › Journal**. Combinar o diário com [gravações de sessão](/features/session-recordings/) entrega o rastro exato de tela e rede caso precise revisar uma execução. Referência de configuração: [agentes de IA e MCP](/features/ai-agents-mcp/).
+Cada decisão — permitida por política, retida em **Agentes › Aprovações**, recusada pelo Telegram com seu nome do Telegram ou barrada por limite — é registrada em **Agentes › Registro**. Combinar o diário com [gravações de sessão](/features/session-recordings/) entrega o rastro exato de tela e rede caso precise revisar uma execução. Referência de configuração: [agentes de IA e MCP](/features/ai-agents-mcp/).
 
 ## De onde vêm esses fatos?
 

@@ -11,11 +11,11 @@ author: "Mirage Browser"
 
 ## ¿Cómo se despliega una biblioteca centralizada de extensiones en los perfiles?
 
-Instalar complementos manualmente dentro de decenas de ventanas separadas se desincroniza enseguida. Mirage mantiene una biblioteca central **Extensions** separada por núcleo de navegador (**Firefox** y **Chrome**) para que añadas cada extensión una vez y la envíes adonde corresponde:
+Instalar complementos manualmente dentro de decenas de ventanas separadas se desincroniza enseguida. Mirage mantiene una biblioteca central **Extensiones** separada por núcleo de navegador (**Firefox** y **Chrome**) para que añadas cada extensión una vez y la envíes adonde corresponde:
 
-1. Abre **Extensions** y pulsa **Add** mediante búsqueda en Firefox Add-ons, enlace o archivo `.xpi` (y enlace de Chrome Web Store, ID de 32 letras o archivo `.crx`/`.zip` para perfiles con núcleo Chrome).
-2. Elige **Install into profiles…** y selecciona todos los perfiles, una carpeta de cliente, una etiqueta o perfiles concretos.
-3. Activa **Auto-update** para extensiones de tienda, o incluye los complementos imprescindibles directamente en una **Template** para que cada perfil nuevo empiece con el mismo conjunto exacto.
+1. Abre **Extensiones** y pulsa **Añadir** mediante búsqueda en Firefox Add-ons, enlace o archivo `.xpi` (y enlace de Chrome Web Store, ID de 32 letras o archivo `.crx`/`.zip` para perfiles con núcleo Chrome).
+2. Elige **Instalar en perfiles…** y selecciona todos los perfiles, una carpeta de cliente, una etiqueta o perfiles concretos.
+3. Activa **Actualización automática** para extensiones de tienda, o incluye los complementos imprescindibles directamente en una **Plantilla** para que cada perfil nuevo empiece con el mismo conjunto exacto.
 
 Los perfiles en ejecución reciben las actualizaciones o retiradas en su siguiente inicio.
 
@@ -36,7 +36,7 @@ Los equipos que migran desde navegadores normales suelen intentar instalar una e
 - **Prevalece el enrutamiento del motor**: cada petición de un perfil de Mirage permanece fijada al proxy propio del perfil, así que una extensión que intenta cambiar de proxy no puede anular el límite de aislamiento del perfil.
 - **Metadatos del navegador incoherentes**: la zona horaria, el idioma y el comportamiento de WebRTC están alineados con el proxy del perfil, no con la lista de proxies de una extensión externa.
 
-Gestiona los proxies a nivel de perfil o plantilla (**Proxies by tag**) y elimina las extensiones cambiadoras de proxy de tu biblioteca.
+Gestiona los proxies a nivel de perfil o plantilla (**Proxies por etiqueta**) y elimina las extensiones cambiadoras de proxy de tu biblioteca.
 
 ## ¿Por qué importar contraseñas desde CSV en perfiles aislados en vez de usar un gestor global?
 
@@ -45,7 +45,7 @@ Iniciar sesión en una misma extensión gestora de contraseñas personal o de em
 1. **Exposición de credenciales entre clientes**: un operador que abre el perfil del Cliente A puede ver o autocompletar por error accesos del Cliente B.
 2. **Estado de sincronización compartido**: una extensión de contraseñas en la nube mantiene una sesión autenticada activa hacia tu bóveda dentro de cada perfil donde corre.
 
-En su lugar, importa credenciales por perfil directo al almacenamiento aislado del propio navegador: abre el perfil, entra en **Saved passwords › Import from CSV…** y sube una exportación (hasta 20 MB) de Firefox, Chrome, Edge, Bitwarden, 1Password o KeePass. Mirage guarda los accesos directamente en ese perfil sin conservar una copia del CSV, y los roles de equipo pueden ocultar las contraseñas guardadas a operadores que solo necesitan ejecutar la sesión.
+En su lugar, importa credenciales por perfil directo al almacenamiento aislado del propio navegador: abre el perfil, entra en **Contraseñas guardadas › Importar desde CSV…** y sube una exportación (hasta 20 MB) de Firefox, Chrome, Edge, Bitwarden, 1Password o KeePass. Mirage guarda los accesos directamente en ese perfil sin conservar una copia del CSV, y los roles de equipo pueden ocultar las contraseñas guardadas a operadores que solo necesitan ejecutar la sesión.
 
 ## ¿Cómo configurar un flujo base limpio?
 

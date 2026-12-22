@@ -1,6 +1,6 @@
 ---
 title: Move from another antidetect browser
-description: Bring your profiles over from Dolphin Anty, AdsPower, Multilogin, GoLogin or Octo Browser with their proxies, cookies, folders, tags and notes, and see what changes before you import.
+description: Move profiles from Dolphin Anty, AdsPower, Multilogin, GoLogin or Octo Browser with proxies, cookies, folders and tags, and preview the import first.
 ---
 
 Mirage reads the profiles of Dolphin Anty, AdsPower, Multilogin X, GoLogin and Octo Browser and creates them in one step. Before anything is created you see how many profiles come across, what changes and what stays behind. The whole move can be undone with one button.
@@ -25,7 +25,7 @@ Mirage sends the token only to `dolphin-anty-api.com`, uses it once and does not
 
 What comes across: the name, tags, the main website as a tag, the note, the status, the OS, start pages, the proxy with its login, password and change-IP link, and the account login and password (see [Accounts](#accounts)).
 
-Cookies are not part of Dolphin's API. Export them in Dolphin (profile menu, **Export cookies**) and drop the files on the profiles in Mirage, see [Extensions and cookies](../extensions-cookies/).
+Cookies are not part of Dolphin's API. Export them in Dolphin (profile menu, **Export cookies**) and drop the files on the profiles in Mirage, see [Extensions and cookies](/docs/guides/extensions-cookies/).
 
 You can also give Mirage JSON files saved from Dolphin's API (`GET /browser_profiles/{id}`), one profile or a list per file.
 
@@ -39,7 +39,7 @@ These three keep profiles on their servers, so Mirage reads them through their A
 
 What comes across: the name, notes, folder (GoLogin's other folders become tags), tags, the OS, start pages, the proxy with its login, password and change-IP link, the time zone, language and geolocation where you fixed them rather than taking them from the proxy, the WebRTC mode, and the GPU, screen, threads and memory as a hint for the new device. From GoLogin also the cookies and the Facebook account it parsed for the profile (see [Accounts](#accounts)). From Multilogin a fingerprint value counts only where its setting is “Custom”: otherwise Multilogin takes it from the proxy, and so does Mirage.
 
-Multilogin and Octo do not hand out cookies through their APIs. Export them there and drop the files on the profiles in Mirage, see [Extensions and cookies](../extensions-cookies/).
+Multilogin and Octo do not hand out cookies through their APIs. Export them there and drop the files on the profiles in Mirage, see [Extensions and cookies](/docs/guides/extensions-cookies/).
 
 ## The report and a repeat move
 
@@ -69,6 +69,6 @@ The preview counts each of these:
 - GoLogin cookies the API did not hand out for a profile: export them in GoLogin;
 - AdsPower proxies given only by their number in AdsPower's proxy list;
 - cookies cut off by Excel's cell limit: export cookies separately;
-- Android and iOS devices: they become Windows, Mirage has desktop devices only for now;
+- iOS devices: they become Windows. Android ones stay Android phones when you move into the Chrome core (see [Profiles](/docs/guides/profiles/#android-phone)), each with a phone model of its own; once this computer's free phone models run out, and with the Firefox core, they become Windows too, and the report names each of them;
 - a fixed time zone or language: Mirage follows the proxy's exit; set them again in the profile editor if you need them;
 - extensions: Mirage does not move them; install them again from **Extensions** (Chrome versions for Chrome profiles, Firefox versions for Firefox profiles).

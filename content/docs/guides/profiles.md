@@ -18,7 +18,18 @@ A profile runs on Firefox or on Chrome. The **Browser** field of the form, the t
 
 A profile with another OS than this computer's is easier for sites to notice. Fonts, emoji and graphics are still drawn by this computer. Pick the same OS unless you have a reason not to. The form warns before it makes such a profile.
 
-Some system fonts of the other OS cannot be shown on this computer, and the self-check names them. On Linux, Mirage adds free look-alikes of the common macOS and Windows fonts, but nothing stands in for Segoe UI and Consolas. On macOS and Windows, a profile of another OS shows none of that OS's own fonts.
+Some system fonts of the other OS cannot be shown on this computer, and the self-check names them. On Linux, Mirage adds free look-alikes of the common macOS and Windows fonts, but most system fonts have none, such as Consolas, Cambria Math and the emoji fonts. The self-check says how many are missing. On macOS and Windows, a profile of another OS shows none of that OS's own fonts.
+
+### Android phone
+
+Once the Chrome core is offered for this computer, **Android** is in the OS list of the form. It makes a Chrome profile that sites see as Chrome on an Android phone: picking Android picks Chrome, and a Firefox profile cannot be a phone. The device is a real phone model, a Google Pixel from 6 to 9 or a Samsung Galaxy S24 or Z Flip6, with its own screen, pixel ratio, processor and graphics. Its values fit together and are not edited one by one: the screen and CPU threads are always the phone's, and a few other values can be set under **Advanced**. Real microphones and cameras there are this computer's devices, not a phone's.
+
+- Pages are laid out at the phone's width, and a page without a `<meta name="viewport">` tag at 980 pixels, as on a phone.
+- Pages see a touch screen: your clicks arrive as taps, hover does not happen. Scripts through the Local API get taps too.
+- In a window smaller than the phone the picture is scaled down so the whole page shows; the page keeps the phone's size.
+- The phone stays upright: an Android profile does not turn.
+
+Not reproduced yet: Android's own fonts and gestures beyond a tap, such as pinch and swipe. The self-check names them. The page is drawn by this computer, so a site that checks graphics closely can see a desktop behind the phone. Use an Android profile where a site expects a phone, and check important flows on a real phone.
 
 ## Templates
 
@@ -38,7 +49,7 @@ Undo is in the notice for 30 seconds and in **Action history** for 7 days, also 
 
 The ▶ button in the **Launch** column starts a profile. A profile that is still starting can be stopped too. If the launch fails, the reason appears next to the button.
 
-If the browser core is missing or was damaged by antivirus software, a **Reinstall core** button appears there as well. See [Antivirus removed or blocked a file](../../help/antivirus/).
+If the browser core is missing or was damaged by antivirus software, a **Reinstall core** button appears there as well. See [Antivirus removed or blocked a file](/docs/help/antivirus/).
 
 ### How many more fit in memory
 
@@ -55,18 +66,42 @@ The started profiles leave the selection, and the rest stay selected for the nex
 Click a profile's name to open the editor. Changes to the fingerprint, place and WebRTC reach a running profile at its next launch.
 
 - **General**: name, folder, color, tags, notes and start pages (up to 20 addresses, opened at every launch).
-- **Proxy**: the profile's proxy, and the IP, location, time zone and language the profile claims, taken from the last check of the proxy. See [Proxies](../proxies/).
+- **Proxy**: the profile's proxy, and the IP, location, time zone and language the profile claims, taken from the last check of the proxy. See [Proxies](/docs/guides/proxies/).
 - **Fingerprint**: the OS and the device. Devices are recorded from real computers, so their parameters fit together and are not edited one by one. **Generate new** picks another device. Sites then see a different computer, and logins tied to the old one may ask for verification again.
 - **Advanced**: your own time zone, language and coordinates, which win over the proxy's. WebRTC is either **Through the proxy** (sites see the proxy's IP) or **Off**. Under **Manual device values** you can set the screen, CPU threads, media devices, canvas, WebGL, Do Not Track and Global Privacy Control. Each value is marked safe, with care or risky.
 - **Extensions**: add-ons from the shared extension library.
 
 The editor warns about values that contradict each other. Examples are a time zone of another country than the proxy's, coordinates far from the proxy's exit, or a portrait screen. **Fix: back to auto** resets such a value. **Next launch parameters** lists exactly what the browser core receives.
 
+### Preview at iPhone sizes
+
+On the **Fingerprint** tab of a Chrome profile, **iPhone size** lays pages out at an iPhone's size and pixel ratio, with touch instead of the mouse. Use it to see whether a form or a menu of your site fits a phone. The editor shows the **Page size** in CSS pixels, the **Pixel ratio** and the **Engine** that draws the page.
+
+- **Portrait** and **Landscape** turn the phone. A running profile turns at once: its tabs are not reloaded, so typed text stays. A new size applies at the next launch.
+- A page without a `<meta name="viewport">` tag is laid out 980 pixels wide and scaled down, as on an iPhone.
+- The User-Agent and the OS of the profile stay as they are: this is a layout preview, not an iPhone identity.
+- In a window smaller than the phone the picture is scaled down so the whole page shows; the page keeps the iPhone's size. The scale follows a resized window within a second.
+- A Firefox profile cannot have it: Firefox cannot emulate a touch screen in its tabs. The editor says so before anything starts.
+- **Off: an ordinary window** turns it off.
+
+The preview runs Chrome's engine, not Safari. WebKit rendering, the on-screen keyboard covering a bottom button, safe areas around the notch and system gestures are not reproduced. Check those in Safari on an iPhone before a release.
+
 ## Self-check
 
-**Self-check** in a profile's menu shows what a site sees: IP and place, platform and screen, WebRTC. It also lists every inconsistency and explains why it matters. **Check inside the browser** starts the profile in the background. A local check page then confirms that the browser really applies the profile's values, that WebRTC does not leak this computer's IP, and that canvas, audio and WebGL draw the same way as last time. The check page runs on this computer and sends nothing out.
+**Self-check** in a profile's menu shows what a site sees: IP and place, platform and screen, WebRTC. It also lists every inconsistency and explains why it matters. **Check inside the browser** starts the profile in the background. A local check page then confirms that the browser really applies the profile's values, that WebRTC does not leak this computer's IP, and that canvas, audio and WebGL draw the same way as last time. The check page runs on this computer and sends nothing out. Audio is usually the same in all your Firefox profiles. That does not link them: every Firefox on the same kind of processor gives that value.
 
-The **Consistency** column shows the score of the last self-check of each profile, 0–100: higher is better. To repeat the check on a page of your own and read its levels, see [Check a profile on your own page](../check-page/).
+The **Consistency** column shows the score of the last self-check of each profile, 0–100: higher is better. To repeat the check on a page of your own and read its levels, see [Check a profile on your own page](/docs/guides/check-page/).
+
+## Profile history
+
+**History** in a profile's menu, or the **History** button in its editor, shows what happened to the profile, newest first. It gathers four sources in one list:
+
+- **This device**: launches, automation, exports and changes made here. They stay on this computer; a row marked **Not sent to the team yet** reaches the team journal at the next sync.
+- **Team journal**: what every member did with a team profile, as the server keeps it. Roles with the right to view the journal see these rows, by default the owner, admins and managers; a role without the right to view the journal sees a note that says so instead. How long the journal keeps rows depends on the team's plan.
+- **Version history** and **Settings versions**: saved versions of the profile's files and of its settings. **Details** shows what a settings version changed.
+- **Black Box**: recordings of the profile's sessions. A recording stays on the device that made it.
+
+Filter by **Type**, **Source**, **Member** (team profiles) and period. A row links to what proves it: **Open recording** jumps to that moment, **Open in agent journal** to the agent's line, **Open in version history** to the version. A link marked **by time** was matched by time within the same run of the profile, because the event did not name the recording. When the recording or the agent line is on another device or was deleted, the row says so instead of a link. Details sealed with a team key version this device does not have are marked as sealed; that is not the same as lacking the right to see them.
 
 ## Organize the list
 
@@ -93,7 +128,7 @@ To bring logins from another browser or a password manager into a profile, start
 
 ### Check before a large cleanup
 
-Select profiles, then **More** › **Disk space** (or search for it with Ctrl+K). The window shows how much room each local profile and its Blackbox recordings take on this computer; measuring changes nothing, and moving profiles to the trash frees no space until they are deleted for good.
+Select profiles, then **More** › **Disk space** (or search for it with Ctrl+K). The window shows how much room each local profile and its Black Box recordings take on this computer; measuring changes nothing, and moving profiles to the trash frees no space until they are deleted for good.
 
 Under **Change these profiles**, **Add to favorites** and **Move to the trash** first check the whole selection, rows off screen included. You see how many profiles change, which ones stay and why (already a favorite, open, or protected from deletion), and for the trash how many days profiles stay there. Nothing changes until you confirm, and a check holds for five minutes. One action changes at most 1 000 profiles: select fewer if Mirage asks you to.
 

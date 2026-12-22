@@ -1,6 +1,6 @@
 ---
 title: The app or a profile does not start
-description: Security warnings on first launch, the AppImage without FUSE, the browser sandbox on Ubuntu 24.04+, a missing browser core, and the system keychain message on Linux.
+description: First-launch security warnings, AppImage without FUSE, the browser sandbox on Ubuntu 24.04+, a missing browser core and Linux keychain messages.
 ---
 
 ## Windows or macOS blocks the first launch

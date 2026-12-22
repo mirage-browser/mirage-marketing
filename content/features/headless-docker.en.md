@@ -3,7 +3,7 @@ slug: "headless-docker"
 title: "How do I run antidetect browser profiles on a Linux server?"
 description: "The Mirage headless runner starts profiles on a Linux server or in Docker without the desktop app, with the same Local API for Playwright, the SDK and the command line."
 answer: "Run the Mirage headless runner: the same engine that starts profiles in the desktop app, without a window, on a Linux server or in Docker. A script creates profiles, starts them and connects Playwright through the same Local API as on your computer. The image ships with the public beta, for linux/amd64, with the Firefox-based core inside."
-updated: "2026-12-05"
+updated: "2026-12-22"
 order: 13
 demo: "docker"
 ---
@@ -14,9 +14,9 @@ It keeps local profiles in its own data volume, starts them on the Firefox-based
 
 | Today | Not yet |
 |---|---|
-| Local profiles in the data volume | Signing in to a Mirage account and cloud profiles |
-| Firefox-based core | Chrome profiles |
+| Local profiles in the data volume, cloud profiles after you sign in to a Mirage account | Chrome profiles |
 | Playwright, SDK, command line | Selenium from another machine |
+| AI agents over MCP, webhooks | Images for ARM servers |
 
 ## How do I start it with Docker Compose?
 
@@ -31,7 +31,7 @@ sudo chown 10001 device.key
 ```yaml
 services:
   mirage:
-    image: mirage-headless
+    image: ghcr.io/mirage-browser/mirage-headless:vX.Y.Z
     restart: unless-stopped
     shm_size: 2gb
     stop_grace_period: 30s
@@ -41,6 +41,7 @@ services:
       - mirage-data:/data
     environment:
       MIRAGE_DEVICE_KEY_FILE: /run/secrets/mirage_device_key
+      MIRAGE_ACCEPT_AUP: "POLICY_VERSION"
     secrets:
       - mirage_device_key
 
@@ -57,6 +58,14 @@ docker compose up -d
 docker compose exec mirage mirage-headless key   # the API key made on first start
 ```
 
+Replace `vX.Y.Z` with the release you want to run: there is no `latest` tag. `MIRAGE_ACCEPT_AUP` is the version of the [Acceptable Use Policy](/legal/aup/) you have read, as that page shows it: profiles do not start without it. The [full guide](/docs/automation/headless/) adds limits for memory and processes, and shows how to check the image signature.
+
+To work with cloud profiles, sign the runner in with a code you enter in your own browser:
+
+```sh
+docker compose exec -it mirage mirage-headless login --code --name node1
+```
+
 ## How do I drive it?
 
 ```sh
@@ -67,6 +76,26 @@ mirage profiles start "Worker 1"
 ```
 
 Your Playwright or SDK script then connects exactly as on a desktop. See the [SDK](/features/automation-sdk/) and the [command line](/features/command-line/).
+
+## Can an AI agent work on the runner?
+
+Yes. Give it a key of its own and connect it to `/mcp` of the runner over MCP. What the app asks in its window, the runner asks on the command line: a new client, a policy for each profile and every risky step.
+
+```sh
+docker compose exec mirage mirage-headless keys create --name "agent" \
+  --actor mcp --scope mcp --scope profiles:read --scope profiles:launch
+docker compose exec mirage mirage-headless agents policies set careful --profile PROFILE_ID --domain shop.example.com
+docker compose exec mirage mirage-headless agents clients   # allow CLIENT_ID
+docker compose exec mirage mirage-headless agents steps     # allow STEP_ID, decline STEP_ID
+```
+
+A step waits up to 15 minutes, so let a webhook call you when an agent needs an answer:
+
+```sh
+docker compose exec mirage mirage-headless webhooks add https://n8n.example.com/webhook/mirage --event agent.approval_requested
+```
+
+Some MCP clients cannot send a key and only sign in with OAuth. With `MIRAGE_MCP_OAUTH=1` and an `https://` address the runner shows its own page for that: you check who asks, enter the key there, and the client never sees it. The [full guide](/docs/automation/headless/) says what the client needs.
 
 ## With a window or without?
 

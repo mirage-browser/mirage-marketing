@@ -50,7 +50,7 @@ Registra cabeceras, y las cabeceras llevan `Cookie` y `Authorization`. Quien ten
 
 ## ¿Cómo obtengo uno de un perfil de navegador?
 
-En DevTools abre el panel Network, reproduce el problema y exporta. En Mirage no hace falta reproducirlo: si el perfil se grabó, abre la grabación, ve a la pestaña **API** y pulsa **Save HAR**. Las cookies y los tokens quedan ocultos salvo que los marques, y las credenciales aparecen por nombre y tipo, nunca por su valor.
+En DevTools abre el panel Network, reproduce el problema y exporta. En Mirage no hace falta reproducirlo: si el perfil se grabó, abre la grabación, ve a la pestaña **API** y pulsa **Guardar HAR**. Las cookies y los tokens quedan ocultos salvo que los marques, y las credenciales aparecen por nombre y tipo, nunca por su valor.
 
 ## ¿Qué es un mapa de API?
 

@@ -26,7 +26,7 @@ Nothing else to install: Mirage itself is the MCP server.
 
 ## 2. Add Mirage to your client
 
-The client starts Mirage's own executable with `--mcp`. **Agents → Connect** shows the exact text with the path on your computer; copy it from there. If Mirage is not running, the agent starts it.
+The client starts Mirage's own executable with `--mcp`. **Agents → Connect** shows the exact text with the path on your computer; copy it from there. If Mirage is not running, the agent starts it. On Linux the text also has `--ozone-platform=headless`: some clients, Codex among them, start a server without telling it the display, and without this flag it would exit at once. Such a client cannot open Mirage's window either, so start Mirage first.
 
 Or let Mirage write it: pick the client in **Agents → Connect** and choose **Add Mirage to …**. Mirage shows the file it will change and the entry before and after, and writes only the `mirage` server: other servers and settings stay as they are. A copy of the file is kept next to it (`….mirage-backup-<time>`), and **Undo** puts back what was there before, keeping any changes the client made since. Quit Claude Code before writing: it rewrites `~/.claude.json` while it runs. If the file is not plain JSON, or Codex defines `mirage` in a way other than a `[mcp_servers.mirage]` table, Mirage changes nothing and asks you to add the lines by hand.
 
@@ -71,7 +71,7 @@ Developers with the [command line](/docs/automation/cli/) can use `mirage mcp` i
 
 **Other clients** with streamable HTTP can connect directly to `http://127.0.0.1:<port>/mcp` with the header `Authorization: Bearer <key>`, using a key for AI agents from **Automation → API keys**. **Agents → Connect** shows the address. Mirage speaks both MCP revisions `2025-11-25` and `2026-07-28`, on `/mcp` and through `mirage mcp`; a client picks its own. Two `2026-07-28` clients on one key share the profiles they opened, because that revision has no sessions.
 
-Restart the client. The first time it calls Mirage, the app asks **“Cursor wants to connect to Mirage”**: choose **Allow** or **Block**. The name is what the client says about itself. Until you answer, the agent waits up to 5 minutes and cannot use any tools. You can change your answer later in **Agents → Connect**. The list there shows each client, how it connects (through the Mirage app or over HTTP), its key and its last call.
+Restart the client. The first time it calls Mirage, the app asks **“Cursor wants to connect to Mirage”**: choose **Allow** or **Block**. The name is what the client says about itself. Until you answer, the agent waits up to 5 minutes and cannot use any tools. You can change your answer later in **Agents → Connect**. On a [headless runner](/docs/automation/headless/#ai-agents) you answer on the command line instead. The list there shows each client, how it connects (through the Mirage app or over HTTP), its key and its last call.
 
 ## 3. Teach the agent how to use Mirage (optional)
 
@@ -89,15 +89,15 @@ The files ship with the `mirage` command, so nothing is downloaded. Before copyi
 
 ## Supported clients
 
-| Client | Connects through | Mirage writes its settings | Skill folder | Checked with |
-|---|---|---|---|---|
-| Claude Desktop | the app's `--mcp` bridge | `claude_desktop_config.json` | — | settings file only |
-| Cursor | the app's `--mcp` bridge | `~/.cursor/mcp.json` | `~/.cursor/skills` | settings file only |
-| Claude Code | the app's `--mcp` bridge | `~/.claude.json` | `~/.claude/skills` | 2.1.319 |
-| Codex | the app's `--mcp` bridge | `~/.codex/config.toml` | `~/.codex/skills` | 0.173.0 |
-| Other MCP clients | streamable HTTP and a key | — | — | — |
+| Client | Connects through | Mirage writes its settings | Connection checked with | Skill folder | Skill found by |
+|---|---|---|---|---|---|
+| Claude Desktop | the app's `--mcp` bridge | `claude_desktop_config.json` | settings file only | — | — |
+| Cursor | the app's `--mcp` bridge | `~/.cursor/mcp.json` | settings file only | `~/.cursor/skills` | not checked |
+| Claude Code | the app's `--mcp` bridge | `~/.claude.json` | 2.1.354, Linux x64 | `~/.claude/skills` | 2.1.319 |
+| Codex | the app's `--mcp` bridge | `~/.codex/config.toml` | 0.179.0, Linux x64 | `~/.codex/skills` | 0.173.0 |
+| Other MCP clients | streamable HTTP and a key | — | — | — | — |
 
-"Checked with" is the version we ran the skill and the settings against; "settings file only" means the file format, not a run of that app. Another client may work over HTTP, but we do not list it as supported until we have checked it. A client's name in Mirage is what the client says about itself; Mirage cannot verify it.
+A version under "Connection checked with" went through all of this as an installed program: the settings written and undone, the first call blocked and then allowed, a profile with a policy opened and one without refused, both answers in the journal. "Settings file only" means we checked the file format, not a run of that app. We have not run the clients against Mirage on macOS or Windows yet. Another client may work over HTTP, but we do not list it as supported until we have checked it. A client's name in Mirage is what the client says about itself; Mirage cannot verify it.
 
 Mirage's skill is plain text for the agent: it has no scripts, runs no code and adds no permissions, unlike skills from marketplaces that bundle programs.
 
@@ -125,19 +125,31 @@ Which tool to read a page with: `snapshot` for anything the agent will act on (i
 
 A policy is set per profile. Templates are copied, so editing one profile's policy changes only that profile.
 
-| Template | Clicks and typing | Risky actions | Protected mode |
-|---|---|---|---|
-| Careful | Yes | Ask, except downloads (allowed) and uploads and deletion (denied) | On |
-| Read only | No | Denied | On |
-| Full access | Yes | Allowed | Off |
+| Template | Clicks and typing | Risky actions | New sites | Protected mode |
+|---|---|---|---|---|
+| Careful | Yes | Ask, except downloads (allowed) and uploads and deletion (denied) | Ask | On |
+| Read only | No | Denied | Ask | On |
+| Full access | Yes | Allowed | Allowed | Off |
 
 In a policy you can also set:
 
 - **Allowed domains**, one per line; `*.example.com` includes subdomains. Empty means every domain. **Other domains**: ask or deny.
+- **Ask before new sites**: see [Sites of a task](#sites-of-a-task).
 - **Actions**: allow, ask or deny for each kind of risky step: payment, credentials, sending messages, session export, app authorization, access grants, upload, download, delete.
 - Limits for one agent session: **Actions per minute**, **Session, minutes** and **Tabs**.
 
 While an agent is connected to a profile, every download in that profile follows the **download** rule, whatever started it: a link, a script on the page or you. A denied or declined download is cancelled and nothing stays on the disk. A kept file goes to `Downloads/Mirage/<profile name>-<id>`, never over an existing file, and the journal shows where.
+
+### Sites of a task
+
+A page can try to send an agent to another site with what the agent has just read. So with **Ask before new sites** on, an agent works on the sites of its task: the one it started on and your **Allowed domains**. Going to any other site, by address, link, form, redirect or new tab, waits for your yes. The card names the new site, says whether the agent wants to read it or act on it, and lists the sites it has read before (**Data can move**). A yes covers that site in that profile until the task ends: the agent's session, or the assistant's conversation. If the agent starts by reading a page that is already open, it may read that site in that profile, and asks before it acts there.
+
+- Subdomains are separate sites; `www.` is not. For several, add `*.example.com` to **Allowed domains**.
+- Banks, payment and health services stay closed without a card. This is a list of known sites, not every one: a bank Mirage does not know gets the usual card. To let an agent there, add the domain to **Allowed domains**.
+- This computer, your local network and cloud metadata addresses are closed under every policy, **Full access** too, unless you list them.
+- With the switch off, only **Allowed domains** limits the agent. The journal still shows where data could move.
+
+Policies saved before this switch existed ask about new sites.
 
 ### Check a draft before saving
 
@@ -147,7 +159,7 @@ The summary sorts every step into one group: fewer confirmations, stricter, unch
 
 - Steps that ended in an error or the rate limit, steps without a web page address and steps refused before their effects were known are counted as not enough data. So is a step where one side would allow an action that is always confirmed (payment, credentials, session export, app authorization, access grants).
 - Navigation, held requests, downloads, keys and other tools are not covered by page rules.
-- The summary lists the limits, recording and protected mode the draft changes as not checked.
+- The summary lists the limits, recording, new sites and protected mode the draft changes as not checked.
 - The device keeps the last 5,000 journal lines of all profiles in memory, on every plan. If that memory is full, older steps of the profile may be missing, and the summary says so.
 - The check works for a lasting profile kept on this device that already has a policy. Without one, agents cannot use the profile and there is nothing to compare with.
 
@@ -173,13 +185,13 @@ The card shows the method, the host, the path without ids and, for known sites, 
 
 ## Journal
 
-**Agents → Journal** records every tool call of every agent: time, client, profile, tool, arguments and the decision, including steps the policy denied or the limit stopped. The journal stays on this device, encrypted with a key of this device. **Keep** sets how long its lines live (30 days by default, up to a year, or until cleared). **Clear journal** deletes it together with its key.
+**Agents → Journal** records every tool call of every agent: time, client, profile, tool, arguments and the decision, including steps the policy denied or the limit stopped. A step on another site after the agent has read some shows **Data can move**: from which sites to which, never what was read. The journal stays on this device, encrypted with a key of this device. **Keep** sets how long its lines live (30 days by default, up to a year, or until cleared). **Clear journal** deletes it together with its key.
 
 A line of a step that waited for you says how it was decided (in Mirage, in Telegram, in a group, under a 10‑minute pass, or with no answer in time) and after how long. A step you allowed within 2 seconds of its card showing is marked **< 2 s**: it was likely allowed without reading. Above the list, Mirage counts the steps allowed in the last 7 days and how many of them took under 2 seconds. When more than half of a profile's last 20 allowed steps, other than those confirmed one by one, were that fast, it suggests allowing such steps in the profile's policy (a domain or a remembered request) instead of confirming each one. These counts stay on this device.
 
 ## Tool list fingerprint
 
-What Mirage tells agents about its tools changes only with a release. The SHA-256 of the canonical tool list of this version is `40ede75811a72173ef5ac93193ebd70e4da48ebee987ec54d5c93660992360e1`. A client that pins tool definitions can compare it to catch a changed description or hint.
+What Mirage tells agents about its tools changes only with a release. The SHA-256 of the canonical tool list of this version is `463d23546624802cf5ce32389ca50606c9f29cb3580924f671b84596f0555346`. A client that pins tool definitions can compare it to catch a changed description or hint.
 
 ## If something goes wrong
 

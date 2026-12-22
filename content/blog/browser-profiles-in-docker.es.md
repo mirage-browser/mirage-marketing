@@ -3,7 +3,7 @@ slug: "browser-profiles-in-docker"
 title: "¿Cómo ejecuto perfiles de navegador en Docker?"
 description: "Lo que necesita un navegador dentro de un contenedor: memoria compartida, una pantalla, un volumen de datos y una clave fuera de la imagen. Un archivo Compose que funciona y los errores que rompen perfiles en un servidor."
 answer: "Ejecuta el navegador en un contenedor con un volumen de datos persistente, memoria compartida suficiente, una pantalla virtual si quieres ventanas y secretos pasados como archivos, no incluidos en la imagen. Vincula el puerto de control a localhost o pon TLS delante. Haz copia del volumen y de su clave por separado, porque ahí viven los perfiles."
-updated: "2026-12-05"
+updated: "2026-12-22"
 published: "2026-12-05"
 tags: ["automation", "docker", "how-to"]
 author: "Mirage Browser"
@@ -24,7 +24,7 @@ Como archivos montados al ejecutar, no como variables de entorno en la imagen o 
 ```yaml
 services:
   mirage:
-    image: mirage-headless
+    image: ghcr.io/mirage-browser/mirage-headless:vX.Y.Z
     shm_size: 2gb
     ports:
       - "127.0.0.1:35000:35000"
@@ -32,6 +32,7 @@ services:
       - mirage-data:/data
     environment:
       MIRAGE_DEVICE_KEY_FILE: /run/secrets/mirage_device_key
+      MIRAGE_ACCEPT_AUP: "POLICY_VERSION"
     secrets:
       - mirage_device_key
 
@@ -43,7 +44,7 @@ secrets:
     file: ./device.key
 ```
 
-En el ejecutor headless de Mirage, que llega con la beta pública, la clave del dispositivo cifra las contraseñas de proxy y las grabaciones del volumen. Si pierdes la clave, esos datos no se pueden abrir, así que guarda una copia fuera del servidor.
+En el ejecutor headless de Mirage, que llega con la beta pública, la clave del dispositivo cifra las contraseñas de proxy y las grabaciones del volumen. Si pierdes la clave, esos datos no se pueden abrir, así que guarda una copia fuera del servidor. Sustituye `vX.Y.Z` por la versión que quieras ejecutar: no hay etiqueta `latest`. `MIRAGE_ACCEPT_AUP` indica la versión de la [Política de uso aceptable](/legal/aup/) que has leído; sin ella los perfiles no se inician.
 
 ## ¿Quién puede llegar al puerto de control?
 

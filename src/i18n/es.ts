@@ -5,12 +5,20 @@ import type { ContentUi } from "./content.js";
 import type { DemoStrings } from "./demos.js";
 import type { LandingStrings } from "./landing.js";
 import type { Strings, WaitlistPages } from "./strings.js";
-import { count, FREE_CLOUD_PROFILES, FREE_PROFILES, PACK_GB, PACK_PROFILES } from "./plan-figures.js";
+import {
+  count,
+  FREE_CLOUD_PROFILES,
+  FREE_PROFILES,
+  PACK_GB,
+  PACK_PROFILES,
+  TRIAL_GB,
+  trialDays,
+} from "./plan-figures.js";
 
 export const ES_STRINGS: Pick<Strings, "meta" | "nav" | "footer" | "legal"> = {
   meta: {
     title: "Mirage Browser: navegador antidetect con perfiles cifrados",
-    description: `Perfiles de navegador aislados para equipos y automatización. Sincronización en la nube cifrada de extremo a extremo, ${count("es", FREE_PROFILES, { one: "perfil gratis", other: "perfiles gratis" })} con todas las funciones, API y MCP para agentes de IA.`,
+    description: `Perfiles de navegador aislados para equipos y automatización. Sincronización en la nube cifrada de extremo a extremo, ${count("es", FREE_PROFILES, { one: "perfil gratis", other: "perfiles gratis" })} con API y MCP para agentes de IA.`,
     ogLocale: "es_ES",
   },
   nav: {
@@ -69,7 +77,7 @@ export const ES_LANDING: Pick<LandingStrings, "nav" | "tour"> = {
     theme: { label: "Tema de la aplicación", dark: "Oscuro", light: "Claro" },
     kicker: "Dentro de la aplicación",
     title: "Aquí es donde vas a trabajar",
-    lead: "Pantallas reales de la versión actual. Nombres, proxies y direcciones son datos de demostración. La aplicación aún no está en español, por eso las pantallas están en inglés.",
+    lead: "Pantallas reales de la versión actual. Nombres, proxies y direcciones son datos de demostración.",
     screens: {
       profiles: {
         title: "Perfiles",
@@ -234,8 +242,7 @@ export const ES_CONTENT: Partial<ContentUi> = {
   copy: "Copiar",
   copied: "Copiado",
   inApp: "En la app",
-  inAppNote:
-    "Pantallas de la versión actual con datos de demostración, no una maqueta. La app aún no está en español.",
+  inAppNote: "Pantallas de la versión actual con datos de demostración, no una maqueta.",
   updated: "Actualizado el {date}",
   cta: "Unirse a la lista de espera",
   ctaNote: "Mirage Browser está en alfa cerrada. Las versiones se envían por invitación.",
@@ -298,7 +305,7 @@ export const ES_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
   hero: {
     badge: "En desarrollo · alfa cerrada pronto",
     title: "Navegador antidetect para cientos de perfiles. Las claves solo las tienes tú.",
-    lead: `Mirage Browser es un navegador antidetect para equipos y automatización: perfiles aislados sobre un núcleo basado en Firefox, sincronización en la nube con cifrado de extremo a extremo, un plan gratuito con ${count("es", FREE_PROFILES, { one: "perfil", other: "perfiles" })} y todas las funciones, y API y servidor MCP para agentes de IA desde el primer día.`,
+    lead: `Mirage Browser es un navegador antidetect para equipos y automatización: perfiles aislados sobre un núcleo basado en Firefox, sincronización en la nube con cifrado de extremo a extremo, un plan gratuito con ${count("es", FREE_PROFILES, { one: "perfil", other: "perfiles" })}, y API y servidor MCP para agentes de IA desde el primer día.`,
     primary: "Unirse a la lista de espera",
     secondary: "Ver precios",
     note: "Primero macOS y Linux, Windows después. Solo hace falta un email.",
@@ -327,7 +334,7 @@ export const ES_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
         text: "Repite las acciones de una ventana en decenas de perfiles, integrado en el núcleo del navegador y no añadido como extensión.",
       },
       {
-        title: "Grabador de sesiones Blackbox",
+        title: "Grabador de sesiones Caja negra",
         text: "Mira después qué pasó en un perfil: un registro cifrado de páginas, clics y errores de red, guardado donde tú elijas.",
       },
     ],
@@ -385,7 +392,7 @@ export const ES_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
   pricing: {
     title: "Precios",
     metaDescription: `Planes y límites de Mirage Browser: plan gratuito con ${count("es", FREE_PROFILES, { one: "perfil", other: "perfiles" })}, Pro con perfiles ilimitados, Team y Agency, puestos, complementos, pago en cripto.`,
-    lead: `Free cubre ${count("es", FREE_PROFILES, { one: "perfil", other: "perfiles" })} con todas las funciones. Solo pagas por escala: más perfiles, nube, personas y navegadores en paralelo. Precios preliminares; se fijan antes de la beta pública.`,
+    lead: `Free cubre ${count("es", FREE_PROFILES, { one: "perfil", other: "perfiles" })} y todo lo que necesitas para trabajar por tu cuenta. Pagas por escala: más perfiles, nube, personas y navegadores en paralelo. Precios preliminares; se fijan antes de la beta pública.`,
     perMonth: "/ mes",
     yearly: "facturación anual",
     onRequest: "Bajo pedido",
@@ -407,7 +414,7 @@ export const ES_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
     days: "{n} días",
     yes: "Sí",
     no: "No",
-    trial: "Cada cuenta nueva puede probar Team durante {days} días, sin tarjeta.",
+    trial: `Con el email confirmado, activa Team durante ${trialDays("es")} en Ajustes → Plan y facturación: una vez por dirección y sin tarjeta. Durante la prueba la nube guarda ${TRIAL_GB} GB, como en Pro.`,
     allLimits: "Todos los límites, complementos y pagos",
     addonsTitle: "Complementos",
     addonsLead: "Añade capacidad a un plan de pago sin pasar al siguiente.",
@@ -420,11 +427,11 @@ export const ES_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
       workspace_1: "+1 espacio de trabajo de equipo",
       seat_1: "+1 puesto (una persona en todos tus espacios de equipo)",
     },
-    addonCap: "Hasta {n} en {plan}: a partir de ahí, el siguiente plan sale más barato.",
+    addonCap: "Hasta {n} en {plan}: con {n}, {next} ya sale más barato.",
     limitsTitle: "Todos los límites por plan",
     payForTitle: "Qué pagas",
     payForLead:
-      "Todas las funciones van en todos los planes, también en Free. Los planes de pago te dan espacio para crecer.",
+      "Free incluye todo lo que necesitas para trabajar por tu cuenta. Los planes de pago te dan espacio para crecer, y Team añade personas y roles propios.",
     payFor: [
       {
         title: "Perfiles",
@@ -747,7 +754,7 @@ export const ES_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
         "Miembros que pueden abrir el perfil",
       ],
       [
-        "Grabaciones Blackbox",
+        "Grabaciones de la caja negra",
         "No, se quedan en tu dispositivo",
         "Cifradas en tu dispositivo",
         "Solo tú, en ese dispositivo",
@@ -806,7 +813,7 @@ export const ES_LANDING_MAIN: Omit<LandingStrings, "nav" | "tour"> = {
     { title: "Cifrado en tu dispositivo", text: "Nuestros servidores solo guardan texto cifrado" },
     {
       title: `${count("es", FREE_PROFILES, { one: "perfil gratis", other: "perfiles gratis" })}`,
-      text: "Con todas las funciones, la API y el MCP",
+      text: "Con la API local y el MCP",
     },
     { title: "API en todos los planes", text: "Playwright, SDK, CLI y MCP" },
     { title: "Primero macOS y Linux", text: "Windows después. Los perfiles locales funcionan sin cuenta" },
@@ -822,14 +829,14 @@ export const ES_LANDING_MAIN: Omit<LandingStrings, "nav" | "tour"> = {
       },
       {
         name: "Planes",
-        value: "Free, Pro, Team, Agency. 14 días de Team para cada cuenta nueva",
+        value: `Free, Pro, Team, Agency. Team gratis durante ${trialDays("es")}: la prueba se activa en la app`,
       },
       { name: "Estado", value: "Alfa cerrada por invitación. Las descargas públicas se abren con la beta" },
     ],
   },
   features: {
     kicker: "Qué hay dentro",
-    tags: ["Cifrado", "Plan gratuito", "Automatización", "Agentes de IA", "Sincronizador", "Blackbox"],
+    tags: ["Cifrado", "Plan gratuito", "Automatización", "Agentes de IA", "Sincronizador", "Caja negra"],
     all: "Cada función en su propia página",
     tryKicker: "Pruébalo aquí",
   },

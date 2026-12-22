@@ -3,7 +3,7 @@ slug: "browser-profiles-in-docker"
 title: "Como rodar perfis de navegador no Docker?"
 description: "O que um navegador precisa dentro de um contêiner: memória compartilhada, uma tela, um volume de dados e uma chave fora da imagem. Um arquivo Compose que funciona e os erros que quebram perfis num servidor."
 answer: "Rode o navegador num contêiner com um volume de dados persistente, memória compartilhada suficiente, uma tela virtual se quiser janelas e segredos passados como arquivos, não embutidos na imagem. Vincule a porta de controle ao localhost ou coloque TLS na frente. Faça backup do volume e da chave separadamente, porque os perfis vivem ali."
-updated: "2026-12-05"
+updated: "2026-12-22"
 published: "2026-12-05"
 tags: ["automation", "docker", "how-to"]
 author: "Mirage Browser"
@@ -24,7 +24,7 @@ Como arquivos montados na execução, não como variáveis de ambiente na imagem
 ```yaml
 services:
   mirage:
-    image: mirage-headless
+    image: ghcr.io/mirage-browser/mirage-headless:vX.Y.Z
     shm_size: 2gb
     ports:
       - "127.0.0.1:35000:35000"
@@ -32,6 +32,7 @@ services:
       - mirage-data:/data
     environment:
       MIRAGE_DEVICE_KEY_FILE: /run/secrets/mirage_device_key
+      MIRAGE_ACCEPT_AUP: "POLICY_VERSION"
     secrets:
       - mirage_device_key
 
@@ -43,7 +44,7 @@ secrets:
     file: ./device.key
 ```
 
-No executor headless do Mirage, que chega com o beta público, a chave do dispositivo protege as senhas de proxy e as gravações no volume. Se a chave se perder, esses dados não podem ser abertos, então guarde uma cópia fora do servidor.
+No executor headless do Mirage, que chega com o beta público, a chave do dispositivo protege as senhas de proxy e as gravações no volume. Se a chave se perder, esses dados não podem ser abertos, então guarde uma cópia fora do servidor. Troque `vX.Y.Z` pela versão que você quer executar: não existe a tag `latest`. `MIRAGE_ACCEPT_AUP` indica a versão da [Política de uso aceitável](/legal/aup/) que você leu; sem ela os perfis não iniciam.
 
 ## Quem pode acessar a porta de controle?
 

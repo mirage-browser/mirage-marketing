@@ -61,6 +61,7 @@ Links that sign out, unsubscribe or delete something, open a new tab or download
 - `data` is a table: `{ "columns": ["email", "code"], "rows": [["a@x.test", "1"]] }`. Walk it with `forEach` and `"in": "data"`.
 - `humanize` is on unless you set it to `false`.
 - `{{name}}` in any text puts a variable there. `{{row.email}}` reads a column of a row, `{{items.0}}` an item of a list. An unknown name fails the step, so typos show up at once.
+- In the address of `open`, `newTab` and `http`, a variable that is a whole query parameter value (`?q={{query}}`, `&page={{n}}`) is percent-encoded: with `C++ & R&D` it sends `C++ & R&D`, not three broken parameters. The value is taken as text, so a value that is already encoded (`a%20b` from a table) is encoded once more; put such a value in without `key=` in front, or decode it first. Everything else goes in as it is: a whole address, a path, a whole query string (`?{{query}}` with `a=1&b=2`), a value glued to text (`?q=x{{n}}`) and the part after `#`. Before this rule every variable went in as it is.
 
 ## Finding elements
 
@@ -98,7 +99,7 @@ take the first match, and every run logs a warning. Make their targets unique, t
 | `hover` `target`, `scroll` `deltaY?` `target?` | Moves the mouse, scrolls |
 | `wait` `ms` `maxMs?` | Waits, or a random time between `ms` and `maxMs` |
 | `waitFor` `target` `state?` | Waits until an element is visible, hidden, attached or gone |
-| `waitUrl` `contains` | Waits until the address contains this text |
+| `waitUrl` `contains` | Waits until the address contains this text. Right after a `click` or `press` that sends a form, it waits for the new page, even when the old address already contained the text (a second search) |
 | `extract` `target` `into` `attribute?` `all?` | Puts an element's text (or attribute, or every match as a list) into a variable |
 | `set` `name` `value` | Sets a variable |
 | `http` `method` `url` `headers?` `body?` `into?` `direct?` | Sends a request from the app, not the page, through the profile's proxy. A JSON reply becomes an object or list. `direct: true` sends it from this device's real IP instead |
@@ -123,11 +124,11 @@ Conditions for `if`: `exists` and `visible` with a target, `urlContains`, `equal
 
 **Record** on the Scenarios card records what you do in a profile and turns it into steps. Pick a profile and press **Start recording**: a stopped profile opens in a window. Do the task in it, then press **Done** on the card. Mirage shows the scenario: pages as `open` and `waitUrl`, clicks, ticks and choices as `click`, `check` and `select`, and the text you typed as `fill` steps whose values are variables. Check it, fix the JSON if needed, and **Save scenario**. The **TypeScript** and **Python** tabs show the same steps as Playwright code.
 
-Passwords and other hidden fields are not recorded: their variables stay empty. If the [Blackbox](/docs/guides/recordings/) already records the profile, the scenario is taken from its recording, starting when you pressed **Start recording**; without its DOM recording typed text is not available and fields become empty variables. **Cancel** stops recording without a scenario.
+Passwords and other hidden fields are not recorded: their variables stay empty. If [Black Box](/docs/guides/recordings/) already records the profile, the scenario is taken from its recording, starting when you pressed **Start recording**; without its DOM recording typed text is not available and fields become empty variables. **Cancel** stops recording without a scenario.
 
 ## From a recording
 
-Instead of writing steps by hand, record yourself doing the task in a profile with the [Blackbox](/docs/guides/recordings/) on, then press **Make a scenario** in the recording's player. See [Turn a recording into a scenario](/docs/guides/recordings/#turn-a-recording-into-a-scenario).
+Instead of writing steps by hand, record yourself doing the task in a profile with [Black Box](/docs/guides/recordings/) on, then press **Make a scenario** in the recording's player. See [Turn a recording into a scenario](/docs/guides/recordings/#turn-a-recording-into-a-scenario).
 
 ## Export: a file or Playwright code
 
@@ -164,6 +165,16 @@ A pack's secrets stay out of everything a run leaves: the run log, the variables
 **Catalog** opens Mirage's catalog of signed packs. Search by name or pick a niche; each card shows who made the pack, the sites it opens, what it does there and the values it asks for. **Install** adds it as a new scenario that does not run by itself, and **Report** tells Mirage that a pack is broken, unsafe or breaks a site's rules. Without a connection the catalog shows the copy from the last time you opened it, and installed scenarios run without it. A version Mirage took down cannot be installed again; copies already installed stay on your device.
 
 To share a scenario as a pack, open **Export** and the **Pack** tab. Values are left out of the file unless you tick **Keep the other values in the file**. Mark passwords, tokens and other secrets as secrets: they never go into the file.
+
+### Share with your team
+
+If your role in a team lets you edit automation, each scenario has **Share with team**. Pick the team and mark the secret variables. The team gets the steps, the sites they open and the names of the variables. Values, table rows and secrets stay on your device. A version Mirage signed and you did not change keeps its **Verified** mark; any other goes as **Not signed**.
+
+**Team scenarios** lists the versions teammates shared with you: who sent each one, when, and how far Mirage trusts it. **Make a copy** opens the same **Install** window as a pack file. The copy becomes your own scenario: your edits do not change the original, it never runs by itself, and you enter your own values. In the same window you see the versions shared from this device, and **Stop sharing** takes yours away from the team. Copies teammates already made stay theirs. To remove a teammate's version from the team, your role needs to manage automation.
+
+If you lose access to the team's automation or leave the team, the copies you made stay with you, but new versions stop reaching you. They come back when you get access again.
+
+The team's journal, in **Automation and webhooks**, shows who shared a scenario, who stopped sharing it and who made a copy, with the scenario's name and version. Variables and their values never go to the journal. Installs from a file, the catalog or the team, pack updates and going back to an earlier version are noted on your device only: see them with **Pack history** under the scenario's name. Each event there has its date, version, where it came from, the publisher and Mirage's signature. Your other devices and the team do not see this history.
 
 ## When a site changes: repairs
 

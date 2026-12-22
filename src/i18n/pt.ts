@@ -5,12 +5,20 @@ import type { ContentUi } from "./content.js";
 import type { DemoStrings } from "./demos.js";
 import type { LandingStrings } from "./landing.js";
 import type { Strings, WaitlistPages } from "./strings.js";
-import { count, FREE_CLOUD_PROFILES, FREE_PROFILES, PACK_GB, PACK_PROFILES } from "./plan-figures.js";
+import {
+  count,
+  FREE_CLOUD_PROFILES,
+  FREE_PROFILES,
+  PACK_GB,
+  PACK_PROFILES,
+  TRIAL_GB,
+  trialDays,
+} from "./plan-figures.js";
 
 export const PT_STRINGS: Pick<Strings, "meta" | "nav" | "footer" | "legal"> = {
   meta: {
     title: "Mirage Browser: navegador antidetect com perfis criptografados",
-    description: `Perfis de navegador isolados para equipes e automação. Sincronização na nuvem com criptografia de ponta a ponta, ${count("pt", FREE_PROFILES, { one: "perfil grátis", other: "perfis grátis" })} com todos os recursos, API e MCP para agentes de IA.`,
+    description: `Perfis de navegador isolados para equipes e automação. Sincronização na nuvem com criptografia de ponta a ponta, ${count("pt", FREE_PROFILES, { one: "perfil grátis", other: "perfis grátis" })} com API e MCP para agentes de IA.`,
     ogLocale: "pt_BR",
   },
   nav: {
@@ -69,7 +77,7 @@ export const PT_LANDING: Pick<LandingStrings, "nav" | "tour"> = {
     theme: { label: "Tema do aplicativo", dark: "Escuro", light: "Claro" },
     kicker: "Dentro do aplicativo",
     title: "É aqui que você vai trabalhar",
-    lead: "Telas reais da versão atual. Nomes, proxies e endereços são dados de demonstração. O aplicativo ainda não tem português, por isso as telas estão em inglês.",
+    lead: "Telas reais da versão atual. Nomes, proxies e endereços são dados de demonstração.",
     screens: {
       profiles: {
         title: "Perfis",
@@ -232,8 +240,7 @@ export const PT_CONTENT: Partial<ContentUi> = {
   copy: "Copiar",
   copied: "Copiado",
   inApp: "No app",
-  inAppNote:
-    "Telas da versão atual com dados de demonstração, não um mock-up. O app ainda não está em português.",
+  inAppNote: "Telas da versão atual com dados de demonstração, não um mock-up.",
   updated: "Atualizado em {date}",
   cta: "Entrar na lista de espera",
   ctaNote: "O Mirage Browser está em alfa fechado. As versões são enviadas por convite.",
@@ -296,7 +303,7 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
   hero: {
     badge: "Em desenvolvimento · alfa fechado em breve",
     title: "Navegador antidetect para centenas de perfis. Chaves só com você.",
-    lead: `O Mirage Browser é um navegador antidetect para equipes e automação: perfis isolados em um núcleo baseado no Firefox, sincronização na nuvem com criptografia de ponta a ponta, um plano gratuito com ${count("pt", FREE_PROFILES, { one: "perfil", other: "perfis" })} e todos os recursos, e API e servidor MCP para agentes de IA desde o primeiro dia.`,
+    lead: `O Mirage Browser é um navegador antidetect para equipes e automação: perfis isolados em um núcleo baseado no Firefox, sincronização na nuvem com criptografia de ponta a ponta, um plano gratuito com ${count("pt", FREE_PROFILES, { one: "perfil", other: "perfis" })}, e API e servidor MCP para agentes de IA desde o primeiro dia.`,
     primary: "Entrar na lista de espera",
     secondary: "Ver preços",
     note: "Primeiro macOS e Linux, Windows depois. Basta um email para se inscrever.",
@@ -325,7 +332,7 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
         text: "Repita as ações de uma janela em dezenas de perfis, embutido no núcleo do navegador e não acoplado como extensão.",
       },
       {
-        title: "Gravador de sessões Blackbox",
+        title: "Gravador de sessões Caixa-preta",
         text: "Veja depois o que aconteceu em um perfil: um registro criptografado de páginas, cliques e erros de rede, guardado onde você escolher.",
       },
     ],
@@ -386,7 +393,7 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
   pricing: {
     title: "Preços",
     metaDescription: `Planos e limites do Mirage Browser: plano gratuito com ${count("pt", FREE_PROFILES, { one: "perfil", other: "perfis" })}, Pro com perfis ilimitados, Team e Agency, lugares, complementos, pagamento em cripto.`,
-    lead: `O Free cobre ${count("pt", FREE_PROFILES, { one: "perfil", other: "perfis" })} com todos os recursos. Você paga só pela escala: mais perfis, nuvem, pessoas e navegadores em paralelo. Preços preliminares; serão fixados antes do beta público.`,
+    lead: `O Free cobre ${count("pt", FREE_PROFILES, { one: "perfil", other: "perfis" })} e tudo o que você precisa para trabalhar por conta própria. Você paga pela escala: mais perfis, nuvem, pessoas e navegadores em paralelo. Preços preliminares; serão fixados antes do beta público.`,
     perMonth: "/ mês",
     yearly: "cobrança anual",
     onRequest: "Sob consulta",
@@ -408,7 +415,7 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
     days: "{n} dias",
     yes: "Sim",
     no: "Não",
-    trial: "Toda conta nova pode experimentar o Team por {days} dias, sem cartão.",
+    trial: `Com o email confirmado, ative o Team por ${trialDays("pt")} em Configurações → Plano e pagamento: uma vez por endereço e sem cartão. Durante o teste a nuvem guarda ${TRIAL_GB} GB, como no Pro.`,
     allLimits: "Todos os limites, complementos e pagamento",
     addonsTitle: "Complementos",
     addonsLead: "Aumente a capacidade de um plano pago sem passar para o próximo.",
@@ -421,11 +428,11 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
       workspace_1: "+1 espaço de trabalho de equipe",
       seat_1: "+1 lugar (uma pessoa em todos os seus espaços de equipe)",
     },
-    addonCap: "Até {n} no {plan}: acima disso, o próximo plano sai mais barato.",
+    addonCap: "Até {n} no {plan}: com {n}, o {next} já sai mais barato.",
     limitsTitle: "Todos os limites por plano",
     payForTitle: "O que você paga",
     payForLead:
-      "Todos os recursos funcionam em todos os planos, inclusive no Free. Os planos pagos dão espaço para crescer.",
+      "O Free inclui tudo o que você precisa para trabalhar por conta própria. Os planos pagos dão espaço para crescer, e o Team acrescenta pessoas e papéis próprios.",
     payFor: [
       {
         title: "Perfis",
@@ -747,7 +754,7 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
         "Membros que podem abrir o perfil",
       ],
       [
-        "Gravações Blackbox",
+        "Gravações da caixa-preta",
         "Não, ficam no seu dispositivo",
         "Criptografadas no seu dispositivo",
         "Só você, nesse dispositivo",
@@ -811,7 +818,7 @@ export const PT_LANDING_MAIN: Omit<LandingStrings, "nav" | "tour"> = {
     { title: "Criptografado no seu dispositivo", text: "Nossos servidores guardam só texto cifrado" },
     {
       title: `${count("pt", FREE_PROFILES, { one: "perfil grátis", other: "perfis grátis" })}`,
-      text: "Com todos os recursos, a API e o MCP",
+      text: "Com a API local e o MCP",
     },
     { title: "API em todos os planos", text: "Playwright, SDK, CLI e MCP" },
     { title: "Primeiro macOS e Linux", text: "Windows depois. Perfis locais funcionam sem conta" },
@@ -825,13 +832,16 @@ export const PT_LANDING_MAIN: Omit<LandingStrings, "nav" | "tour"> = {
         name: "Plataformas",
         value: "Agora macOS 12+, Ubuntu 22.04+ e outros Linux x64; Windows 10 e 11 depois",
       },
-      { name: "Planos", value: "Free, Pro, Team, Agency. 14 dias de Team para toda conta nova" },
+      {
+        name: "Planos",
+        value: `Free, Pro, Team, Agency. Team grátis por ${trialDays("pt")}: o teste é ativado no app`,
+      },
       { name: "Status", value: "Alfa fechado por convite. Downloads públicos abrem com o beta" },
     ],
   },
   features: {
     kicker: "O que há dentro",
-    tags: ["Criptografia", "Plano gratuito", "Automação", "Agentes de IA", "Sincronizador", "Blackbox"],
+    tags: ["Criptografia", "Plano gratuito", "Automação", "Agentes de IA", "Sincronizador", "Caixa-preta"],
     all: "Cada recurso na sua própria página",
     tryKicker: "Experimente aqui",
   },

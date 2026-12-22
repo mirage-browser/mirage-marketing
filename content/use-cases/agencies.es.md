@@ -21,7 +21,7 @@ Los perfiles viven en un espacio de trabajo del equipo. Un compañero abre un pe
 |---|---|
 | Roles | Deciden quién puede crear, editar, iniciar y compartir perfiles. Los roles flexibles empiezan en el plan Team |
 | Carpetas y etiquetas | Agrupan perfiles por cliente o proyecto y dan acceso por carpeta |
-| Grabador Blackbox | Un registro cifrado de páginas, clics y errores de red de una sesión, si lo activas |
+| Grabador Caja negra | Un registro cifrado de páginas, clics y errores de red de una sesión, si lo activas |
 
 ## ¿Puede Mirage leer las sesiones de nuestros clientes?
 

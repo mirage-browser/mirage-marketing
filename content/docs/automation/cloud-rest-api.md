@@ -1,6 +1,6 @@
 ---
 title: Cloud REST API with integration keys
-description: Let Zapier, Make, n8n or curl list your cloud profiles, label them and start or stop them on your own devices, without the app and without access to profile content.
+description: Let Zapier, Make, n8n or curl list, label, start and stop your cloud profiles on your own devices, without access to profile content.
 ---
 
 An integration key (`mrgi_…`) lets a no-code platform or a plain `curl` call the Mirage server directly. The key sees the list of cloud profiles of one workspace and where each one runs, sets labels and, if you allow it, starts and stops profiles on devices you choose. It never opens profile content: names, proxies, fingerprints and cookies stay encrypted, and the server cannot read them.

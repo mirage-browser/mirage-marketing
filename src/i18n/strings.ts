@@ -8,12 +8,20 @@ import type { Platform, UseCase } from "../lib/waitlist/types.js";
 import { ES_MAIN, ES_PAGES, ES_STRINGS } from "./es.js";
 import { PT_MAIN, PT_PAGES, PT_STRINGS } from "./pt.js";
 import { UK_EXTRA, UK_PAGES, UK_STRINGS } from "./uk.js";
-import { count, FREE_CLOUD_PROFILES, FREE_PROFILES, PACK_GB, PACK_PROFILES } from "./plan-figures.js";
+import {
+  count,
+  FREE_CLOUD_PROFILES,
+  FREE_PROFILES,
+  PACK_GB,
+  PACK_PROFILES,
+  TRIAL_GB,
+  trialDays,
+} from "./plan-figures.js";
 
 const en = {
   meta: {
     title: "Mirage Browser: antidetect browser with encrypted profiles",
-    description: `Isolated browser profiles for teams and automation. End-to-end encrypted cloud sync, ${count("en", FREE_PROFILES, { one: "free profile", other: "free profiles" })} with every feature, API and MCP for AI agents.`,
+    description: `Isolated browser profiles for teams and automation. End-to-end encrypted cloud sync, ${count("en", FREE_PROFILES, { one: "free profile", other: "free profiles" })} with the API and MCP for AI agents.`,
     ogLocale: "en_US",
   },
   nav: {
@@ -37,7 +45,7 @@ const en = {
   hero: {
     badge: "In development · closed alpha soon",
     title: "Antidetect browser for hundreds of profiles. Keys only you hold.",
-    lead: `Mirage Browser is an antidetect browser for teams and automation: isolated profiles on a Firefox-based core, end-to-end encrypted cloud sync, a free plan with ${count("en", FREE_PROFILES, { one: "profile", other: "profiles" })} and every feature, and an API and MCP server for AI agents from day one.`,
+    lead: `Mirage Browser is an antidetect browser for teams and automation: isolated profiles on a Firefox-based core, end-to-end encrypted cloud sync, a free plan with ${count("en", FREE_PROFILES, { one: "profile", other: "profiles" })}, and an API and MCP server for AI agents from day one.`,
     primary: "Join the waitlist",
     secondary: "See pricing",
     note: "macOS and Linux first, Windows later. Sign up with just an email.",
@@ -66,7 +74,7 @@ const en = {
         text: "Repeat one window's actions across dozens of profiles, built into the browser core rather than bolted on as an extension.",
       },
       {
-        title: "Blackbox session recorder",
+        title: "Black Box session recorder",
         text: "See what happened in a profile after the fact: an encrypted record of pages, clicks and network errors, stored where you choose.",
       },
     ],
@@ -124,7 +132,7 @@ const en = {
   pricing: {
     title: "Pricing",
     metaDescription: `Mirage Browser plans and limits: a free plan with ${count("en", FREE_PROFILES, { one: "profile", other: "profiles" })}, Pro with unlimited profiles, Team and Agency, seats, add-ons, payment in crypto.`,
-    lead: `Free covers ${count("en", FREE_PROFILES, { one: "profile", other: "profiles" })} with every feature. You pay only for scale: more profiles, cloud, people and parallel browsers. Prices are preliminary and fixed before the public beta.`,
+    lead: `Free covers ${count("en", FREE_PROFILES, { one: "profile", other: "profiles" })} and everything you need to work alone. You pay for scale: more profiles, cloud, people and parallel browsers. Prices are preliminary and fixed before the public beta.`,
     perMonth: "/ month",
     yearly: "billed yearly",
     onRequest: "On request",
@@ -146,7 +154,7 @@ const en = {
     days: "{n} days",
     yes: "Yes",
     no: "No",
-    trial: "Every new account can try Team for {days} days, no card required.",
+    trial: `After you confirm your email, turn on Team for ${trialDays("en")} in Settings → Plan and billing: once per address, no card required. During the trial cloud storage is ${TRIAL_GB} GB, as on Pro.`,
     allLimits: "All limits, add-ons and payment",
     addonsTitle: "Add-ons",
     addonsLead: "Add capacity to a paid plan without moving to the next one.",
@@ -159,10 +167,11 @@ const en = {
       workspace_1: "+1 team workspace",
       seat_1: "+1 seat (a person across all your team workspaces)",
     } satisfies Record<AddonKind, string>,
-    addonCap: "Up to {n} on {plan}: past that the next plan is cheaper.",
+    addonCap: "Up to {n} on {plan}: at {n}, {next} already costs less.",
     limitsTitle: "All limits by plan",
     payForTitle: "What you pay for",
-    payForLead: "Every feature works on every plan, including Free. Paid plans add room to grow.",
+    payForLead:
+      "Free has everything you need to work alone. Paid plans add room to grow, and Team adds people and roles of your own.",
     payFor: [
       {
         title: "Profiles",
@@ -527,7 +536,7 @@ const en = {
         "Members who can run the profile",
       ],
       [
-        "Blackbox recordings",
+        "Black Box recordings",
         "No, they stay on your device",
         "Encrypted on your device",
         "Only you, on that device",
@@ -616,7 +625,7 @@ export type WaitlistPages = Pick<Strings["pages"], "checkEmail" | "confirm" | "u
 const ru: Strings = {
   meta: {
     title: "Mirage Browser: антидетект-браузер с зашифрованными профилями",
-    description: `Изолированные браузерные профили для команд и автоматизации. Облачная синхронизация со сквозным шифрованием, ${count("ru", FREE_PROFILES, { one: "профиль", few: "профиля", many: "профилей", other: "профиля" })} бесплатно со всеми функциями, API и MCP для ИИ-агентов.`,
+    description: `Изолированные браузерные профили для команд и автоматизации. Облачная синхронизация со сквозным шифрованием, ${count("ru", FREE_PROFILES, { one: "профиль", few: "профиля", many: "профилей", other: "профиля" })} бесплатно, API и MCP для ИИ-агентов.`,
     ogLocale: "ru_RU",
   },
   nav: {
@@ -639,7 +648,7 @@ const ru: Strings = {
   hero: {
     badge: "В разработке · скоро закрытая альфа",
     title: "Антидетект-браузер для сотен профилей. Ключи только у вас.",
-    lead: `Mirage Browser — антидетект-браузер для команд и автоматизации: изолированные профили на ядре на базе Firefox, облачная синхронизация со сквозным шифрованием, бесплатный тариф на ${count("ru", FREE_PROFILES, { one: "профиль", few: "профиля", many: "профилей", other: "профиля" })} со всеми функциями, API и MCP-сервер для ИИ-агентов с первого дня.`,
+    lead: `Mirage Browser — антидетект-браузер для команд и автоматизации: изолированные профили на ядре на базе Firefox, облачная синхронизация со сквозным шифрованием, бесплатный тариф на ${count("ru", FREE_PROFILES, { one: "профиль", few: "профиля", many: "профилей", other: "профиля" })}, API и MCP-сервер для ИИ-агентов с первого дня.`,
     primary: "Записаться в лист ожидания",
     secondary: "Посмотреть тарифы",
     note: "Сначала macOS и Linux, Windows позже. Для регистрации достаточно почты.",
@@ -726,7 +735,7 @@ const ru: Strings = {
   pricing: {
     title: "Тарифы",
     metaDescription: `Тарифы и лимиты Mirage Browser: бесплатный тариф на ${count("ru", FREE_PROFILES, { one: "профиль", few: "профиля", many: "профилей", other: "профиля" })}, Pro с профилями без лимита, Team и Agency, места, аддоны, оплата криптовалютой.`,
-    lead: `Free — ${count("ru", FREE_PROFILES, { one: "профиль", few: "профиля", many: "профилей", other: "профиля" })} со всеми функциями. Платите только за масштаб: больше профилей, облака, людей и параллельных браузеров. Цены предварительные и фиксируются перед публичной бетой.`,
+    lead: `Free — ${count("ru", FREE_PROFILES, { one: "профиль", few: "профиля", many: "профилей", other: "профиля" })} и всё, что нужно для работы в одиночку. Платите за масштаб: больше профилей, облака, людей и параллельных браузеров. Цены предварительные и фиксируются перед публичной бетой.`,
     perMonth: "/ мес",
     yearly: "при оплате за год",
     onRequest: "По запросу",
@@ -748,7 +757,7 @@ const ru: Strings = {
     days: "{n} дн.",
     yes: "Да",
     no: "Нет",
-    trial: "Каждый новый аккаунт может попробовать Team {days} дней без карты.",
+    trial: `После подтверждения почты Team можно включить на ${trialDays("ru")} в «Настройки → Тариф и оплата»: один раз на адрес, без карты. Облако в пробе — ${TRIAL_GB} ГБ, как на Pro.`,
     allLimits: "Все лимиты, аддоны и оплата",
     addonsTitle: "Аддоны",
     addonsLead: "Добавьте ёмкость к платному тарифу, не переходя на следующий.",
@@ -761,10 +770,11 @@ const ru: Strings = {
       workspace_1: "+1 командное рабочее пространство",
       seat_1: "+1 место (человек во всех ваших командных пространствах)",
     },
-    addonCap: "На {plan} до {n} штук: дальше следующий тариф выгоднее.",
+    addonCap: "На {plan} до {n} штук: при {n} штуках {next} уже дешевле.",
     limitsTitle: "Все лимиты по тарифам",
     payForTitle: "За что вы платите",
-    payForLead: "Все функции работают на всех тарифах, включая Free. Платные тарифы дают место для роста.",
+    payForLead:
+      "На Free есть всё, что нужно для работы в одиночку. Платные тарифы дают место для роста, а с Team появляются коллеги и свои роли.",
     payFor: [
       {
         title: "Профили",

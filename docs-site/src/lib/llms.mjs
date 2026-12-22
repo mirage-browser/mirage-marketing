@@ -2,6 +2,8 @@
 // read them to learn an API; search crawlers do not, so the marketing site has none.
 // Format: https://llmstxt.org — an H1, a one-line summary in a quote, then sections of links.
 
+import { splitLocale } from "./locales.ts";
+
 /** Sidebar groups by the first path segment of a page id; other pages are "Start". */
 const SECTIONS = [
   ["", "Start"],
@@ -21,12 +23,9 @@ export function pageUrl(siteUrl, id) {
   return new URL(`/docs/${path}`, siteUrl).href;
 }
 
-/** Folders of translated pages (Starlight locales other than the root); they repeat the English content. */
-const TRANSLATIONS = ["ru"];
-
-/** English pages only. */
+/** English pages only: the translations repeat them. */
 export function englishPages(pages) {
-  return pages.filter((p) => !TRANSLATIONS.some((l) => p.id === l || p.id.startsWith(`${l}/`)));
+  return pages.filter((p) => splitLocale(p.id).locale === null);
 }
 
 /** A section's own overview page has the folder's name as its id ("automation"), its pages "automation/…". */

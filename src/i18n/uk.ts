@@ -7,12 +7,20 @@ import type { ContentUi } from "./content.js";
 import type { DemoStrings } from "./demos.js";
 import type { LandingStrings } from "./landing.js";
 import type { Strings, WaitlistPages } from "./strings.js";
-import { count, FREE_CLOUD_PROFILES, FREE_PROFILES, PACK_GB, PACK_PROFILES } from "./plan-figures.js";
+import {
+  count,
+  FREE_CLOUD_PROFILES,
+  FREE_PROFILES,
+  PACK_GB,
+  PACK_PROFILES,
+  TRIAL_GB,
+  trialDays,
+} from "./plan-figures.js";
 
 export const UK_STRINGS: Omit<Strings, "roadmap" | "pages" | "telemetry"> = {
   meta: {
     title: "Mirage Browser: антидетект-браузер із зашифрованими профілями",
-    description: `Ізольовані профілі браузера для команд і автоматизації. Наскрізно зашифрована хмарна синхронізація, ${count("uk", FREE_PROFILES, { one: "безплатний профіль", few: "безплатні профілі", many: "безплатних профілів", other: "безплатного профілю" })} з усіма функціями, API та MCP для ШІ-агентів.`,
+    description: `Ізольовані профілі браузера для команд і автоматизації. Наскрізно зашифрована хмарна синхронізація, ${count("uk", FREE_PROFILES, { one: "безплатний профіль", few: "безплатні профілі", many: "безплатних профілів", other: "безплатного профілю" })}, API та MCP для ШІ-агентів.`,
     ogLocale: "uk_UA",
   },
   nav: {
@@ -35,7 +43,7 @@ export const UK_STRINGS: Omit<Strings, "roadmap" | "pages" | "telemetry"> = {
   hero: {
     badge: "У розробці · скоро закрита альфа",
     title: "Антидетект-браузер для сотень профілів. Ключі тільки у вас.",
-    lead: `Mirage Browser — антидетект-браузер для команд і автоматизації: ізольовані профілі на ядрі Firefox, наскрізно зашифрована хмарна синхронізація, безплатний тариф на ${count("uk", FREE_PROFILES, { one: "профіль", few: "профілі", many: "профілів", other: "профілю" })} з усіма функціями, а також API і MCP-сервер для ШІ-агентів з першого дня.`,
+    lead: `Mirage Browser — антидетект-браузер для команд і автоматизації: ізольовані профілі на ядрі Firefox, наскрізно зашифрована хмарна синхронізація, безплатний тариф на ${count("uk", FREE_PROFILES, { one: "профіль", few: "профілі", many: "профілів", other: "профілю" })}, а також API і MCP-сервер для ШІ-агентів з першого дня.`,
     primary: "До листа очікування",
     secondary: "Дивитися тарифи",
     note: "Спершу macOS і Linux, Windows пізніше. Для запису достатньо email.",
@@ -64,7 +72,7 @@ export const UK_STRINGS: Omit<Strings, "roadmap" | "pages" | "telemetry"> = {
         text: "Повторюйте дії одного вікна в десятках профілів. Він вбудований у ядро браузера, а не прикручений розширенням.",
       },
       {
-        title: "Blackbox: запис сесій",
+        title: "«Чорна скринька»: запис сесій",
         text: "Дізнайтеся постфактум, що сталося в профілі: зашифрований запис сторінок, кліків і мережевих помилок там, де ви обрали.",
       },
     ],
@@ -122,7 +130,7 @@ export const UK_STRINGS: Omit<Strings, "roadmap" | "pages" | "telemetry"> = {
   pricing: {
     title: "Тарифи",
     metaDescription: `Тарифи й ліміти Mirage Browser: безплатний тариф на ${count("uk", FREE_PROFILES, { one: "профіль", few: "профілі", many: "профілів", other: "профілю" })}, Pro з необмеженими профілями, Team і Agency, місця, пакети, оплата криптовалютою.`,
-    lead: `Free — ${count("uk", FREE_PROFILES, { one: "профіль", few: "профілі", many: "профілів", other: "профілю" })} з усіма функціями. Платите лише за масштаб: більше профілів, хмари, людей і паралельних браузерів. Ціни попередні, їх зафіксуємо до публічної бети.`,
+    lead: `Free — ${count("uk", FREE_PROFILES, { one: "профіль", few: "профілі", many: "профілів", other: "профілю" })} і все, що потрібно для роботи наодинці. Платите за масштаб: більше профілів, хмари, людей і паралельних браузерів. Ціни попередні, їх зафіксуємо до публічної бети.`,
     perMonth: "/ місяць",
     yearly: "при оплаті за рік",
     onRequest: "За запитом",
@@ -144,7 +152,7 @@ export const UK_STRINGS: Omit<Strings, "roadmap" | "pages" | "telemetry"> = {
     days: "{n} дн.",
     yes: "Так",
     no: "Ні",
-    trial: "Кожен новий акаунт може спробувати Team {days} днів, без картки.",
+    trial: `Після підтвердження пошти Team можна ввімкнути на ${trialDays("uk")} у «Налаштування → Тариф і оплата»: один раз на адресу, без картки. Хмара в пробному періоді — ${TRIAL_GB} ГБ, як на Pro.`,
     allLimits: "Усі ліміти, пакети та оплата",
     addonsTitle: "Пакети",
     addonsLead: "Додайте ємність до платного тарифу, не переходячи на наступний.",
@@ -157,11 +165,11 @@ export const UK_STRINGS: Omit<Strings, "roadmap" | "pages" | "telemetry"> = {
       workspace_1: "+1 командний простір",
       seat_1: "+1 місце (людина в усіх ваших командних просторах)",
     } satisfies Record<AddonKind, string>,
-    addonCap: "До {n} на {plan}: далі наступний тариф дешевший.",
+    addonCap: "До {n} на {plan}: при {n} штуках {next} вже дешевший.",
     limitsTitle: "Усі ліміти за тарифами",
     payForTitle: "За що ви платите",
     payForLead:
-      "Усі функції працюють на всіх тарифах, зокрема на Free. Платні тарифи дають місце для зростання.",
+      "На Free є все, що потрібно для роботи наодинці. Платні тарифи дають місце для зростання, а з Team з’являються колеги та власні ролі.",
     payFor: [
       {
         title: "Профілі",
@@ -414,7 +422,7 @@ export const UK_STRINGS: Omit<Strings, "roadmap" | "pages" | "telemetry"> = {
         "Учасники, які можуть запускати профіль",
       ],
       [
-        "Записи Blackbox",
+        "Записи «Чорної скриньки»",
         "Ні, вони залишаються на вашому пристрої",
         "Зашифровані на вашому пристрої",
         "Лише ви, на цьому пристрої",
@@ -500,7 +508,7 @@ export const UK_LANDING: LandingStrings = {
     { title: "Шифрування на пристрої", text: "Наші сервери зберігають лише шифротекст" },
     {
       title: `${count("uk", FREE_PROFILES, { one: "безплатний профіль", few: "безплатні профілі", many: "безплатних профілів", other: "безплатного профілю" })}`,
-      text: "З усіма функціями, API і MCP",
+      text: "З локальним API і MCP",
     },
     { title: "API на кожному тарифі", text: "Playwright, SDK, CLI і MCP" },
     { title: "Спершу macOS і Linux", text: "Windows пізніше. Локальні профілі працюють без акаунта" },
@@ -596,14 +604,14 @@ export const UK_LANDING: LandingStrings = {
       },
       {
         name: "Тарифи",
-        value: "Free, Pro, Team, Agency. 14 днів Team для кожного нового акаунта",
+        value: `Free, Pro, Team, Agency. Team безплатно на ${trialDays("uk")}: пробний період вмикається в застосунку`,
       },
       { name: "Статус", value: "Закрита альфа за запрошеннями. Публічні завантаження відкриються з бетою" },
     ],
   },
   features: {
     kicker: "Що всередині",
-    tags: ["Шифрування", "Безплатний тариф", "Автоматизація", "ШІ-агенти", "Синхронізатор", "Blackbox"],
+    tags: ["Шифрування", "Безплатний тариф", "Автоматизація", "ШІ-агенти", "Синхронізатор", "Чорна скринька"],
     all: "Кожна можливість на окремій сторінці",
     tryKicker: "Спробуйте тут",
   },
@@ -675,11 +683,11 @@ export const UK_LANDING: LandingStrings = {
       local: "Необмежено локальних профілів",
       cloud: "{n} хмарних профілів",
       cloudUnlimited: "Хмарні профілі за договором",
-      seats: "{n} місць включено",
+      seats: "Місць включено: {n}",
       seatOne: "Для однієї людини",
       api: "{n} паралельних браузерів API/MCP",
       apiUnlimited: "Браузери API/MCP за договором",
-      workspaces: "{n} робочих просторів",
+      workspaces: "Робочих просторів: {n}",
       workspacesUnlimited: "Необмежено робочих просторів",
       roles: "Власні ролі та права",
     },

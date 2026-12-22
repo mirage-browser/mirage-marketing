@@ -19,9 +19,9 @@ A sessão de trabalho, nada mais. O colega abre o perfil e já está logado, com
 
 | Papel | Pessoa típica | Perfis |
 |---|---|---|
-| Manager | Líder da equipe | Todos, pode gerenciar |
-| Member | Gerente de contas | Só os que recebeu, pode editar |
-| Viewer | Cliente ou auditor | Só os que recebeu, somente leitura |
+| Gerente | Líder da equipe | Todos, pode gerenciar |
+| Membro | Gerente de contas | Só os que recebeu, pode editar |
+| Leitor | Cliente ou auditor | Só os que recebeu, somente leitura |
 
 ## Como convido alguém com segurança?
 

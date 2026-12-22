@@ -35,7 +35,7 @@ Inicie um perfil a partir de um script pela Local API e conecte o Playwright a e
 
 ## Como uma equipe compartilha configurações de teste?
 
-Coloque os perfis regionais num espaço de trabalho da equipe. Todo testador abre o mesmo perfil com as mesmas configurações, então um relatório de bug diz "perfil DE desktop" em vez de uma lista de configurações. O gravador Blackbox pode guardar um registro criptografado da sessão, com páginas, cliques e erros de rede, para anexar ao relatório.
+Coloque os perfis regionais num espaço de trabalho da equipe. Todo testador abre o mesmo perfil com as mesmas configurações, então um relatório de bug diz "perfil DE desktop" em vez de uma lista de configurações. O gravador Caixa-preta pode guardar um registro criptografado da sessão, com páginas, cliques e erros de rede, para anexar ao relatório.
 
 ## Quais são os limites?
 

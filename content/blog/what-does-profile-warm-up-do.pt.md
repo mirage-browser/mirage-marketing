@@ -52,9 +52,9 @@ O aquecimento funciona melhor como um pequeno passo de higiene ao lado de uma [i
 
 Você pode configurar um aquecimento em menos de um minuto sem escrever código, ou embutir o mesmo passo `browse` nos seus próprios [cenários sem código](/features/no-code-scenarios/):
 
-1. Abra **Automation › Scenarios** e escolha **Warm up**.
-2. Escolha um **Set of sites** pronto por nicho (como notícias, compras ou tecnologia) ou cole **My list**, uma URL por linha.
-3. Configure o intervalo aleatório de permanência (`seconds` até `maxSeconds`), **Links per site** e **Accept cookie banners**.
+1. Abra **Automação › Cenários** e escolha **Aquecer**.
+2. Escolha um **Conjunto de sites** pronto por nicho (como notícias, compras ou tecnologia) ou cole **Minha lista**, uma URL por linha.
+3. Configure o intervalo aleatório de permanência (`seconds` até `maxSeconds`), **Links por site** e **Aceitar banners de cookies**.
 4. Selecione os perfis, a concorrência e um agendamento diário opcional.
 
 Por baixo dos panos, o Mirage grava o aquecimento como JSON simples `mirage.scenario` (passos `open` + `browse`), ou você pode reproduzir a mesma rolagem e pausas em TypeScript/Python com `humanize(page)` no SDK.

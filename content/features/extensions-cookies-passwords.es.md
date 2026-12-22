@@ -11,11 +11,11 @@ demo: "none"
 
 ## ¿Cómo funciona la biblioteca de extensiones?
 
-1. Abre **Extensions** y pulsa **Add**: busca en Firefox Add-ons, pega un enlace o elige un archivo `.xpi`.
-2. En el menú de la extensión elige **Install into profiles…** y apunta a todos los perfiles, una carpeta, una etiqueta o perfiles elegidos.
-3. Los perfiles en marcha la reciben en su siguiente inicio. **Remove from profiles…** la quita de nuevo.
+1. Abre **Extensiones** y pulsa **Añadir**: busca en Firefox Add-ons, pega un enlace o elige un archivo `.xpi`.
+2. En el menú de la extensión elige **Instalar en perfiles…** y apunta a todos los perfiles, una carpeta, una etiqueta o perfiles elegidos.
+3. Los perfiles en marcha la reciben en su siguiente inicio. **Quitar de perfiles…** la quita de nuevo.
 
-Las extensiones de Firefox Add-ons pueden actualizarse solas con **Auto-update**. Las plantillas pueden incluir extensiones, para que cada perfil nuevo empiece con las que necesitas. Los perfiles Chrome aceptan extensiones de Chrome; mira [núcleos de navegador](/features/browser-cores/).
+Las extensiones de Firefox Add-ons pueden actualizarse solas con **Actualización automática**. Las plantillas pueden incluir extensiones, para que cada perfil nuevo empiece con las que necesitas. Los perfiles Chrome aceptan extensiones de Chrome; mira [núcleos de navegador](/features/browser-cores/).
 
 ## ¿Toda extensión es buena idea?
 
@@ -23,7 +23,7 @@ No. Algunos sitios pueden detectar extensiones instaladas, así que instala solo
 
 ## ¿Cómo importo cookies en muchos perfiles?
 
-Selecciona los perfiles y elige **More › Import cookies…**. Pega cookies o elige archivos; el formato se reconoce solo:
+Selecciona los perfiles y elige **Más › Importar cookies…**. Pega cookies o elige archivos; el formato se reconoce solo:
 
 | Formato | Origen típico |
 |---|---|
@@ -31,7 +31,7 @@ Selecciona los perfiles y elige **More › Import cookies…**. Pega cookies o e
 | `cookies.txt` de Netscape | curl, wget, muchos exportadores |
 | Base64 | Otras herramientas que empaquetan cookies |
 
-Varios archivos van a los perfiles cuyos nombres coinciden con los nombres de archivo: `Client A.json` al perfil **Client A**. Elige **Add to existing** o **Replace all cookies**. Los registros rotos se saltan y se cuentan.
+Varios archivos van a los perfiles cuyos nombres coinciden con los nombres de archivo: `Client A.json` al perfil **Client A**. Elige **Añadir a las existentes** o **Reemplazar todas las cookies**. Los registros rotos se saltan y se cuentan.
 
 Desde un script:
 
@@ -42,7 +42,7 @@ mirage cookies export "Client A" --format netscape --domain example.com -o clien
 
 ## ¿Cómo llevo contraseñas guardadas a un perfil?
 
-Inicia el perfil, abre su **Saved passwords** y elige **Import from CSV…**. Funcionan las exportaciones de Firefox, Chrome, Edge, Bitwarden, 1Password, KeePass y otros gestores de contraseñas. Los inicios de sesión van directamente al navegador del perfil; las filas sin dirección o sin contraseña se saltan y se cuentan.
+Inicia el perfil, abre su **Contraseñas guardadas** y elige **Importar desde CSV…**. Funcionan las exportaciones de Firefox, Chrome, Edge, Bitwarden, 1Password, KeePass y otros gestores de contraseñas. Los inicios de sesión van directamente al navegador del perfil; las filas sin dirección o sin contraseña se saltan y se cuentan.
 
 ## ¿Es seguro pasar archivos de cookies?
 

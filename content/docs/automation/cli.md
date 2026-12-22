@@ -1,6 +1,6 @@
 ---
 title: Command line
-description: Use the mirage command to list, start and stop profiles, import proxies and install the right Playwright.
+description: The mirage command lists, starts and stops profiles, changes their launch settings, manages proxies and extensions, and installs the right Playwright.
 ---
 
 `mirage` works with the [Local API](/docs/automation/) of the running app. It needs a key *for Scripts and SDK*.
@@ -42,6 +42,28 @@ mirage tags list
 
 A profile is named by its id or its exact name; folders and tags by id or name. `profiles delete` refuses a running profile: stop it first.
 
+### Links, marks and storage
+
+```sh
+mirage profiles open-urls "Shop 1" https://example.com/ https://example.org/   # new tabs, the profile must run
+mirage profiles mark "Shop 1" "checkout failed"      # a mark in the profile's Black Box recording
+mirage profiles set-storage "Shop 1" cloud           # or local; --workspace <id> for a team
+```
+
+`open-urls` takes http(s) links and `about:blank`, up to 50, and they pass the [site rules](/docs/automation/scenarios/#site-rules) like any link a key opens. `mark` needs recording turned on for the profile. `set-storage cloud` needs Mirage signed in with cloud sync on.
+
+### Launch settings
+
+```sh
+mirage profiles settings "Shop 1"                    # what the next start uses
+mirage profiles update "Shop 1" --webrtc disabled --timezone Europe/Berlin --locale de-DE
+mirage profiles update "Shop 1" --start-url https://example.com/ --images off --video off
+mirage profiles update "Shop 1" --timezone auto --clear-start-urls --proxy-pool mobile
+mirage profiles update "Shop 1" --settings '{"geolocation": {"latitude": 52.52, "longitude": 13.4}}'
+```
+
+`auto` takes the time zone or language from the proxy. `--proxy-pool <tag>` gives each launch a free proxy with that tag, `none` goes back to the profile's own proxy. `--images off` and `--video off` save paid proxy traffic. `--protect` protects the profile from deletion; only Mirage turns that off. `--settings` takes any launch settings as JSON (inline, a file or `-` for stdin) in the shape of the Local API's `settings`; the single flags apply on top.
+
 ## Cookies
 
 ```sh
@@ -57,9 +79,38 @@ Imported cookies reach a running browser at once, a stopped one at its next star
 ```sh
 mirage proxies import list.txt --type socks5 --tag de   # one proxy per line, "-" reads stdin
 mirage proxies list --status dead
-mirage proxies check <proxy-id>
+mirage proxies check "Mobile DE"
 mirage proxies delete <proxy-id> --replace-with <other-id>
 ```
+
+```sh
+mirage proxies create - --name "Mobile DE" --tag mobile < proxy.txt   # socks5://user:pass@host:port
+printf "%s" "$CHANGE_IP_URL" | mirage proxies create socks5://host:1080 --change-ip-url - --rotate-every 30
+mirage proxies create ssh://deploy@ssh.example:22 --key-file ~/.ssh/id_ed25519 --host-key SHA256:…
+mirage proxies create --tunnel office.conf --name "Office VPN"         # WireGuard, vless:// or Xray JSON
+mirage proxies get "Mobile DE"
+mirage proxies update "Mobile DE" - < new-proxy.txt                     # a URL replaces address and login
+mirage proxies update "Mobile DE" --rotate-on-launch on --change-ip-url none
+mirage proxies change-ip "Mobile DE"                                    # call the link, then check
+```
+
+A proxy is named by its id or its exact name. A proxy URL with a password on the command line is visible to other users of the computer in the process list: pass `-` and give it on stdin. The same goes for a change-IP link, which usually holds the provider's key: `--change-ip-url -` reads it from stdin (only one of the two can come from stdin in one command), and one written out works with a warning. The SSH key's passphrase comes from `MIRAGE_SSH_PASSPHRASE`. Mirage never prints a stored password, key or change-IP link: `get` shows only whether one is stored. `create`, `update` and `change-ip` need a key with *Change proxies* that is not limited to some profiles.
+
+## Extensions
+
+```sh
+mirage extensions add ublock-origin                      # a Firefox Add-ons page, slug or id
+mirage extensions add <chrome-web-store-page-or-id> --browser chrome
+mirage extensions search "password manager"
+mirage extensions install "uBlock Origin" "Shop 1" "Shop 2"
+mirage extensions of-profile "Shop 1"
+mirage extensions uninstall "uBlock Origin" "Shop 2"
+mirage extensions auto-update "uBlock Origin" on
+mirage extensions update "uBlock Origin"                 # the newest store version now
+mirage extensions remove "uBlock Origin"                 # from the library and every profile
+```
+
+An extension is named by its library id, its exact name or its own id. A running profile gets an installed or removed extension at its next start. Changes need a key that may change profiles and is not limited to some profiles; a profile under an agent policy keeps its extensions. A new version that may reach more sites or data waits until you allow it in the app, and the CLI says so.
 
 ## Playwright
 
