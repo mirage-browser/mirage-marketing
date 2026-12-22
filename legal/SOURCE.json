@@ -8,9 +8,9 @@
   },
   "dpa": {
     "en": {
-      "version": "0.1.1",
-      "updated": "2026-12-20",
-      "sha256": "8c81e0458700ced20e66cd6894809b4ec75e7a49560485016fe692cbac44ad62"
+      "version": "0.1.2",
+      "updated": "2026-12-22",
+      "sha256": "518bc9b03d5417f0f417e647ed429e826db22df8e985f884ff381371a84b958c"
     }
   },
   "open-source": {
