@@ -1,5 +1,5 @@
-// Screenshots of the desktop app (public/app/<lang>/, made by scripts/app-shots.py). The app speaks
-// English, Russian and Ukrainian; pages in other languages show the English screens.
+// Screenshots of the desktop app (public/app/<lang>/, made by scripts/app-shots.py), in every language of
+// the site.
 import type { Locale } from "./locales.js";
 
 /** A whole 1440×900 window. */
@@ -59,7 +59,6 @@ export const FEATURE_SHOTS: Partial<Record<string, readonly CropShot[]>> = {
   webhooks: ["integrations"],
 };
 
-const APP_LANGUAGES: readonly Locale[] = ["en", "ru", "uk"];
 const kebab = (name: string): string => name.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
 
 export interface ShotImage {
@@ -79,9 +78,8 @@ export function shotImage(
   crop: boolean,
   theme: ShotTheme = "dark",
 ): ShotImage {
-  const lang = APP_LANGUAGES.includes(locale) ? locale : "en";
   const [width, height] = crop ? CROPS[name as CropShot] : [1440, 900];
-  const base = `/app/${lang}/${kebab(name)}${crop ? "-crop" : ""}${theme === "light" ? "-light" : ""}`;
+  const base = `/app/${locale}/${kebab(name)}${crop ? "-crop" : ""}${theme === "light" ? "-light" : ""}`;
   return {
     src: `${base}-${width}.webp`,
     srcset: `${base}-${width}.webp ${width}w, ${base}-${width * 2}.webp ${width * 2}w`,

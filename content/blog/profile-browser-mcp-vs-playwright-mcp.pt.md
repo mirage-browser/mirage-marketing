@@ -38,17 +38,17 @@ Um host MCP como Claude Desktop ou Cursor pode perguntar antes de chamar `click`
 
 O Mirage coloca essa aplicação de regras dentro do próprio navegador:
 
-- **Perfis sem política continuam fechados**: um agente só vê perfis com política atribuída em **Agents › Policies**.
-- **Fronteiras de domínio e ação**: cada perfil define **Allowed domains**, limites de taxa, abas e sessão, e regras *allow / ask / deny* para pagamentos, credenciais, envio de mensagens, exportação de sessão, autorização de apps, concessões de acesso, uploads, downloads e exclusão.
-- **Aprovações deliberadas**: cartões em **Agents › Approvals** mostram ação, site e objetivo declarado do agente; pagamentos, credenciais e concessões de acesso exigem segurar o botão por um segundo e expiram em cinco minutos.
+- **Perfis sem política continuam fechados**: um agente só vê perfis com política atribuída em **Agentes › Políticas**.
+- **Fronteiras de domínio e ação**: cada perfil define **Domínios permitidos**, limites de taxa, abas e sessão, e regras *Permitir / Perguntar / Negar* para pagamentos, credenciais, envio de mensagens, exportação de sessão, autorização de apps, concessões de acesso, uploads, downloads e exclusão.
+- **Aprovações deliberadas**: cartões em **Agentes › Aprovações** mostram ação, site e objetivo declarado do agente; pagamentos, credenciais e concessões de acesso exigem segurar o botão por um segundo e expiram em cinco minutos.
 - **Modo protegido**: enquanto um agente está conectado, requisições que alteram estado enviadas por scripts da página esperam aprovação, enquanto leituras conhecidas passam.
-- **Trilha completa de auditoria**: **Agents › Journal** registra cada chamada de ferramenta e decisão, incluindo passos negados.
+- **Trilha completa de auditoria**: **Agentes › Registro** registra cada chamada de ferramenta e decisão, incluindo passos negados.
 
 ## Como se comparam a colaboração em equipe e a sincronização?
 
 Com o Playwright MCP, um perfil persistente vive como um diretório no disco de um desenvolvedor. Passar essa sessão para um colega significa enviar cookies ou credenciais manualmente, e duas pessoas abrindo a mesma pasta correm o risco de sobrescrever o estado da sessão.
 
-No Mirage, perfis na nuvem usam [sincronização na nuvem com criptografia de ponta a ponta](/features/cloud-sync/) com chaves mantidas nos seus dispositivos. Com o [acesso de equipe](/features/team-access/), você atribui papéis (`Manager`, `Member`, `Viewer`) a pastas e perfis específicos, garante apenas uma sessão ativa por vez e deixa um agente trabalhar num perfil compartilhado enquanto colegas auditam o diário ou intervêm quando um cartão de aprovação aguarda.
+No Mirage, perfis na nuvem usam [sincronização na nuvem com criptografia de ponta a ponta](/features/cloud-sync/) com chaves mantidas nos seus dispositivos. Com o [acesso de equipe](/features/team-access/), você atribui papéis (Gerente, Membro, Leitor) a pastas e perfis específicos, garante apenas uma sessão ativa por vez e deixa um agente trabalhar num perfil compartilhado enquanto colegas auditam o diário ou intervêm quando um cartão de aprovação aguarda.
 
 ## Quando o Playwright MCP basta e quando você precisa de perfis isolados?
 

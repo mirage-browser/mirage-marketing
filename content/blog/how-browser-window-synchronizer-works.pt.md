@@ -36,14 +36,14 @@ Quando um sincronizador do SO erra um botão, ele não tem como notar e segue cl
 
 Dentro do núcleo do navegador, cada ação na janela líder mapeia para um elemento no Document Object Model (DOM), uma rolagem, digitação em um campo focado ou um evento de aba. As janelas seguidoras localizam o alvo equivalente na própria página sem depender de coordenadas de tela.
 
-No Mirage, você escolhe uma janela **Leading** e marca em **Windows** as que vão acompanhar. Pode organizá-las em **Grid** ou **Cascade** para que a mesma largura mantenha a rolagem uniforme, ou deixá-las empilhadas em qualquer canto. Perfis Firefox e Chrome podem até participar da mesma sessão.
+No Mirage, você escolhe uma janela **Líder** e marca em **Janelas** as que vão acompanhar. Pode organizá-las em **Grade** ou **Cascata** para que a mesma largura mantenha a rolagem uniforme, ou deixá-las empilhadas em qualquer canto. Perfis Firefox e Chrome podem até participar da mesma sessão.
 
 ## Por que pausas aleatórias e pausas automáticas em erro importam?
 
 Duas proteções evitam que sessões sincronizadas pareçam robóticas ou corrompam páginas:
 
 1. **Intervalo de pausa aleatória.** Antes de repetir cada ação, cada janela seguidora espera um atraso aleatório dentro do intervalo definido, para que dez perfis não cliquem no mesmo botão no mesmo milissegundo.
-2. **Pausar em vez de adivinhar.** Se uma janela não encontra o elemento, falha ao abrir uma aba, um diálogo aguarda resposta ou o navegador recusa a ação, essa janela pausa e mostra o motivo. Você escolhe **Retry**, **Skip step**, **Resume** ou **Exclude** sem interromper o resto do lote.
+2. **Pausar em vez de adivinhar.** Se uma janela não encontra o elemento, falha ao abrir uma aba, um diálogo aguarda resposta ou o navegador recusa a ação, essa janela pausa e mostra o motivo. Você escolhe **Tentar novamente**, **Pular passo**, **Continuar** ou **Excluir da sincronização** sem interromper o resto do lote.
 
 No Mirage, a pausa automática quando uma janela não consegue acompanhar não pode ser desligada — nenhuma janela clica às cegas.
 
@@ -51,7 +51,7 @@ No Mirage, a pausa automática quando uma janela não consegue acompanhar não p
 
 A clonagem de teclado do SO digita exatamente os mesmos caracteres em todas as janelas. A sincronização no núcleo quebra a digitação idêntica quando um formulário pede dados únicos por perfil — como nomes, endereços ou termos de busca diferentes.
 
-Com **A different text in every window**, você clica em um campo na janela líder, cola uma lista de linhas (uma por janela seguidora) e pressiona **Type**. Cada janela recebe sua própria string no campo mirado.
+Com **Texto para as janelas**, você clica em um campo na janela líder, cola uma lista de linhas (uma por janela seguidora) e pressiona **Digitar o grupo 1**. Cada janela recebe sua própria string no campo mirado.
 
 ## Quando usar um sincronizador em vez de blocos sem código ou código?
 

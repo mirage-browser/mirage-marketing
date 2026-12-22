@@ -32,7 +32,7 @@ Para permitir tanto la sincronización multidispositivo como los permisos de equ
 
 Como el servidor no puede entregar claves de descifrado cuando inicias sesión en un segundo ordenador, un dispositivo nuevo empieza sin confianza hasta que lo autorizas de una de estas dos formas:
 
-- **Código de verificación del dispositivo**: el ordenador nuevo muestra un código que comparas y confirmas en un ordenador ya de confianza en **Settings › Account** (**Devices waiting for approval**). Comparar los códigos confirma que apruebas el equipo que tienes delante y no la sesión de un atacante.
+- **Código de verificación del dispositivo**: el ordenador nuevo muestra un código que comparas y confirmas en un ordenador ya de confianza en **Ajustes › Cuenta** (**Dispositivos pendientes de aprobación**). Comparar los códigos confirma que apruebas el equipo que tienes delante y no la sesión de un atacante.
 - **Frase de recuperación de 24 palabras**: se genera una sola vez en tu dispositivo al activar la sincronización en la nube y nunca se envía a Mirage. Introducir las 24 palabras dentro de los 15 minutos posteriores al inicio de sesión restaura tus claves si pierdes todos los dispositivos de confianza.
 
 Si pierdes tanto todos tus dispositivos de confianza como la frase de recuperación de 24 palabras, nadie —tampoco Mirage— puede descifrar tus perfiles en la nube. Los perfiles solo locales en tu ordenador no se ven afectados.

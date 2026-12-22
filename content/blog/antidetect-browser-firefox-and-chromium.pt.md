@@ -39,7 +39,7 @@ O motor é escolhido quando o perfil é criado e não pode ser trocado depois. U
 
 Com honestidade: ele não foi lançado. O aplicativo está pronto para ele: perfis, inicialização, proxies, gravações, o agente e as conexões do Puppeteer foram feitos para os dois motores. O núcleo em si precisa ser compilado a partir do código-fonte com nossas mudanças e passar nos testes em Linux, Windows e macOS. Até lá, todos os perfis do Mirage rodam no Firefox, e um fluxo que não vive sem extensões do Chrome ou Puppeteer ainda precisa de um produto baseado em Chromium.
 
-Quando o núcleo for lançado, o campo **Browser** em **New profile** oferecerá Chrome, e o primeiro perfil Chrome baixará o núcleo em segundo plano.
+Quando o núcleo for lançado, o campo **Navegador** em **Novo perfil** oferecerá Chrome, e o primeiro perfil Chrome baixará o núcleo em segundo plano.
 
 ## Qual núcleo escolher quando os dois estiverem disponíveis?
 

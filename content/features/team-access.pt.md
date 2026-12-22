@@ -15,31 +15,31 @@ Sincronização na nuvem ligada e o plano Team ou superior; veja os [preços](/p
 
 ## Como convido alguém?
 
-1. Abra **Team** e pressione **New team**. O nome é criptografado: só os membros o veem.
-2. Escolha **Invite someone**, depois **By link** ou **By email**, e um papel.
+1. Abra **Equipe** e pressione **Nova equipe**. O nome é criptografado: só os membros o veem.
+2. Escolha **Convidar alguém**, depois **Por link** ou **Por e-mail**, e um papel.
 3. Envie o link por um canal em que você confia. Quem abrir primeiro entra, e o seu app confere as chaves dessa pessoa automaticamente.
-4. Num convite por e-mail, peça que a pessoa leia o número de segurança no app dela e pressione **Give access** só se ele bater exatamente.
+4. Num convite por e-mail, peça que a pessoa leia o número de segurança no app dela e pressione **Dar acesso** só se ele bater exatamente.
 
 ## Quais papéis existem?
 
 | Papel | Perfis | Proxies | Automação | Membros | Cobrança |
 |---|---|---|---|---|---|
-| Owner | Gerencia | Gerencia | Gerencia | Gerencia | Gerencia |
-| Admin | Gerencia | Gerencia | Gerencia | Gerencia | Vê |
-| Manager | Gerencia | Gerencia | Edita | Vê | Nada |
-| Member | Edita, onde recebeu acesso | Vê | Edita | Vê | Nada |
-| Viewer | Vê, onde recebeu acesso | Nada | Nada | Vê | Nada |
+| Proprietário | Gerencia | Gerencia | Gerencia | Gerencia | Gerencia |
+| Administrador | Gerencia | Gerencia | Gerencia | Gerencia | Vê |
+| Gerente | Gerencia | Gerencia | Edita | Vê | Nada |
+| Membro | Edita, onde recebeu acesso | Vê | Edita | Vê | Nada |
+| Leitor | Vê, onde recebeu acesso | Nada | Nada | Vê | Nada |
 
 Em planos com papéis próprios, um papel personalizado define ver, editar, gerenciar ou nada por seção: perfis, proxies, extensões, automação, membros, cobrança, diário e configurações.
 
 ## Como limito alguém a alguns perfis?
 
-Membros e observadores trabalham só com os perfis e pastas dados a eles; donos, admins e gerentes veem todos. Além disso, um papel pode limitar o que um membro faz com um perfil da equipe:
+Membros e leitores trabalham só com os perfis e pastas dados a eles; proprietários, administradores e gerentes veem todos. Além disso, um papel pode limitar o que um membro faz com um perfil da equipe:
 
 - abri-lo sem as senhas salvas;
 - iniciá-lo só à mão, para que scripts e agentes de IA não o controlem.
 
-O Mirage avisa o membro quando um limite assim se aplica. Para dar um perfil à equipe, selecione-o na página Profiles e escolha **More › Share with team**.
+O Mirage avisa o membro quando um limite assim se aplica. Para dar um perfil à equipe, selecione-o na página **Perfis** e escolha **Mais › Compartilhar com a equipe**.
 
 ## O que a criptografia significa para uma equipe?
 
@@ -47,7 +47,7 @@ O servidor guarda dados da equipe que não consegue ler. Um membro que pode abri
 
 ## O que acontece quando alguém sai?
 
-**Remove** tira o acesso na hora e troca a chave da equipe, então tudo o que for salvo depois fica fechado para a pessoa. Dados que ela já tinha no dispositivo não são retomados por nenhum software, então troque as senhas das contas importantes.
+**Remover** tira o acesso na hora e troca a chave da equipe, então tudo o que for salvo depois fica fechado para a pessoa. Dados que ela já tinha no dispositivo não são retomados por nenhum software, então troque as senhas das contas importantes.
 
 ## Dois membros podem abrir um perfil ao mesmo tempo?
 

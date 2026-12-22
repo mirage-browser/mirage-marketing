@@ -45,7 +45,7 @@ In Mirage, turning on [session recordings](/features/session-recordings/) captur
 - **Moments**: automatically flagged turning points plus manual hotkey marks (`Ctrl+Shift+M` / `Cmd+Shift+M`) with a screenshot attached.
 - **Requests and Connections**: full HTTP requests and WebSocket traffic filterable by host, method or error status.
 - **Page activity**: console warnings, runtime exceptions and browser dialogs (`alert`, `confirm`).
-- **Screenshot and Page replay**: visual screen capture alongside a static DOM rebuild from recorded markup so you can inspect the exact selectors that existed at the moment of failure.
+- **Screenshot and Page playback**: visual screen capture alongside a static DOM rebuild from recorded markup so you can inspect the exact selectors that existed at the moment of failure.
 - **API tab**: groups requests into normalized endpoints (replacing IDs with `{id}`, `{uuid}`, `{token}`) and lets you run **Compare with recording** to see which endpoints appeared, vanished or changed status.
 
 Because every recording is encrypted with your device's key, it never leaves your computer and opens only on the machine that captured it.
@@ -54,7 +54,7 @@ Because every recording is encrypted with your device's key, it never leaves you
 
 1. **Check the run log first** to get the exact timestamp and failing step or selector.
 2. **Open the Blackbox recording** around that timestamp and inspect **Moments** and **Screenshot** to see whether a modal, CAPTCHA, redirect or blank screen was visible.
-3. **Inspect Page replay** if the page loaded but the click missed—verify whether the element's role, label or CSS class changed.
+3. **Inspect Page playback** if the page loaded but the click missed—verify whether the element's role, label or CSS class changed.
 4. **Filter Requests by `4xx`/`5xx`** or check **Connections** for dropped WebSockets and stalled proxy handshakes.
 5. **Run Compare with recording** on the **API** tab against a prior healthy run to spot changed endpoints or HTTP status regressions.
 

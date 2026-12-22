@@ -53,7 +53,7 @@ mirage proxies check "$PROXY_ID" --json
 mirage profiles update "$PROFILE_ID" --proxy "$BACKUP_PROXY_ID"
 ```
 
-Cuando n8n corre junto a Mirage en el mismo equipo o runner, un nodo **Execute Command** puede invocar comandos de la CLI `mirage`, o un nodo **HTTP Request** puede llamar a la Local API en `127.0.0.1` con una clave API acotada para que un proxy caído o un escenario completado activen la siguiente acción automáticamente.
+Cuando n8n corre junto a Mirage en el mismo equipo o runner, un nodo **Execute Command** puede invocar comandos de la CLI `mirage`, o un nodo **Solicitud HTTP** puede llamar a la Local API en `127.0.0.1` con una clave API acotada para que un proxy caído o un escenario completado activen la siguiente acción automáticamente.
 
 ## ¿De dónde salen estos datos?
 

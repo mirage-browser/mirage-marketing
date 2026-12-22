@@ -77,7 +77,7 @@ export const PT_LANDING: Pick<LandingStrings, "nav" | "tour"> = {
     theme: { label: "Tema do aplicativo", dark: "Escuro", light: "Claro" },
     kicker: "Dentro do aplicativo",
     title: "É aqui que você vai trabalhar",
-    lead: "Telas reais da versão atual. Nomes, proxies e endereços são dados de demonstração. O aplicativo ainda não tem português, por isso as telas estão em inglês.",
+    lead: "Telas reais da versão atual. Nomes, proxies e endereços são dados de demonstração.",
     screens: {
       profiles: {
         title: "Perfis",
@@ -240,8 +240,7 @@ export const PT_CONTENT: Partial<ContentUi> = {
   copy: "Copiar",
   copied: "Copiado",
   inApp: "No app",
-  inAppNote:
-    "Telas da versão atual com dados de demonstração, não um mock-up. O app ainda não está em português.",
+  inAppNote: "Telas da versão atual com dados de demonstração, não um mock-up.",
   updated: "Atualizado em {date}",
   cta: "Entrar na lista de espera",
   ctaNote: "O Mirage Browser está em alfa fechado. As versões são enviadas por convite.",

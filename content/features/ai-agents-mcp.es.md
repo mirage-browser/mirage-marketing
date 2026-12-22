@@ -11,9 +11,9 @@ demo: "mcp"
 
 ## ¿Cómo conecto un agente?
 
-1. En Mirage abre **Agents › Connect** y elige **Connect agent apps**. La clave se queda en la carpeta de datos de Mirage y nunca va a los ajustes del agente.
-2. En **Agents › Policies**, asigna una política a cada perfil que el agente pueda usar. Un perfil sin política está cerrado a los agentes.
-3. Añade Mirage a tu cliente. **Agents › Connect** muestra la ruta exacta en tu equipo.
+1. En Mirage abre **Agentes › Conexión** y elige **Conectar aplicaciones de agentes**. La clave se queda en la carpeta de datos de Mirage y nunca va a los ajustes del agente.
+2. En **Agentes › Políticas**, asigna una política a cada perfil que el agente pueda usar. Un perfil sin política está cerrado a los agentes.
+3. Añade Mirage a tu cliente. **Agentes › Conexión** muestra la ruta exacta en tu equipo.
 
 Claude Code:
 
@@ -51,15 +51,15 @@ Los clics y la escritura se mueven como los de una persona, y el texto de la pá
 
 | Plantilla | Clics y escritura | Acciones arriesgadas | Modo protegido |
 |---|---|---|---|
-| Careful | Sí | Pregunta; descargas permitidas; subidas y borrado denegados | Activado |
-| Read only | No | Denegadas | Activado |
-| Full access | Sí | Permitidas | Desactivado |
+| Prudente | Sí | Pregunta; descargas permitidas; subidas y borrado denegados | Activado |
+| Solo lectura | No | Denegadas | Activado |
+| Acceso total | Sí | Permitidas | Desactivado |
 
-Además de la plantilla: **Allowed domains** (`*.example.com` incluye subdominios), permitir, preguntar o denegar para pagos, credenciales, envío de mensajes, exportación de sesión, autorización de aplicaciones, concesión de acceso, subida, descarga y borrado, y límites de acciones por minuto, duración de sesión y pestañas.
+Además de la plantilla: **Dominios permitidos** (`*.example.com` incluye subdominios), permitir, preguntar o denegar para pagos, credenciales, envío de mensajes, exportación de sesión, autorización de aplicaciones, concesión de acceso, subida, descarga y borrado, y límites de acciones por minuto, duración de sesión y pestañas.
 
 ## ¿Cómo es una confirmación?
 
-Una tarjeta en **Agents › Approvals** muestra la acción, el sitio y el objetivo declarado por el agente. Permite o rechaza, con un motivo que el agente verá. Pagos, credenciales y concesiones de acceso se confirman uno a uno, manteniendo pulsado el botón un segundo, y se rechazan si nadie responde en cinco minutos. También puedes rechazar desde [Telegram](/features/telegram-bot/).
+Una tarjeta en **Agentes › Aprobaciones** muestra la acción, el sitio y el objetivo declarado por el agente. Permite o rechaza, con un motivo que el agente verá. Pagos, credenciales y concesiones de acceso se confirman uno a uno, manteniendo pulsado el botón un segundo, y se rechazan si nadie responde en cinco minutos. También puedes rechazar desde [Telegram](/features/telegram-bot/).
 
 ## ¿Qué es el modo protegido?
 
@@ -67,6 +67,6 @@ Un agente podría intentar que la propia página envíe una petición. En modo p
 
 ## ¿Dónde veo lo que hizo el agente?
 
-**Agents › Journal** registra cada llamada a herramienta: hora, cliente, perfil, herramienta, argumentos y decisión, incluidos los pasos denegados. Una [grabación de sesión](/features/session-recordings/) añade la pantalla y las peticiones de red.
+**Agentes › Registro** registra cada llamada a herramienta: hora, cliente, perfil, herramienta, argumentos y decisión, incluidos los pasos denegados. Una [grabación de sesión](/features/session-recordings/) añade la pantalla y las peticiones de red.
 
 Tareas de ejemplo y configuración para equipos: [navegador para agentes de IA](/use-cases/ai-agents/) y la [guía de agentes](/docs/automation/agents/).

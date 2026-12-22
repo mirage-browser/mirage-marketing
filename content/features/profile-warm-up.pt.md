@@ -21,10 +21,10 @@ Links que fazem logout, cancelam inscrição, apagam algo, abrem uma nova aba ou
 
 ## Como configuro um?
 
-1. Abra **Automation › Scenarios** e escolha **Warm up**.
-2. Escolha um **Set of sites** por nicho, como notícias, compras, tecnologia, Europa ou Ucrânia, ou digite **My list**, um site por linha.
-3. Defina quanto tempo ficar em cada site (um tempo aleatório entre dois números), **Links per site** e **Accept cookie banners**. O diálogo mostra quanto dura uma execução.
-4. Pressione **Create and choose profiles**, marque os perfis e quantos rodam ao mesmo tempo.
+1. Abra **Automação › Cenários** e escolha **Aquecer**.
+2. Escolha um **Conjunto de sites** por nicho, como notícias, compras, tecnologia, Europa ou Ucrânia, ou digite **Minha lista**, um site por linha.
+3. Defina quanto tempo ficar em cada site (um tempo aleatório entre dois números), **Links por site** e **Aceitar banners de cookies**. O diálogo mostra quanto dura uma execução.
+4. Pressione **Criar e escolher perfis**, marque os perfis e quantos rodam ao mesmo tempo.
 5. Adicione uma agenda se o aquecimento deve se repetir, por exemplo todos os dias.
 
 ## O que há dentro do cenário de aquecimento?
@@ -64,4 +64,4 @@ await human.scroll(-300);
 
 ## Como sei que uma execução de aquecimento falhou?
 
-Cada execução tem um log em **Recent runs**. Um evento `scenario.failed` pode ir para o seu [webhook](/features/webhooks/) ou para o [Telegram](/features/telegram-bot/).
+Cada execução tem um log em **Execuções recentes**. Um evento `scenario.failed` pode ir para o seu [webhook](/features/webhooks/) ou para o [Telegram](/features/telegram-bot/).

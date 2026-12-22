@@ -52,9 +52,9 @@ El calentamiento funciona mejor como un pequeño hábito de higiene junto a una 
 
 Puedes configurar un calentamiento en menos de un minuto sin escribir código, o incrustar el mismo paso `browse` en tus propios [escenarios sin código](/features/no-code-scenarios/):
 
-1. Abre **Automation › Scenarios** y elige **Warm up**.
-2. Escoge un **Set of sites** integrado por temática (noticias, compras o tecnología) o pega **My list**, una URL por línea.
-3. Configura el rango aleatorio de permanencia (`seconds` a `maxSeconds`), **Links per site** y **Accept cookie banners**.
+1. Abre **Automatización › Escenarios** y elige **Calentar**.
+2. Escoge un **Conjunto de sitios** integrado por temática (noticias, compras o tecnología) o pega **Mi lista**, una URL por línea.
+3. Configura el rango aleatorio de permanencia (`seconds` a `maxSeconds`), **Enlaces por sitio** y **Aceptar avisos de cookies**.
 4. Selecciona los perfiles, la concurrencia y una programación diaria opcional.
 
 Por debajo, Mirage guarda el calentamiento como JSON simple `mirage.scenario` (pasos `open` + `browse`), o puedes reproducir el mismo desplazamiento y pausas desde TypeScript/Python con `humanize(page)` en el SDK.

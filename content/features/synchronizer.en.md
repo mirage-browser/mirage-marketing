@@ -28,11 +28,11 @@ It pauses instead of clicking at random. This cannot be turned off. The window s
 
 ## How do I type different text in each window?
 
-Use **A different text in every window**:
+Use **Text for the windows**:
 
 1. Click a text field in the leading window.
-2. Fill in a text for each window, or paste several lines to fill them in order.
-3. Press **Type**.
+2. Fill in a text for each window under **Set per window**, or give a list with one text per line and choose **In window order** or **Shuffled**. **Random numbers** makes a number for every window.
+3. Press **Type group 1**. **Text groups** keeps the texts for the next field ready, and **Type in all** sends one text to every window.
 
 This is how you fill one form with different names, addresses or search terms in every profile.
 

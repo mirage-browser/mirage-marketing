@@ -29,7 +29,7 @@ Node 24 and pnpm 10 (`.nvmrc`, `packageManager`).
 
 ## Screens of the app
 
-`public/app/<lang>/` holds real screenshots of the desktop app (en, ru, uk; other languages use en), taken from the current build with demo data in the dark theme at 2880×1800. `scripts/app-shots.py SOURCE_DIR` turns the raw PNGs into the WebP windows and crops; `src/lib/app-shots.ts` lists them and which feature page shows which. Demo data uses neutral names and documentation IP ranges only. Retake the screens when the app's UI changes.
+`public/app/<lang>/` holds real screenshots of the desktop app in every language of the site, taken from the current build with demo data in the dark theme at 2880×1800. `scripts/app-shots.py SOURCE_DIR` turns the raw PNGs into the WebP windows and crops; `src/lib/app-shots.ts` lists them and which feature page shows which. Demo data uses neutral names and documentation IP ranges only. Retake the screens when the app's UI changes.
 
 ## Rules for copy
 

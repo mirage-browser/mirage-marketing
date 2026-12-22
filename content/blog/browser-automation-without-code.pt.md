@@ -37,7 +37,7 @@ As esperas importam tanto quanto os cliques. Um passo que espera uma URL ou um e
 
 ## Quando é hora de código?
 
-Quando você precisa ler de um banco de dados, chamar sua própria API, repetir com intervalo crescente ou rodar em muitas máquinas. Mudar não deveria significar recomeçar: uma boa ferramenta exporta os blocos como código. No Mirage **Export** escreve o cenário como Playwright para TypeScript ou Python, com a mesma busca de elementos e entrada humanizada, e um desenvolvedor continua de onde os blocos pararam.
+Quando você precisa ler de um banco de dados, chamar sua própria API, repetir com intervalo crescente ou rodar em muitas máquinas. Mudar não deveria significar recomeçar: uma boa ferramenta exporta os blocos como código. No Mirage **Exportar** escreve o cenário como Playwright para TypeScript ou Python, com a mesma busca de elementos e entrada humanizada, e um desenvolvedor continua de onde os blocos pararam.
 
 ## Onde entra um agente de IA?
 

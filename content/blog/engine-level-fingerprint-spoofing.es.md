@@ -49,7 +49,7 @@ No. Elimina un tipo de contradicciones, nada más. Algunos valores los produce t
 ## ¿Cómo veo lo que ve un sitio?
 
 1. Abre el perfil y entra en nuestra [comprobación del navegador](/check/). Muestra los valores que una página puede leer y explica cada uno.
-2. En Mirage, ejecuta **Self-check** desde el menú del perfil. **Check inside the browser** inicia el perfil y confirma que el motor aplica de verdad los valores del perfil.
+2. En Mirage, ejecuta **Autocomprobación** desde el menú del perfil. **Comprobar dentro del navegador** inicia el perfil y confirma que el motor aplica de verdad los valores del perfil.
 3. Compara el resultado con algunas páginas de prueba públicas, como CreepJS, y busca contradicciones en lugar de una sola «puntuación».
 
 ## ¿De dónde salen estos datos?

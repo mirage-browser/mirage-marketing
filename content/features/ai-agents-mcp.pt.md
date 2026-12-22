@@ -11,9 +11,9 @@ demo: "mcp"
 
 ## Como conecto um agente?
 
-1. No Mirage, abra **Agents › Connect** e escolha **Connect agent apps**. A chave fica na pasta de dados do próprio Mirage e nunca vai para as configurações do agente.
-2. Em **Agents › Policies**, atribua uma política a cada perfil que o agente pode usar. Um perfil sem política fica fechado para agentes.
-3. Adicione o Mirage ao seu cliente. **Agents › Connect** mostra o caminho exato no seu computador.
+1. No Mirage, abra **Agentes › Conectar** e escolha **Conectar aplicativos de agentes**. A chave fica na pasta de dados do próprio Mirage e nunca vai para as configurações do agente.
+2. Em **Agentes › Políticas**, atribua uma política a cada perfil que o agente pode usar. Um perfil sem política fica fechado para agentes.
+3. Adicione o Mirage ao seu cliente. **Agentes › Conectar** mostra o caminho exato no seu computador.
 
 Claude Code:
 
@@ -51,15 +51,15 @@ Cliques e digitação se movem como os de uma pessoa, e o texto da página chega
 
 | Modelo | Cliques e digitação | Ações arriscadas | Modo protegido |
 |---|---|---|---|
-| Careful | Sim | Pergunta; downloads permitidos; uploads e exclusão negados | Ligado |
-| Read only | Não | Negadas | Ligado |
-| Full access | Sim | Permitidas | Desligado |
+| Cuidadoso | Sim | Pergunta; downloads permitidos; uploads e exclusão negados | Ligado |
+| Somente leitura | Não | Negadas | Ligado |
+| Acesso total | Sim | Permitidas | Desligado |
 
-Além do modelo: **Allowed domains** (`*.example.com` inclui subdomínios), permitir, perguntar ou negar para pagamento, credenciais, envio de mensagens, exportação de sessão, autorização de apps, concessão de acesso, upload, download e exclusão, e limites de ações por minuto, duração da sessão e abas.
+Além do modelo: **Domínios permitidos** (`*.example.com` inclui subdomínios), permitir, perguntar ou negar para pagamento, credenciais, envio de mensagens, exportação de sessão, autorização de apps, concessão de acesso, upload, download e exclusão, e limites de ações por minuto, duração da sessão e abas.
 
 ## Como é uma confirmação?
 
-Um cartão em **Agents › Approvals** mostra a ação, o site e o objetivo declarado pelo agente. Permita ou recuse, com um motivo que o agente verá. Pagamentos, credenciais e concessões de acesso são confirmados um a um, segurando o botão por um segundo, e são recusados se ninguém responder em cinco minutos. Você também pode recusar pelo [Telegram](/features/telegram-bot/).
+Um cartão em **Agentes › Aprovações** mostra a ação, o site e o objetivo declarado pelo agente. Permita ou recuse, com um motivo que o agente verá. Pagamentos, credenciais e concessões de acesso são confirmados um a um, segurando o botão por um segundo, e são recusados se ninguém responder em cinco minutos. Você também pode recusar pelo [Telegram](/features/telegram-bot/).
 
 ## O que é o modo protegido?
 
@@ -67,6 +67,6 @@ Um agente poderia tentar fazer a própria página enviar uma requisição. No mo
 
 ## Onde vejo o que o agente fez?
 
-**Agents › Journal** registra cada chamada de ferramenta: hora, cliente, perfil, ferramenta, argumentos e decisão, incluindo passos negados. Uma [gravação de sessão](/features/session-recordings/) acrescenta a tela e as requisições de rede.
+**Agentes › Registro** registra cada chamada de ferramenta: hora, cliente, perfil, ferramenta, argumentos e decisão, incluindo passos negados. Uma [gravação de sessão](/features/session-recordings/) acrescenta a tela e as requisições de rede.
 
 Exemplos de tarefas e configuração para equipes: [navegador para agentes de IA](/use-cases/ai-agents/) e o [guia de agentes](/docs/automation/agents/).

@@ -16,24 +16,24 @@ Clics, escritura, desplazamiento, páginas abiertas y pestañas. Se pueden mezcl
 ## ¿Cómo inicio una sesión?
 
 1. Inicia dos o más perfiles.
-2. Abre **Synchronizer**, marca los perfiles en **Windows** y elige la ventana **Leading**.
-3. Si quieres, ordena las ventanas: **Grid** o **Cascade** en el monitor que elijas, luego **Arrange**. Las ventanas del mismo tamaño repiten el desplazamiento con más precisión.
-4. En **Repeating**, fija el rango de pausa. Cada ventana espera una pausa aleatoria en ese rango antes de cada acción, para no actuar en el mismo instante.
-5. Pulsa **Start synchronizing** y trabaja en la ventana principal.
+2. Abre **Sincronizador**, marca los perfiles en **Ventanas** y elige la ventana **Principal**.
+3. Si quieres, ordena las ventanas: **Cuadrícula** o **Cascada** en el monitor que elijas, luego **Organizar**. Las ventanas del mismo tamaño repiten el desplazamiento con más precisión.
+4. En **Repetición**, fija el rango de pausa. Cada ventana espera una pausa aleatoria en ese rango antes de cada acción, para no actuar en el mismo instante.
+5. Pulsa **Iniciar sincronización** y trabaja en la ventana principal.
 
-Un pequeño panel muestra la ventana principal, el número de acciones y las ventanas que esperan, con **Pause all windows**, **Show windows** y **Stop**.
+Un pequeño panel muestra la ventana principal, el número de acciones y las ventanas que esperan, con **Pausar todas las ventanas**, **Mostrar ventanas** y **Detener**.
 
 ## ¿Y si una ventana no puede seguir?
 
-Se pausa en lugar de hacer clic al azar. Esto no se puede desactivar. La ventana dice por qué espera: no encontró el elemento, una pestaña no se abrió, un diálogo necesita respuesta o el navegador rechazó la acción. Para cada ventana en espera eliges **Retry**, **Skip step**, **Resume** o **Exclude**.
+Se pausa en lugar de hacer clic al azar. Esto no se puede desactivar. La ventana dice por qué espera: no encontró el elemento, una pestaña no se abrió, un diálogo necesita respuesta o el navegador rechazó la acción. Para cada ventana en espera eliges **Reintentar**, **Omitir paso**, **Reanudar** o **Excluir**.
 
 ## ¿Cómo escribo un texto distinto en cada ventana?
 
-Usa **A different text in every window**:
+Usa **Texto para las ventanas**:
 
 1. Haz clic en un campo de texto de la ventana principal.
-2. Rellena un texto para cada ventana, o pega varias líneas para rellenarlas en orden.
-3. Pulsa **Type**.
+2. Rellena un texto para cada ventana en **Por ventana**, o da una lista con un texto por línea y elige **En el orden de las ventanas** o **Al azar**. **Números aleatorios** crea un número para cada ventana.
+3. Pulsa **Escribir el grupo 1**. **Grupos de texto** deja listos los textos del campo siguiente, y **Escribir en todas** envía un mismo texto a todas las ventanas.
 
 Así rellenas un formulario con nombres, direcciones o búsquedas distintas en cada perfil.
 

@@ -15,13 +15,13 @@ Mirage funciona totalmente sin conexión desde el primer inicio, incluso sin cue
 
 - **Cero metadatos en el servidor**: nada sobre los perfiles locales —ni siquiera su cantidad, horas de subida ni correo de cuenta— sale de tu equipo.
 - **E/S local rápida en disco**: abrir y cerrar perfiles toca solo el almacenamiento local, sin viajes de red ni cuotas de subida en la nube.
-- **Copias de seguridad manuales**: si quieres mover o respaldar perfiles locales, usa **Export to file…** para crear un archivo cifrado con una contraseña generada que guardas aparte.
+- **Copias de seguridad manuales**: si quieres mover o respaldar perfiles locales, usa **Exportar a un archivo…** para crear un archivo cifrado con una contraseña generada que guardas aparte.
 
 Si cierras sesión en una cuenta de Mirage, los perfiles locales permanecen intactos en tu ordenador.
 
 ## ¿Qué añaden los perfiles en la nube con cifrado de extremo a extremo?
 
-Cuando activas la sincronización en la nube y conviertes perfiles seleccionados con **More › Make cloud**, Mirage cifra cookies, almacenamiento, historial, nombres, etiquetas, notas, proxies y huellas en tu dispositivo antes de subirlos:
+Cuando activas la sincronización en la nube y conviertes perfiles seleccionados con **Más › Pasar a la nube**, Mirage cifra cookies, almacenamiento, historial, nombres, etiquetas, notas, proxies y huellas en tu dispositivo antes de subirlos:
 
 - **Paso entre dispositivos**: abre el mismo perfil en ordenadores aprobados con reserva de un dispositivo para que dos copias no sobrescriban sus cookies.
 - **Colaboración en equipo**: comparte carpetas con compañeros usando roles e invitaciones verificadas por número de seguridad en lugar de exportar archivos o enviar contraseñas.
@@ -44,7 +44,7 @@ Las cachés pesadas en perfiles de larga duración pueden acercarse al límite p
 
 ## ¿Cuándo tiene más sentido un flujo híbrido?
 
-No tienes por qué subir cada perfil a la nube. Como Mirage permite que convivan perfiles locales y en la nube en el mismo espacio —y convierte entre ambos con **Make cloud** y **Make local**—, un enfoque híbrido encaja mejor en la mayoría de flujos:
+No tienes por qué subir cada perfil a la nube. Como Mirage permite que convivan perfiles locales y en la nube en el mismo espacio —y convierte entre ambos con **Pasar a la nube** y **Pasar a local**—, un enfoque híbrido encaja mejor en la mayoría de flujos:
 
 - **Mantén solo locales**: perfiles muy sensibles de uso individual (facturación raíz, banca personal, correo principal), perfiles de un solo uso y sesiones temporales pesadas de QA o extracción que no necesitan otro dispositivo.
 - **Mantén en la nube E2EE**: perfiles activos de clientes compartidos con el equipo, perfiles que mueves entre portátil y sobremesa, y cuentas críticas donde ayuda la papelera cifrada.
@@ -54,7 +54,7 @@ No tienes por qué subir cada perfil a la nube. Como Mirage permite que convivan
 La recuperación depende de dónde vivan tus claves y copias:
 
 - **Pérdida solo local**: si falla un disco sin una exportación cifrada o copia del sistema operativo, los perfiles locales se pierden para siempre.
-- **Pérdida en la nube**: si pierdes o te roban un ordenador, elimínalo en **Settings › Account** (**Devices**) para revocar su acceso y rotar las claves, y restaura en un equipo nuevo con otro dispositivo de confianza o tu clave de recuperación de 24 palabras. Recuerda que perder todos los dispositivos de confianza y las 24 palabras deja también irrecuperables los datos de la nube.
+- **Pérdida en la nube**: si pierdes o te roban un ordenador, elimínalo en **Ajustes › Cuenta** (**Dispositivos**) para revocar su acceso y rotar las claves, y restaura en un equipo nuevo con otro dispositivo de confianza o tu clave de recuperación de 24 palabras. Recuerda que perder todos los dispositivos de confianza y las 24 palabras deja también irrecuperables los datos de la nube.
 
 Compara los detalles en [sincronización en la nube](/features/cloud-sync/) y la [página de seguridad](/security/).
 

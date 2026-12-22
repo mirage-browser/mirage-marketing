@@ -3,7 +3,7 @@ slug: "rbac-and-audit-logs-for-agency-browsers"
 title: "Como agências separam perfis de clientes com RBAC e logs de auditoria?"
 seoTitle: "RBAC e logs de auditoria para navegadores de agências"
 description: "Separe perfis de clientes da agência com pastas, papéis RBAC integrados ou próprios, reserva de sessão única, auditoria, webhooks e limites de segurança."
-answer: "Agências isolam clientes em pastas e atribuem papéis de Owner a Viewer ou permissões próprias por seção. A reserva de sessão única impede que duas pessoas sobrescrevam cookies, enquanto diários e webhooks registram eventos. Esconder proxies ou impressões digitais de um papel é regra de interface, não isolamento criptográfico."
+answer: "Agências isolam clientes em pastas e atribuem papéis de Proprietário a Leitor ou permissões próprias por seção. A reserva de sessão única impede que duas pessoas sobrescrevam cookies, enquanto diários e webhooks registram eventos. Esconder proxies ou impressões digitais de um papel é regra de interface, não isolamento criptográfico."
 published: "2026-12-09"
 updated: "2026-12-09"
 tags: ["teams", "security"]
@@ -26,13 +26,13 @@ O Mirage inclui cinco papéis integrados para espaços de equipe, além de papé
 
 | Papel | Perfis | Proxies | Automação | Membros | Cobrança |
 |---|---|---|---|---|---|
-| Owner | Manage | Manage | Manage | Manage | Manage |
-| Admin | Manage | Manage | Manage | Manage | View |
-| Manager | Manage | Manage | Edit | View | None |
-| Member | Edit atribuídos | View | Edit | View | None |
-| Viewer | View atribuídos | None | None | View | None |
+| Proprietário | Gerenciar | Gerenciar | Gerenciar | Gerenciar | Gerenciar |
+| Administrador | Gerenciar | Gerenciar | Gerenciar | Gerenciar | Ver |
+| Gerente | Gerenciar | Gerenciar | Editar | Ver | Nenhum |
+| Membro | Editar atribuídos | Ver | Editar | Ver | Nenhum |
+| Leitor | Ver atribuídos | Nenhum | Nenhum | Ver | Nenhum |
 
-Com papéis personalizados, administradores definem **None**, **View**, **Edit** ou **Manage** de forma independente em oito seções: perfis, proxies, extensões, automação, membros, cobrança, diário e configurações. Papéis também podem restringir um membro a abrir o perfil só manualmente — bloqueando scripts e agentes de IA — ou abri-lo sem senhas salvas.
+Com papéis personalizados, administradores definem **Nenhum**, **Ver**, **Editar** ou **Gerenciar** de forma independente em oito seções: perfis, proxies, extensões, automação, membros, cobrança, diário e configurações. Papéis também podem restringir um membro a abrir o perfil só manualmente — bloqueando scripts e agentes de IA — ou abri-lo sem senhas salvas.
 
 ## Como as reservas de perfil evitam colisões de cookies?
 
@@ -40,7 +40,7 @@ Dar a dois colegas acesso ao mesmo perfil de cliente cria uma condição de corr
 
 O Mirage aplica reservas de sessão única em perfis sincronizados e de equipe:
 
-1. O primeiro dispositivo que abre o perfil adquire a reserva; os colegas veem **Open on another device**.
+1. O primeiro dispositivo que abre o perfil adquire a reserva; os colegas veem **Aberto em outro dispositivo**.
 2. Enquanto o perfil está rodando, outros dispositivos não conseguem abrir uma cópia paralela.
 3. Quando o operador fecha o navegador, o Mirage envia a captura criptografada atualizada antes de liberar a reserva para o próximo colega.
 
@@ -53,7 +53,7 @@ O controle de acesso num navegador com criptografia de ponta a ponta tem um limi
 - **Limite do servidor**: os servidores do Mirage guardam apenas texto cifrado e chaves encapsuladas, então o Mirage não consegue ler perfis, proxies ou cookies de clientes.
 - **Limite de papéis dentro do app**: qualquer membro da equipe autorizado a abrir e rodar um perfil consegue descriptografar o estado dele na própria máquina, porque o núcleo do navegador precisa dos cookies reais, ajustes de proxy e valores de impressão digital para funcionar.
 
-Portanto, esconder credenciais de proxy, impressões digitais ou senhas salvas de um papel Member ou Viewer é uma **regra de interface do usuário, não isolamento criptográfico**. Trate a permissão de abrir um perfil como acesso completo de leitura aos cookies ativos daquela sessão e conceda esse direito de acordo.
+Portanto, esconder credenciais de proxy, impressões digitais ou senhas salvas de um papel Membro ou Leitor é uma **regra de interface do usuário, não isolamento criptográfico**. Trate a permissão de abrir um perfil como acesso completo de leitura aos cookies ativos daquela sessão e conceda esse direito de acordo.
 
 ## Como o diário de auditoria e os webhooks de equipe acompanham a atividade?
 

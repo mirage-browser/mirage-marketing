@@ -32,7 +32,7 @@ Para dar suporte à sincronização entre dispositivos e às permissões de equi
 
 Como o servidor não pode entregar chaves de descriptografia quando você entra num segundo computador, um dispositivo novo começa sem confiança até que você o autorize de uma de duas maneiras:
 
-- **Código de verificação do dispositivo**: o computador novo mostra um código que você compara e confirma num computador já confiável em **Settings › Account** (**Devices waiting for approval**). Comparar os códigos confirma que você aprova a máquina à sua frente, e não a sessão de um atacante.
+- **Código de verificação do dispositivo**: o computador novo mostra um código que você compara e confirma num computador já confiável em **Configurações › Conta** (**Dispositivos aguardando aprovação**). Comparar os códigos confirma que você aprova a máquina à sua frente, e não a sessão de um atacante.
 - **Frase de recuperação de 24 palavras**: gerada uma vez no seu dispositivo ao ativar a sincronização na nuvem e nunca enviada ao Mirage. Digitar as 24 palavras em até 15 minutos após entrar restaura suas chaves se todos os dispositivos confiáveis forem perdidos.
 
 Se você perder tanto todos os dispositivos confiáveis quanto a frase de recuperação de 24 palavras, ninguém — nem o Mirage — consegue descriptografar seus perfis na nuvem. Perfis apenas locais no seu computador não são afetados.

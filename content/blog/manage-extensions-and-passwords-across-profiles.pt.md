@@ -11,11 +11,11 @@ author: "Mirage Browser"
 
 ## Como uma biblioteca centralizada implanta extensões entre perfis?
 
-Instalar complementos manualmente em dezenas de janelas separadas sai de sincronia rápido. O Mirage mantém uma biblioteca central **Extensions** separada por núcleo de navegador (**Firefox** e **Chrome**) para você adicionar cada extensão uma vez e enviá-la para onde deve ir:
+Instalar complementos manualmente em dezenas de janelas separadas sai de sincronia rápido. O Mirage mantém uma biblioteca central **Extensões** separada por núcleo de navegador (**Firefox** e **Chrome**) para você adicionar cada extensão uma vez e enviá-la para onde deve ir:
 
-1. Abra **Extensions** e clique em **Add** via busca no Firefox Add-ons, link ou arquivo `.xpi` (e link da Chrome Web Store, ID de 32 letras ou `.crx`/`.zip` para perfis com núcleo Chrome).
-2. Escolha **Install into profiles…** e selecione todos os perfis, uma pasta de cliente, uma tag ou perfis específicos.
-3. Ative **Auto-update** para extensões da loja, ou anexe complementos essenciais direto a um **Template** para que cada perfil novo comece com exatamente o mesmo conjunto.
+1. Abra **Extensões** e clique em **Adicionar** via busca no Firefox Add-ons, link ou arquivo `.xpi` (e link da Chrome Web Store, ID de 32 letras ou `.crx`/`.zip` para perfis com núcleo Chrome).
+2. Escolha **Instalar em perfis…** e selecione todos os perfis, uma pasta de cliente, uma tag ou perfis específicos.
+3. Ative **Atualização automática** para extensões da loja, ou anexe complementos essenciais direto a um **Modelo** para que cada perfil novo comece com exatamente o mesmo conjunto.
 
 Perfis em execução recebem atualizações ou remoções de extensões na próxima vez que forem abertos.
 
@@ -36,7 +36,7 @@ Equipes que migram de navegadores comuns muitas vezes tentam instalar uma extens
 - **O roteamento do motor prevalece**: toda requisição de um perfil do Mirage fica travada no proxy próprio daquele perfil, então uma extensão tentando trocar proxies não consegue alterar o limite de isolamento do perfil.
 - **Metadados desalinhados no navegador**: o fuso horário, o idioma e o comportamento do WebRTC ficam alinhados ao proxy no nível do perfil, não à lista de proxies de uma extensão externa.
 
-Gerencie proxies no nível de perfil ou modelo (**Proxies by tag**) e remova extensões trocadoras de proxy da sua biblioteca.
+Gerencie proxies no nível de perfil ou modelo (**Proxies por tag**) e remova extensões trocadoras de proxy da sua biblioteca.
 
 ## Por que importar senhas de CSV em perfis isolados em vez de usar um gerenciador global?
 
@@ -45,7 +45,7 @@ Entrar numa mesma extensão de gerenciador de senhas pessoal ou da empresa em ci
 1. **Exposição de credenciais entre clientes**: um operador que abre o perfil do Cliente A pode ver ou preencher sem querer logins do Cliente B.
 2. **Estado de sincronização compartilhado**: uma extensão de senhas na nuvem mantém uma sessão autenticada ativa no seu cofre dentro de cada perfil em que roda.
 
-Em vez disso, importe credenciais por perfil direto para o armazenamento isolado do próprio navegador: abra o perfil, vá em **Saved passwords › Import from CSV…** e envie uma exportação (até 20 MB) do Firefox, Chrome, Edge, Bitwarden, 1Password ou KeePass. O Mirage grava os logins direto naquele perfil sem guardar uma cópia do CSV, e papéis de equipe podem ocultar senhas salvas de operadores que só precisam rodar a sessão.
+Em vez disso, importe credenciais por perfil direto para o armazenamento isolado do próprio navegador: abra o perfil, vá em **Senhas salvas › Importar de CSV…** e envie uma exportação (até 20 MB) do Firefox, Chrome, Edge, Bitwarden, 1Password ou KeePass. O Mirage grava os logins direto naquele perfil sem guardar uma cópia do CSV, e papéis de equipe podem ocultar senhas salvas de operadores que só precisam rodar a sessão.
 
 ## Como montar um fluxo base limpo?
 

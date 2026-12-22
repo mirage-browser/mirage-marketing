@@ -42,7 +42,7 @@ Once the profile launches, open [/check/](/check/) inside it. Confirm that the v
 
 ## How does Mirage check proxies and warn about exit IP changes?
 
-In the [Mirage proxy manager](/features/proxy-manager/), pasting a list and clicking **Check** talks to public IP services strictly through each proxy and resolves country, city, and network type (residential, mobile, or data center) against a local GeoIP database. Each proxy receives a clear state: **Working**, **Slow**, **Dead**, or **IP changed**, along with measured latency.
+In the [Mirage proxy manager](/features/proxy-manager/), pasting a list and clicking **Check** talks to public IP services strictly through each proxy and resolves country, city, and network type (residential, mobile, or data center) against a local GeoIP database. Each proxy receives a clear state: **Working**, **Slow**, **Not working**, or **IP changed**, along with measured latency.
 
 At profile launch, Mirage checks the assigned proxy automatically, retries once if it does not answer, and calls the change-IP link on mobile proxies if configured—stopping the launch instead of falling back to your real connection if the proxy stays dead. Turning on the **Last exit IP** column in your profile table also displays a warning icon whenever a proxy now exits from a different IP than on the profile's previous run.
 

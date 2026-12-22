@@ -29,7 +29,7 @@ Os sites podem notar o navegador novo e pedir que você entre de novo ou confirm
 
 A prévia conta cada um destes itens antes da importação:
 
-- senhas das contas e chaves 2FA, que você adiciona ao perfil em execução em **Saved passwords**;
+- senhas das contas e chaves 2FA, que você adiciona ao perfil em execução em **Senhas salvas**;
 - proxies rotativos gerenciados por um provedor e túneis SSH;
 - proxies do AdsPower informados só pelo número na lista de proxies do AdsPower;
 - cookies cortados pelo limite da célula do Excel, que você exporta à parte;
@@ -40,7 +40,7 @@ A prévia conta cada um destes itens antes da importação:
 ## Como migro do Dolphin Anty?
 
 1. No Dolphin Anty abra sua área pessoal, depois API, e crie um token.
-2. No Mirage abra **Profiles**, escolha **Move from Dolphin Anty or AdsPower…**, selecione Dolphin Anty e cole o token.
+2. No Mirage abra **Perfis**, escolha **Migrar de outro navegador antidetect…**, selecione Dolphin Anty e cole o token.
 3. Confira a prévia e importe.
 
 O Mirage envia o token só para a Dolphin API, usa-o uma vez e não o guarda. Ele lê até 1.000 perfis de uma vez. Perfis protegidos por senha não são lidos e são contados na prévia.

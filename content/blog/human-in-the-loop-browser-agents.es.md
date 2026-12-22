@@ -18,17 +18,17 @@ En Mirage Browser, el texto de la página llega al agente marcado como no fiable
 
 ## ¿Cómo reducen el impacto las listas de dominios y plantillas?
 
-Cada perfil que el agente pueda tocar recibe su propia política; los perfiles sin política siguen cerrados. Partir de una plantilla (**Careful**, **Read only** o **Full access**) copia sus reglas únicamente en ese perfil, de modo que endurecer una tarea nunca relaja otra.
+Cada perfil que el agente pueda tocar recibe su propia política; los perfiles sin política siguen cerrados. Partir de una plantilla (**Prudente**, **Solo lectura** o **Acceso total**) copia sus reglas únicamente en ese perfil, de modo que endurecer una tarea nunca relaja otra.
 
-1. Enumera solo los sitios necesarios para la tarea en **Allowed domains**, uno por línea: patrones con comodín como `*.example.com` incluyen subdominios.
-2. Configura **Other domains** para preguntar o denegar, evitando que un enlace suelto o una redirección lleven al agente a otro sitio.
-3. Añade topes de sesión en **Actions per minute**, **Session, minutes** y **Tabs** para que un bucle errático se detenga solo.
+1. Enumera solo los sitios necesarios para la tarea en **Dominios permitidos**, uno por línea: patrones con comodín como `*.example.com` incluyen subdominios.
+2. Configura **Otros dominios** para preguntar o denegar, evitando que un enlace suelto o una redirección lleven al agente a otro sitio.
+3. Añade topes de sesión en **Acciones por minuto**, **Sesión, minutos** y **Pestañas** para que un bucle errático se detenga solo.
 
 ## ¿Qué clases de acción deben permitir, preguntar o denegar?
 
-No toda acción merece una interrupción. La navegación rutinaria dentro de un sitio permitido debe fluir, mientras que los pasos irreversibles o sensibles se detienen en un límite. Mirage divide las acciones arriesgadas del navegador en nueve clases, cada una fijada en **allow**, **ask** o **deny**:
+No toda acción merece una interrupción. La navegación rutinaria dentro de un sitio permitido debe fluir, mientras que los pasos irreversibles o sensibles se detienen en un límite. Mirage divide las acciones arriesgadas del navegador en nueve clases, cada una fijada en **Permitir**, **Preguntar** o **Denegar**:
 
-| Clase de acción | Valor típico (Careful) | Regla recomendada en producción |
+| Clase de acción | Valor típico (Prudente) | Regla recomendada en producción |
 |---|---|---|
 | Pago | Preguntar | Preguntar (nunca autopermitir) |
 | Credenciales | Preguntar | Preguntar (nunca autopermitir) |
@@ -44,22 +44,22 @@ Cuando las acciones de bajo riesgo fluyen sin avisos constantes, las personas s�
 
 Un agente engañado por una página no siempre necesita un clic sospechoso: puede hacer que el propio JavaScript de la página envíe directamente una petición `POST`, `PUT` o `DELETE`. Las comprobaciones a nivel de clic no verían qué cambia esa petición.
 
-Con el **modo protegido** activado mientras hay un agente conectado, Mirage retiene cada petición de la página que cambia estado (cualquiera distinta de `GET`) y muestra una tarjeta con el método HTTP, el host, la ruta sin IDs y el nombre de la operación. En plataformas de anuncios y redes sociales conocidas, las peticiones de lectura pasan con normalidad mientras que acciones como lanzar una campaña o subir un presupuesto quedan siempre retenidas. Si un endpoint seguro se dispara a menudo, *Always allow this request* lo guarda en **Allowed requests** del perfil, lista que puedes vaciar en cualquier momento.
+Con el **modo protegido** activado mientras hay un agente conectado, Mirage retiene cada petición de la página que cambia estado (cualquiera distinta de `GET`) y muestra una tarjeta con el método HTTP, el host, la ruta sin IDs y el nombre de la operación. En plataformas de anuncios y redes sociales conocidas, las peticiones de lectura pasan con normalidad mientras que acciones como lanzar una campaña o subir un presupuesto quedan siempre retenidas. Si un endpoint seguro se dispara a menudo, *Permitir siempre esta solicitud* lo guarda en **Solicitudes permitidas** del perfil, lista que puedes vaciar en cualquier momento.
 
 ## ¿Cómo evitar la fatiga de aprobaciones sin frenar el trabajo real?
 
-La fatiga de aprobaciones aparece cuando cada paso menor abre un diálogo: la persona responde por inercia sin leer. Mirage separa las pausas rutinarias de los umbrales críticos en **Agents › Approvals**:
+La fatiga de aprobaciones aparece cuando cada paso menor abre un diálogo: la persona responde por inercia sin leer. Mirage separa las pausas rutinarias de los umbrales críticos en **Agentes › Aprobaciones**:
 
 - Cada tarjeta indica la **acción**, el **sitio** y el **objetivo declarado por el agente**. Pulsa `A` para permitir o `D` para rechazar con una nota que llega directo al agente.
-- Para pasos repetidos de bajo riesgo, *Allow such steps for 10 min* deja terminar la ejecución sin interrupciones continuas.
+- Para pasos repetidos de bajo riesgo, *Permitir estos pasos durante 10 min* deja terminar la ejecución sin interrupciones continuas.
 - Para **pagos, credenciales y concesiones de acceso** no hay pase de 10 minutos: cada acción se confirma una a una **manteniendo pulsado el botón durante un segundo**, forzando una pausa deliberada.
 - Cualquier solicitud sin respuesta **caduca y se rechaza automáticamente tras cinco minutos**, cerrando en modo seguro si te alejas del equipo.
 
 ## ¿Cómo cierran el ciclo las alertas de Telegram y el diario?
 
-No tienes que vigilar la ventana de escritorio mientras trabaja un agente. Conecta un [bot de Telegram](/features/telegram-bot/) para recibir avisos de pasos en espera en el móvil: cada alerta incluye el botón **Decline**, y activar **Allow agent steps from Telegram** añade **Allow once** (exigiendo nombres de sitio y perfil en los mensajes para verificar qué apruebas). Pagos, cambios de credenciales y concesiones de acceso nunca se aprueban desde Telegram; para eso debes abrir Mirage.
+No tienes que vigilar la ventana de escritorio mientras trabaja un agente. Conecta un [bot de Telegram](/features/telegram-bot/) para recibir avisos de pasos en espera en el móvil: cada alerta incluye el botón **Rechazar**, y activar **Permitir pasos de agentes desde Telegram** añade **Allow once** (exigiendo nombres de sitio y perfil en los mensajes para verificar qué apruebas). Pagos, cambios de credenciales y concesiones de acceso nunca se aprueban desde Telegram; para eso debes abrir Mirage.
 
-Cada decisión —permitida por política, retenida en **Agents › Approvals**, rechazada desde Telegram con tu nombre de Telegram o frenada por un límite— queda registrada en **Agents › Journal**. Combinar el diario con [grabaciones de sesión](/features/session-recordings/) te da el rastro exacto de pantalla y red si necesitas revisar una ejecución. Guía de ajuste: [agentes de IA y MCP](/features/ai-agents-mcp/).
+Cada decisión —permitida por política, retenida en **Agentes › Aprobaciones**, rechazada desde Telegram con tu nombre de Telegram o frenada por un límite— queda registrada en **Agentes › Registro**. Combinar el diario con [grabaciones de sesión](/features/session-recordings/) te da el rastro exacto de pantalla y red si necesitas revisar una ejecución. Guía de ajuste: [agentes de IA y MCP](/features/ai-agents-mcp/).
 
 ## ¿De dónde salen estos datos?
 
