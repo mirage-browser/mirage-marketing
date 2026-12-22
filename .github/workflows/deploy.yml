@@ -6,6 +6,10 @@ name: Deploy
 on:
   push:
     branches: [main]
+  # The changelog compares the browser core with stable Firefox at build time: without a rebuild the page
+  # would keep last month's answer.
+  schedule:
+    - cron: "23 5 * * 1"
   workflow_dispatch:
     inputs:
       indexnow_all:
@@ -80,7 +84,8 @@ jobs:
           MIRAGE_TELEGRAM_EN: ${{ vars.MIRAGE_TELEGRAM_EN }}
           MIRAGE_TELEGRAM_RU: ${{ vars.MIRAGE_TELEGRAM_RU }}
           MIRAGE_SITE_STAGE: ${{ vars.MIRAGE_SITE_STAGE }}
-          MIRAGE_RELEASE_URL: ${{ vars.MIRAGE_RELEASE_URL }}
+          # Also read for the browser core on the changelog; installers appear only with the beta stage.
+          MIRAGE_RELEASE_URL: ${{ vars.MIRAGE_RELEASE_URL || 'https://updates.mirage-browser.app' }}
           # Origin of the Cloudflare deployment with the waitlist and roadmap functions.
           MIRAGE_API_ORIGIN: ${{ vars.MIRAGE_API_ORIGIN || 'https://mirage-site-7k0.pages.dev' }}
           # DNS leak check on /check/: the probe zone and the API that reports which resolver asked.
