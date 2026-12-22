@@ -76,4 +76,4 @@ Mirage asks before typing a text longer than 500 characters. If Black Box record
 
 The pace is set under **Settings** → **Typing pace**: **Pace** and, optionally, **Characters per minute**. A profile can have its own pace in its editor; it is kept only on this device and is not part of the profile's identity.
 
-What it does not do yet: it refuses a text with line breaks for a one-line field, a disabled or read-only field, and a window that a script, an agent or a synchronizer session drives. Letters of the US keyboard layout go in as key presses; other letters, emoji and tabs go in the way an input method enters them.
+What it does not do yet: it refuses a text with line breaks for a one-line field, a disabled or read-only field, and a window that a script or an agent drives. In a synchronizer session the leading window's typing is not repeated, and a following window stops repeating the leading window until the typing ends, then catches up in order. A window's buffer is emptied when the session ends or the window leaves it. Letters of the US keyboard layout go in as key presses; other letters, emoji and tabs go in the way an input method enters them.
