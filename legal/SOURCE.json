@@ -8,23 +8,23 @@
   },
   "dpa": {
     "en": {
-      "version": "0.1.0",
-      "updated": "2026-12-09",
-      "sha256": "788ea7319dbd438bde28c97bd720b5cb918c1382819f269313bb8788bc5118ae"
+      "version": "0.1.1",
+      "updated": "2026-12-20",
+      "sha256": "8c81e0458700ced20e66cd6894809b4ec75e7a49560485016fe692cbac44ad62"
     }
   },
   "open-source": {
     "en": {
-      "version": "0.1.0",
-      "updated": "2026-12-04",
-      "sha256": "994caf94f1fdf470747f4c4954f665dfe54a4a4ffec5ff9a81b8871f9f4e647e"
+      "version": "0.1.1",
+      "updated": "2026-12-22",
+      "sha256": "6d993fa1a8ef95b76cfabf516785205107933c1d35b50b9ed070307c625d8183"
     }
   },
   "privacy": {
     "en": {
-      "version": "0.9.0",
-      "updated": "2026-12-16",
-      "sha256": "24f72b2c65f607cf1f00613f890d4dc1040f1bd6782f7f0cdb8598f57ff648e4"
+      "version": "0.9.2",
+      "updated": "2026-12-22",
+      "sha256": "b65ff4a19dedd1fff34a7eb316f58013504c823673636fbfa1124fd84b94e816"
     }
   },
   "refunds": {

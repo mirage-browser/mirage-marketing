@@ -1,7 +1,7 @@
 ---
 title: Privacy Policy
-version: 0.9.0
-updated: 2026-12-16
+version: 0.9.2
+updated: 2026-12-22
 status: draft
 ---
 
@@ -86,7 +86,7 @@ The anonymous installation id is a random number created at install time. It is 
 | Unencrypted service metadata: identifiers, sizes, revision numbers, change times | Sync, quotas, conflict resolution | Performance of contract | Together with the data |
 | Team activity log: event type, time, identifiers, IP truncated to /24 (IPv6 /48); event details are encrypted with the workspace key | Security and audit for team administrators | Performance of contract; legitimate interest | Log period of the plan (7 days to 2 years) |
 | Sign-in sessions: IP address and browser (user agent) at sign-in | Show your active sessions and spot a stolen sign-in | Performance of contract; legitimate interest | Until the session ends or is signed out |
-| Server logs: IP, time, requested address, status code, no request bodies | Security and diagnostics | Legitimate interest | 14 days |
+| Server logs: IP truncated to /24 (IPv6 /48), time, requested address, status code, no request bodies | Security and diagnostics | Legitimate interest | 14 days |
 | Abuse signals: sign-ups per IP, chargebacks, complaints | Protection against fraud and spam | Legitimate interest | Up to 12 months after the case is closed |
 
 Cloud data of inactive free accounts (no sign-in for 12 months) is removed after three email warnings sent 30, 7 and 1 days in advance. A removed cloud copy, whether above the plan limit or of an inactive account, is hidden from your devices and kept for 30 days so that it can come back; then it is deleted, unless the law requires us to keep it longer.
@@ -114,6 +114,7 @@ Some features make the app contact other services from your device; we receive n
 - checking a proxy asks an IP-echo service (api.ipify.org, icanhazip.com) through that proxy;
 - the extension library searches and downloads from Firefox Add-ons and the Chrome Web Store;
 - the app downloads the DB-IP country database from db-ip.com, which sees your device's IP address;
+- the app downloads the OpenH264 video codec from Cisco (ciscobinary.openh264.org), which sees your device's IP address;
 - moving profiles from Dolphin Anty calls its API with the token you enter;
 - your own Telegram bot, webhook addresses and other services you connect with your own API key receive what you send them.
 
