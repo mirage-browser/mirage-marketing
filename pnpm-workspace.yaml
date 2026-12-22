@@ -10,6 +10,10 @@ ignoredBuiltDependencies:
   - workerd
 # Same-major fixes for high advisories in the deploy CLIs' trees; scripts/audit.mjs gates the rest.
 overrides:
+  # svgo 4.1 (astro) asks for css-select 6, which is bound to domutils 3; no 3.x has the fix for GHSA-42h4-gpjh-8xhf
+  # and GHSA-67qx-9g9r-35qr. Drop once svgo takes css-select 7.
+  "svgo@4>css-select": ^7.0.0
+  "svgo@4>css-what": ^8.1.0
   "ws@>=8 <8.23.0": ^8.23.1
   "zod@>=4 <4.6.6": ^4.6.7
   "js-yaml@>=4 <4.3.2": ^4.3.2
