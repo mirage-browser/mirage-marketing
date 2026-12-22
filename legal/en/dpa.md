@@ -1,7 +1,7 @@
 ---
 title: Data Processing Addendum
-version: 0.1.1
-updated: 2026-12-20
+version: 0.1.2
+updated: 2026-12-22
 status: draft
 ---
 
@@ -74,7 +74,7 @@ The liability provisions of the Terms of Service apply, except where the Standar
 - **Encryption in transit and at rest.** All connections use TLS. Database backups are encrypted before they leave our server and are stored in an EU storage location with deletion lock.
 - **Access control.** Only the operator has administrative access to the servers, with key-based sign-in. Members' devices are approved by public keys; two-factor sign-in is available to every account.
 - **Minimisation.** IP addresses in the activity log and in server logs are truncated to /24 (IPv6 /48); server logs are kept for 14 days and contain no request bodies.
-- **Resilience.** Continuous database archiving, daily backups, a second copy of encrypted profile data, regular restore tests and monitoring of the service from outside the server.
+- **Resilience.** Continuous database archiving, daily backups, regular restore tests and monitoring of the service from outside the server.
 - **Organisational measures.** Changes go through review and automated tests; failures of the service, backups and restore tests raise alerts to the operator.
 
 ## Annex 3. Sub-processors
