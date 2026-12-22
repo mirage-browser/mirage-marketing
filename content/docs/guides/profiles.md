@@ -73,6 +73,18 @@ Click a profile's name to open the editor. Changes to the fingerprint, place and
 
 The editor warns about values that contradict each other. Examples are a time zone of another country than the proxy's, coordinates far from the proxy's exit, or a portrait screen. **Fix: back to auto** resets such a value. **Next launch parameters** lists exactly what the browser core receives.
 
+### Protected video (DRM)
+
+Netflix, Spotify and other services play only in a browser with DRM. A Firefox profile uses Google's Widevine for it, as an ordinary Firefox does. Mirage does not ship the module: the browser downloads it from Google when a site first asks for it, about 22 MB through the profile's proxy, and keeps it in the profile.
+
+- When the profile's OS is this computer's, on macOS and Windows, DRM works at once.
+- When it is another OS, and in every Linux profile, DRM is off at first, as in Firefox on Linux. The site gets an ordinary refusal, and the browser shows a bar with an "Enable DRM" button.
+- To turn it on or off by hand, open the browser's settings in the profile's window and find "Play DRM-controlled content" under "General". The choice stays with the profile on this computer. A new device with another OS resets it.
+
+With DRM on, any site can learn the real OS of this computer from the module, without asking you. In a profile of another OS this gives the profile away. Turn DRM on there only if you accept that.
+
+Whether a service plays, and in what quality, is up to the service. Mirage has no agreement with them.
+
 ### Preview at iPhone sizes
 
 On the **Fingerprint** tab of a Chrome profile, **iPhone size** lays pages out at an iPhone's size and pixel ratio, with touch instead of the mouse. Use it to see whether a form or a menu of your site fits a phone. The editor shows the **Page size** in CSS pixels, the **Pixel ratio** and the **Engine** that draws the page.
