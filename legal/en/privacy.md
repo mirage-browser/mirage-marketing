@@ -1,6 +1,6 @@
 ---
 title: Privacy Policy
-version: 0.9.2
+version: 0.9.3
 updated: 2026-12-22
 status: draft
 ---
@@ -115,6 +115,7 @@ Some features make the app contact other services from your device; we receive n
 - the extension library searches and downloads from Firefox Add-ons and the Chrome Web Store;
 - the app downloads the DB-IP country database from db-ip.com, which sees your device's IP address;
 - the app downloads the OpenH264 video codec from Cisco (ciscobinary.openh264.org), which sees your device's IP address;
+- if a site asks for protected video (DRM), a Firefox profile downloads Google's Widevine module from Mozilla and Google and later checks for updates of it; they see the IP address of the profile's proxy, or your device's IP address if the profile has no proxy;
 - moving profiles from Dolphin Anty calls its API with the token you enter;
 - your own Telegram bot, webhook addresses and other services you connect with your own API key receive what you send them.
 
