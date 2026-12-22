@@ -18,6 +18,13 @@
       "via": "@vercel/cli-support",
       "reason": "Deploy-only: a dependency of undici 5 in the Vercel CLI's builders (see undici); it parses multipart bodies, which `deploy --prebuilt` never receives.",
       "until": "2027-02-17"
+    },
+    {
+      "package": "domutils",
+      "via": "svgo",
+      "advisories": ["GHSA-42h4-gpjh-8xhf"],
+      "reason": "Build-only: astro optimizes our own SVG files with svgo 4.1 (latest), whose css-select 6 needs domutils ^3.2.2, and no 3.x is fixed. The advisory is about CPU time on hostile documents. Drop when svgo takes css-select 7.",
+      "until": "2027-03-01"
     }
   ]
 }
