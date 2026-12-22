@@ -58,7 +58,7 @@ docker compose up -d
 docker compose exec mirage mirage-headless key   # the API key made on first start
 ```
 
-`MIRAGE_ACCEPT_AUP` é a versão da [Política de uso aceitável](/legal/aup/) que você leu, como aquela página mostra: sem ela os perfis não iniciam. O [guia completo](/docs/automation/headless/) acrescenta limites de memória e processos e mostra como conferir a assinatura da imagem.
+Troque `vX.Y.Z` pela versão que você quer executar: não existe a tag `latest`. `MIRAGE_ACCEPT_AUP` é a versão da [Política de uso aceitável](/legal/aup/) que você leu, como aquela página mostra: sem ela os perfis não iniciam. O [guia completo](/docs/automation/headless/) acrescenta limites de memória e processos e mostra como conferir a assinatura da imagem.
 
 Para trabalhar com perfis na nuvem, entre na conta pelo executor com um código que você digita no seu próprio navegador:
 
