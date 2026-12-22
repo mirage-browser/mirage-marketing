@@ -63,6 +63,7 @@ Under **Your data**, **Download my data** saves what the Mirage server holds abo
 Under **Your data**, choose **Delete account**, type the word the dialog asks for and choose **Schedule deletion**. The account is deleted 7 days later, and you get an email with the date. Until then, **Keep my account** cancels the deletion.
 
 - Cloud copies of profiles, the plan and team memberships are deleted with the account. Profiles on this computer stay.
+- What is left of the Mirage balance is cancelled with its history. To get a top-up back, ask for the refund first (see the [Refund Policy](/legal/refunds/)).
 - A running card subscription stops renewing. Payment records are kept as long as the law requires.
 - If you own a team with other members, hand it over or remove the members first.
 - For safety, deletion works within 15 minutes after signing in. If the app asks, sign out, sign in again and ask once more.
