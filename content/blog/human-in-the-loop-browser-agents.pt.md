@@ -3,8 +3,8 @@ slug: "human-in-the-loop-browser-agents"
 title: "Como criar controles human-in-the-loop para agentes no navegador?"
 seoTitle: "Controles human-in-the-loop para agentes de navegador"
 description: "Como montar controles human-in-the-loop para um agente de navegador: domínios permitidos, classes de ação, modo protegido, trava de 1 s e Telegram."
-answer: "Controles human-in-the-loop eficazes ficam no navegador, não no prompt do modelo. Combine listas de domínios permitidos, regras por ação para gastos, credenciais e mensagens, e modo protegido para requisições da página. Exija segurar o botão por um segundo em passos críticos e expire em cinco minutos."
-updated: "2026-12-07"
+answer: "Controles human-in-the-loop eficazes ficam no navegador, não no prompt do modelo. Combine listas de domínios permitidos, regras por ação para gastos, credenciais e mensagens, e modo protegido para requisições da página. Exija segurar o botão por um segundo em passos críticos e expire em 15 minutos."
+updated: "2026-12-22"
 published: "2026-12-07"
 tags: ["ai-agents", "mcp", "security"]
 author: "Mirage Browser"
@@ -22,7 +22,8 @@ Todo perfil que o agente pode tocar recebe sua própria política; perfis sem po
 
 1. Liste apenas os sites necessários à tarefa em **Domínios permitidos**, um por linha — curingas como `*.example.com` incluem subdomínios.
 2. Defina **Outros domínios** como perguntar ou negar, para que um link perdido ou redirecionamento não leve o agente a um lugar inesperado.
-3. Adicione limites de sessão para **Ações por minuto**, **Sessão, minutos** e **Abas** para que um loop confuso pare sozinho.
+3. Deixe ligado **Perguntar antes de novos sites**: um site fora da tarefa aguarda sua permissão, e bancos e serviços de saúde conhecidos ficam fechados se não estiverem na lista.
+4. Adicione limites de sessão para **Ações por minuto**, **Sessão, minutos** e **Abas** para que um loop confuso pare sozinho.
 
 ## Quais classes de ação devem permitir, perguntar ou negar?
 
@@ -53,7 +54,7 @@ A fadiga de aprovações acontece quando todo passo menor abre uma caixa de diá
 - Cada cartão informa a **ação**, o **site** e o **objetivo declarado pelo agente**. Pressione `A` para permitir ou `D` para recusar com uma observação que volta direto para o agente.
 - Para passos repetidos de baixo risco, *Permitir passos assim por 10 min* deixa a execução terminar sem interromper a todo momento.
 - Para **pagamentos, credenciais e concessões de acesso**, não existe passe de 10 minutos: cada ação é confirmada uma por uma **segurando o botão por um segundo**, forçando uma pausa deliberada.
-- Qualquer pedido sem resposta **expira e é recusado automaticamente após cinco minutos**, falhando para o lado seguro se você se ausentar.
+- Qualquer pedido sem resposta **expira e é recusado automaticamente após 15 minutos** (uma equipe pode definir de 1 a 60), falhando para o lado seguro se você se ausentar.
 
 ## Como alertas no Telegram e o diário fecham o ciclo?
 

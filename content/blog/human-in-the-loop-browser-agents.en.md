@@ -3,8 +3,8 @@ slug: "human-in-the-loop-browser-agents"
 title: "How do you design human-in-the-loop controls for browser agents?"
 seoTitle: "Human-in-the-loop controls for browser AI agents"
 description: "How to build real human-in-the-loop gates for a browser AI agent: domain allowlists, action classes, protected mode, 1-second holds and Telegram."
-answer: "Effective human-in-the-loop controls sit in the browser, not the model prompt. Combine domain allowlists, per-action rules for spend, credentials and messaging, and protected mode for page-originated requests. Keep prompts rare, require a deliberate one-second hold for high-stakes steps, and expire unanswered requests after five minutes."
-updated: "2026-12-07"
+answer: "Effective human-in-the-loop controls sit in the browser, not the model prompt. Combine domain allowlists, per-action rules for spend, credentials and messaging, and protected mode for page-originated requests. Keep prompts rare, require a deliberate one-second hold for high-stakes steps, and expire unanswered requests after 15 minutes."
+updated: "2026-12-22"
 published: "2026-12-07"
 tags: ["ai-agents", "mcp", "security"]
 author: "Mirage Browser"
@@ -22,7 +22,8 @@ Every profile the agent may touch gets its own policy; profiles without a policy
 
 1. List only the sites the task needs under **Allowed domains**, one per line—wildcard patterns such as `*.example.com` include subdomains.
 2. Set **Other domains** to ask or deny so a stray link or redirect cannot lead the agent somewhere unexpected.
-3. Add session caps for **Actions per minute**, **Session, minutes** and **Tabs** so a confused loop stops on its own.
+3. Keep **Ask before new sites** on: a site outside the task waits for your yes, and known banks and health services stay closed unless listed.
+4. Add session caps for **Actions per minute**, **Session, minutes** and **Tabs** so a confused loop stops on its own.
 
 ## Which action classes should allow, ask or deny?
 
@@ -53,7 +54,7 @@ Approval fatigue happens when every minor step pops up a dialog: humans switch t
 - Every card states the **action**, the **site** and the **goal the agent declared**. Press `A` to allow or `D` to decline with a note that goes straight back to the agent.
 - For repeated low-risk steps, *Allow such steps for 10 min* lets the run finish without nagging you.
 - For **payments, credentials and access grants**, there is no 10-minute pass: each action is confirmed one by one by **holding the button for one second**, forcing a deliberate pause.
-- Any unanswered request **expires and declines automatically after five minutes**, failing closed rather than passing when you step away.
+- Any unanswered request **expires and declines automatically after 15 minutes** (a team can set 1 to 60), failing closed rather than passing when you step away.
 
 ## How do Telegram alerts and the journal close the loop?
 

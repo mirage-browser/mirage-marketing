@@ -71,7 +71,7 @@ Developers with the [command line](/docs/automation/cli/) can use `mirage mcp` i
 
 **Other clients** with streamable HTTP can connect directly to `http://127.0.0.1:<port>/mcp` with the header `Authorization: Bearer <key>`, using a key for AI agents from **Automation → API keys**. **Agents → Connect** shows the address. Mirage speaks both MCP revisions `2025-11-25` and `2026-07-28`, on `/mcp` and through `mirage mcp`; a client picks its own. Two `2026-07-28` clients on one key share the profiles they opened, because that revision has no sessions.
 
-Restart the client. The first time it calls Mirage, the app asks **“Cursor wants to connect to Mirage”**: choose **Allow** or **Block**. The name is what the client says about itself. Until you answer, the agent waits up to 5 minutes and cannot use any tools. You can change your answer later in **Agents → Connect**. The list there shows each client, how it connects (through the Mirage app or over HTTP), its key and its last call.
+Restart the client. The first time it calls Mirage, the app asks **“Cursor wants to connect to Mirage”**: choose **Allow** or **Block**. The name is what the client says about itself. Until you answer, the agent waits up to 5 minutes and cannot use any tools. You can change your answer later in **Agents → Connect**. On a [headless runner](/docs/automation/headless/#ai-agents) you answer on the command line instead. The list there shows each client, how it connects (through the Mirage app or over HTTP), its key and its last call.
 
 ## 3. Teach the agent how to use Mirage (optional)
 
@@ -125,19 +125,31 @@ Which tool to read a page with: `snapshot` for anything the agent will act on (i
 
 A policy is set per profile. Templates are copied, so editing one profile's policy changes only that profile.
 
-| Template | Clicks and typing | Risky actions | Protected mode |
-|---|---|---|---|
-| Careful | Yes | Ask, except downloads (allowed) and uploads and deletion (denied) | On |
-| Read only | No | Denied | On |
-| Full access | Yes | Allowed | Off |
+| Template | Clicks and typing | Risky actions | New sites | Protected mode |
+|---|---|---|---|---|
+| Careful | Yes | Ask, except downloads (allowed) and uploads and deletion (denied) | Ask | On |
+| Read only | No | Denied | Ask | On |
+| Full access | Yes | Allowed | Allowed | Off |
 
 In a policy you can also set:
 
 - **Allowed domains**, one per line; `*.example.com` includes subdomains. Empty means every domain. **Other domains**: ask or deny.
+- **Ask before new sites**: see [Sites of a task](#sites-of-a-task).
 - **Actions**: allow, ask or deny for each kind of risky step: payment, credentials, sending messages, session export, app authorization, access grants, upload, download, delete.
 - Limits for one agent session: **Actions per minute**, **Session, minutes** and **Tabs**.
 
 While an agent is connected to a profile, every download in that profile follows the **download** rule, whatever started it: a link, a script on the page or you. A denied or declined download is cancelled and nothing stays on the disk. A kept file goes to `Downloads/Mirage/<profile name>-<id>`, never over an existing file, and the journal shows where.
+
+### Sites of a task
+
+A page can try to send an agent to another site with what the agent has just read. So with **Ask before new sites** on, an agent works on the sites of its task: the one it started on and your **Allowed domains**. Going to any other site, by address, link, form, redirect or new tab, waits for your yes. The card names the new site, says whether the agent wants to read it or act on it, and lists the sites it has read before (**Data can move**). A yes covers that site in that profile until the task ends: the agent's session, or the assistant's conversation. If the agent starts by reading a page that is already open, it may read that site in that profile, and asks before it acts there.
+
+- Subdomains are separate sites; `www.` is not. For several, add `*.example.com` to **Allowed domains**.
+- Banks, payment and health services stay closed without a card. This is a list of known sites, not every one: a bank Mirage does not know gets the usual card. To let an agent there, add the domain to **Allowed domains**.
+- This computer, your local network and cloud metadata addresses are closed under every policy, **Full access** too, unless you list them.
+- With the switch off, only **Allowed domains** limits the agent. The journal still shows where data could move.
+
+Policies saved before this switch existed ask about new sites.
 
 ### Check a draft before saving
 
@@ -147,7 +159,7 @@ The summary sorts every step into one group: fewer confirmations, stricter, unch
 
 - Steps that ended in an error or the rate limit, steps without a web page address and steps refused before their effects were known are counted as not enough data. So is a step where one side would allow an action that is always confirmed (payment, credentials, session export, app authorization, access grants).
 - Navigation, held requests, downloads, keys and other tools are not covered by page rules.
-- The summary lists the limits, recording and protected mode the draft changes as not checked.
+- The summary lists the limits, recording, new sites and protected mode the draft changes as not checked.
 - The device keeps the last 5,000 journal lines of all profiles in memory, on every plan. If that memory is full, older steps of the profile may be missing, and the summary says so.
 - The check works for a lasting profile kept on this device that already has a policy. Without one, agents cannot use the profile and there is nothing to compare with.
 
@@ -173,7 +185,7 @@ The card shows the method, the host, the path without ids and, for known sites, 
 
 ## Journal
 
-**Agents → Journal** records every tool call of every agent: time, client, profile, tool, arguments and the decision, including steps the policy denied or the limit stopped. The journal stays on this device, encrypted with a key of this device. **Keep** sets how long its lines live (30 days by default, up to a year, or until cleared). **Clear journal** deletes it together with its key.
+**Agents → Journal** records every tool call of every agent: time, client, profile, tool, arguments and the decision, including steps the policy denied or the limit stopped. A step on another site after the agent has read some shows **Data can move**: from which sites to which, never what was read. The journal stays on this device, encrypted with a key of this device. **Keep** sets how long its lines live (30 days by default, up to a year, or until cleared). **Clear journal** deletes it together with its key.
 
 A line of a step that waited for you says how it was decided (in Mirage, in Telegram, in a group, under a 10‑minute pass, or with no answer in time) and after how long. A step you allowed within 2 seconds of its card showing is marked **< 2 s**: it was likely allowed without reading. Above the list, Mirage counts the steps allowed in the last 7 days and how many of them took under 2 seconds. When more than half of a profile's last 20 allowed steps, other than those confirmed one by one, were that fast, it suggests allowing such steps in the profile's policy (a domain or a remembered request) instead of confirming each one. These counts stay on this device.
 

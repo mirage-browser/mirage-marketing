@@ -71,6 +71,10 @@ No plan from Free to Agency includes company sign-in: [write to us](/support/) a
 
 A person opens the link, or chooses **Sign in through your company** on the sign-in screen and pastes it, and signs in at the company's page in the browser. Their first sign-in asks to join the team: once cloud sync is on, the Team screen shows a safety number to read out to an admin, who compares it under **Invitations** and lets the person in, as with an e-mail invitation. The team sees the address the company's provider gave, marked **Company**: the company chose it, Mirage did not confirm it.
 
+If you **Revoke** such a request, that person stays out: signing in through the company again does not ask anew. They are listed under **Invitations**, in **Refused company sign-ins**, with the name and address the provider gave. **Lift refusal** lets their next company sign-in ask to join again; the team log records it.
+
+Someone who already has a Mirage account can keep it: signed in their own way, they paste the link in **Settings › Account › Ways to sign in** under **Link a company sign-in** and confirm in the browser. From then on the company sign-in opens that account. A session opened that way cannot manage the account itself: add or remove ways to sign in, turn on two-step verification, sign out other devices, export or delete the account, or pay. Sign in your own way for that. A company sign-in that already opens another Mirage account cannot be linked. Unlinking ends the sessions opened through the company and closes its team for the account until you link it again.
+
 Every hour Mirage asks the company's provider whether it still knows each person who came in through it. When the company turns someone off, or the provider has not confirmed them for a day, that person loses access to the team at once, even in an app that is already open, and the member list marks them "Company sign-in ended". They get back in by signing in through the company again; the team log records both. If the provider is down, the owner still signs in their own way and can turn the rule or the connection off.
 
 ## Check a member's access

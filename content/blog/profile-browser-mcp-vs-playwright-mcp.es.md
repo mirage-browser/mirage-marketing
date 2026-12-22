@@ -4,7 +4,7 @@ title: "Navegador con perfiles por MCP o Playwright MCP: ¿en qué se diferencia
 seoTitle: "Navegador con perfiles por MCP frente a Playwright MCP"
 description: "Playwright MCP o navegador con perfiles por MCP: contextos efímeros frente a perfiles persistentes con cookies, proxies, políticas y sincronización."
 answer: "Playwright MCP maneja un contexto limpio o local único, ideal para probar tu propia app y tareas sin sesión. Un navegador con perfiles por MCP como Mirage da a los agentes perfiles aislados persistentes con cookies, proxy, huella coherente, políticas por perfil, aprobaciones, modo protegido y sincronización cifrada."
-updated: "2026-12-07"
+updated: "2026-12-22"
 published: "2026-12-07"
 tags: ["ai-agents", "mcp", "choosing"]
 author: "Mirage Browser"
@@ -40,7 +40,7 @@ Mirage coloca ese control dentro del propio navegador:
 
 - **Los perfiles sin política siguen cerrados**: un agente solo ve perfiles con una política asignada en **Agentes › Políticas**.
 - **Límites de dominio y acción**: cada perfil define **Dominios permitidos**, límites de frecuencia, pestañas y sesión, y reglas *Permitir / Preguntar / Denegar* para pagos, credenciales, mensajería, exportación de sesión, autorización de apps, concesiones de acceso, subidas, descargas y borrado.
-- **Aprobaciones deliberadas**: las tarjetas en **Agentes › Aprobaciones** muestran la acción, el sitio y el objetivo declarado del agente; pagos, credenciales y concesiones de acceso exigen mantener el botón un segundo y caducan en cinco minutos.
+- **Aprobaciones deliberadas**: las tarjetas en **Agentes › Aprobaciones** muestran la acción, el sitio y el objetivo declarado del agente; pagos, credenciales y concesiones de acceso exigen mantener el botón un segundo y se rechazan tras 15 minutos sin respuesta.
 - **Modo protegido**: mientras hay un agente conectado, las peticiones que cambian estado lanzadas por scripts de la página esperan aprobación, mientras las lecturas conocidas pasan.
 - **Rastro completo de auditoría**: **Agentes › Registro** registra cada llamada a herramienta y decisión, incluidos los pasos denegados.
 

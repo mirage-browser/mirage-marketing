@@ -3,7 +3,7 @@ slug: "ai-agents-mcp"
 title: "How do I let an AI agent work in a browser profile safely?"
 description: "Mirage is an MCP server: connect Claude, Cursor or Codex to your browser profiles, with policies per profile, confirmations for risky steps, a protected mode and a journal of every action."
 answer: "Mirage is itself an MCP server. Connect Claude, Cursor, Codex or another MCP client, and the agent can open a profile, read pages, click and type. Every step is checked against the profile's policy: allowed domains, which risky actions need your approval, and limits. Payments and credentials always wait for you, and every call goes into a journal."
-updated: "2026-12-05"
+updated: "2026-12-22"
 order: 8
 demo: "mcp"
 ---
@@ -41,24 +41,27 @@ The first time the client calls, Mirage asks whether to allow it.
 |---|---|
 | `list_profiles`, `open_profile`, `close_profile` | Finds and opens profiles its policies allow |
 | `tabs`, `navigate` | Opens and switches tabs, goes to a page |
-| `snapshot`, `extract`, `screenshot`, `scroll`, `wait_for` | Reads the page |
+| `snapshot`, `extract`, `extract_data`, `screenshot`, `scroll`, `wait_for` | Reads the page |
 | `click`, `fill`, `press_key`, `select_option`, `hover` | Acts, if the policy allows clicks and typing |
+| `hand_to_person` | Asks you to do a step yourself: a captcha, a sign-in, a second factor or a payment |
 
 Clicks and typing move like a person, and page text reaches the agent marked as untrusted, so it can tell a page from your instructions.
 
 ## What does a policy control?
 
-| Template | Clicks and typing | Risky actions | Protected mode |
-|---|---|---|---|
-| Careful | Yes | Ask; downloads allowed; uploads and deletion denied | On |
-| Read only | No | Denied | On |
-| Full access | Yes | Allowed | Off |
+| Template | Clicks and typing | Risky actions | New sites | Protected mode |
+|---|---|---|---|---|
+| Careful | Yes | Ask; downloads allowed; uploads and deletion denied | Ask | On |
+| Read only | No | Denied | Ask | On |
+| Full access | Yes | Allowed | Allowed | Off |
 
 On top of the template: **Allowed domains** (`*.example.com` includes subdomains), allow, ask or deny for payment, credentials, sending messages, session export, app authorization, access grants, upload, download and delete, and limits on actions per minute, session length and tabs.
 
+A page can try to send the agent elsewhere with what it has just read. With **Ask before new sites** on, the agent works on the site it started on and your **Allowed domains**, and any other site waits for your yes. Known banks, payment and health services stay closed unless you list them, and so does your local network under every policy.
+
 ## What does a confirmation look like?
 
-A card in **Agents › Approvals** shows the action, the site and the agent's stated goal. Allow or decline, with a reason the agent will see. Payments, credentials and access grants are confirmed one by one, by holding the button for a second, and are declined if nobody answers in five minutes. You can also decline from [Telegram](/features/telegram-bot/).
+A card in **Agents › Approvals** shows the action, the site and the agent's stated goal. Allow or decline, with a reason the agent will see. Payments, credentials and access grants are confirmed one by one, by holding the button for a second, and are declined if nobody answers within 15 minutes; a team can set this wait from 1 to 60 minutes. You can also decline from [Telegram](/features/telegram-bot/). On a server without the app, the [headless runner](/features/headless-docker/) asks the same questions on the command line.
 
 ## What is protected mode?
 
