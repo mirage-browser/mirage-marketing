@@ -3,7 +3,7 @@ slug: "synchronizer"
 title: "How do I repeat the same actions in many browser windows at once?"
 description: "The Mirage synchronizer repeats clicks, typing, scrolling, pages and tabs from one profile window in many others, with random pauses and a stop when a window cannot follow."
 answer: "Use the Mirage synchronizer. Launch several profiles, pick one leading window and work in it: clicks, typing, scrolling, pages and tabs repeat in the other windows. It works inside the browser core, not by moving the mouse, so windows can sit anywhere. Each window waits a random pause, and a window that cannot find an element stops instead of guessing."
-updated: "2026-12-05"
+updated: "2026-12-22"
 order: 5
 demo: "sync"
 ---
@@ -25,6 +25,31 @@ A small panel shows the leading window, the number of actions and the windows th
 ## What if a window cannot follow?
 
 It pauses instead of clicking at random. This cannot be turned off. The window says why it waits: the element was not found, a tab did not open, a dialog needs an answer, or the browser refused the action. For each waiting window you choose **Retry**, **Skip step**, **Resume** or **Exclude**.
+
+## How precise is it when the windows differ?
+
+We measured it on our own test page with 12 buttons: six clicks in each of seven situations, in a pair of Firefox profiles and in a pair of Chrome profiles. For comparison, we checked what sits at the same coordinates in the other window at the moment of the click.
+
+| The other window | Mirage | Same coordinates |
+|---|---|---|
+| Shows the same page | right button, 12 of 12 | right button, 10 of 12 |
+| Has a narrower page | right button, 12 of 12 | right button, 2 of 12 |
+| Is scrolled to another place | right button, 12 of 12 | empty space, 12 of 12 |
+| Draws the buttons late | right button, 12 of 12 | empty space, 12 of 12 |
+| Has another tab in front | right button, 12 of 12 | empty space, 12 of 12 |
+| Has a banner over the buttons | paused, 12 of 12 | the banner, 12 of 12 |
+| Does not have this tab | paused, 12 of 12 | wrong place, 10 of 12 |
+
+Mirage made no wrong clicks. This is a small test of clicks only: December 22, 2026, Linux, Firefox 159 and Chrome 158 profiles, a page we wrote ourselves. We did not measure other products, and we have not run it on Windows or macOS yet.
+
+## What does it not repeat?
+
+- Right clicks: a context menu opens only in the leading window.
+- Drag and drop.
+- File upload: choose the file in each window yourself.
+- In Chrome profiles, clicks and typing inside a frame from another site, such as an embedded payment form or a captcha.
+
+If Firefox leads and a Chrome window follows, a repeated click moves the keyboard to the Chrome window. In a mixed session, lead with a Chrome profile.
 
 ## How do I type different text in each window?
 
