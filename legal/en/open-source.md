@@ -1,7 +1,7 @@
 ---
 title: Open Source in Mirage Browser
-version: 0.1.0
-updated: 2026-12-04
+version: 0.1.1
+updated: 2026-12-22
 status: draft
 ---
 
@@ -12,6 +12,8 @@ Mirage Browser is built on open-source software. This page says which components
 ## The browser core
 
 A Firefox profile runs in the Mirage Browser Firefox core: [Camoufox](https://github.com/daijro/camoufox), a fork of Mozilla Firefox, with our changes. Firefox, Camoufox and our changes to them are licensed under the [Mozilla Public License 2.0](https://www.mozilla.org/MPL/2.0/).
+
+Firefox profiles use the OpenH264 Video Codec provided by Cisco Systems, Inc. for H.264 video calls. It is not part of the core or the app: the app downloads it from Cisco to your device. Its licence is in `THIRD_PARTY_NOTICES.txt`, and you can turn it off for a profile on its `about:addons` page, under Plugins.
 
 A Chrome profile, once that browser is offered, runs in the Mirage Browser Chrome core: [Camouwolf](https://github.com/CamouBrowser/camouwolf), a fork of Chromium, with our changes. Chromium and Camouwolf are licensed under the BSD 3-Clause licence; Chromium's components keep their own licences, listed at `chrome://credits` in a Chrome profile window.
 

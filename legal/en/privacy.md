@@ -1,7 +1,7 @@
 ---
 title: Privacy Policy
-version: 0.9.1
-updated: 2026-12-20
+version: 0.9.2
+updated: 2026-12-22
 status: draft
 ---
 
@@ -114,6 +114,7 @@ Some features make the app contact other services from your device; we receive n
 - checking a proxy asks an IP-echo service (api.ipify.org, icanhazip.com) through that proxy;
 - the extension library searches and downloads from Firefox Add-ons and the Chrome Web Store;
 - the app downloads the DB-IP country database from db-ip.com, which sees your device's IP address;
+- the app downloads the OpenH264 video codec from Cisco (ciscobinary.openh264.org), which sees your device's IP address;
 - moving profiles from Dolphin Anty calls its API with the token you enter;
 - your own Telegram bot, webhook addresses and other services you connect with your own API key receive what you send them.
 
