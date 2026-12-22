@@ -196,6 +196,20 @@ export const ES_CONTENT: Partial<ContentUi> = {
     "Un resumen mensual de lo que cambió en Mirage Browser: nuevas funciones, correcciones y el estado de los núcleos del navegador.",
   changelogLead:
     "Un resumen al mes de lo que cambió en la app. Los números de versión empiezan con la beta pública.",
+  coreStatus: {
+    title: "Núcleo del navegador",
+    core: "Núcleo basado en Firefox",
+    stable: "Firefox estable actual",
+    released: "Firefox {major}, publicado el {date}",
+    releasesBehind: "Versiones de Firefox de retraso",
+    daysBetween: "Días entre los dos lanzamientos",
+    noVersion:
+      "No se pudo leer la versión del núcleo en nuestro servidor de actualizaciones cuando se generó esta página.",
+    noGap:
+      "No se pudieron leer en Mozilla las fechas de lanzamiento de Firefox cuando se generó esta página, por eso no se muestra el retraso.",
+    checked:
+      "La versión del núcleo viene de nuestro servidor de actualizaciones; las versiones y fechas de Firefox vienen de Mozilla. Comprobado el {date}.",
+  },
   blogRelated: "Sigue leyendo",
   blogFilterLabel: "Filtrar artículos por tema",
   blogClusters: {

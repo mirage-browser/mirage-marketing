@@ -1,4 +1,5 @@
-import { readFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import { readFile, readdir } from "node:fs/promises";
 import { describe, expect, it } from "vitest";
 import { loadSiteConfig } from "../src/lib/config.js";
 import {
@@ -25,6 +26,30 @@ describe.each(LEGAL_DOCS)("legal document %s", (doc) => {
     expect(meta.title.length).toBeGreaterThan(3);
     expect(html).not.toMatch(/\{\{|\}\}/);
     expect(html).not.toMatch(/href="[a-z]+\.md"/);
+  });
+});
+
+describe("source record of the legal texts", () => {
+  it("matches every text by version, date and hash", async () => {
+    // legal/SOURCE.json comes from the app with the texts: a stale or hand-edited copy differs from it.
+    const record: unknown = JSON.parse(
+      await readFile(new URL("../legal/SOURCE.json", import.meta.url), "utf8"),
+    );
+    const actual: Record<string, unknown> = {};
+    for (const file of await readdir(new URL("../legal/en/", import.meta.url))) {
+      const text = await readFile(new URL(`../legal/en/${file}`, import.meta.url), "utf8");
+      const body = text.replace(/^---\n[\s\S]*?\n---\n/, "");
+      const field = (name: string) => new RegExp(`^${name}: *"?([^"\\n]+)"?$`, "m").exec(text)?.[1];
+      actual[file.replace(/\.md$/, "")] = {
+        en: {
+          version: field("version"),
+          updated: field("updated"),
+          sha256: createHash("sha256").update(body).digest("hex"),
+        },
+      };
+    }
+    expect(actual).toEqual(record);
+    expect(Object.keys(actual).sort()).toEqual([...LEGAL_DOCS].sort());
   });
 });
 

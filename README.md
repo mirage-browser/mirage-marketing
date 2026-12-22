@@ -49,6 +49,7 @@ Without configuration the build is a preview: legal pages show visible placehold
 | `MIRAGE_CONTACT_EMAIL`, `MIRAGE_PRIVACY_EMAIL`, `MIRAGE_ABUSE_EMAIL` | Mailboxes |
 | `MIRAGE_TURNSTILE_SITE_KEY` | Public Cloudflare Turnstile key |
 | `MIRAGE_UMAMI_SRC`, `MIRAGE_UMAMI_WEBSITE_ID` | Cookieless Umami analytics, optional |
+| `MIRAGE_RELEASE_URL` | Public address of the update bucket, optional: the changelog compares the browser core there with stable Firefox (Mozilla's release data), and from the beta stage the download page lists the installers |
 | `MIRAGE_HEADLINE_TEST=1` | Headline test on the home page, optional (see below) |
 | `MIRAGE_DNS_CHECK_ZONE`, `MIRAGE_DNS_CHECK_API` | DNS leak check on `/check/`: the probe zone served by our name server and the Cloud API origin that lists the resolvers it saw; optional, the DNS card is hidden without the zone |
 
@@ -65,7 +66,7 @@ Umami counts views only where it loads, but the variant is drawn the same way fo
 
 ## Deploy
 
-`.github/workflows/deploy.yml` builds the site on every push to `main` and uploads the prebuilt output to Vercel (`pnpm vercel:output` writes `.vercel/output` with the security headers and the CSP script hashes). It needs the secret `VERCEL_TOKEN` in the `production` environment of the repository; the variables from the table above are read from the same environment. Never commit a token or a key.
+`.github/workflows/deploy.yml` builds the site on every push to `main` and every Monday, so the core figures on the changelog stay current, and uploads the prebuilt output to Vercel (`pnpm vercel:output` writes `.vercel/output` with the security headers and the CSP script hashes). It needs the secret `VERCEL_TOKEN` in the `production` environment of the repository; the variables from the table above are read from the same environment. Never commit a token or a key.
 
 The waitlist and roadmap functions in `functions/` run on Cloudflare Pages with a D1 database (`.github/workflows/api-deploy.yml` applies `migrations/` and deploys them). Vercel forwards `/api/waitlist` and `/api/roadmap` to `MIRAGE_API_ORIGIN`; without it those routes answer 503 `not_configured` and the forms say that the list opens soon.
 

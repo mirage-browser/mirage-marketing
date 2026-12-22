@@ -31,6 +31,19 @@ const en = {
     "A monthly summary of what changed in Mirage Browser: new features, fixes and the state of the browser cores.",
   changelogLead:
     "One summary a month of what changed in the app. Version numbers start with the public beta.",
+  coreStatus: {
+    title: "Browser core",
+    core: "Firefox-based core",
+    stable: "Current stable Firefox",
+    released: "Firefox {major}, released {date}",
+    releasesBehind: "Firefox releases behind",
+    daysBetween: "Days between the two releases",
+    noVersion: "The core version could not be read from our update server when this page was built.",
+    noGap:
+      "Firefox release dates could not be read from Mozilla when this page was built, so the gap is not shown.",
+    checked:
+      "The core version comes from our update server, Firefox versions and dates come from Mozilla. Checked on {date}.",
+  },
   blogRelated: "Read next",
   blogFilterLabel: "Filter articles by topic",
   blogClusters: {
@@ -126,6 +139,19 @@ const ru: typeof en = {
     "Ежемесячная сводка изменений в Mirage Browser: новые функции, исправления и состояние ядер браузера.",
   changelogLead:
     "Одна сводка в месяц о том, что изменилось в приложении. Номера версий появятся с публичной бетой.",
+  coreStatus: {
+    title: "Ядро браузера",
+    core: "Ядро на основе Firefox",
+    stable: "Текущий стабильный Firefox",
+    released: "Firefox {major}, вышел {date}",
+    releasesBehind: "Отставание в выпусках Firefox",
+    daysBetween: "Дней между этими выпусками",
+    noVersion: "При сборке страницы не удалось прочитать версию ядра с нашего сервера обновлений.",
+    noGap:
+      "При сборке страницы не удалось прочитать у Mozilla даты выпусков Firefox, поэтому отставание не показано.",
+    checked:
+      "Версия ядра взята с нашего сервера обновлений, версии и даты Firefox — у Mozilla. Проверено {date}",
+  },
   blogRelated: "Читайте также",
   blogFilterLabel: "Фильтр статей по темам",
   blogClusters: {
