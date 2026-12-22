@@ -74,6 +74,23 @@ To move text inside one window, select it there and press **Copy selection from 
 
 Mirage asks before typing a text longer than 500 characters. If Black Box records the profile, it asks first. Mirage hides the typed text in the recording, in what the page sends and shows too, and takes no screenshots of the pages you type in, also after a reload or Back. A text shorter than 4 characters, such as a PIN, may stay in the recording. A site that changes the text before sending it, for example into a hash, may still leave it in the recording.
 
-The pace is set under **Settings** → **Typing pace**: **Pace** and, optionally, **Characters per minute**. A profile can have its own pace in its editor; it is kept only on this device and is not part of the profile's identity.
+The pace is set under **Settings** → **Profiles and launch** → **Typing pace**: **Pace** and, optionally, **Characters per minute** from 60 to 900. A number outside that range stays in the field with its error and is not saved until you fix it. A profile can have its own pace in its editor; it is kept only on this device and is not part of the profile's identity.
+
+**Where the text comes from.** Either the **Text** box of the dialog, or the window's buffer (**Type from the buffer**). Mirage never reads the system clipboard for this: paste into the **Text** box yourself if the text is there. The **Text** box is emptied when the dialog closes; the window's buffer lives until the profile stops, the synchronizer session ends, the window leaves the session or you clear it.
+
+**Without a mouse.** In the profile list, move to the profile with the arrow keys and press Shift+F10 or the Menu key, then choose **Type into the window…** with the arrow keys and Enter. In the dialog, Tab moves between the text, the buffer buttons and **Type**. While Mirage types, the focus is on **Stop typing**, so Enter or Space stops it; when typing ends, the focus is back on the button you started with. When Mirage asks first, the focus is on **Yes, type**. The result is read out by a screen reader with counts only, never the text. The click into the field of the profile's window still needs the mouse, or the keyboard inside that window.
+
+**What was checked.** The table lists what was actually run; anything not in it was not checked.
+
+| What | Camoufox (Linux) | Chromium (Linux) | macOS, Windows |
+| --- | --- | --- | --- |
+| Typing into `input` and `textarea`, a field in a same-site frame | checked | checked | not checked |
+| `contenteditable` (rich text editors) | not checked | not checked | not checked |
+| English, Russian and Ukrainian letters, Shift, an emoji with a skin tone, a line break | checked | checked | not checked |
+| Keyboard layouts other than US English on the computer | not checked | not checked | not checked |
+| Stop when the page moves the focus, the window's buffer, a password field's text not copied | checked | checked | not checked |
+| The whole dialog by keyboard, at 100 % and 200 % zoom, focus ring, WCAG 2.2 AA (axe) | checked | not run in the app | not checked |
+| A screen reader speaking (Orca, NVDA, VoiceOver) | not checked: roles, names and live regions are checked instead | not checked | not checked |
+| A shortcut or a menu item inside the browser window | not available yet | not available yet | not available yet |
 
 What it does not do yet: it refuses a text with line breaks for a one-line field, a disabled or read-only field, and a window that a script or an agent drives. In a synchronizer session the leading window's typing is not repeated, and a following window stops repeating the leading window until the typing ends, then catches up in order. A window's buffer is emptied when the session ends or the window leaves it. Letters of the US keyboard layout go in as key presses; other letters, emoji and tabs go in the way an input method enters them.

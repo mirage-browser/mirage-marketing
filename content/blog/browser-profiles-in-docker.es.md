@@ -44,7 +44,7 @@ secrets:
     file: ./device.key
 ```
 
-En el ejecutor headless de Mirage, que llega con la beta pública, la clave del dispositivo cifra las contraseñas de proxy y las grabaciones del volumen. Si pierdes la clave, esos datos no se pueden abrir, así que guarda una copia fuera del servidor. `MIRAGE_ACCEPT_AUP` indica la versión de la [Política de uso aceptable](/legal/aup/) que has leído; sin ella los perfiles no se inician.
+En el ejecutor headless de Mirage, que llega con la beta pública, la clave del dispositivo cifra las contraseñas de proxy y las grabaciones del volumen. Si pierdes la clave, esos datos no se pueden abrir, así que guarda una copia fuera del servidor. Sustituye `vX.Y.Z` por la versión que quieras ejecutar: no hay etiqueta `latest`. `MIRAGE_ACCEPT_AUP` indica la versión de la [Política de uso aceptable](/legal/aup/) que has leído; sin ella los perfiles no se inician.
 
 ## ¿Quién puede llegar al puerto de control?
 

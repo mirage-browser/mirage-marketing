@@ -58,7 +58,7 @@ docker compose up -d
 docker compose exec mirage mirage-headless key   # the API key made on first start
 ```
 
-`MIRAGE_ACCEPT_AUP` is the version of the [Acceptable Use Policy](/legal/aup/) you have read, as that page shows it: profiles do not start without it. The [full guide](/docs/automation/headless/) adds limits for memory and processes, and shows how to check the image signature.
+Replace `vX.Y.Z` with the release you want to run: there is no `latest` tag. `MIRAGE_ACCEPT_AUP` is the version of the [Acceptable Use Policy](/legal/aup/) you have read, as that page shows it: profiles do not start without it. The [full guide](/docs/automation/headless/) adds limits for memory and processes, and shows how to check the image signature.
 
 To work with cloud profiles, sign the runner in with a code you enter in your own browser:
 
