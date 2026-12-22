@@ -20,6 +20,8 @@ On the **Invitations** tab, choose **Invite someone** and pick **How**:
 
 **Open invitations** lists invitations that are not used yet. **Revoke** cancels one.
 
+An invitation cannot give more rights than you have yourself; the owner is not limited. A link that gives more than your rights shows in the list without **Copy link**. When someone who managed invitations leaves the team, deletes their account, is turned away by the company sign-in or gets fewer rights, Mirage revokes the open links they could see and could not make any more: with one they could come back under another account. Make new links for the people you still expect. E-mail invitations stay.
+
 ## Join a team
 
 Open the link you received, or choose **Join by link** on the **Team** page, paste the **Invitation link** and **Check**. Mirage shows who invites you (their name, if they set one) and with which role; **Join** accepts. The team appears once an admin's app gives you access. For an email invitation, Mirage then shows a safety number for each owner or admin who can let you in: read the one under the name of whoever calls you to compare.
@@ -36,7 +38,7 @@ Each member has a role. The **Roles** tab shows them:
 - **Member**: edits the profiles and folders given to them, edits automation, sees proxies, extensions and members.
 - **Viewer**: sees the profiles and folders given to them, extensions and members; no automation.
 
-On plans with roles of your own, **New role** sets the rights per section (profiles, proxies, extensions, automation, members, billing, journal, settings): **None**, **View**, **Edit** or **Manage**. The **Base role** decides which system role the member counts as, for example who may change the team's members. A role that someone still has cannot be deleted: give them another role first.
+On plans with roles of your own, **New role** sets the rights per section (profiles, proxies, extensions, automation, members, billing, journal, settings): **None**, **View**, **Edit** or **Manage**. The **Base role** decides which system role the member counts as, for example who may change the team's members. A role that someone still has, or that an open invitation gives, cannot be deleted or get another base role: give them another role or revoke the invitation first.
 
 To change a member's role, pick it next to their name on the members tab.
 
@@ -85,7 +87,7 @@ To deal with many profiles at once, mark the rows with personal access. **Take a
 
 ## Remove a member
 
-Choose **Remove** next to the member. They lose access at once, and the team key changes, so they cannot read anything new. Whatever they already downloaded stays on their devices.
+Choose **Remove** next to the member. They lose access at once, and the team key changes, so they cannot read anything new. Whatever they already downloaded stays on their devices. Links they made to give a team profile to another account stop working too.
 
 If you manage profiles, **Hand their access to** gives another member every profile and folder the person had access of their own to. After **Remove** Mirage shows what each step did: how many access entries were handed on (or that there was nothing to hand), and whether the person is still in this team, read afresh from the team's signed member list with the time of the check. If an answer was lost on the way, Mirage says it does not know and sends nothing again: **Check again** only reads. A suspended member is still a member. The report is about this team only; it cannot vouch for copies made earlier, the person's own devices or their sign-ins to other services. If you may read the team's activity log, **Open the activity log** leads there.
 
