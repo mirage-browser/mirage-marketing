@@ -5,7 +5,7 @@ description: Send profile, agent and scenario events from Mirage to n8n, Make, Z
 
 A webhook is an address Mirage calls when something happens: a profile started, its proxy failed, an agent waits for your approval, a scenario finished. Point it at n8n, Make, Zapier or your own server to post to a chat, update a table or start the next step.
 
-The webhooks on the **This computer** tab are sent by the app on your computer. They carry what you see in Mirage: profile names, folders and tags. They go out while the app is open. Team webhooks are sent by the Mirage server, even when every app is closed; see [Team webhooks](#team-webhooks).
+The webhooks on the **This computer** tab are sent by the app on your computer. They carry what you see in Mirage: profile names, folders and tags. They go out while the app is open. On a [headless runner](/docs/automation/headless/#webhooks) the `mirage-headless webhooks` command sets up the same webhooks. Team webhooks are sent by the Mirage server, even when every app is closed; see [Team webhooks](#team-webhooks).
 
 ## Add a webhook
 

@@ -4,7 +4,7 @@ title: "Profile-based browser MCP vs Playwright MCP: what is the difference?"
 seoTitle: "Profile-based browser MCP vs Playwright MCP"
 description: "Playwright MCP vs profile-based browser MCP: ephemeral contexts vs persistent profiles with cookies, proxies, policies, protected mode and team sync."
 answer: "Playwright MCP drives a fresh or single local browser context suited to testing your own app and stateless web tasks. A profile-based browser MCP like Mirage gives agents persistent isolated profiles, each with its own cookies, proxy, consistent fingerprint, per-profile policy, approval queue, protected mode and encrypted team sync."
-updated: "2026-12-07"
+updated: "2026-12-22"
 published: "2026-12-07"
 tags: ["ai-agents", "mcp", "choosing"]
 author: "Mirage Browser"
@@ -40,7 +40,7 @@ Mirage puts that enforcement in the browser itself:
 
 - **Unpolicied profiles stay closed**: an agent only sees profiles with an assigned policy in **Agents › Policies**.
 - **Domain and action boundaries**: each profile sets **Allowed domains**, rate/tab/session limits, and **allow / ask / deny** rules across payments, credentials, messaging, session export, app authorization, access grants, uploads, downloads and deletion.
-- **Deliberate approvals**: cards in **Agents › Approvals** show the action, site and agent's stated goal; payments, credentials and access grants require holding the button for one second and expire in five minutes.
+- **Deliberate approvals**: cards in **Agents › Approvals** show the action, site and agent's stated goal; payments, credentials and access grants require holding the button for one second and are declined after 15 minutes without an answer.
 - **Protected mode**: while an agent is attached, state-changing requests sent by page scripts wait for approval, while known read calls pass.
 - **Full audit trail**: **Agents › Journal** records every tool call and decision, including denied steps.
 

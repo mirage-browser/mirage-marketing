@@ -69,6 +69,6 @@ The preview counts each of these:
 - GoLogin cookies the API did not hand out for a profile: export them in GoLogin;
 - AdsPower proxies given only by their number in AdsPower's proxy list;
 - cookies cut off by Excel's cell limit: export cookies separately;
-- Android and iOS devices: they become Windows, Mirage has desktop devices only for now;
+- iOS devices: they become Windows. Android ones stay Android phones when you move into the Chrome core (see [Profiles](/docs/guides/profiles/#android-phone)), each with a phone model of its own; once this computer's free phone models run out, and with the Firefox core, they become Windows too, and the report names each of them;
 - a fixed time zone or language: Mirage follows the proxy's exit; set them again in the profile editor if you need them;
 - extensions: Mirage does not move them; install them again from **Extensions** (Chrome versions for Chrome profiles, Firefox versions for Firefox profiles).

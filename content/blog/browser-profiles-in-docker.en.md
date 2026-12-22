@@ -3,7 +3,7 @@ slug: "browser-profiles-in-docker"
 title: "How do I run browser profiles in Docker?"
 description: "What a browser needs inside a container: shared memory, a display, a data volume and a key kept out of the image. A working Compose file and the mistakes that break profiles on a server."
 answer: "Run the browser in a container with a persistent data volume, enough shared memory, a virtual display if you want windows, and secrets passed as files rather than baked into the image. Bind the control port to localhost or put TLS in front of it. Keep the volume and its key backed up separately, because the profiles live there."
-updated: "2026-12-05"
+updated: "2026-12-22"
 published: "2026-12-05"
 tags: ["automation", "docker", "how-to"]
 author: "Mirage Browser"
@@ -24,7 +24,7 @@ As files mounted at run time, not as environment variables in the image or the C
 ```yaml
 services:
   mirage:
-    image: mirage-headless
+    image: ghcr.io/mirage-browser/mirage-headless:vX.Y.Z
     shm_size: 2gb
     ports:
       - "127.0.0.1:35000:35000"
@@ -32,6 +32,7 @@ services:
       - mirage-data:/data
     environment:
       MIRAGE_DEVICE_KEY_FILE: /run/secrets/mirage_device_key
+      MIRAGE_ACCEPT_AUP: "POLICY_VERSION"
     secrets:
       - mirage_device_key
 
@@ -43,7 +44,7 @@ secrets:
     file: ./device.key
 ```
 
-In the Mirage headless runner, which comes with the public beta, the device key seals proxy passwords and recordings in the volume. Lose the key and that data cannot be opened, so keep a copy off the server.
+In the Mirage headless runner, which comes with the public beta, the device key seals proxy passwords and recordings in the volume. Lose the key and that data cannot be opened, so keep a copy off the server. `MIRAGE_ACCEPT_AUP` names the version of the [Acceptable Use Policy](/legal/aup/) you have read; profiles do not start without it.
 
 ## Who can reach the control port?
 

@@ -35,6 +35,7 @@ Some features talk to other services directly from your computer. Mirage receive
 | Proxy check | api.ipify.org, icanhazip.com | A request through the proxy, so the proxy's IP |
 | Extension library | Firefox Add-ons, Chrome Web Store | Searches and downloads, your IP |
 | Country of an IP | db-ip.com (database download) | Your computer's IP |
+| H.264 video calls in Firefox profiles | Cisco (ciscobinary.openh264.org, one codec download) | Your computer's IP |
 | Move from Dolphin Anty | Dolphin Anty API | The token you enter, your IP |
 | Telegram bot, webhooks, services with your own API key | The bot, address or service you set | What you send them |
 

@@ -3,8 +3,8 @@ slug: "human-in-the-loop-browser-agents"
 title: "¿Cómo diseñar controles human-in-the-loop para agentes de navegador?"
 seoTitle: "Controles human-in-the-loop para agentes de navegador"
 description: "Cómo crear controles human-in-the-loop para un agente de navegador: dominios permitidos, clases de acción, modo protegido, pausa de 1 s y Telegram."
-answer: "Un control human-in-the-loop eficaz vive en el navegador, no en el prompt. Combina listas de dominios permitidos, reglas por acción para pagos, credenciales y mensajes, y modo protegido para peticiones de página. Pide mantener un segundo los pasos críticos y caduca sin respuesta a los cinco minutos."
-updated: "2026-12-07"
+answer: "Un control human-in-the-loop eficaz vive en el navegador, no en el prompt. Combina listas de dominios permitidos, reglas por acción para pagos, credenciales y mensajes, y modo protegido para peticiones de página. Pide mantener un segundo los pasos críticos y caduca sin respuesta a los 15 minutos."
+updated: "2026-12-22"
 published: "2026-12-07"
 tags: ["ai-agents", "mcp", "security"]
 author: "Mirage Browser"
@@ -22,7 +22,8 @@ Cada perfil que el agente pueda tocar recibe su propia política; los perfiles s
 
 1. Enumera solo los sitios necesarios para la tarea en **Dominios permitidos**, uno por línea: patrones con comodín como `*.example.com` incluyen subdominios.
 2. Configura **Otros dominios** para preguntar o denegar, evitando que un enlace suelto o una redirección lleven al agente a otro sitio.
-3. Añade topes de sesión en **Acciones por minuto**, **Sesión, minutos** y **Pestañas** para que un bucle errático se detenga solo.
+3. Deja activado **Preguntar antes de sitios nuevos**: un sitio ajeno a la tarea espera tu permiso, y los bancos y servicios de salud conocidos quedan cerrados si no están en la lista.
+4. Añade topes de sesión en **Acciones por minuto**, **Sesión, minutos** y **Pestañas** para que un bucle errático se detenga solo.
 
 ## ¿Qué clases de acción deben permitir, preguntar o denegar?
 
@@ -53,7 +54,7 @@ La fatiga de aprobaciones aparece cuando cada paso menor abre un diálogo: la pe
 - Cada tarjeta indica la **acción**, el **sitio** y el **objetivo declarado por el agente**. Pulsa `A` para permitir o `D` para rechazar con una nota que llega directo al agente.
 - Para pasos repetidos de bajo riesgo, *Permitir estos pasos durante 10 min* deja terminar la ejecución sin interrupciones continuas.
 - Para **pagos, credenciales y concesiones de acceso** no hay pase de 10 minutos: cada acción se confirma una a una **manteniendo pulsado el botón durante un segundo**, forzando una pausa deliberada.
-- Cualquier solicitud sin respuesta **caduca y se rechaza automáticamente tras cinco minutos**, cerrando en modo seguro si te alejas del equipo.
+- Cualquier solicitud sin respuesta **caduca y se rechaza automáticamente tras 15 minutos** (un equipo puede fijar de 1 a 60), cerrando en modo seguro si te alejas del equipo.
 
 ## ¿Cómo cierran el ciclo las alertas de Telegram y el diario?
 

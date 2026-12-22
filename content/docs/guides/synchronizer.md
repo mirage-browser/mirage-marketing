@@ -72,7 +72,7 @@ Sometimes one window needs a text typed by hand, at a human pace, without the sy
 
 To move text inside one window, select it there and press **Copy selection from the window**, then click the target field and press **Type from the buffer**. The buffer belongs to that window only: it is kept in memory until the profile closes, never in the system clipboard, and **Clear the buffer** empties it at once. A password field's text is never copied.
 
-Mirage asks before typing a text longer than 500 characters. If Black Box records the profile, it says so first: the typed text would be in the recording, masked by the recording's own rules.
+Mirage asks before typing a text longer than 500 characters. If Black Box records the profile, it asks first. Mirage hides the typed text in the recording, in what the page sends and shows too, and takes no screenshots of the pages you type in, also after a reload or Back. A text shorter than 4 characters, such as a PIN, may stay in the recording. A site that changes the text before sending it, for example into a hash, may still leave it in the recording.
 
 The pace is set under **Settings** → **Typing pace**: **Pace** and, optionally, **Characters per minute**. A profile can have its own pace in its editor; it is kept only on this device and is not part of the profile's identity.
 

@@ -20,6 +20,17 @@ A profile with another OS than this computer's is easier for sites to notice. Fo
 
 Some system fonts of the other OS cannot be shown on this computer, and the self-check names them. On Linux, Mirage adds free look-alikes of the common macOS and Windows fonts, but nothing stands in for Segoe UI and Consolas. On macOS and Windows, a profile of another OS shows none of that OS's own fonts.
 
+### Android phone
+
+Once the Chrome core is offered for this computer, **Android** is in the OS list of the form. It makes a Chrome profile that sites see as Chrome on an Android phone: picking Android picks Chrome, and a Firefox profile cannot be a phone. The device is a real phone model, a Google Pixel from 6 to 9 or a Samsung Galaxy S24 or Z Flip6, with its own screen, pixel ratio, processor and graphics. Its values fit together and are not edited one by one: the screen and CPU threads are always the phone's, and a few other values can be set under **Advanced**. Real microphones and cameras there are this computer's devices, not a phone's.
+
+- Pages are laid out at the phone's width, and a page without a `<meta name="viewport">` tag at 980 pixels, as on a phone.
+- Pages see a touch screen: your clicks arrive as taps, hover does not happen. Scripts through the Local API get taps too.
+- In a window smaller than the phone the picture is scaled down so the whole page shows; the page keeps the phone's size.
+- The phone stays upright: an Android profile does not turn.
+
+Not reproduced yet: Android's own fonts and gestures beyond a tap, such as pinch and swipe. The self-check names them. The page is drawn by this computer, so a site that checks graphics closely can see a desktop behind the phone. Use an Android profile where a site expects a phone, and check important flows on a real phone.
+
 ## Templates
 
 A template stores the browser, OS, proxy rule, settings, extensions, folder and tags for new profiles. Make one on the **Templates** page, or use **Save as template** on an existing profile. Cookies and history stay with that profile. **Create profiles…** in a template's menu makes profiles from it.

@@ -4,7 +4,7 @@ title: "¿Cómo dejar que un agente de IA trabaje en un perfil de navegador de f
 seoTitle: "Agentes de IA en perfiles de navegador, de forma segura"
 description: "Mirage es un servidor MCP: conecta Claude, Cursor o Codex a tus perfiles de navegador, con políticas por perfil, confirmaciones para pasos arriesgados, un modo protegido y un diario de cada acción."
 answer: "Mirage es en sí un servidor MCP. Conecta Claude, Cursor, Codex u otro cliente MCP, y el agente puede abrir un perfil, leer páginas, hacer clic y escribir. Cada paso se compara con la política del perfil: dominios permitidos, acciones arriesgadas que piden tu aprobación y límites. Pagos y credenciales siempre te esperan, y cada llamada queda en un diario."
-updated: "2026-12-05"
+updated: "2026-12-22"
 order: 8
 demo: "mcp"
 ---
@@ -42,24 +42,27 @@ La primera vez que el cliente llama, Mirage pregunta si debe permitirlo.
 |---|---|
 | `list_profiles`, `open_profile`, `close_profile` | Encuentra y abre los perfiles que sus políticas permiten |
 | `tabs`, `navigate` | Abre y cambia pestañas, va a una página |
-| `snapshot`, `extract`, `screenshot`, `scroll`, `wait_for` | Lee la página |
+| `snapshot`, `extract`, `extract_data`, `screenshot`, `scroll`, `wait_for` | Lee la página |
 | `click`, `fill`, `press_key`, `select_option`, `hover` | Actúa, si la política permite clics y escritura |
+| `hand_to_person` | Te pide que hagas un paso tú: un captcha, un inicio de sesión, un segundo factor o un pago |
 
 Los clics y la escritura se mueven como los de una persona, y el texto de la página llega al agente marcado como no fiable, para que distinga una página de tus instrucciones.
 
 ## ¿Qué controla una política?
 
-| Plantilla | Clics y escritura | Acciones arriesgadas | Modo protegido |
-|---|---|---|---|
-| Prudente | Sí | Pregunta; descargas permitidas; subidas y borrado denegados | Activado |
-| Solo lectura | No | Denegadas | Activado |
-| Acceso total | Sí | Permitidas | Desactivado |
+| Plantilla | Clics y escritura | Acciones arriesgadas | Sitios nuevos | Modo protegido |
+|---|---|---|---|---|
+| Prudente | Sí | Pregunta; descargas permitidas; subidas y borrado denegados | Pregunta | Activado |
+| Solo lectura | No | Denegadas | Pregunta | Activado |
+| Acceso total | Sí | Permitidas | Permitidos | Desactivado |
 
 Además de la plantilla: **Dominios permitidos** (`*.example.com` incluye subdominios), permitir, preguntar o denegar para pagos, credenciales, envío de mensajes, exportación de sesión, autorización de aplicaciones, concesión de acceso, subida, descarga y borrado, y límites de acciones por minuto, duración de sesión y pestañas.
 
+Una página puede intentar llevar al agente a otro sitio con lo que acaba de leer. Con **Preguntar antes de sitios nuevos** activado, el agente trabaja en el sitio donde empezó y en tus **Dominios permitidos**, y cualquier otro sitio espera tu permiso. Los bancos y los servicios de pago y de salud conocidos quedan cerrados salvo que los incluyas en la lista, igual que tu red local con cualquier política.
+
 ## ¿Cómo es una confirmación?
 
-Una tarjeta en **Agentes › Aprobaciones** muestra la acción, el sitio y el objetivo declarado por el agente. Permite o rechaza, con un motivo que el agente verá. Pagos, credenciales y concesiones de acceso se confirman uno a uno, manteniendo pulsado el botón un segundo, y se rechazan si nadie responde en cinco minutos. También puedes rechazar desde [Telegram](/features/telegram-bot/).
+Una tarjeta en **Agentes › Aprobaciones** muestra la acción, el sitio y el objetivo declarado por el agente. Permite o rechaza, con un motivo que el agente verá. Pagos, credenciales y concesiones de acceso se confirman uno a uno, manteniendo pulsado el botón un segundo, y se rechazan si nadie responde en 15 minutos; un equipo puede fijar esa espera entre 1 y 60 minutos. También puedes rechazar desde [Telegram](/features/telegram-bot/). En un servidor sin la aplicación, el [ejecutor headless](/features/headless-docker/) hace las mismas preguntas en la línea de comandos.
 
 ## ¿Qué es el modo protegido?
 

@@ -220,6 +220,20 @@ docker compose exec mirage mirage-headless devices revoke <id>
 
 Отозванное устройство сразу выходит из облака, а ваши остальные устройства получают новые ключи, так что ничего нового оно не прочитает. Раннер, открывший аккаунт ключом восстановления, может отзывать устройства только через 24 часа. Если у аккаунта есть пароль хранилища, добавьте `--passphrase-stdin` и передайте его через канал (например, `printf %s "$PHRASE" | docker compose exec -T mirage mirage-headless devices revoke <id> --passphrase-stdin`): без него отзыв выключит пароль.
 
+### Вебхуки
+
+Раннер может вызвать ваш адрес, когда на нём что-то происходит: ИИ-агент ждёт ответа, профиль упал, сценарий закончился. [События и подпись](/docs/ru/automation/webhooks/#события) те же, что в приложении.
+
+```sh
+# Печатает секрет подписи один раз. Без --event на адрес приходят все события.
+docker compose exec mirage mirage-headless webhooks add https://n8n.example.com/webhook/mirage --event agent.approval_requested
+docker compose exec mirage mirage-headless webhooks list          # что настроено и чем закончился последний вызов
+docker compose exec mirage mirage-headless webhooks test <id>     # отправляет webhook.test; код выхода 1, если его не приняли
+docker compose exec mirage mirage-headless webhooks off <id>      # или on, rotate (новый секрет), remove
+```
+
+Шаг агента ждёт 15 минут, поэтому отправляйте `agent.approval_requested` туда, где вы увидите его сразу. О новом клиенте MCP, который ждёт первого разрешения, события нет: о нём есть строка в журнале. В контейнере `localhost` — это сам контейнер.
+
 ## Состояние раннера
 
 ```sh
@@ -277,6 +291,7 @@ docker compose exec -it mirage mirage-headless login --code --name node1
 | `MIRAGE_REMOTE_COMMANDS` | `1`: запускать и останавливать профили по [командам](/docs/ru/automation/remote-commands/), подписанным другими устройствами аккаунта; `0`: не брать их, они истекают на сервере | выключено |
 | `MIRAGE_INTEGRATION_COMMANDS` | `1`: запускать и останавливать профили по командам [ключей интеграций](/docs/ru/automation/cloud-rest-api/), в рамках разрешения, подписанного приложением; `0`: не брать их | выключено |
 | `MIRAGE_ACCEPT_AUP` | Версия правил использования, которую вы принимаете. Без текущей профили не запускаются | — |
+| `MIRAGE_OPENH264` | `1`: скачать с сервера Cisco OpenH264 Video Codec provided by Cisco Systems, Inc. и дать его Firefox-профилям для видеосвязи в H.264; `0`: не скачивать и не использовать. Лицензия лежит в `/usr/share/doc/mirage` | включено |
 | `MIRAGE_XVFB` | `0` отключает виртуальный дисплей; тогда каждый профиль запускается без окна, что бы ни просил вызов | включён |
 
 Если вы публикуете порт под другим номером, например `-p 127.0.0.1:8080:35000`, задайте `MIRAGE_PUBLIC_URL=http://127.0.0.1:8080`: раннер отклоняет запросы с адресом, которого не знает.
