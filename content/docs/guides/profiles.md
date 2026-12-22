@@ -18,7 +18,7 @@ A profile runs on Firefox or on Chrome. The **Browser** field of the form, the t
 
 A profile with another OS than this computer's is easier for sites to notice. Fonts, emoji and graphics are still drawn by this computer. Pick the same OS unless you have a reason not to. The form warns before it makes such a profile.
 
-Some system fonts of the other OS cannot be shown on this computer, and the self-check names them. On Linux, Mirage adds free look-alikes of the common macOS and Windows fonts, but most system fonts have none, such as Consolas, Cambria Math and the emoji fonts. The self-check says how many are missing. On macOS and Windows, a profile of another OS shows none of that OS's own fonts.
+Some system fonts of the other OS cannot be shown on this computer, and the self-check names them. On Linux, Mirage adds free look-alikes of most macOS and Windows fonts. Those without one include Bahnschrift and Sitka on Windows, and Zapfino and many fonts of Asian scripts on macOS. The self-check says how many are missing. On macOS and Windows, a profile of another OS shows none of that OS's own fonts.
 
 ### Android phone
 
