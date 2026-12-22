@@ -95,6 +95,8 @@ Um passo espera até 15 minutos, então deixe um webhook avisar quando um agente
 docker compose exec mirage mirage-headless webhooks add https://n8n.example.com/webhook/mirage --event agent.approval_requested
 ```
 
+Alguns clientes MCP não conseguem enviar uma chave e só entram com OAuth. Com `MIRAGE_MCP_OAUTH=1` e um endereço `https://`, o executor mostra a própria página para isso: você confere quem pede acesso e digita a chave ali, e o cliente nunca a vê. O [guia completo](/docs/automation/headless/) diz o que o cliente precisa ter.
+
 ## Com janela ou sem?
 
 Um perfil inicia com janela numa tela virtual dentro do contêiner, então para um site ele parece um navegador num desktop. `--headless` dispensa a janela; alguns sites percebem a diferença.

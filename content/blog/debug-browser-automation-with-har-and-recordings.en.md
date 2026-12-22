@@ -2,8 +2,8 @@
 slug: "debug-browser-automation-with-har-and-recordings"
 title: "How do you debug flaky browser automation with HAR and recordings?"
 seoTitle: "Debug flaky browser automation with HAR and recordings"
-description: "Console logs miss 429 rate limits, auth redirects and dropped proxies. Pair HAR 1.2 traces with encrypted Blackbox session recordings and sanitize secrets."
-answer: "Console logs rarely show failed auth redirects, HTTP 429 rate limits, dropped proxy tunnels or silent DOM drift. Pair a HAR 1.2 network log with an encrypted Blackbox session recording that aligns clicks, screenshots, console errors and status codes on one timeline, and strip cookies and tokens before sharing HAR files."
+description: "Console logs miss 429 rate limits, auth redirects and dropped proxies. Pair HAR 1.2 traces with encrypted Black Box session recordings and sanitize secrets."
+answer: "Console logs rarely show failed auth redirects, HTTP 429 rate limits, dropped proxy tunnels or silent DOM drift. Pair a HAR 1.2 network log with an encrypted Black Box session recording that aligns clicks, screenshots, console errors and status codes on one timeline, and strip cookies and tokens before sharing HAR files."
 published: "2026-12-08"
 updated: "2026-12-08"
 tags: ["automation", "debugging", "recordings"]
@@ -36,11 +36,11 @@ A HAR (HTTP Archive) 1.2 file records every HTTP request and response in JSON: U
 
 Comparing two HAR traces—one from yesterday's green run and one from today's failure—immediately highlights new API parameters, changed paths or missing headers.
 
-## How do encrypted Blackbox recordings complete the picture?
+## How do encrypted Black Box recordings complete the picture?
 
 Network logs show the packets, not what the user or script clicked or what obscured the screen. If a cookie banner, modal dialog or changed CSS class blocked a click, the HAR looks completely healthy (`200 OK` everywhere).
 
-In Mirage, turning on [session recordings](/features/session-recordings/) captures encrypted Blackbox telemetry locally on your machine and aligns every layer on one timeline:
+In Mirage, turning on [session recordings](/features/session-recordings/) captures encrypted Black Box telemetry locally on your machine and aligns every layer on one timeline:
 
 - **Moments**: automatically flagged turning points plus manual hotkey marks (`Ctrl+Shift+M` / `Cmd+Shift+M`) with a screenshot attached.
 - **Requests and Connections**: full HTTP requests and WebSocket traffic filterable by host, method or error status.
@@ -53,7 +53,7 @@ Because every recording is encrypted with your device's key, it never leaves you
 ## What is a step-by-step triage checklist for a broken run?
 
 1. **Check the run log first** to get the exact timestamp and failing step or selector.
-2. **Open the Blackbox recording** around that timestamp and inspect **Moments** and **Screenshot** to see whether a modal, CAPTCHA, redirect or blank screen was visible.
+2. **Open the Black Box recording** around that timestamp and inspect **Moments** and **Screenshot** to see whether a modal, CAPTCHA, redirect or blank screen was visible.
 3. **Inspect Page playback** if the page loaded but the click missed—verify whether the element's role, label or CSS class changed.
 4. **Filter Requests by `4xx`/`5xx`** or check **Connections** for dropped WebSockets and stalled proxy handshakes.
 5. **Run Compare with recording** on the **API** tab against a prior healthy run to spot changed endpoints or HTTP status regressions.

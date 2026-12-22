@@ -332,7 +332,7 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
         text: "Repita as ações de uma janela em dezenas de perfis, embutido no núcleo do navegador e não acoplado como extensão.",
       },
       {
-        title: "Gravador de sessões Blackbox",
+        title: "Gravador de sessões Caixa-preta",
         text: "Veja depois o que aconteceu em um perfil: um registro criptografado de páginas, cliques e erros de rede, guardado onde você escolher.",
       },
     ],
@@ -754,7 +754,7 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
         "Membros que podem abrir o perfil",
       ],
       [
-        "Gravações Blackbox",
+        "Gravações da caixa-preta",
         "Não, ficam no seu dispositivo",
         "Criptografadas no seu dispositivo",
         "Só você, nesse dispositivo",
@@ -841,7 +841,7 @@ export const PT_LANDING_MAIN: Omit<LandingStrings, "nav" | "tour"> = {
   },
   features: {
     kicker: "O que há dentro",
-    tags: ["Criptografia", "Plano gratuito", "Automação", "Agentes de IA", "Sincronizador", "Blackbox"],
+    tags: ["Criptografia", "Plano gratuito", "Automação", "Agentes de IA", "Sincronizador", "Caixa-preta"],
     all: "Cada recurso na sua própria página",
     tryKicker: "Experimente aqui",
   },

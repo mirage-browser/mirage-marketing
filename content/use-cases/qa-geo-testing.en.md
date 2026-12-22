@@ -35,7 +35,7 @@ Start a profile from a script through the Local API and connect Playwright to it
 
 ## How does a team share test setups?
 
-Put the regional profiles in a team workspace. Every tester opens the same profile with the same settings, so a bug report says "profile DE desktop" instead of a list of settings. The Blackbox recorder can keep an encrypted record of a session with pages, clicks and network errors to attach to a report.
+Put the regional profiles in a team workspace. Every tester opens the same profile with the same settings, so a bug report says "profile DE desktop" instead of a list of settings. The Black Box recorder can keep an encrypted record of a session with pages, clicks and network errors to attach to a report.
 
 ## What are the limits?
 

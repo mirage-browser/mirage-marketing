@@ -128,7 +128,7 @@ To bring logins from another browser or a password manager into a profile, start
 
 ### Check before a large cleanup
 
-Select profiles, then **More** › **Disk space** (or search for it with Ctrl+K). The window shows how much room each local profile and its Blackbox recordings take on this computer; measuring changes nothing, and moving profiles to the trash frees no space until they are deleted for good.
+Select profiles, then **More** › **Disk space** (or search for it with Ctrl+K). The window shows how much room each local profile and its Black Box recordings take on this computer; measuring changes nothing, and moving profiles to the trash frees no space until they are deleted for good.
 
 Under **Change these profiles**, **Add to favorites** and **Move to the trash** first check the whole selection, rows off screen included. You see how many profiles change, which ones stay and why (already a favorite, open, or protected from deletion), and for the trash how many days profiles stay there. Nothing changes until you confirm, and a check holds for five minutes. One action changes at most 1 000 profiles: select fewer if Mirage asks you to.
 

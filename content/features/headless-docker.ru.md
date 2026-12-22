@@ -95,6 +95,8 @@ docker compose exec mirage mirage-headless agents steps     # allow STEP_ID, dec
 docker compose exec mirage mirage-headless webhooks add https://n8n.example.com/webhook/mirage --event agent.approval_requested
 ```
 
+Некоторые клиенты MCP не умеют передавать ключ, только входить по OAuth. С `MIRAGE_MCP_OAUTH=1` и адресом `https://` раннер показывает для этого свою страницу: вы проверяете, кто просит доступ, и вводите ключ там, а клиент его не видит. Что нужно от клиента, сказано в [полном руководстве](/docs/automation/headless/).
+
 ## С окном или без?
 
 Профиль запускается с окном на виртуальном дисплее внутри контейнера, поэтому для сайта это браузер на обычном компьютере. `--headless` запускает профиль без окна; некоторые сайты замечают разницу.

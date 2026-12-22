@@ -44,7 +44,7 @@ End-to-end encryption hides profile contents, not the fact that sync traffic exi
 |---|---|---|
 | Cookies, site storage, history | Yes | No |
 | Profile names, tags, notes, proxies, fingerprints | Yes | No |
-| Blackbox recordings (stay on your device, never synced) | Yes | No |
+| Black Box recordings (stay on your device, never synced) | Yes | No |
 | Sites you visit and page contents | Never sent to Mirage | No |
 | Account email and sign-in methods | No | Yes |
 | Profile count, chunk sizes, revision times, IDs | No | Yes |

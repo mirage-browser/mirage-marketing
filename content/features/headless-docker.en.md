@@ -95,6 +95,8 @@ A step waits up to 15 minutes, so let a webhook call you when an agent needs an 
 docker compose exec mirage mirage-headless webhooks add https://n8n.example.com/webhook/mirage --event agent.approval_requested
 ```
 
+Some MCP clients cannot send a key and only sign in with OAuth. With `MIRAGE_MCP_OAUTH=1` and an `https://` address the runner shows its own page for that: you check who asks, enter the key there, and the client never sees it. The [full guide](/docs/automation/headless/) says what the client needs.
+
 ## With a window or without?
 
 A profile starts with a window on a virtual display inside the container, so to a site it looks like a browser on a desktop. `--headless` skips the window; some sites can tell the difference.

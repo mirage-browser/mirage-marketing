@@ -154,11 +154,11 @@ export const ROADMAP_ITEMS: readonly RoadmapItem[] = [
     status: "planned",
     stage: "beta",
     title: {
-      en: "Blackbox session recorder",
+      en: "Black Box session recorder",
       ru: "«Чёрный ящик» сессий",
-      uk: "Записувач сесій Blackbox",
-      pt: "Gravador de sessões Blackbox",
-      es: "Grabador de sesiones Blackbox",
+      uk: "Записувач сесій «Чорна скринька»",
+      pt: "Gravador de sessões Caixa-preta",
+      es: "Grabador de sesiones Caja negra",
     },
     summary: {
       en: "An encrypted record of pages, clicks and network errors in a profile, with a player to see what happened.",

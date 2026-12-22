@@ -120,7 +120,7 @@ const en = {
   },
   features: {
     kicker: "What is inside",
-    tags: ["Encryption", "Free plan", "Automation", "AI agents", "Synchronizer", "Blackbox"],
+    tags: ["Encryption", "Free plan", "Automation", "AI agents", "Synchronizer", "Black Box"],
     all: "Every feature on its own page",
     tryKicker: "Try it here",
   },
@@ -348,7 +348,7 @@ const ru: LandingStrings = {
   },
   features: {
     kicker: "Что внутри",
-    tags: ["Шифрование", "Бесплатный тариф", "Автоматизация", "ИИ-агенты", "Синхронизатор", "Blackbox"],
+    tags: ["Шифрование", "Бесплатный тариф", "Автоматизация", "ИИ-агенты", "Синхронизатор", "Чёрный ящик"],
     all: "Каждая возможность на своей странице",
     tryKicker: "Попробуйте здесь",
   },

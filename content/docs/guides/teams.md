@@ -79,7 +79,9 @@ Every hour Mirage asks the company's provider whether it still knows each person
 
 ## Check a member's access
 
-If you manage members, or administer a group, choose the shield button next to a member in the team’s member list. Mirage lists the team's profiles on this device and chooses all that one check can take (300 on Team, 1,000 on Agency; Free and Pro have no member check). **Check** shows, for each profile, what the member can do now and what stays if only their personal access on that profile is taken away. Nothing changes there. To change access, use the key button on a row: it opens **Team access…**, and when you close it Mirage checks again and says whether the result **Matches the forecast**.
+If you manage members, or administer a group, choose the shield button next to a member in the team’s member list. Mirage lists the team's profiles on this device and chooses all that one check can take (300 on Team, 1,000 on Agency; Free and Pro have no member check). **Check** shows, for each profile, what the member can do now and what stays if only their personal access on that profile is taken away. Under **Change** you can pick another forecast: without their personal access to the folders above, without what their role or their group gives, or after a move to another group. A check changes nothing. To change access, use the key button on a row: it opens **Team access…**, and when you close it Mirage checks again and says whether the result **Matches the forecast**.
+
+To deal with many profiles at once, mark the rows with personal access. **Take away…** removes only that personal access; what the role, the group or a folder gives stays. **Hand over…** gives the same access to another member, for all the marked profiles or for none, and the first member keeps theirs until you take it away. One step covers up to 500 profiles, and the rest stay marked. Mirage then says what became of every profile it could not change and checks again. It cannot take back copies made earlier.
 
 ## Remove a member
 

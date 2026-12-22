@@ -211,6 +211,21 @@ docker compose exec mirage mirage-headless agents steps decline <step id> --reas
 
 These commands work only on the server itself, for the user the runner works under. No API key can answer an agent. So do not run the agent there as that user or give it access to Docker: with a shell on the runner it could answer its own questions.
 
+### AI agents: sign in instead of a key
+
+Some MCP clients cannot send a key, only sign in with OAuth. Set `MIRAGE_MCP_OAUTH=1` for them. It needs `MIRAGE_PUBLIC_URL` with an `https://` address, so TLS in a reverse proxy or in the runner.
+
+Give the client the address `https://runner.example.com/mcp`. It opens the runner's page in your browser. Check who asks and where the answer goes, enter an API key of the runner with the `mcp` scope, and choose **Allow**. The client never sees the key. It gets the key's profiles, for `/mcp` only, and may start and stop them only if the key can and you left that ticked. Make a key for this and enter it only on your runner's address.
+
+The client still waits for `agents clients allow`, and policies and steps work as above. It stays signed in until it is unused for 30 days, you end the sign-in, or you revoke the key:
+
+```sh
+docker compose exec mirage mirage-headless agents sign-ins
+docker compose exec mirage mirage-headless agents sign-ins end <id>
+```
+
+The client has to publish a [Client ID Metadata Document](https://datatracker.ietf.org/doc/draft-ietf-oauth-client-id-metadata-document/); the runner downloads it, so it needs to reach the internet. A client that does not have one connects with a key.
+
 ### Integration keys
 
 Keys of the [Cloud REST API](/docs/automation/cloud-rest-api/) (`mrgi_…`) can be made on a runner signed in to your account too, the same way as in the app. A key that may run profiles gets a grant signed by this runner: by default it lets the key start and stop profiles on this runner only.
@@ -313,6 +328,7 @@ Only one runner can use a data volume at a time. A second one refuses to start.
 | `MIRAGE_DEVICE_KEY_FILE` | Device key file, 32 random bytes in base64. Created on the first start if missing | `/data/device.key` |
 | `MIRAGE_LISTEN_HOST`, `MIRAGE_LISTEN_PORT` | Where the runner listens for clients | `0.0.0.0`, `35000` |
 | `MIRAGE_PUBLIC_URL` | The address clients use, when it differs: a reverse proxy or a remapped port | — |
+| `MIRAGE_MCP_OAUTH` | `1` lets [AI agents sign in](#ai-agents-sign-in-instead-of-a-key) with OAuth instead of a key. Needs `MIRAGE_PUBLIC_URL` with `https://` | off |
 | `MIRAGE_RELAY` | `1` reaches clients through the Mirage server when the runner has no public address (behind NAT): the runner keeps one outgoing link to the server, signed in as this device, and session addresses name the relay. TLS ends on the Mirage server, so the server can see the traffic. While the link is up, the runner shows **Through the Mirage server** in Settings › Account › Devices. A session whose client sends and receives nothing for 5 minutes is closed, and each session's start and end, without its token, is recorded on the Mirage server against this device. `e2e` goes through the relay too, but TLS ends on the runner: the server sees how much passes and when, not what. Clients open such sessions with the Node SDK, which checks the runner's fingerprint; `mirage-headless relay-tls` prints it and `mirage-headless relay-tls rotate` makes a new key | off |
 | `MIRAGE_TLS_CERT_FILE`, `MIRAGE_TLS_KEY_FILE` | Serve TLS with these PEM files | — |
 | `MIRAGE_ALLOW_PLAINTEXT` | `1` allows plain HTTP on a non-loopback address | `1`, because the published port decides who reaches it |

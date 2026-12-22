@@ -46,7 +46,7 @@ mirage tags list
 
 ```sh
 mirage profiles open-urls "Shop 1" https://example.com/ https://example.org/   # новые вкладки, профиль должен быть запущен
-mirage profiles mark "Shop 1" "checkout failed"      # маркер в записи Blackbox профиля
+mirage profiles mark "Shop 1" "checkout failed"      # маркер в записи «Чёрного ящика» профиля
 mirage profiles set-storage "Shop 1" cloud           # или local; --workspace <id> для команды
 ```
 

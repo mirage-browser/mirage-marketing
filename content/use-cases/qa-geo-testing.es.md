@@ -35,7 +35,7 @@ Inicia un perfil desde un script con la Local API y conecta Playwright a él. El
 
 ## ¿Cómo comparte un equipo las configuraciones de prueba?
 
-Pon los perfiles regionales en un espacio de trabajo del equipo. Todos los testers abren el mismo perfil con los mismos ajustes, así que un informe de error dice "perfil DE desktop" en lugar de una lista de ajustes. El grabador Blackbox puede guardar un registro cifrado de la sesión con páginas, clics y errores de red para adjuntarlo al informe.
+Pon los perfiles regionales en un espacio de trabajo del equipo. Todos los testers abren el mismo perfil con los mismos ajustes, así que un informe de error dice "perfil DE desktop" en lugar de una lista de ajustes. El grabador Caja negra puede guardar un registro cifrado de la sesión con páginas, clics y errores de red para adjuntarlo al informe.
 
 ## ¿Cuáles son los límites?
 

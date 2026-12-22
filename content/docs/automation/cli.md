@@ -46,7 +46,7 @@ A profile is named by its id or its exact name; folders and tags by id or name. 
 
 ```sh
 mirage profiles open-urls "Shop 1" https://example.com/ https://example.org/   # new tabs, the profile must run
-mirage profiles mark "Shop 1" "checkout failed"      # a mark in the profile's Blackbox recording
+mirage profiles mark "Shop 1" "checkout failed"      # a mark in the profile's Black Box recording
 mirage profiles set-storage "Shop 1" cloud           # or local; --workspace <id> for a team
 ```
 
