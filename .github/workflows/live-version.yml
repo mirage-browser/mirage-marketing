@@ -40,8 +40,9 @@ jobs:
           BEHIND: ${{ steps.compare.outputs.behind }}
           TITLE: The live site is behind main
         run: |
-          open=$(gh issue list --state open --author app/github-actions --limit 100 --json number,title \
-            --jq "map(select(.title == \"$TITLE\"))[0].number // empty")
+          # `gh issue list --author app/github-actions` finds nothing here, so ask the API by the bot's login.
+          open=$(gh api "repos/$GITHUB_REPOSITORY/issues?state=open&creator=github-actions%5Bbot%5D&per_page=100" \
+            --jq "map(select(.title == \"$TITLE\" and .pull_request == null))[0].number // empty")
           if [ "$BEHIND" = 1 ] && [ -z "$open" ]; then
             gh issue create --title "$TITLE" --body-file report.md
           elif [ "$BEHIND" = 1 ]; then
