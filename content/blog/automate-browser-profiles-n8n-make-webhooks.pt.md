@@ -53,7 +53,7 @@ mirage proxies check "$PROXY_ID" --json
 mirage profiles update "$PROFILE_ID" --proxy "$BACKUP_PROXY_ID"
 ```
 
-Quando o n8n roda junto do Mirage no mesmo desktop ou runner, um nó **Execute Command** pode chamar comandos da CLI `mirage`, ou um nó **HTTP Request** pode chamar a Local API em `127.0.0.1` com uma chave de API restrita para que um proxy com falha ou um cenário concluído disparem a próxima ação automaticamente.
+Quando o n8n roda junto do Mirage no mesmo desktop ou runner, um nó **Execute Command** pode chamar comandos da CLI `mirage`, ou um nó **Requisição HTTP** pode chamar a Local API em `127.0.0.1` com uma chave de API restrita para que um proxy com falha ou um cenário concluído disparem a próxima ação automaticamente.
 
 ## De onde vêm esses fatos?
 

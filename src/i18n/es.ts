@@ -77,7 +77,7 @@ export const ES_LANDING: Pick<LandingStrings, "nav" | "tour"> = {
     theme: { label: "Tema de la aplicación", dark: "Oscuro", light: "Claro" },
     kicker: "Dentro de la aplicación",
     title: "Aquí es donde vas a trabajar",
-    lead: "Pantallas reales de la versión actual. Nombres, proxies y direcciones son datos de demostración. La aplicación aún no está en español, por eso las pantallas están en inglés.",
+    lead: "Pantallas reales de la versión actual. Nombres, proxies y direcciones son datos de demostración.",
     screens: {
       profiles: {
         title: "Perfiles",
@@ -242,8 +242,7 @@ export const ES_CONTENT: Partial<ContentUi> = {
   copy: "Copiar",
   copied: "Copiado",
   inApp: "En la app",
-  inAppNote:
-    "Pantallas de la versión actual con datos de demostración, no una maqueta. La app aún no está en español.",
+  inAppNote: "Pantallas de la versión actual con datos de demostración, no una maqueta.",
   updated: "Actualizado el {date}",
   cta: "Unirse a la lista de espera",
   ctaNote: "Mirage Browser está en alfa cerrada. Las versiones se envían por invitación.",

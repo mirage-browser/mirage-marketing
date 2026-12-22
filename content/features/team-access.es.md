@@ -15,20 +15,20 @@ La sincronización en la nube activada y el plan Team o superior; mira los [prec
 
 ## ¿Cómo invito a alguien?
 
-1. Abre **Team** y pulsa **New team**. Su nombre está cifrado: solo lo ven los miembros.
-2. Elige **Invite someone**, luego **By link** o **By email**, y un rol.
+1. Abre **Equipo** y pulsa **Equipo nuevo**. Su nombre está cifrado: solo lo ven los miembros.
+2. Elige **Invitar a alguien**, luego **Por enlace** o **Por correo electrónico**, y un rol.
 3. Envía el enlace por un canal de confianza. Quien lo abra primero entra, y tu aplicación comprueba sus claves automáticamente.
-4. En una invitación por correo, pide a la persona que lea el número de seguridad en su aplicación y pulsa **Give access** solo si coincide exactamente.
+4. En una invitación por correo, pide a la persona que lea el número de seguridad en su aplicación y pulsa **Dar acceso** solo si coincide exactamente.
 
 ## ¿Qué roles hay?
 
 | Rol | Perfiles | Proxies | Automatización | Miembros | Facturación |
 |---|---|---|---|---|---|
-| Owner | Gestiona | Gestiona | Gestiona | Gestiona | Gestiona |
-| Admin | Gestiona | Gestiona | Gestiona | Gestiona | Ve |
-| Manager | Gestiona | Gestiona | Edita | Ve | Nada |
-| Member | Edita, donde tiene acceso | Ve | Edita | Ve | Nada |
-| Viewer | Ve, donde tiene acceso | Nada | Nada | Ve | Nada |
+| Propietario | Gestiona | Gestiona | Gestiona | Gestiona | Gestiona |
+| Administrador | Gestiona | Gestiona | Gestiona | Gestiona | Ve |
+| Gestor | Gestiona | Gestiona | Edita | Ve | Nada |
+| Miembro | Edita, donde tiene acceso | Ve | Edita | Ve | Nada |
+| Lector | Ve, donde tiene acceso | Nada | Nada | Ve | Nada |
 
 En planes con roles propios, un rol personalizado fija ver, editar, gestionar o nada por sección: perfiles, proxies, extensiones, automatización, miembros, facturación, diario y ajustes.
 
@@ -39,7 +39,7 @@ Los miembros y observadores trabajan solo con los perfiles y carpetas que se les
 - abrirlo sin sus contraseñas guardadas;
 - iniciarlo solo a mano, para que scripts y agentes de IA no lo controlen.
 
-Mirage avisa al miembro cuando se aplica un límite así. Para dar un perfil al equipo, selecciónalo en la página Profiles y elige **More › Share with team**.
+Mirage avisa al miembro cuando se aplica un límite así. Para dar un perfil al equipo, selecciónalo en la página **Perfiles** y elige **Más › Compartir con el equipo**.
 
 ## ¿Qué significa el cifrado para un equipo?
 
@@ -47,7 +47,7 @@ El servidor guarda datos del equipo que no puede leer. Un miembro que puede abri
 
 ## ¿Qué pasa cuando alguien se va?
 
-**Remove** le quita el acceso al instante y rota la clave del equipo, así que todo lo guardado después queda cerrado para esa persona. Ningún software recupera los datos que ya tenía en su dispositivo, así que cambia las contraseñas de las cuentas importantes.
+**Quitar** le quita el acceso al instante y rota la clave del equipo, así que todo lo guardado después queda cerrado para esa persona. Ningún software recupera los datos que ya tenía en su dispositivo, así que cambia las contraseñas de las cuentas importantes.
 
 ## ¿Pueden dos miembros abrir un perfil a la vez?
 

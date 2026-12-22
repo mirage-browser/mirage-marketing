@@ -41,20 +41,20 @@ Los registros de red muestran los paquetes, no dónde hizo clic el usuario o scr
 
 En Mirage, activar las [grabaciones de sesión](/features/session-recordings/) captura telemetría Blackbox cifrada localmente en tu equipo y alinea cada capa en una misma línea temporal:
 
-- **Moments**: puntos de inflexión marcados automáticamente más marcas manuales con atajo (`Ctrl+Shift+M` / `Cmd+Shift+M`) y captura adjunta.
-- **Requests y Connections**: peticiones HTTP completas y tráfico WebSocket filtrables por host, método o código de error.
+- **Momentos**: puntos de inflexión marcados automáticamente más marcas manuales con atajo (`Ctrl+Shift+M` / `Cmd+Shift+M`) y captura adjunta.
+- **Solicitudes y Conexiones**: peticiones HTTP completas y tráfico WebSocket filtrables por host, método o código de error.
 - **Actividad de página**: avisos de consola, excepciones en ejecución y diálogos del navegador (`alert`, `confirm`).
-- **Screenshot y Page replay**: captura visual junto a una reconstrucción estática del DOM a partir del marcado grabado para inspeccionar los selectores exactos en el instante del fallo.
-- **Pestaña API**: agrupa las peticiones en endpoints normalizados (reemplazando identificadores por `{id}`, `{uuid}`, `{token}`) y permite ejecutar **Compare with recording** para ver qué endpoints aparecieron, desaparecieron o cambiaron de estado.
+- **Captura de pantalla y Reproducción de la página**: captura visual junto a una reconstrucción estática del DOM a partir del marcado grabado para inspeccionar los selectores exactos en el instante del fallo.
+- **Pestaña API**: agrupa las peticiones en endpoints normalizados (reemplazando identificadores por `{id}`, `{uuid}`, `{token}`) y permite ejecutar **Comparar con la grabación** para ver qué endpoints aparecieron, desaparecieron o cambiaron de estado.
 
 Como cada grabación se cifra con la clave de tu dispositivo, nunca sale de tu ordenador y solo se abre en la máquina que la capturó.
 
 ## ¿Cuál es el checklist paso a paso para diagnosticar un fallo?
 
 1. **Revisa primero el log de ejecución** para obtener la marca de tiempo exacta y el paso o selector que falló.
-2. **Abre la grabación Blackbox** alrededor de esa marca de tiempo e inspecciona **Moments** y **Screenshot** para ver si había un modal, CAPTCHA, redirección o pantalla en blanco.
-3. **Inspecciona Page replay** si la página cargó pero el clic falló: comprueba si cambió el rol, etiqueta o clase CSS del elemento.
-4. **Filtra Requests por `4xx`/`5xx`** o revisa **Connections** buscando WebSockets caídos y handshakes de proxy atascados.
+2. **Abre la grabación Blackbox** alrededor de esa marca de tiempo e inspecciona **Momentos** y **Captura de pantalla** para ver si había un modal, CAPTCHA, redirección o pantalla en blanco.
+3. **Abre Reproducción de la página** si la página cargó pero el clic falló: comprueba si cambió el rol, etiqueta o clase CSS del elemento.
+4. **Filtra Solicitudes por `4xx`/`5xx`** o revisa **Conexiones** buscando WebSockets caídos y handshakes de proxy atascados.
 5. **Ejecuta Compare with recording** en la pestaña **API** frente a una ejecución previa sana para detectar endpoints cambiados o regresiones de estado HTTP.
 
 ## ¿Cómo limpias los secretos de un HAR antes de compartirlo?
@@ -67,7 +67,7 @@ Antes de enviar un archivo HAR a otro desarrollador:
 - Limpia tokens bearer, contraseñas o campos personales de las URL y cuerpos POST.
 - Recorta el archivo a la ventana temporal del fallo en lugar de exportar toda la jornada.
 
-En el reproductor de Mirage, **Save HAR** omite cookies y tokens por defecto salvo que los marques explícitamente, y la pestaña **API** lista las credenciales por nombre y tipo en lugar de su valor —o puedes pulsar **Save Markdown** para compartir un mapa limpio de endpoints sin secretos en los payloads.
+En el reproductor de Mirage, **Guardar HAR** omite cookies y tokens por defecto salvo que los marques explícitamente, y la pestaña **API** lista las credenciales por nombre y tipo en lugar de su valor —o puedes pulsar **Guardar Markdown** para compartir un mapa limpio de endpoints sin secretos en los payloads.
 
 ## ¿De dónde salen estos datos?
 

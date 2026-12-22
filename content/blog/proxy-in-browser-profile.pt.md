@@ -23,15 +23,15 @@ Os dois primeiros são protocolos, os três últimos dizem a quem pertence o end
 
 ## Como adiciono um proxy?
 
-1. Abra **Proxies** e escolha **Paste a list**. Um proxy por linha, em qualquer destes formatos: `host:port`, `host:port:user:pass`, `user:pass@host:port` ou com esquema, como `socks5://user:pass@host:port`.
-2. Clique em **Check**. O Mirage mede a latência e mostra o IP de saída, o país, a cidade e o tipo.
+1. Abra **Proxies** e escolha **Colar uma lista**. Um proxy por linha, em qualquer destes formatos: `host:port`, `host:port:user:pass`, `user:pass@host:port` ou com esquema, como `socks5://user:pass@host:port`.
+2. Clique em **Verificar**. O Mirage mede a latência e mostra o IP de saída, o país, a cidade e o tipo.
 3. Abra o perfil e escolha o proxy. Um proxy pode servir a vários perfis, mas um proxy separado por perfil os mantém desvinculados.
 
 O link de troca de IP de um proxy móvel vai entre colchetes no fim da linha.
 
 ## Como sei que o proxy realmente funciona?
 
-Veja o estado depois da verificação: **Working**, **Slow**, **Dead** ou **IP changed**. Depois inicie o perfil e abra uma página que mostre seu IP, por exemplo nossa verificação gratuita em [/check/](/check/). O endereço e o país devem ser os do proxy, não os seus.
+Veja o estado depois da verificação: **Funcionando**, **Lento**, **Não funciona** ou **IP alterado**. Depois inicie o perfil e abra uma página que mostre seu IP, por exemplo nossa verificação gratuita em [/check/](/check/). O endereço e o país devem ser os do proxy, não os seus.
 
 ## O que são vazamentos de WebRTC e DNS?
 

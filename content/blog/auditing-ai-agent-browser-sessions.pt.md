@@ -22,7 +22,7 @@ Se uma página enganou o modelo com injeção de prompt ou uma API falhou em sil
 
 ## O que um diário de chamadas MCP registra?
 
-Uma trilha de auditoria começa na fronteira entre o cliente e o navegador. No Mirage, **Agents › Journal** registra toda chamada de ferramenta MCP feita por qualquer cliente, independente da memória do modelo:
+Uma trilha de auditoria começa na fronteira entre o cliente e o navegador. No Mirage, **Agentes › Registro** registra toda chamada de ferramenta MCP feita por qualquer cliente, independente da memória do modelo:
 
 | Campo | O que ele mostra |
 |---|---|
@@ -40,25 +40,25 @@ O diário MCP responde *o que o agente pediu ao navegador para fazer*. Gravaçõ
 
 Quando a gravação está ativada para um perfil ou modelo no Mirage, o player alinha tudo numa única linha do tempo:
 
-- **Moments**: pontos de virada detectados durante a sessão, além de marcações por atalho (`Ctrl+Shift+M` / `Cmd+Shift+M`) com capturas de tela.
-- **Requests e Connections**: cada requisição HTTP e conexão WebSocket, filtrável por host, método ou status de erro, com exportação **Save HAR** no formato HAR 1.2.
-- **Page activity**: mensagens do console, erros em tempo de execução e diálogos do navegador.
-- **Screenshot e Page replay**: o que apareceu na tela e uma reconstrução estática do DOM com scripts removidos.
-- **Agent**: os passos do agente alinhados logo ao lado dos eventos da página e da rede.
+- **Momentos**: pontos de virada detectados durante a sessão, além de marcações por atalho (`Ctrl+Shift+M` / `Cmd+Shift+M`) com capturas de tela.
+- **Requisições e Conexões**: cada requisição HTTP e conexão WebSocket, filtrável por host, método ou status de erro, com exportação **Salvar HAR** no formato HAR 1.2.
+- **Atividade da página**: mensagens do console, erros em tempo de execução e diálogos do navegador.
+- **Captura de tela e Reprodução da página**: o que apareceu na tela e uma reconstrução estática do DOM com scripts removidos.
+- **Agente**: os passos do agente alinhados logo ao lado dos eventos da página e da rede.
 
 Leia mais em [gravações de sessão](/features/session-recordings/) e [O que é um arquivo HAR?](/blog/what-is-a-har-file/).
 
 ## Como conduzir uma revisão pós-incidente passo a passo?
 
-1. Abra **Agents › Journal**, filtre pelo perfil e intervalo de horário e procure primeiro decisões `deny` ou `expired`.
-2. Abra a gravação correspondente em **Recordings** e pule para a aba **Moments** ou **Agent** por volta do horário do passo inesperado.
-3. Mude para **Requests**, filtre status `4xx`/`5xx` ou hosts desconhecidos e confira o mapa **API** para ver quais endpoints foram chamados.
+1. Abra **Agentes › Registro**, filtre pelo perfil e intervalo de horário e procure primeiro decisões `deny` ou `expired`.
+2. Abra a gravação correspondente em **Gravações** e pule para a aba **Momentos** ou **Agente** por volta do horário do passo inesperado.
+3. Mude para **Requisições**, filtre status `4xx`/`5xx` ou hosts desconhecidos e confira o mapa **API** para ver quais endpoints foram chamados.
 4. Exporte um HAR limpo ou o mapa **API** em Markdown se engenheiros precisarem investigar uma falha de backend sem receber seus cookies.
-5. Aperte **Allowed domains** ou as regras de ações arriscadas na política do perfil antes de colocar o agente para trabalhar de novo.
+5. Aperte **Domínios permitidos** ou as regras de ações arriscadas na política do perfil antes de colocar o agente para trabalhar de novo.
 
 ## Como campos sensíveis são tratados dentro das gravações?
 
-Trilhas de auditoria não devem criar um segundo vazamento de segurança. No Mirage, senhas e números de cartão de crédito são mascarados dentro do navegador, e **Hide the values of all fields** oculta os demais campos de formulário quando ativado. Cada gravação Blackbox é criptografada com a chave do dispositivo local e nunca sai do seu computador, e **Save HAR** oculta cabeçalhos `Cookie`, `Set-Cookie` e `Authorization` a menos que você marque explicitamente **With cookies and tokens**.
+Trilhas de auditoria não devem criar um segundo vazamento de segurança. No Mirage, senhas e números de cartão de crédito são mascarados dentro do navegador, e **Ocultar os valores de todos os campos** oculta os demais campos de formulário quando ativado. Cada gravação Blackbox é criptografada com a chave do dispositivo local e nunca sai do seu computador, e **Salvar HAR** oculta cabeçalhos `Cookie`, `Set-Cookie` e `Authorization` a menos que você marque explicitamente **Com cookies e tokens**.
 
 ## De onde vêm esses fatos?
 

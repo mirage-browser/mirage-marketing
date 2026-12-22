@@ -11,7 +11,7 @@ demo: "import"
 ## Як переїхати з AdsPower?
 
 1. В AdsPower виділіть профілі, виберіть **Export**, **Excel** і позначте cookies та колонки проксі.
-2. У Mirage відкрийте **Профілі › Перенести з Dolphin Anty або AdsPower…**, виберіть **AdsPower** і вкажіть файл. Читаються XLSX, CSV і TXT-шаблон AdsPower.
+2. У Mirage відкрийте **Профілі › Перенести з іншого антидетект-браузера…**, виберіть **AdsPower** і вкажіть файл. Читаються XLSX, CSV і TXT-шаблон AdsPower.
 
 ## Як переїхати з Dolphin Anty?
 

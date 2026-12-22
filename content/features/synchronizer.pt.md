@@ -16,24 +16,24 @@ Cliques, digitação, rolagem, páginas abertas e abas. Perfis Firefox e Chrome 
 ## Como inicio uma sessão?
 
 1. Inicie dois ou mais perfis.
-2. Abra **Synchronizer**, marque os perfis em **Windows** e escolha a janela **Leading**.
-3. Se quiser, organize as janelas: **Grid** ou **Cascade** no monitor escolhido, depois **Arrange**. Janelas do mesmo tamanho repetem a rolagem com mais precisão.
-4. Em **Repeating**, defina o intervalo de pausa. Cada janela espera uma pausa aleatória nesse intervalo antes de cada ação, para não agirem no mesmo instante.
-5. Pressione **Start synchronizing** e trabalhe na janela líder.
+2. Abra **Sincronizador**, marque os perfis em **Janelas** e escolha a janela **Líder**.
+3. Se quiser, organize as janelas: **Grade** ou **Cascata** no monitor escolhido, depois **Organizar**. Janelas do mesmo tamanho repetem a rolagem com mais precisão.
+4. Em **Repetição**, defina o intervalo de pausa. Cada janela espera uma pausa aleatória nesse intervalo antes de cada ação, para não agirem no mesmo instante.
+5. Pressione **Iniciar a sincronização** e trabalhe na janela líder.
 
-Um pequeno painel mostra a janela líder, o número de ações e as janelas que esperam, com **Pause all windows**, **Show windows** e **Stop**.
+Um pequeno painel mostra a janela líder, o número de ações e as janelas que esperam, com **Pausar todas as janelas**, **Mostrar janelas** e **Parar**.
 
 ## E se uma janela não conseguir acompanhar?
 
-Ela pausa em vez de clicar ao acaso. Isso não pode ser desligado. A janela diz por que espera: o elemento não foi encontrado, uma aba não abriu, um diálogo precisa de resposta ou o navegador recusou a ação. Para cada janela em espera você escolhe **Retry**, **Skip step**, **Resume** ou **Exclude**.
+Ela pausa em vez de clicar ao acaso. Isso não pode ser desligado. A janela diz por que espera: o elemento não foi encontrado, uma aba não abriu, um diálogo precisa de resposta ou o navegador recusou a ação. Para cada janela em espera você escolhe **Tentar novamente**, **Pular passo**, **Continuar** ou **Excluir da sincronização**.
 
 ## Como digito um texto diferente em cada janela?
 
-Use **A different text in every window**:
+Use **Texto para as janelas**:
 
 1. Clique num campo de texto na janela líder.
-2. Preencha um texto para cada janela, ou cole várias linhas para preenchê-las em ordem.
-3. Pressione **Type**.
+2. Preencha um texto para cada janela em **Por janela**, ou dê uma lista com um texto por linha e escolha **Na ordem das janelas** ou **Aleatório**. **Números aleatórios** cria um número para cada janela.
+3. Pressione **Digitar o grupo 1**. **Grupos de texto** deixa prontos os textos do próximo campo, e **Digitar em todas** envia um mesmo texto a todas as janelas.
 
 É assim que você preenche um formulário com nomes, endereços ou termos de busca diferentes em cada perfil.
 

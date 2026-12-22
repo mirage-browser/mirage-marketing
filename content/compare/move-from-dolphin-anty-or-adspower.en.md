@@ -40,7 +40,7 @@ The preview counts each of these before you import:
 ## How do I move from Dolphin Anty?
 
 1. In Dolphin Anty open your personal area, then API, and create a token.
-2. In Mirage open Profiles, choose Move from Dolphin Anty or AdsPower, pick Dolphin Anty and paste the token.
+2. In Mirage open **Profiles**, choose **Move from another antidetect browser…**, pick Dolphin Anty and paste the token.
 3. Check the preview and import.
 
 Mirage sends the token only to the Dolphin API, uses it once and does not keep it. It reads up to 1,000 profiles in one go. Password-protected profiles are not read and are counted in the preview.

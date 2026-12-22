@@ -3,7 +3,7 @@ slug: "rbac-and-audit-logs-for-agency-browsers"
 title: "¿Cómo separan las agencias los perfiles de clientes con RBAC y registros de auditoría?"
 seoTitle: "RBAC y registros de auditoría en navegadores de agencias"
 description: "Separa perfiles de clientes de agencia con carpetas, roles RBAC integrados o propios, reserva de sesión única, historial, webhooks y límites de seguridad."
-answer: "Las agencias aíslan clientes en carpetas y asignan roles de Owner a Viewer o permisos personalizados por sección. La reserva de sesión única evita sobrescribir cookies, mientras diarios y webhooks registran eventos. Ocultar proxies o huellas a un rol es una regla visual: quien abre un perfil puede descifrarlo."
+answer: "Las agencias aíslan clientes en carpetas y asignan roles de Propietario a Lector o permisos personalizados por sección. La reserva de sesión única evita sobrescribir cookies, mientras diarios y webhooks registran eventos. Ocultar proxies o huellas a un rol es una regla visual: quien abre un perfil puede descifrarlo."
 published: "2026-12-09"
 updated: "2026-12-09"
 tags: ["teams", "security"]
@@ -26,13 +26,13 @@ Mirage incluye cinco roles integrados para espacios de equipo, además de roles 
 
 | Rol | Perfiles | Proxies | Automatización | Miembros | Facturación |
 |---|---|---|---|---|---|
-| Owner | Manage | Manage | Manage | Manage | Manage |
-| Admin | Manage | Manage | Manage | Manage | View |
-| Manager | Manage | Manage | Edit | View | None |
-| Member | Edit asignados | View | Edit | View | None |
-| Viewer | View asignados | None | None | View | None |
+| Propietario | Gestionar | Gestionar | Gestionar | Gestionar | Gestionar |
+| Administrador | Gestionar | Gestionar | Gestionar | Gestionar | Ver |
+| Gestor | Gestionar | Gestionar | Editar | Ver | Ninguno |
+| Miembro | Editar asignados | Ver | Editar | Ver | Ninguno |
+| Lector | Ver asignados | Ninguno | Ninguno | Ver | Ninguno |
 
-Con roles personalizados, los administradores fijan **None**, **View**, **Edit** o **Manage** de forma independiente en ocho secciones: perfiles, proxies, extensiones, automatización, miembros, facturación, diario y ajustes. Los roles también pueden limitar a un miembro a abrir un perfil solo a mano —bloqueando scripts y agentes de IA— o abrirlo sin contraseñas guardadas.
+Con roles personalizados, los administradores fijan **Ninguno**, **Ver**, **Editar** o **Gestionar** de forma independiente en ocho secciones: perfiles, proxies, extensiones, automatización, miembros, facturación, diario y ajustes. Los roles también pueden limitar a un miembro a abrir un perfil solo a mano —bloqueando scripts y agentes de IA— o abrirlo sin contraseñas guardadas.
 
 ## ¿Cómo evitan las reservas de perfil las colisiones de cookies?
 
@@ -40,7 +40,7 @@ Dar a dos compañeros acceso al mismo perfil de cliente crea una condición de c
 
 Mirage aplica reservas de sesión única en los perfiles sincronizados y de equipo:
 
-1. El primer dispositivo que inicia un perfil adquiere la reserva; sus compañeros ven **Open on another device**.
+1. El primer dispositivo que inicia un perfil adquiere la reserva; sus compañeros ven **Abierto en otro dispositivo**.
 2. Mientras el perfil está en marcha, otros dispositivos no pueden lanzar una copia en paralelo.
 3. Cuando el operador cierra el navegador, Mirage sube la instantánea cifrada actualizada antes de liberar la reserva para el siguiente compañero.
 
@@ -53,7 +53,7 @@ El control de acceso en un navegador con cifrado de extremo a extremo tiene un l
 - **Límite del servidor**: los servidores de Mirage guardan solo texto cifrado y claves envueltas, de modo que Mirage no puede leer perfiles, proxies ni cookies de clientes.
 - **Límite de roles dentro de la app**: cualquier miembro del equipo con permiso para abrir y ejecutar un perfil puede descifrar su estado en su ordenador, porque el núcleo del navegador necesita las cookies reales, los ajustes del proxy y los valores de huella para funcionar.
 
-Por tanto, ocultar credenciales de proxy, huellas o contraseñas guardadas a un rol Member o Viewer es una **regla de interfaz de usuario, no aislamiento criptográfico**. Trata el permiso de lanzamiento de un perfil como acceso completo de lectura a las cookies activas de esa sesión y concédelo en consecuencia.
+Por tanto, ocultar credenciales de proxy, huellas o contraseñas guardadas a un rol Miembro o Lector es una **regla de interfaz de usuario, no aislamiento criptográfico**. Trata el permiso de lanzamiento de un perfil como acceso completo de lectura a las cookies activas de esa sesión y concédelo en consecuencia.
 
 ## ¿Cómo registran la actividad del espacio el diario y los webhooks de equipo?
 

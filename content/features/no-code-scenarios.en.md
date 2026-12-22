@@ -13,7 +13,7 @@ demo: "scenario"
 1. Open **Automation › Scenarios** and choose **New scenario**.
 2. Add steps with **Add step**: pages and tabs, actions, waiting, data and logic.
 3. For a step that acts on an element, choose how to find it: a role and name, a label, a placeholder, text, a test id or a CSS selector.
-4. Press **Run**, pick a profile and fill in the variables. **Without a window** runs a stopped profile in the background.
+4. Press **Run**, pick a profile and fill in the variables. **Without a window (headless)** runs a stopped profile in the background.
 5. Open the run under **Recent runs** to read its log.
 
 ## What does a scenario file look like?

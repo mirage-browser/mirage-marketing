@@ -51,7 +51,7 @@ In Mirage, pausing a follower window when it cannot follow cannot be turned offâ
 
 OS keystroke cloning types the exact same characters into every window. Browser-core synchronization can break out of identical typing when a form needs unique data per profileâ€”such as different names, addresses or search queries.
 
-With **A different text in every window**, you click a field in the leading window, paste a list of lines (one per follower window) and press **Type**. Each window receives its own string inside the targeted input.
+With **Text for the windows**, you click a field in the leading window, paste a list of lines (one per follower window) and press **Type group 1**. Each window receives its own string inside the targeted input.
 
 ## When should you use a synchronizer instead of no-code blocks or code?
 

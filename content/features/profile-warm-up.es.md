@@ -21,10 +21,10 @@ Nunca sigue enlaces que cierran sesión, cancelan suscripciones, borran algo, ab
 
 ## ¿Cómo configuro uno?
 
-1. Abre **Automation › Scenarios** y elige **Warm up**.
-2. Elige un **Set of sites** por nicho, como noticias, compras, tecnología, Europa o Ucrania, o escribe **My list**, un sitio por línea.
-3. Fija cuánto tiempo quedarse en un sitio (un tiempo aleatorio entre dos números), **Links per site** y **Accept cookie banners**. El diálogo muestra cuánto dura una ejecución.
-4. Pulsa **Create and choose profiles**, marca los perfiles y cuántos se ejecutan a la vez.
+1. Abre **Automatización › Escenarios** y elige **Calentar**.
+2. Elige un **Conjunto de sitios** por nicho, como noticias, compras, tecnología, Europa o Ucrania, o escribe **Mi lista**, un sitio por línea.
+3. Fija cuánto tiempo quedarse en un sitio (un tiempo aleatorio entre dos números), **Enlaces por sitio** y **Aceptar avisos de cookies**. El diálogo muestra cuánto dura una ejecución.
+4. Pulsa **Crear y elegir perfiles**, marca los perfiles y cuántos se ejecutan a la vez.
 5. Añade un horario si el calentamiento debe repetirse, por ejemplo cada día.
 
 ## ¿Qué hay dentro del escenario de calentamiento?
@@ -64,4 +64,4 @@ await human.scroll(-300);
 
 ## ¿Cómo sé que una ejecución de calentamiento falló?
 
-Cada ejecución tiene un registro en **Recent runs**. Un evento `scenario.failed` puede ir a tu [webhook](/features/webhooks/) o a [Telegram](/features/telegram-bot/).
+Cada ejecución tiene un registro en **Ejecuciones recientes**. Un evento `scenario.failed` puede ir a tu [webhook](/features/webhooks/) o a [Telegram](/features/telegram-bot/).

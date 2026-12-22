@@ -41,20 +41,20 @@ Logs de rede mostram os pacotes, não onde o usuário ou script clicou nem o que
 
 No Mirage, ativar as [gravações de sessão](/features/session-recordings/) captura telemetria Blackbox criptografada localmente na sua máquina e alinha cada camada na mesma linha do tempo:
 
-- **Moments**: pontos de virada sinalizados automaticamente mais marcas manuais por atalho (`Ctrl+Shift+M` / `Cmd+Shift+M`) com captura anexada.
-- **Requests e Connections**: requisições HTTP completas e tráfego WebSocket filtráveis por host, método ou status de erro.
+- **Momentos**: pontos de virada sinalizados automaticamente mais marcas manuais por atalho (`Ctrl+Shift+M` / `Cmd+Shift+M`) com captura anexada.
+- **Requisições e Conexões**: requisições HTTP completas e tráfego WebSocket filtráveis por host, método ou status de erro.
 - **Atividade da página**: avisos de console, exceções de execução e diálogos do navegador (`alert`, `confirm`).
-- **Screenshot e Page replay**: captura visual da tela ao lado de uma reconstrução estática do DOM a partir da marcação gravada para inspecionar os seletores exatos no instante da falha.
-- **Aba API**: agrupa requisições em endpoints normalizados (trocando IDs por `{id}`, `{uuid}`, `{token}`) e permite rodar **Compare with recording** para ver quais endpoints surgiram, sumiram ou mudaram de status.
+- **Captura de tela e Reprodução da página**: captura visual da tela ao lado de uma reconstrução estática do DOM a partir da marcação gravada para inspecionar os seletores exatos no instante da falha.
+- **Aba API**: agrupa requisições em endpoints normalizados (trocando IDs por `{id}`, `{uuid}`, `{token}`) e permite rodar **Comparar com a gravação** para ver quais endpoints surgiram, sumiram ou mudaram de status.
 
 Como cada gravação é criptografada com a chave do seu dispositivo, ela nunca sai do computador e só abre na máquina que a capturou.
 
 ## Qual é o checklist passo a passo para triar uma execução quebrada?
 
 1. **Confira primeiro o log da execução** para obter o timestamp exato e o passo ou seletor que falhou.
-2. **Abra a gravação Blackbox** em torno desse timestamp e inspecione **Moments** e **Screenshot** para ver se havia modal, CAPTCHA, redirecionamento ou tela em branco.
-3. **Inspecione Page replay** se a página carregou mas o clique errou: verifique se papel, rótulo ou classe CSS do elemento mudou.
-4. **Filtre Requests por `4xx`/`5xx`** ou confira **Connections** para achar WebSockets derrubados e handshakes de proxy travados.
+2. **Abra a gravação Blackbox** em torno desse timestamp e inspecione **Momentos** e **Captura de tela** para ver se havia modal, CAPTCHA, redirecionamento ou tela em branco.
+3. **Abra Reprodução da página** se a página carregou mas o clique errou: verifique se papel, rótulo ou classe CSS do elemento mudou.
+4. **Filtre Requisições por `4xx`/`5xx`** ou confira **Conexões** para achar WebSockets derrubados e handshakes de proxy travados.
 5. **Rode Compare with recording** na aba **API** contra uma execução anterior saudável para detectar endpoints alterados ou regressões de status HTTP.
 
 ## Como higienizar segredos de um HAR antes de compartilhar?
@@ -67,7 +67,7 @@ Antes de mandar um arquivo HAR para outro desenvolvedor:
 - Limpe tokens bearer, senhas ou campos pessoais de URLs e payloads POST.
 - Recorte o arquivo para a janela de tempo da falha em vez de exportar um dia inteiro de trabalho.
 
-No player do Mirage, **Save HAR** omite cookies e tokens por padrão a menos que você marque explicitamente para incluí-los, e a aba **API** lista credenciais por nome e tipo em vez do valor — ou você pode clicar em **Save Markdown** para compartilhar um mapa limpo de endpoints sem nenhum segredo de payload.
+No player do Mirage, **Salvar HAR** omite cookies e tokens por padrão a menos que você marque explicitamente para incluí-los, e a aba **API** lista credenciais por nome e tipo em vez do valor — ou você pode clicar em **Salvar Markdown** para compartilhar um mapa limpo de endpoints sem nenhum segredo de payload.
 
 ## De onde vêm esses fatos?
 

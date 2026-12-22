@@ -11,7 +11,7 @@ demo: "sdk"
 
 ## ¿Cómo conecto Playwright a un perfil?
 
-1. En Mirage abre **Automation**, activa la **Local API** y crea una clave para *Scripts and SDK* con *See profiles* y *Start and stop profiles*.
+1. En Mirage abre **Automatización**, activa la **Local API** y crea una clave para *Scripts y SDK* con *Ver perfiles* y *Iniciar y detener perfiles*.
 2. Instala el SDK y la versión de Playwright que indica la aplicación.
 3. Ejecuta tu script con la clave en `MIRAGE_API_KEY`.
 
@@ -83,7 +83,7 @@ Los perfiles Firefox solo aceptan Playwright. Mira [núcleos de navegador](/feat
 
 ## ¿Es seguro dejar la Local API activada?
 
-Solo escucha en `127.0.0.1`, así que otros equipos y páginas web no pueden alcanzarla. Cada clave tiene sus propios permisos y puede limitarse a perfiles elegidos. **Revoke** detiene de golpe todos los scripts que usan una clave.
+Solo escucha en `127.0.0.1`, así que otros equipos y páginas web no pueden alcanzarla. Cada clave tiene sus propios permisos y puede limitarse a perfiles elegidos. **Revocar** detiene de golpe todos los scripts que usan una clave.
 
 ## ¿Cuál es la regla de versión de Playwright?
 

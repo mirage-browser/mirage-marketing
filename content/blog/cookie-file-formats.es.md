@@ -51,7 +51,7 @@ Un buen importador reconoce el formato por sí solo, normaliza los campos e info
 ## ¿Cómo llevo cookies a muchos perfiles?
 
 1. Exporta un archivo por cuenta y ponle el nombre del perfil: `Client A.json`.
-2. En Mirage selecciona los perfiles, elige **More › Import cookies…** y suelta todos los archivos a la vez. Cada uno va al perfil con el nombre correspondiente.
+2. En Mirage selecciona los perfiles, elige **Más › Importar cookies…** y suelta todos los archivos a la vez. Cada uno va al perfil con el nombre correspondiente.
 3. Elige si añadir a las cookies existentes o sustituirlas, y revisa el número de registros omitidos.
 
 Desde un script:

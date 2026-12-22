@@ -30,7 +30,7 @@ Passwords and card numbers are masked, and every recording is encrypted with thi
 | Moments | Likely turning points, each with why it matters |
 | Requests, Connections | Network requests and WebSockets, filtered by address, method or status |
 | Page activity | Console messages, errors and dialogs |
-| Screenshot, Page replay | What was on screen; the replay rebuilds a page from its recorded markup |
+| Screenshot, Page playback | What was on screen; the replay rebuilds a page from its recorded markup |
 | Agent | The steps of an AI agent, when one worked in the profile |
 | API | Endpoints the page called, grouped and compared between recordings |
 
