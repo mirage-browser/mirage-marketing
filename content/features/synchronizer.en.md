@@ -3,7 +3,7 @@ slug: "synchronizer"
 title: "How do I repeat the same actions in many browser windows at once?"
 description: "The Mirage synchronizer repeats clicks, typing, scrolling, pages and tabs from one profile window in many others, with random pauses and a stop when a window cannot follow."
 answer: "Use the Mirage synchronizer. Launch several profiles, pick one leading window and work in it: clicks, typing, scrolling, pages and tabs repeat in the other windows. It works inside the browser core, not by moving the mouse, so windows can sit anywhere. Each window waits a random pause, and a window that cannot find an element stops instead of guessing."
-updated: "2026-12-22"
+updated: "2026-12-23"
 order: 5
 demo: "sync"
 ---
@@ -48,8 +48,6 @@ Mirage made no wrong clicks. This is a small test of clicks only: December 22, 2
 - Drag and drop.
 - File upload: choose the file in each window yourself.
 - In Chrome profiles, clicks and typing inside a frame from another site, such as an embedded payment form or a captcha.
-
-If Firefox leads and a Chrome window follows, a repeated click moves the keyboard to the Chrome window. In a mixed session, lead with a Chrome profile.
 
 ## How do I type different text in each window?
 

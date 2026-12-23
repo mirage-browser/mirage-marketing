@@ -4,7 +4,7 @@ title: "¿Cómo repetir las mismas acciones en muchas ventanas del navegador a l
 seoTitle: "Repetir acciones en muchas ventanas del navegador"
 description: "El sincronizador de Mirage repite clics, escritura, desplazamiento, páginas y pestañas de una ventana de perfil en muchas otras, con pausas aleatorias y una parada cuando una ventana no puede seguir."
 answer: "Usa el sincronizador de Mirage. Inicia varios perfiles, elige una ventana principal y trabaja en ella: clics, escritura, desplazamiento, páginas y pestañas se repiten en las demás. Actúa dentro del núcleo del navegador, sin mover el ratón, así que las ventanas pueden estar en cualquier sitio. Cada ventana espera una pausa aleatoria, y la que se pierde se detiene."
-updated: "2026-12-22"
+updated: "2026-12-23"
 order: 5
 demo: "sync"
 ---
@@ -49,8 +49,6 @@ Mirage no hizo ningún clic equivocado. Es una prueba pequeña y solo de clics: 
 - Arrastrar y soltar.
 - La subida de archivos: elige el archivo en cada ventana.
 - En los perfiles Chrome, los clics y el texto dentro de un marco de otro sitio, como un formulario de pago integrado o un captcha.
-
-Si dirige Firefox y la sigue una ventana de Chrome, el clic repetido lleva el teclado a la ventana de Chrome. En una sesión mixta, elige un perfil Chrome como ventana principal.
 
 ## ¿Cómo escribo un texto distinto en cada ventana?
 
