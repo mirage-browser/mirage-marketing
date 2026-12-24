@@ -54,7 +54,7 @@ Não. A mudança trocaria toda a impressão digital de uma vez, e os sites veria
 
 ## De onde vêm esses fatos?
 
-- [Projeto Camoufox](https://camoufox.com/)
+- [Projeto Camoucat (antes Camoufox)](https://camoubrowser.com/)
 - [The Chromium Projects](https://www.chromium.org/Home/)
 - [Chrome DevTools Protocol](https://chromedevtools.github.io/devtools-protocol/)
 - [Gecko, glossário do MDN Web Docs](https://developer.mozilla.org/en-US/docs/Glossary/Gecko)

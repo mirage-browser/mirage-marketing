@@ -54,7 +54,7 @@ No. Pasarlo cambiaría toda la huella de golpe, y los sitios verían otro navega
 
 ## ¿De dónde salen estos datos?
 
-- [Proyecto Camoufox](https://camoufox.com/)
+- [Proyecto Camoucat (antes Camoufox)](https://camoubrowser.com/)
 - [The Chromium Projects](https://www.chromium.org/Home/)
 - [Chrome DevTools Protocol](https://chromedevtools.github.io/devtools-protocol/)
 - [Gecko, glosario de MDN Web Docs](https://developer.mozilla.org/en-US/docs/Glossary/Gecko)

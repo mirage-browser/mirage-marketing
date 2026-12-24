@@ -532,7 +532,7 @@ export const ES_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
       },
       {
         q: "¿Qué motor de navegador usa Mirage?",
-        a: "El núcleo principal está basado en Firefox, construido sobre el proyecto de código abierto Camoufox, que cambia los valores de la huella dentro del motor y no con scripts en la página. Un núcleo Chromium construido igual está en desarrollo.",
+        a: "El núcleo principal está basado en Firefox, construido sobre el proyecto de código abierto Camoucat (antes Camoufox), que cambia los valores de la huella dentro del motor y no con scripts en la página. Un núcleo Chromium construido igual está en desarrollo.",
       },
       {
         q: "¿Podéis ver lo que hago en los perfiles?",

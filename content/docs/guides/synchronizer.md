@@ -86,7 +86,7 @@ The pace is set under **Settings** → **Profiles and launch** → **Typing pace
 
 **What was checked.** The table lists what was actually run; anything not in it was not checked.
 
-| What | Camoufox (Linux) | Chromium (Linux) | macOS, Windows |
+| What | Camoucat, formerly Camoufox (Linux) | Chromium (Linux) | macOS, Windows |
 | --- | --- | --- | --- |
 | Typing into `input` and `textarea`, a field in a same-site frame | checked | checked | not checked |
 | `contenteditable` (rich text editors) | not checked | not checked | not checked |

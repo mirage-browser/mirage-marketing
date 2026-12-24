@@ -40,7 +40,7 @@
     "cta": "Join the waitlist"
   },
   "mirage": {
-    "engine": "Firefox-based core built on the open-source Camoufox project. A Chrome-based core is in development",
+    "engine": "Firefox-based core built on the open-source Camoucat (formerly Camoufox) project. A Chrome-based core is in development",
     "availability": "Closed alpha by invitation. Public downloads open with the beta",
     "free": "{free.profiles}, {free.cloudProfiles#} of them in the cloud, {free.members}, API and MCP included",
     "entry": "Pro: $15 a month or $10 a month billed yearly, unlimited local profiles, 50 cloud profiles, {pro.members}",

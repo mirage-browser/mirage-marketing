@@ -38,7 +38,7 @@ author: "Mirage Browser"
 
 ## Как это сделано в Mirage?
 
-- **Ядро на Firefox.** Построено на Camoufox, открытом форке Firefox, который меняет значения отпечатка на C++. Значения профиля передаются браузеру при запуске. Mirage не встраивает в страницы скрипты, чтобы менять отпечаток.
+- **Ядро на Firefox.** Построено на Camoucat (ранее Camoufox), открытом форке Firefox, который меняет значения отпечатка на C++. Значения профиля передаются браузеру при запуске. Mirage не встраивает в страницы скрипты, чтобы менять отпечаток.
 - **Ядро на Chromium.** Строится так же, на открытом форке Chromium, который меняет значения на C++ и получает их при запуске. Оно в разработке и в приложении пока не предлагается. Состояние описано на странице [ядра браузера](/features/browser-cores/).
 - **Одни правила для обоих.** Каждый профиль получает целое устройство, записанное с реального компьютера, по умолчанию с той же операционной системой, что у вашего компьютера. Часовой пояс, язык и координаты следуют за прокси. Как работают эти правила, описано на странице [отпечатки браузера](/features/browser-fingerprints/).
 
@@ -54,7 +54,7 @@ author: "Mirage Browser"
 
 ## Откуда эти факты?
 
-- [Проект Camoufox](https://camoufox.com/)
+- [Проект Camoucat](https://camoubrowser.com/)
 - [CreepJS, открытый тест отпечатка](https://github.com/abrahamjuliot/creepjs)
 - [Function.prototype.toString(), MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/toString)
 - [Web Workers API, MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API)

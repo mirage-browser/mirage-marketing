@@ -40,7 +40,7 @@
     "cta": "Entrar na lista de espera"
   },
   "mirage": {
-    "engine": "Núcleo baseado no Firefox, construído sobre o projeto de código aberto Camoufox. Um núcleo baseado no Chrome está em desenvolvimento",
+    "engine": "Núcleo baseado no Firefox, construído sobre o projeto de código aberto Camoucat (antes Camoufox). Um núcleo baseado no Chrome está em desenvolvimento",
     "availability": "Alfa fechada, por convite. Os downloads públicos abrem com a beta",
     "free": "{free.profiles}, {free.cloudProfiles#} deles na nuvem, {free.members}, API e MCP incluídos",
     "entry": "Pro: $15 por mês ou $10 por mês no plano anual, perfis locais ilimitados, 50 perfis na nuvem, {pro.members}",

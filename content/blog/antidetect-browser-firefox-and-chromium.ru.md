@@ -53,7 +53,7 @@ author: "Mirage Browser"
 
 ## Откуда эти факты?
 
-- [Проект Camoufox](https://camoufox.com/)
+- [Проект Camoucat (ранее Camoufox)](https://camoubrowser.com/)
 - [The Chromium Projects](https://www.chromium.org/Home/)
 - [Chrome DevTools Protocol](https://chromedevtools.github.io/devtools-protocol/)
 - [Gecko, глоссарий MDN Web Docs](https://developer.mozilla.org/en-US/docs/Glossary/Gecko)

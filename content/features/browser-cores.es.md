@@ -1,8 +1,8 @@
 ---
 slug: "browser-cores"
 title: "Perfiles Firefox o Chrome en Mirage: ¿qué núcleo elegir?"
-description: "Los perfiles de Mirage funcionan sobre un núcleo basado en Firefox, construido sobre Camoufox, y un núcleo basado en Chrome está en desarrollo. Qué admite cada núcleo y cómo elegir."
-answer: "Los perfiles de Mirage funcionan sobre un núcleo basado en Firefox, construido sobre el proyecto abierto Camoufox. Un núcleo basado en Chrome está en desarrollo: cuando se publique, el campo Browser permitirá elegirlo para perfiles nuevos. Elige Chrome para extensiones de Chrome, Puppeteer o Selenium; elige Firefox para un motor distinto al que usa la mayoría de tu nicho."
+description: "Los perfiles de Mirage funcionan sobre un núcleo basado en Firefox, construido sobre Camoucat, y un núcleo basado en Chrome está en desarrollo. Qué admite cada núcleo y cómo elegir."
+answer: "Los perfiles de Mirage funcionan sobre un núcleo basado en Firefox, construido sobre Camoucat (antes Camoufox). Un núcleo basado en Chrome está en desarrollo: cuando se publique, el campo Browser permitirá elegirlo para perfiles nuevos. Elige Chrome para extensiones de Chrome, Puppeteer o Selenium; elige Firefox para un motor distinto al que usa la mayoría de tu nicho."
 updated: "2026-12-05"
 order: 4
 demo: "none"
@@ -13,7 +13,7 @@ demo: "none"
 | | Núcleo basado en Firefox | Núcleo basado en Chrome |
 |---|---|---|
 | Estado | Predeterminado para todo perfil | En desarrollo, aparecerá en el campo Browser al publicarse |
-| Base | Camoufox, un proyecto de código abierto | Chromium |
+| Base | Camoucat, un proyecto de código abierto | Chromium |
 | Extensiones | Complementos de Firefox | Extensiones de Chrome |
 | Playwright | Sí | Sí |
 | Puppeteer, Selenium, CDP directo | No | Sí |
@@ -31,7 +31,7 @@ El núcleo no se puede cambiar después de crear el perfil. Una huella digital p
 
 - Tus scripts usan solo Playwright.
 - Quieres un motor distinto al que usa la mayoría de la gente de tu nicho.
-- Necesitas cambios profundos en el navegador publicados abiertamente: Camoufox publica sus parches.
+- Necesitas cambios profundos en el navegador publicados abiertamente: Camoucat publica sus parches.
 
 ## ¿Cuándo es Chrome la mejor opción?
 

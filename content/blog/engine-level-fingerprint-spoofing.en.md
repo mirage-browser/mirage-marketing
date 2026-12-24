@@ -38,7 +38,7 @@ The cost is on the vendor's side: the browser has to be built from source, and t
 
 ## How does Mirage do it?
 
-- **Firefox core.** Built on Camoufox, an open-source Firefox fork that changes fingerprint values in C++. The profile's values are handed to the browser when it starts. Mirage does not inject scripts into pages to change the fingerprint.
+- **Firefox core.** Built on Camoucat (formerly Camoufox), an open-source Firefox fork that changes fingerprint values in C++. The profile's values are handed to the browser when it starts. Mirage does not inject scripts into pages to change the fingerprint.
 - **Chromium core.** Built the same way, on an open-source Chromium fork that changes values in C++ and takes them at startup. It is in development and not yet offered in the app. See [browser cores](/features/browser-cores/) for its status.
 - **The same rules for both.** Each profile gets a whole device recorded from a real computer, by default with the same operating system as your computer. Time zone, language and location follow the proxy. How these rules work is on [browser fingerprints](/features/browser-fingerprints/).
 
@@ -54,7 +54,7 @@ No. It removes one class of contradictions, nothing more. Some values are produc
 
 ## Where do these facts come from?
 
-- [Camoufox project](https://camoufox.com/)
+- [Camoucat project](https://camoubrowser.com/)
 - [CreepJS, open-source fingerprint test](https://github.com/abrahamjuliot/creepjs)
 - [Function.prototype.toString(), MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/toString)
 - [Web Workers API, MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API)

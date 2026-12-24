@@ -1,8 +1,8 @@
 ---
 slug: "browser-cores"
 title: "Firefox or Chrome profiles in Mirage: which core to pick?"
-description: "Mirage profiles run on a Firefox-based core built on Camoufox, and a Chrome-based core is in development. What each core supports and how to choose."
-answer: "Mirage profiles run on a Firefox-based core built on the open Camoufox project. A Chrome-based core is in development and not yet offered: once it ships, the Browser field lets you pick it for new profiles. Choose Chrome for Chrome extensions, Puppeteer or Selenium; choose Firefox for a different engine than most of your niche."
+description: "Mirage profiles run on a Firefox-based core built on Camoucat, and a Chrome-based core is in development. What each core supports and how to choose."
+answer: "Mirage profiles run on a Firefox-based core built on the open Camoucat (formerly Camoufox) project. A Chrome-based core is in development and not yet offered: once it ships, the Browser field lets you pick it for new profiles. Choose Chrome for Chrome extensions, Puppeteer or Selenium; choose Firefox for a different engine than most of your niche."
 updated: "2026-12-05"
 order: 4
 demo: "none"
@@ -13,7 +13,7 @@ demo: "none"
 | | Firefox-based core | Chrome-based core |
 |---|---|---|
 | Status | Default for every profile | In development, appears in the Browser field once released |
-| Built on | Camoufox, an open-source project | Chromium |
+| Built on | Camoucat, an open-source project | Chromium |
 | Extensions | Firefox add-ons | Chrome extensions |
 | Playwright | Yes | Yes |
 | Puppeteer, Selenium, raw CDP | No | Yes |
@@ -31,7 +31,7 @@ The core cannot be changed after the profile is created. A fingerprint belongs t
 
 - Your scripts use Playwright and nothing else.
 - You want an engine that differs from what most people in your niche run.
-- You need deep changes to the browser that are published openly: Camoufox publishes its patches.
+- You need deep changes to the browser that are published openly: Camoucat publishes its patches.
 
 ## When is Chrome the better choice?
 

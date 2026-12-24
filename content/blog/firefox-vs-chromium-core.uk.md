@@ -20,7 +20,7 @@ author: "Mirage Browser"
 | Частка справжніх відвідувачів | Переважна більшість | Невелика частка |
 | Розширення | Chrome Web Store | Доповнення Firefox |
 | Автоматизація | Playwright, Puppeteer, Selenium | Playwright |
-| Відкритість змін | Chromium відкритий, патчі більшості продуктів закриті | Відкриті проєкти, наприклад Camoufox, публікують свої патчі |
+| Відкритість змін | Chromium відкритий, патчі більшості продуктів закриті | Відкриті проєкти, наприклад Camoucat (раніше Camoufox), публікують свої патчі |
 | Темп оновлень | Нова мажорна версія кожні два тижні | Нова мажорна версія кожні два тижні |
 
 ## Чи має ядро збігатися з відбитком?
@@ -37,7 +37,7 @@ author: "Mirage Browser"
 
 ## Що використовує Mirage?
 
-Перше ядро Mirage зроблено на основі Firefox з відкритого проєкту Camoufox. Ядро на основі Chromium у розробці й поки не пропонується: коли воно вийде, під час створення профілю можна буде обрати Firefox або Chrome. Доти для роботи, яка залежить від розширень Chrome або Puppeteer, потрібен продукт на основі Chromium. Дивіться [ядра браузера](/features/browser-cores/).
+Перше ядро Mirage зроблено на основі Firefox з відкритого проєкту Camoucat. Ядро на основі Chromium у розробці й поки не пропонується: коли воно вийде, під час створення профілю можна буде обрати Firefox або Chrome. Доти для роботи, яка залежить від розширень Chrome або Puppeteer, потрібен продукт на основі Chromium. Дивіться [ядра браузера](/features/browser-cores/).
 
 ## Як ухвалити рішення?
 
@@ -48,6 +48,6 @@ author: "Mirage Browser"
 
 ## Звідки ці факти?
 
-- [Проєкт Camoufox](https://camoufox.com/)
+- [Проєкт Camoucat](https://camoubrowser.com/)
 - [Нотатки до випусків Multilogin](https://multilogin.com/release-notes/)
 - [Gecko, глосарій MDN Web Docs](https://developer.mozilla.org/en-US/docs/Glossary/Gecko)
