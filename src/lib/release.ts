@@ -1,9 +1,10 @@
 // Desktop installers for the download page, read at build time from the update bucket that
 // mirage-app's release tool writes:
-//   channels/desktop/latest<suffix>.yml                         electron-updater feed, gives the version
+//   channels/desktop/<latest|beta><suffix>.yml                  electron-updater feed, gives the version
 //   releases/desktop/<version>/SHA256SUMS<-platform>.txt         checksum and file name of every installer
 // The suffix is electron-builder's: "" Windows, "-mac", "-linux", "-linux-arm64".
-// A platform whose feed or checksums cannot be read is left out; with none the site stays in waitlist mode.
+// "beta" is the newest version of all: a stable release moves it too. The beta stage reads it, because a
+// public beta such as 0.1.0-beta.3 never reaches "latest". A platform without a feed is not released.
 // shortcut: read once per build, so a new release shows after the next deploy; trigger the site's Deploy
 // workflow from the app's release workflow when releases become frequent.
 import { siteConfig } from "./site.js";
@@ -51,23 +52,26 @@ export function parseSums(text: string, dirUrl: string): Installer[] {
     }));
 }
 
-type Fetch = (url: string) => Promise<{ ok: boolean; text(): Promise<string> }>;
+type Fetch = (url: string) => Promise<{ ok: boolean; status: number; text(): Promise<string> }>;
 
+/** The file, or null when the bucket does not have it. Any other failure says nothing about the release. */
 async function text(fetchImpl: Fetch, url: string): Promise<string | null> {
-  try {
-    const res = await fetchImpl(url);
-    return res.ok ? await res.text() : null;
-  } catch {
-    return null;
-  }
+  const res = await fetchImpl(url);
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error(`${url} answered ${res.status}`);
+  return res.text();
 }
 
-/** Every platform with a published stable release under `baseUrl`. */
-export async function loadReleases(baseUrl: string, fetchImpl: Fetch): Promise<PlatformRelease[]> {
+/** Every platform with a release in this feed under `baseUrl`. */
+export async function loadReleases(
+  baseUrl: string,
+  feed: "latest" | "beta",
+  fetchImpl: Fetch,
+): Promise<PlatformRelease[]> {
   const base = baseUrl.endsWith("/") ? baseUrl : `${baseUrl}/`;
   const found = await Promise.all(
     PLATFORMS.map(async ({ id, suffix, sums }): Promise<PlatformRelease | null> => {
-      const yml = await text(fetchImpl, new URL(`channels/desktop/latest${suffix}.yml`, base).href);
+      const yml = await text(fetchImpl, new URL(`channels/desktop/${feed}${suffix}.yml`, base).href);
       const version = yml && feedVersion(yml);
       if (!version) return null;
       const dirUrl = new URL(`releases/desktop/${encodeURIComponent(version)}/`, base).href;
@@ -84,17 +88,25 @@ let cached: Promise<PlatformRelease[]> | undefined;
 
 /**
  * Releases the download buttons point to: only in a beta or stable build (MIRAGE_SITE_STAGE) with a
- * release bucket (MIRAGE_RELEASE_URL). Empty otherwise, which keeps the waitlist.
+ * release bucket (MIRAGE_RELEASE_URL). Empty otherwise, which keeps the waitlist. A publishing build of
+ * those stages fails without installers: the site that is live stays, instead of losing its downloads.
  */
 export function siteReleases(): Promise<PlatformRelease[]> {
   cached ??= (async () => {
-    const { stage, releaseUrl } = siteConfig();
-    if (stage === "waitlist" || !releaseUrl) return [];
+    const { stage, releaseUrl, publish } = siteConfig();
+    if (stage === "waitlist") return [];
     const fetchWithTimeout: Fetch = (url) => fetch(url, { signal: AbortSignal.timeout(10_000) });
-    const releases = await loadReleases(releaseUrl, fetchWithTimeout);
-    if (releases.length === 0)
-      console.warn(`${stage} build: no installers under ${releaseUrl}, keeping the waitlist`);
-    return releases;
+    try {
+      if (!releaseUrl) throw new Error("MIRAGE_RELEASE_URL is not set");
+      const releases = await loadReleases(releaseUrl, stage === "beta" ? "beta" : "latest", fetchWithTimeout);
+      if (releases.length === 0) throw new Error(`no installers under ${releaseUrl}`);
+      return releases;
+    } catch (error) {
+      const why = `${stage} build: ${error instanceof Error ? error.message : String(error)}`;
+      if (publish) throw new Error(why, { cause: error });
+      console.warn(`${why}, keeping the waitlist`);
+      return [];
+    }
   })();
   return cached;
 }

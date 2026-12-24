@@ -87,6 +87,8 @@ const en = {
   updated: "Updated {date}",
   cta: "Join the waitlist",
   ctaNote: "Mirage Browser is in closed alpha. Builds go out by invitation.",
+  packagesNote:
+    "The Mirage SDK, command line and Docker image are not published yet: npm, PyPI and the image registry do not have them. The code on this page shows how they will work.",
   checkNav: "Browser check",
   check: {
     noscript: "This check reads values with JavaScript. Turn it on for this page to see the result.",
@@ -195,6 +197,8 @@ const ru: typeof en = {
   updated: "Обновлено {date}",
   cta: "Записаться в лист ожидания",
   ctaNote: "Mirage Browser в закрытой альфе. Сборки рассылаются по приглашениям.",
+  packagesNote:
+    "SDK, командная строка и Docker-образ Mirage ещё не опубликованы: в npm, PyPI и реестре образов их нет. Код на этой странице показывает, как они будут работать.",
   checkNav: "Проверка браузера",
   check: {
     noscript:

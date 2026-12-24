@@ -40,11 +40,12 @@ The key is stored on this computer, encrypted. It goes only to the service. It i
 
 ## Choose the model
 
-At an OpenAI-compatible service, type another name in **Model** and press **Use this model**. At Anthropic, pick one of three in **Model**:
+At an OpenAI-compatible service, type another name in **Model** and press **Use this model**. At Anthropic, pick one of four in **Model**:
 
 | Model | When to pick it |
 |---|---|
 | Claude Opus 5.5 | The default. Best at long tasks of several steps |
+| Claude Opus 5.6 | The newer Opus at the same price. Anthropic keeps its requests and answers for 30 days: a key from an organization with zero data retention may be refused |
 | Claude Sonnet 5.5 | Faster and about half the price |
 | Claude Haiku 5.5 | The cheapest, for simple actions on one page |
 

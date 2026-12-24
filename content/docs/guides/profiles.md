@@ -18,7 +18,7 @@ A profile runs on Firefox or on Chrome. The **Browser** field of the form, the t
 
 A profile with another OS than this computer's is easier for sites to notice. Fonts, emoji and graphics are still drawn by this computer. Pick the same OS unless you have a reason not to. The form warns before it makes such a profile.
 
-Some system fonts of the other OS cannot be shown on this computer, and the self-check names them. On Linux, Mirage adds free look-alikes of the common macOS and Windows fonts, but most system fonts have none, such as Consolas, Cambria Math and the emoji fonts. The self-check says how many are missing. On macOS and Windows, a profile of another OS shows none of that OS's own fonts.
+Some system fonts of the other OS cannot be shown on this computer, and the self-check names them. On Linux, Mirage adds free look-alikes of the fonts every Windows has and of the macOS ones, including its system font. Only GB18030 Bitmap has none, and the self-check says so. On macOS and Windows, a profile of another OS shows none of that OS's own fonts.
 
 ### Android phone
 
@@ -75,7 +75,7 @@ The editor warns about values that contradict each other. Examples are a time zo
 
 ### Protected video (DRM)
 
-Netflix, Spotify and other services play only in a browser with DRM. A Firefox profile uses Google's Widevine for it, as an ordinary Firefox does. Mirage does not ship the module: the browser downloads it from Google when a site first asks for it, about 22 MB through the profile's proxy, and keeps it in the profile.
+Netflix, Spotify and other services play only in a browser with DRM. A Firefox profile uses Google's Widevine for it, as an ordinary Firefox does. Mirage does not ship the module: the browser downloads it from Google when a site first asks for it, about 22 MB through the profile's proxy, and keeps it in the profile. When that profile is closed, Mirage makes a copy for the other profiles on this computer, so they do not download it again for 30 days.
 
 - When the profile's OS is this computer's, on macOS and Windows, DRM works at once.
 - When it is another OS, and in every Linux profile, DRM is off at first, as in Firefox on Linux. The site gets an ordinary refusal, and the browser shows a bar with an "Enable DRM" button.
@@ -144,7 +144,7 @@ Select profiles, then **More** › **Disk space** (or search for it with Ctrl+K)
 
 Under **Change these profiles**, **Add to favorites** and **Move to the trash** first check the whole selection, rows off screen included. You see how many profiles change, which ones stay and why (already a favorite, open, or protected from deletion), and for the trash how many days profiles stay there. Nothing changes until you confirm, and a check holds for five minutes. One action changes at most 1 000 profiles: select fewer if Mirage asks you to.
 
-After the change, **Undo** puts it back within 30 seconds, and the history keeps it longer. Undoing a move to the trash leaves a profile you restored and trashed again since. **Select the ones left** makes the open or protected profiles the selection, so you can check them again; nothing is repeated on its own.
+After the change, **Undo** puts it back within 30 seconds, and the history keeps it longer. Undoing a move to the trash leaves a profile you restored and trashed again since. **Select the ones left** makes the open or protected profiles the selection, so you can check them again; nothing is repeated on its own. A profile that is no longer in the list is not selected, and a notice says how many there are: if your search or filter hides them, clear it.
 
 ## Move profiles to another computer
 

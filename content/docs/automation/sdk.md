@@ -6,7 +6,7 @@ description: Find the running app, start a profile and connect Playwright to it 
 The SDKs wrap the [Local API](/docs/automation/): they find the running app, start profiles and connect Playwright to them. Before you start, turn on the Local API and create a key *for Scripts and SDK* with *See profiles* and *Start and stop profiles* (see [Automation overview](/docs/automation/)).
 
 :::note
-The SDKs and the command line are published on npm and PyPI together with the public beta. Until then these commands do not find the packages.
+The SDKs and the command line are not published on npm and PyPI yet, so these commands do not find the packages. *What's new* on the site will say when they are.
 :::
 
 ## TypeScript

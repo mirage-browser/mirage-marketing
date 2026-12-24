@@ -51,6 +51,10 @@ Answer with any 2xx code within 10 seconds. Otherwise Mirage sends the same even
 
 ## Check the signature
 
+:::note
+The SDKs and the command line are not published on npm and PyPI yet: see [SDK](/docs/automation/sdk/).
+:::
+
 The signature is HMAC-SHA256 of `t`, a dot and the raw body, with the webhook's secret as the key, in hex. The SDKs check it for you, and refuse a signature older than 5 minutes:
 
 ```ts

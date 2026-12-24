@@ -6,7 +6,7 @@ import { pageLocales, localized, pageHref } from "../lib/seo.js";
 import { LANDING } from "../i18n/landing.js";
 import { fullLocale, type Locale } from "../lib/locales.js";
 import { siteConfig } from "../lib/site.js";
-import { siteReleases } from "../lib/release.js";
+import { mainAction } from "../lib/cta.js";
 
 interface Props {
   locale: Locale;
@@ -20,15 +20,13 @@ const others = pageLocales(path).filter((other) => other !== locale);
 const home = pageHref(locale, "/");
 const docs = docsHref(locale);
 const telegram = siteConfig().telegram[fullLocale(locale)];
-const cta =
-  (await siteReleases()).length > 0
-    ? { href: pageHref(locale, "/download/"), label: t.nav.downloadFree }
-    : { href: `${home}#waitlist`, label: t.nav.join };
+const cta = await mainAction(locale);
 const links = [
   { href: pageHref(locale, "/features/"), label: t.nav.features, event: undefined as string | undefined },
   { href: pageHref(locale, "/security/"), label: t.nav.security },
   { href: pageHref(locale, "/pricing/"), label: t.nav.pricing },
-  { href: pageHref(locale, "/download/"), label: t.nav.download },
+  // With installers the button next to these links already leads to the download page.
+  ...(cta.download ? [] : [{ href: pageHref(locale, "/download/"), label: t.nav.download }]),
   ...(docs ? [{ href: docs, label: t.nav.docsShort, event: "docs" }] : []),
   ...(telegram ? [{ href: telegram, label: "Telegram", event: "telegram" }] : []),
 ];

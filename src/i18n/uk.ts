@@ -825,6 +825,8 @@ export const UK_CONTENT: Partial<ContentUi> = {
   updated: "Оновлено {date}",
   cta: "До листа очікування",
   ctaNote: "Mirage Browser у закритій альфі. Збірки надсилаємо за запрошеннями.",
+  packagesNote:
+    "SDK, командний рядок і Docker-образ Mirage ще не опубліковано: у npm, PyPI та реєстрі образів їх немає. Код на цій сторінці показує, як вони працюватимуть.",
   checkNav: "Перевірка браузера",
 };
 

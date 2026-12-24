@@ -142,6 +142,10 @@ description: Соберите задачу из блоков или опишит
 
 Код делает то же, что сценарий, шаг за шагом: те же способы найти элемент, человеческий ввод при включённом `humanize`, `{{шаблоны}}` — переменные в объекте `v`. Функция `run(context)` работает с любым контекстом браузера Playwright, а конец файла подключается к профилю по имени:
 
+:::note
+SDK и командная строка ещё не опубликованы в npm и PyPI: см. [SDK](/docs/ru/automation/sdk/).
+:::
+
 ```bash
 MIRAGE_API_KEY=mrg_... npx tsx sign-in.ts "Shop 1"     # нужны @mirage-browser/sdk и playwright-core
 MIRAGE_API_KEY=mrg_... python sign_in.py "Shop 1"      # нужны mirage-browser-sdk и playwright
