@@ -4,6 +4,7 @@ import type { AddonKind } from "../lib/billing.js";
 import type { TelemetryEventName } from "../lib/telemetry-catalogue.js";
 import type { LegalDoc, Locale } from "../lib/legal.js";
 import type { RoadmapStage, RoadmapStatus } from "../lib/roadmap/items.js";
+import type { InstallerKind } from "../lib/release.js";
 import type { Platform, UseCase } from "../lib/waitlist/types.js";
 import { ES_MAIN, ES_PAGES, ES_STRINGS } from "./es.js";
 import { PT_MAIN, PT_PAGES, PT_STRINGS } from "./pt.js";
@@ -43,12 +44,12 @@ const en = {
     skip: "Skip to content",
   },
   hero: {
-    badge: "In development · closed alpha soon",
+    badge: "Public beta · macOS and Linux",
     title: "Antidetect browser for hundreds of profiles. Keys only you hold.",
     lead: `Mirage Browser is an antidetect browser for teams and automation: isolated profiles on a Firefox-based core, end-to-end encrypted cloud sync, a free plan with ${count("en", FREE_PROFILES, { one: "profile", other: "profiles" })}, and an API and MCP server for AI agents from day one.`,
     primary: "Join the waitlist",
     secondary: "See pricing",
-    note: "macOS and Linux first, Windows later. Sign up with just an email.",
+    note: "Free plan with no card and no trial timer. Windows comes later.",
   },
   features: {
     title: "Built for teams that manage many clients, stores and projects",
@@ -132,7 +133,7 @@ const en = {
   pricing: {
     title: "Pricing",
     metaDescription: `Mirage Browser plans and limits: a free plan with ${count("en", FREE_PROFILES, { one: "profile", other: "profiles" })}, Pro with unlimited profiles, Team and Agency, seats, add-ons, payment in crypto.`,
-    lead: `Free covers ${count("en", FREE_PROFILES, { one: "profile", other: "profiles" })} and everything you need to work alone. You pay for scale: more profiles, cloud, people and parallel browsers. Prices are preliminary and fixed before the public beta.`,
+    lead: `Free covers ${count("en", FREE_PROFILES, { one: "profile", other: "profiles" })} and everything you need to work alone. You pay for scale: more profiles, cloud, people and parallel browsers.`,
     perMonth: "/ month",
     yearly: "billed yearly",
     onRequest: "On request",
@@ -243,7 +244,7 @@ const en = {
       refundsText:
         "A first payment is refunded within 14 days: to the card it came from, or in USDT minus the network fee. Details are in the",
     },
-    payStatus: "Payments open with the public beta. Until then nothing is charged.",
+    payStatus: "Paid plans are paid in crypto for now. Card payments open later.",
     refunds: "Refund Policy",
     refundsText:
       "A first payment is refunded within 14 days, in USDT minus the network fee. Details are in the",
@@ -272,14 +273,14 @@ const en = {
         a: "Yes. Mirage moves profiles from Dolphin Anty and AdsPower with their proxies, cookies, folders and tags, and shows beforehand what changes when the engine differs.",
       },
       {
-        q: "When can I try it?",
-        a: "The closed alpha opens to people on the waitlist first. Join and we will email you an invitation.",
+        q: "How do I try it?",
+        a: "Download the public beta for macOS or Linux and start with the free plan. Windows comes later, once its build is signed: leave your email and we will write when it is ready.",
       },
     ],
   },
   waitlist: {
-    title: "Join the waitlist",
-    lead: "Alpha invitations go to the waitlist first. One confirmation email, then only launch news. Unsubscribe any time.",
+    title: "Waiting for Windows?",
+    lead: "Leave your email and we will write when the Windows build is ready. macOS and Linux are on the download page. One confirmation email, then only launch news. Unsubscribe any time.",
     email: "Email",
     emailPlaceholder: "you@example.com",
     useCase: "What will you use Mirage for? (optional)",
@@ -304,12 +305,12 @@ const en = {
       macos: {
         name: "macOS",
         requirement: "12 or later, Apple silicon and Intel",
-        note: "macOS alpha build as a DMG. The link and its SHA-256 checksum come with the invitation.",
+        note: "The macOS build is on the download page, as a DMG with its SHA-256 checksum. Leave your email for launch news.",
       },
       linux: {
         name: "Linux",
         requirement: "Ubuntu 22.04 or later, x64",
-        note: "Linux alpha build as an AppImage or DEB. The link and its SHA-256 checksum come with the invitation.",
+        note: "The Linux build is on the download page, as an AppImage and DEB with SHA-256 checksums. Leave your email for launch news.",
       },
       windows: {
         name: "Windows",
@@ -360,18 +361,15 @@ const en = {
     title: "Roadmap",
     metaDescription:
       "What we are building in Mirage Browser and what comes next. Vote for the features you need first.",
-    lead: "What we are building now, what comes with the alpha, beta and 1.0, and what we are considering. Vote for what you need first: it changes our order of work.",
+    lead: "What we are building now, what comes with the beta and 1.0, and what we are considering. Vote for what you need first: it changes our order of work.",
     statuses: {
       in_progress: "In progress",
       planned: "Planned",
       considering: "Considering",
       shipped: "Shipped",
     } satisfies Record<RoadmapStatus, string>,
-    stages: { alpha: "Alpha", beta: "Beta", v1: "1.0", later: "Later" } satisfies Record<
-      RoadmapStage,
-      string
-    >,
-    shippedEmpty: "Nothing here yet: the first features ship with the closed alpha.",
+    stages: { beta: "Beta", v1: "1.0", later: "Later" } satisfies Record<RoadmapStage, string>,
+    shippedEmpty: "Nothing here yet.",
     vote: "Vote",
     voted: "Voted",
     votesLabel: "votes",
@@ -403,7 +401,7 @@ const en = {
       title: "Confirm your email",
       text: "Press the button to confirm your place on the waitlist.",
       button: "Confirm",
-      confirmed: "Done! You're on the waitlist. We'll email you when the alpha opens.",
+      confirmed: "Done! You're on the waitlist. We'll email you when the Windows build is ready.",
       already: "This address is already confirmed.",
       expired: "This link has expired. Sign up again to get a new one.",
       invalid: "This link is invalid. Sign up again to get a new one.",
@@ -442,21 +440,29 @@ const en = {
     checksums: "SHA-256 checksums of every file",
     yours: "Your system",
     platforms: { windows: "Windows", macos: "macOS", linux: "Linux (x64)", "linux-arm64": "Linux (ARM64)" },
+    installers: {
+      macArm: "Apple silicon (M1 and later)",
+      macIntel: "Intel Mac",
+      appimage: "AppImage for any Linux",
+      deb: "DEB for Ubuntu and Debian",
+      rpm: "RPM for Fedora and openSUSE",
+      exe: "Installer",
+    } satisfies Record<InstallerKind, string>,
     title: "Download",
     metaDescription:
       "Mirage Browser for macOS and Linux, Windows later: what you can get now, supported systems and how to verify a build.",
-    lead: "There is nothing to download publicly yet. Mirage Browser is in closed alpha for macOS and Linux: builds go to people from the waitlist by invitation. Windows follows once its build is signed. Public downloads open with the beta.",
+    lead: "The installers are not available right now. Mirage Browser is in public beta for macOS and Linux; Windows follows once its build is signed.",
     systems: "Supported systems",
     systemsList: [
-      "macOS 12 or later (Apple silicon and Intel): alpha by invitation",
-      "Ubuntu 22.04 or later and other modern Linux (x64): alpha by invitation",
+      "macOS 12 or later (Apple silicon and Intel)",
+      "Ubuntu 22.04 or later and other modern Linux (x64)",
       "Windows 10 and 11 (x64): later",
     ],
     warningsTitle: "Why your system may warn you",
     warnings: [
       {
         title: "macOS",
-        text: "Release builds will be signed with Developer ID and notarized by Apple, so they open normally. Early alpha builds may be unsigned: right-click the app and choose Open the first time.",
+        text: "Builds are signed with Developer ID and notarized by Apple, so they open normally. If macOS says it cannot check the app, do not open it: download it again from this page and compare the SHA-256 checksum.",
       },
       {
         title: "Antivirus alerts",
@@ -591,7 +597,7 @@ const en = {
     draft: "Draft",
     version: "Version",
     updated: "Updated",
-    draftNote: "This document is a draft and may change before the public beta.",
+    draftNote: "This document is a draft and may change.",
     consentText:
       "This site counts visits without cookies. May we also use Google Analytics, which sets cookies, to see how visitors use the site?",
     consentAllow: "Allow",
@@ -646,12 +652,12 @@ const ru: Strings = {
     skip: "К содержимому",
   },
   hero: {
-    badge: "В разработке · скоро закрытая альфа",
+    badge: "Открытая бета · macOS и Linux",
     title: "Антидетект-браузер для сотен профилей. Ключи только у вас.",
     lead: `Mirage Browser — антидетект-браузер для команд и автоматизации: изолированные профили на ядре на базе Firefox, облачная синхронизация со сквозным шифрованием, бесплатный тариф на ${count("ru", FREE_PROFILES, { one: "профиль", few: "профиля", many: "профилей", other: "профиля" })}, API и MCP-сервер для ИИ-агентов с первого дня.`,
     primary: "Записаться в лист ожидания",
     secondary: "Посмотреть тарифы",
-    note: "Сначала macOS и Linux, Windows позже. Для регистрации достаточно почты.",
+    note: "Бесплатный тариф без карты и без пробного срока. Windows позже.",
   },
   features: {
     title: "Для команд, которые ведут много клиентов, магазинов и проектов",
@@ -735,7 +741,7 @@ const ru: Strings = {
   pricing: {
     title: "Тарифы",
     metaDescription: `Тарифы и лимиты Mirage Browser: бесплатный тариф на ${count("ru", FREE_PROFILES, { one: "профиль", few: "профиля", many: "профилей", other: "профиля" })}, Pro с профилями без лимита, Team и Agency, места, аддоны, оплата криптовалютой.`,
-    lead: `Free — ${count("ru", FREE_PROFILES, { one: "профиль", few: "профиля", many: "профилей", other: "профиля" })} и всё, что нужно для работы в одиночку. Платите за масштаб: больше профилей, облака, людей и параллельных браузеров. Цены предварительные и фиксируются перед публичной бетой.`,
+    lead: `Free — ${count("ru", FREE_PROFILES, { one: "профиль", few: "профиля", many: "профилей", other: "профиля" })} и всё, что нужно для работы в одиночку. Платите за масштаб: больше профилей, облака, людей и параллельных браузеров.`,
     perMonth: "/ мес",
     yearly: "при оплате за год",
     onRequest: "По запросу",
@@ -845,7 +851,7 @@ const ru: Strings = {
       refundsText:
         "Первый платёж возвращаем в течение 14 дней: на карту, с которой он пришёл, или в USDT за вычетом комиссии сети. Подробнее — в",
     },
-    payStatus: "Оплата откроется с публичной бетой. До этого ничего не списывается.",
+    payStatus: "Платные тарифы пока оплачиваются криптой. Оплата картой откроется позже.",
     refunds: "Политике возвратов",
     refundsText: "Первый платёж возвращаем в течение 14 дней, в USDT за вычетом комиссии сети. Подробнее — в",
   },
@@ -873,14 +879,14 @@ const ru: Strings = {
         a: "Да. Mirage переносит профили из Dolphin Anty и AdsPower с прокси, cookies, папками и тегами и заранее показывает, что изменится, если движок другой.",
       },
       {
-        q: "Когда можно попробовать?",
-        a: "Закрытая альфа сначала открывается для листа ожидания. Запишитесь, и мы пришлём приглашение на почту.",
+        q: "Как попробовать?",
+        a: "Скачайте открытую бету для macOS или Linux и начните с бесплатного тарифа. Windows выйдет позже, когда её сборка будет подписана: оставьте почту, и мы напишем, когда она будет готова.",
       },
     ],
   },
   waitlist: {
-    title: "Лист ожидания",
-    lead: "Приглашения в альфу получают сначала из листа ожидания. Одно письмо для подтверждения, дальше только новости о запуске. Отписаться можно в любой момент.",
+    title: "Ждёте Windows?",
+    lead: "Оставьте почту, и мы напишем, когда сборка для Windows будет готова. macOS и Linux уже на странице загрузки. Одно письмо для подтверждения, дальше только новости о запуске. Отписаться можно в любой момент.",
     email: "Почта",
     emailPlaceholder: "you@example.com",
     useCase: "Для чего вам Mirage? (необязательно)",
@@ -905,12 +911,12 @@ const ru: Strings = {
       macos: {
         name: "macOS",
         requirement: "12 и новее, Apple silicon и Intel",
-        note: "Альфа-сборка для macOS в виде DMG. Ссылка и контрольная сумма SHA-256 придут вместе с приглашением.",
+        note: "Сборка для macOS уже на странице загрузки: DMG с контрольной суммой SHA-256. Оставьте почту, если нужны новости о запуске.",
       },
       linux: {
         name: "Linux",
         requirement: "Ubuntu 22.04 и новее, x64",
-        note: "Альфа-сборка для Linux в виде AppImage или DEB. Ссылка и контрольная сумма SHA-256 придут вместе с приглашением.",
+        note: "Сборка для Linux уже на странице загрузки: AppImage и DEB с контрольными суммами SHA-256. Оставьте почту, если нужны новости о запуске.",
       },
       windows: {
         name: "Windows",
@@ -961,15 +967,15 @@ const ru: Strings = {
     title: "Роадмап",
     metaDescription:
       "Что мы делаем в Mirage Browser и что будет дальше. Голосуйте за функции, которые нужны вам в первую очередь.",
-    lead: "Что делаем сейчас, что выйдет к альфе, бете и 1.0 и что рассматриваем. Голосуйте за то, что нужно вам раньше: от голосов зависит порядок работы.",
+    lead: "Что делаем сейчас, что выйдет к бете и 1.0 и что рассматриваем. Голосуйте за то, что нужно вам раньше: от голосов зависит порядок работы.",
     statuses: {
       in_progress: "В работе",
       planned: "Запланировано",
       considering: "Рассматриваем",
       shipped: "Вышло",
     },
-    stages: { alpha: "Альфа", beta: "Бета", v1: "1.0", later: "Позже" },
-    shippedEmpty: "Пока пусто: первые функции выйдут с закрытой альфой.",
+    stages: { beta: "Бета", v1: "1.0", later: "Позже" },
+    shippedEmpty: "Пока пусто.",
     vote: "Голосовать",
     voted: "Ваш голос",
     votesLabel: "голосов",
@@ -1001,7 +1007,7 @@ const ru: Strings = {
       title: "Подтвердите почту",
       text: "Нажмите кнопку, чтобы подтвердить место в листе ожидания.",
       button: "Подтвердить",
-      confirmed: "Готово! Вы в листе ожидания. Напишем, когда откроется альфа.",
+      confirmed: "Готово! Вы в листе ожидания. Напишем, когда будет готова сборка для Windows.",
       already: "Этот адрес уже подтверждён.",
       expired: "Срок ссылки истёк. Запишитесь снова, чтобы получить новую.",
       invalid: "Ссылка недействительна. Запишитесь снова, чтобы получить новую.",
@@ -1040,21 +1046,29 @@ const ru: Strings = {
     checksums: "Контрольные суммы SHA-256 всех файлов",
     yours: "Ваша система",
     platforms: { windows: "Windows", macos: "macOS", linux: "Linux (x64)", "linux-arm64": "Linux (ARM64)" },
+    installers: {
+      macArm: "Apple silicon (M1 и новее)",
+      macIntel: "Mac с Intel",
+      appimage: "AppImage для любого Linux",
+      deb: "DEB для Ubuntu и Debian",
+      rpm: "RPM для Fedora и openSUSE",
+      exe: "Установщик",
+    },
     title: "Скачать",
     metaDescription:
       "Mirage Browser для macOS и Linux, Windows позже: что доступно сейчас, поддерживаемые системы и как проверить сборку.",
-    lead: "Публично скачать пока нечего. Mirage Browser в закрытой альфе для macOS и Linux: сборки рассылаются по приглашениям из листа ожидания. Windows выйдет, когда её сборка будет подписана. Публичные загрузки откроются с бетой.",
+    lead: "Установщики сейчас недоступны. Mirage Browser в открытой бете для macOS и Linux. Windows выйдет, когда её сборка будет подписана.",
     systems: "Поддерживаемые системы",
     systemsList: [
-      "macOS 12 и новее (Apple silicon и Intel): альфа по приглашению",
-      "Ubuntu 22.04 и новее и другие современные Linux (x64): альфа по приглашению",
+      "macOS 12 и новее (Apple silicon и Intel)",
+      "Ubuntu 22.04 и новее и другие современные Linux (x64)",
       "Windows 10 и 11 (x64): позже",
     ],
     warningsTitle: "Почему система может предупреждать",
     warnings: [
       {
         title: "macOS",
-        text: "Релизные сборки будут подписаны Developer ID и заверены Apple, они откроются как обычно. Ранние альфа-сборки могут быть без подписи: в первый раз нажмите на приложение правой кнопкой и выберите «Открыть».",
+        text: "Сборки подписаны Developer ID и заверены Apple, поэтому открываются как обычно. Если macOS пишет, что не может проверить приложение, не открывайте его: скачайте заново с этой страницы и сверьте контрольную сумму SHA-256.",
       },
       {
         title: "Антивирусы",
@@ -1189,7 +1203,7 @@ const ru: Strings = {
     draft: "Черновик",
     version: "Версия",
     updated: "Обновлено",
-    draftNote: "Документ — черновик и может измениться до публичной беты.",
+    draftNote: "Документ — черновик и может измениться.",
     consentText:
       "Сайт считает визиты без cookies. Можно также включить Google Analytics? Он ставит cookies, чтобы видеть, как посетители пользуются сайтом.",
     consentAllow: "Разрешить",

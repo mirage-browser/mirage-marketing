@@ -2,7 +2,7 @@
 slug: "command-line"
 title: "¿Cómo gestionar perfiles de navegador desde la línea de comandos?"
 description: "El comando mirage lista, crea, inicia y detiene perfiles, importa proxies y cookies, instala el Playwright correcto y conecta agentes de IA, con salida JSON para scripts de shell."
-answer: "Instala el comando mirage e inicia sesión una vez con una clave de API. Después lista, crea, inicia y detén perfiles, muévelos entre carpetas y etiquetas, importa proxies y cookies e instala el Playwright que necesita la aplicación. Cada comando imprime JSON y devuelve códigos de salida claros, ideal para scripts de shell y cron. Llega con la beta pública."
+answer: "Instala el comando mirage e inicia sesión una vez con una clave de API. Después lista, crea, inicia y detén perfiles, muévelos entre carpetas y etiquetas, importa proxies y cookies e instala el Playwright que necesita la aplicación. Cada comando imprime JSON y devuelve códigos de salida claros, ideal para scripts de shell y cron. Aún no está publicado."
 updated: "2026-12-05"
 order: 10
 demo: "cli"

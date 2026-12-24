@@ -25,7 +25,7 @@
     "source": "Source",
     "themAvailability": "Public download",
     "themSync": "Ask the vendor who holds the encryption keys of your cloud profiles",
-    "oursNote": "Mirage prices are preliminary until the public beta. Every plan includes the Local API, SDK, CLI and MCP server.",
+    "oursNote": "Every plan includes the Local API, SDK, CLI and MCP server.",
     "allPlans": "All plans and limits",
     "related": "More comparisons",
     "hub": "All comparisons",
@@ -41,12 +41,12 @@
   },
   "mirage": {
     "engine": "Firefox-based core built on the open-source Camoufox project. A Chrome-based core is in development",
-    "availability": "Closed alpha by invitation. Public downloads open with the beta",
+    "availability": "Public beta for macOS and Linux",
     "free": "{free.profiles}, {free.cloudProfiles#} of them in the cloud, {free.members}, API and MCP included",
     "entry": "Pro: $15 a month or $10 a month billed yearly, unlimited local profiles, 50 cloud profiles, {pro.members}",
     "discount": "About a third off when paid yearly",
     "sync": "Only you: profiles are encrypted on your device, servers store ciphertext and hold no keys",
-    "fits": "You want a Firefox-based core, cloud profiles the vendor cannot read, and an API and MCP server on the free plan. It is in closed alpha, so it suits teams that can wait for an invitation",
+    "fits": "You want a Firefox-based core, cloud profiles the vendor cannot read, and an API and MCP server on the free plan. It is in public beta for macOS and Linux, so it suits teams that do not need Windows yet",
     "plans": [
       {
         "name": "Free",
@@ -80,6 +80,6 @@
     "How seats are priced. A low plan price can double once every teammate is a paid add-on.",
     "Where the API starts. Some vendors include it on the free plan, others only on a mid-tier plan.",
     "The cost of moving. Check what an importer carries over and what you set up again.",
-    "Track record. An established product with public downloads is a safer choice than one in alpha, including ours."
+    "Track record. An established product is a safer choice than one in beta, including ours."
   ]
 }

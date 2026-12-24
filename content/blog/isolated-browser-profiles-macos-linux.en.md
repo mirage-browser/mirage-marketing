@@ -34,16 +34,16 @@ AppImage builds mount themselves via FUSE at startup. Inside containers or minim
 
 ## How should you verify downloads and handle Gatekeeper or antivirus alerts?
 
-Antidetect browsers modify how the browser reports itself, which can trigger heuristic warnings in endpoint scanners, while early alpha builds may not yet carry full platform signing. Before opening any installer or disk image:
+Antidetect browsers modify how the browser reports itself, which can trigger heuristic warnings in endpoint scanners, so check the file before you trust the warning or dismiss it. Before opening any installer or disk image:
 
-1. Download builds only from the official [download page](/download/) or verified invitation links.
+1. Download builds only from the official [download page](/download/).
 2. Check the SHA-256 hash against the checksum published with that release:
 
 ```sh
 shasum -a 256 mirage-browser-build.dmg
 ```
 
-On macOS, signed and notarized release builds pass Gatekeeper checks automatically. For early unsigned alpha builds, macOS pauses on first launch: open **System Settings → Privacy & Security** and choose **Open Anyway**, or inspect the quarantine attribute only after confirming the SHA-256 checksum matches.
+On macOS, signed and notarized release builds pass Gatekeeper checks automatically. If macOS stops the first launch, do not override it: download the file again and compare its SHA-256 checksum.
 
 ## Should profile OS fingerprints match your macOS or Linux host?
 

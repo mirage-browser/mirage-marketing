@@ -29,8 +29,7 @@ const en = {
   changelogTitle: "What's new in Mirage Browser",
   changelogDescription:
     "A monthly summary of what changed in Mirage Browser: new features, fixes and the state of the browser cores.",
-  changelogLead:
-    "One summary a month of what changed in the app. Version numbers start with the public beta.",
+  changelogLead: "One summary a month of what changed in the app.",
   coreStatus: {
     title: "Browser core",
     core: "Firefox-based core",
@@ -86,7 +85,7 @@ const en = {
     "Each page describes one kind of work: the problem, how separate profiles solve it, what the free plan covers and where the limits are.",
   updated: "Updated {date}",
   cta: "Join the waitlist",
-  ctaNote: "Mirage Browser is in closed alpha. Builds go out by invitation.",
+  ctaNote: "Mirage Browser is in public beta for macOS and Linux.",
   packagesNote:
     "The Mirage SDK, command line and Docker image are not published yet: npm, PyPI and the image registry do not have them. The code on this page shows how they will work.",
   checkNav: "Browser check",
@@ -139,8 +138,7 @@ const ru: typeof en = {
   changelogTitle: "Что нового в Mirage Browser",
   changelogDescription:
     "Ежемесячная сводка изменений в Mirage Browser: новые функции, исправления и состояние ядер браузера.",
-  changelogLead:
-    "Одна сводка в месяц о том, что изменилось в приложении. Номера версий появятся с публичной бетой.",
+  changelogLead: "Одна сводка в месяц о том, что изменилось в приложении.",
   coreStatus: {
     title: "Ядро браузера",
     core: "Ядро на основе Firefox",
@@ -196,7 +194,7 @@ const ru: typeof en = {
     "Каждая страница описывает один вид работы: задачу, как её решают отдельные профили, что входит в бесплатный тариф и где ограничения.",
   updated: "Обновлено {date}",
   cta: "Записаться в лист ожидания",
-  ctaNote: "Mirage Browser в закрытой альфе. Сборки рассылаются по приглашениям.",
+  ctaNote: "Mirage Browser в открытой бете для macOS и Linux.",
   packagesNote:
     "SDK, командная строка и Docker-образ Mirage ещё не опубликованы: в npm, PyPI и реестре образов их нет. Код на этой странице показывает, как они будут работать.",
   checkNav: "Проверка браузера",

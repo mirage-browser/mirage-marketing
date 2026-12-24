@@ -57,7 +57,7 @@ Com `--headless`, rastreamentos de página e logs HAR continuam funcionando, mas
 
 ## Qual modo o executor headless do Mirage usa por padrão?
 
-A imagem Docker `mirage-headless` — que chega com o beta público para `linux/amd64` trazendo o núcleo baseado no Firefox — inicia perfis por padrão com janela em uma tela virtual dentro do contêiner. Assim, um perfil aberto no servidor exibe uma janela normal de desktop para o site.
+A imagem Docker `mirage-headless` — criada para `linux/amd64` com o núcleo baseado no Firefox — inicia perfis por padrão com janela em uma tela virtual dentro do contêiner. Assim, um perfil aberto no servidor exibe uma janela normal de desktop para o site.
 
 Você ainda pode passar `--headless` quando quiser pular a janela e poupar memória em tarefas que já validou sem interface. Conecte Playwright, o SDK ou a CLI `mirage` à porta `35000` na mesma stack Compose com volume `/data` persistente e `MIRAGE_DEVICE_KEY_FILE`. Guia completo: [headless e Docker](/features/headless-docker/) e [como rodar perfis de navegador no Docker](/blog/browser-profiles-in-docker/).
 

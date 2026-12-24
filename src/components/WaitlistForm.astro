@@ -3,6 +3,7 @@ import { pageHref } from "../lib/seo.js";
 import { STRINGS } from "../i18n/strings.js";
 import { PLATFORMS, USE_CASES } from "../lib/waitlist/types.js";
 import type { Locale } from "../lib/legal.js";
+import { siteReleases } from "../lib/release.js";
 import { siteConfig } from "../lib/site.js";
 
 interface Props {
@@ -11,6 +12,9 @@ interface Props {
 const { locale } = Astro.props;
 const t = STRINGS[locale].waitlist;
 const { turnstileSiteKey: siteKey, siteUrl } = siteConfig();
+// A system that can be downloaded needs no waiting list. The last one left needs no choice either.
+const released = new Set<string>((await siteReleases()).map((r) => r.platform));
+const waiting = PLATFORMS.filter((os) => !released.has(os));
 // The page a friend gets: the home page in this language, marked so analytics counts invitations.
 const inviteUrl = new URL(`${pageHref(locale, "/")}?utm_source=invite&utm_medium=waitlist`, siteUrl).href;
 import TelegramLink from "./TelegramLink.astro";
@@ -20,11 +24,12 @@ import TelegramLink from "./TelegramLink.astro";
   <div class="hp" aria-hidden="true">
     <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
   </div>
-  <fieldset class="os">
+  {waiting.length === 1 && <input type="hidden" name="platform" value={waiting[0]} />}
+  {waiting.length > 1 && <fieldset class="os">
     <legend>{t.platform}</legend>
     <div class="os-cards">
       {
-        PLATFORMS.map((os, i) => (
+        waiting.map((os, i) => (
           <label class="os-card">
             <input type="radio" name="platform" value={os} checked={i === 0} />
             <strong>{t.platforms[os].name}</strong>
@@ -33,8 +38,8 @@ import TelegramLink from "./TelegramLink.astro";
         ))
       }
     </div>
-    {PLATFORMS.map((os) => <p class="os-note muted small" data-os={os}>{t.platforms[os].note}</p>)}
-  </fieldset>
+    {waiting.map((os) => <p class="os-note muted small" data-os={os}>{t.platforms[os].note}</p>)}
+  </fieldset>}
   <label for="wl-email">{t.email}</label>
   <div class="row">
     <input id="wl-email" type="email" name="email" required maxlength="254" autocomplete="email" placeholder={t.emailPlaceholder} />
@@ -64,7 +69,7 @@ import TelegramLink from "./TelegramLink.astro";
     const status = form.querySelector<HTMLElement>(".status");
     const button = form.querySelector<HTMLButtonElement>("button[type=submit]");
     const errors = JSON.parse(form.dataset.errors ?? "{}") as Record<string, string>;
-    // macOS is checked in the markup; a Linux visitor gets Linux. Windows is never preselected: it ships last.
+    // The first system is checked in the markup; a Linux visitor gets Linux. Windows is never preselected: it ships last.
     if (/Linux/.test(navigator.userAgent) && !/Android/.test(navigator.userAgent)) {
       const linux = form.querySelector<HTMLInputElement>("input[name=platform][value=linux]");
       if (linux) linux.checked = true;

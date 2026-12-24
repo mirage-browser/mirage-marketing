@@ -37,4 +37,4 @@ It depends on where you sell. Running your own stores on your own domains is you
 
 ## How do I start?
 
-The free plan has {free.profiles}, {free.cloudProfiles#} of them in the cloud, which is enough for a few stores. Mirage is in closed alpha, and builds are sent by invitation. See [pricing](/pricing/).
+The free plan has {free.profiles}, {free.cloudProfiles#} of them in the cloud, which is enough for a few stores. Mirage is in public beta for macOS and Linux. See [pricing](/pricing/).

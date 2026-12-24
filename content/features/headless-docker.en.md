@@ -2,7 +2,7 @@
 slug: "headless-docker"
 title: "How do I run antidetect browser profiles on a Linux server?"
 description: "The Mirage headless runner starts profiles on a Linux server or in Docker without the desktop app, with the same Local API for Playwright, the SDK and the command line."
-answer: "Run the Mirage headless runner: the same engine that starts profiles in the desktop app, without a window, on a Linux server or in Docker. A script creates profiles, starts them and connects Playwright through the same Local API as on your computer. The image ships with the public beta, for linux/amd64, with the Firefox-based core inside."
+answer: "Run the Mirage headless runner: the same engine that starts profiles in the desktop app, without a window, on a Linux server or in Docker. A script creates profiles, starts them and connects Playwright through the same Local API as on your computer. The image is not published yet; it is built for linux/amd64 with the Firefox-based core inside."
 updated: "2026-12-22"
 order: 13
 demo: "docker"

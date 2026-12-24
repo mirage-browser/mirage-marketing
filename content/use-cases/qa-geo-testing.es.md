@@ -39,8 +39,8 @@ Pon los perfiles regionales en un espacio de trabajo del equipo. Todos los teste
 
 ## ¿Cuáles son los límites?
 
-Mirage solo tiene perfiles de escritorio, así que no cubre dispositivos móviles. Las fuentes y los gráficos los dibuja tu ordenador, así que un perfil con otro sistema operativo es una aproximación. Hasta que la versión headless para servidor llegue con la beta pública, las ejecuciones automáticas necesitan un ordenador de escritorio. Prueba tus propios sitios o sitios que tengas permiso para probar.
+Mirage solo tiene perfiles de escritorio, así que no cubre dispositivos móviles. Las fuentes y los gráficos los dibuja tu ordenador, así que un perfil con otro sistema operativo es una aproximación. Hasta que se publique la versión headless para servidor, las ejecuciones automáticas necesitan un ordenador de escritorio. Prueba tus propios sitios o sitios que tengas permiso para probar.
 
 ## ¿Cómo empiezo?
 
-El plan gratuito tiene {free.profiles} con la API incluida. Mirage está en alfa cerrada, por invitación. Consulta los [precios](/pricing/).
+El plan gratuito tiene {free.profiles} con la API incluida. Mirage está en beta pública para macOS y Linux. Consulta los [precios](/pricing/).

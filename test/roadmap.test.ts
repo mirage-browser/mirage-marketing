@@ -85,32 +85,32 @@ describe("roadmap voting", () => {
   });
 
   it("casts the vote the visitor started with when the link is opened", async () => {
-    const { session } = await signIn("a@b.co", "mcp-agents");
-    expect(session).toEqual({ result: "ok", votes: ["mcp-agents"], cast: "mcp-agents" });
-    await expect(voteCounts(deps)).resolves.toEqual({ "mcp-agents": 1 });
+    const { session } = await signIn("a@b.co", "mobile-app");
+    expect(session).toEqual({ result: "ok", votes: ["mobile-app"], cast: "mobile-app" });
+    await expect(voteCounts(deps)).resolves.toEqual({ "mobile-app": 1 });
   });
 
   it("counts one vote per voter and item, and removes it", async () => {
     const { token } = await signIn();
-    await vote(token, "synchronizer", true, deps);
-    await expect(vote(token, "synchronizer", true, deps)).resolves.toEqual({
+    await vote(token, "import-more", true, deps);
+    await expect(vote(token, "import-more", true, deps)).resolves.toEqual({
       result: "ok",
-      votes: ["synchronizer"],
+      votes: ["import-more"],
     });
-    await expect(voteCounts(deps)).resolves.toEqual({ synchronizer: 1 });
-    await vote(token, "synchronizer", false, deps);
+    await expect(voteCounts(deps)).resolves.toEqual({ "import-more": 1 });
+    await vote(token, "import-more", false, deps);
     await expect(voteCounts(deps)).resolves.toEqual({});
   });
 
   it("recognises the same address on another device and keeps both sessions", async () => {
-    const first = await signIn("a@b.co", "teams");
+    const first = await signIn("a@b.co", "self-hosted");
     now += RESEND_INTERVAL + 1;
     const second = await signIn("A@B.co");
-    expect(second.session).toEqual({ result: "ok", votes: ["teams"], cast: null });
-    await vote(first.token, "blackbox", true, deps);
+    expect(second.session).toEqual({ result: "ok", votes: ["self-hosted"], cast: null });
+    await vote(first.token, "mobile-fingerprints", true, deps);
     await expect(openSession(second.token, deps)).resolves.toEqual({
       result: "ok",
-      votes: ["blackbox", "teams"],
+      votes: ["mobile-fingerprints", "self-hosted"],
       cast: null,
     });
   });
@@ -129,10 +129,10 @@ describe("roadmap voting", () => {
     ).resolves.toMatchObject({ ok: false, error: "invalid" });
     await requestLink({ email: "a@b.co", locale: "en" }, undefined, deps);
     const unconfirmed = mailer.token();
-    await expect(vote(unconfirmed, "teams", true, deps)).resolves.toEqual({ result: "invalid" });
+    await expect(vote(unconfirmed, "self-hosted", true, deps)).resolves.toEqual({ result: "invalid" });
     await openSession(unconfirmed, deps);
     await expect(vote(unconfirmed, "no-such-item", true, deps)).resolves.toEqual({ result: "unknown_item" });
-    await expect(vote("x".repeat(43), "teams", true, deps)).resolves.toEqual({ result: "invalid" });
+    await expect(vote("x".repeat(43), "self-hosted", true, deps)).resolves.toEqual({ result: "invalid" });
     await expect(openSession("short", deps)).resolves.toEqual({ result: "invalid" });
   });
 
@@ -147,7 +147,7 @@ describe("roadmap voting", () => {
   });
 
   it("forgets the voter with every session and vote", async () => {
-    const { token } = await signIn("a@b.co", "teams");
+    const { token } = await signIn("a@b.co", "self-hosted");
     await expect(forget(token, deps)).resolves.toBe(true);
     await expect(voteCounts(deps)).resolves.toEqual({});
     await expect(openSession(token, deps)).resolves.toEqual({ result: "invalid" });
@@ -158,7 +158,7 @@ describe("roadmap voting", () => {
   });
 
   it("stores neither the address nor the token in clear", async () => {
-    const { token } = await signIn("alice@example.com", "teams");
+    const { token } = await signIn("alice@example.com", "self-hosted");
     const dump = JSON.stringify([
       (await db.prepare("SELECT * FROM roadmap_voters").all()).results,
       (await db.prepare("SELECT * FROM roadmap_sessions").all()).results,
@@ -239,8 +239,12 @@ describe("roadmap HTTP", () => {
       ).status,
     ).toBe(403);
     expect(
-      (await handleLink(post("/api/roadmap/link", { email: "a@b.co", locale: "en", item: "teams" }), deps))
-        .status,
+      (
+        await handleLink(
+          post("/api/roadmap/link", { email: "a@b.co", locale: "en", item: "self-hosted" }),
+          deps,
+        )
+      ).status,
     ).toBe(200);
     const token = mailer.token();
 
@@ -248,20 +252,27 @@ describe("roadmap HTTP", () => {
     await expect(session.json()).resolves.toEqual({
       ok: true,
       result: "ok",
-      votes: ["teams"],
-      cast: "teams",
+      votes: ["self-hosted"],
+      cast: "self-hosted",
     });
 
-    const voted = await handleVote(post("/api/roadmap/vote", { token, item: "blackbox", on: true }), deps);
-    await expect(voted.json()).resolves.toMatchObject({ votes: ["blackbox", "teams"] });
+    const voted = await handleVote(
+      post("/api/roadmap/vote", { token, item: "mobile-fingerprints", on: true }),
+      deps,
+    );
+    await expect(voted.json()).resolves.toMatchObject({ votes: ["mobile-fingerprints", "self-hosted"] });
     expect(
-      (await handleVote(post("/api/roadmap/vote", { token: "nope".repeat(10), item: "teams" }), deps)).status,
+      (await handleVote(post("/api/roadmap/vote", { token: "nope".repeat(10), item: "self-hosted" }), deps))
+        .status,
     ).toBe(401);
     expect((await handleVote(post("/api/roadmap/vote", { token, item: "nope" }), deps)).status).toBe(400);
 
     const counts = await handleCounts(store);
     expect(counts.headers.get("cache-control")).toBe("public, max-age=60");
-    await expect(counts.json()).resolves.toEqual({ ok: true, counts: { blackbox: 1, teams: 1 } });
+    await expect(counts.json()).resolves.toEqual({
+      ok: true,
+      counts: { "mobile-fingerprints": 1, "self-hosted": 1 },
+    });
 
     expect((await handleForget(post("/api/roadmap/forget", { token }), deps)).status).toBe(200);
     expect((await handleForget(post("/api/roadmap/forget", { token }), deps)).status).toBe(401);

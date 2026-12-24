@@ -58,7 +58,7 @@ With `--headless`, page-level tracing and HAR logs still work, but diagnosing OS
 
 ## Which mode does the Mirage headless runner use by default?
 
-The `mirage-headless` Docker image—which ships with the public beta for `linux/amd64` with the Firefox-based core inside—starts profiles with a window on a virtual display inside the container by default. That way, a profile opened on a server matches a desktop window to the site.
+The `mirage-headless` Docker image—built for `linux/amd64` with the Firefox-based core inside—starts profiles with a window on a virtual display inside the container by default. That way, a profile opened on a server matches a desktop window to the site.
 
 You can still pass `--headless` when you want to skip the window and save memory on tasks you have already verified work headless. Connect Playwright, the SDK or the `mirage` CLI to port `35000` inside the same Compose stack with a persistent `/data` volume and `MIRAGE_DEVICE_KEY_FILE`. Full setup: [headless and Docker](/features/headless-docker/) and [how to run browser profiles in Docker](/blog/browser-profiles-in-docker/).
 

@@ -296,6 +296,7 @@ const tileHref = (i: number) => (TILE_PAGES[i] ? pageHref(locale, `/features/${T
         <span class="kicker">{l.cta.kicker}</span>
         <h2>{t.waitlist.title}</h2>
         <p class="lead">{t.waitlist.lead}</p>
+        {action.download && <p><a class="btn btn-ghost" href={action.href} data-umami-event="cta" data-umami-event-place="waitlist">{action.label}</a></p>}
         <p class="muted" data-waiting={l.cta.waiting} data-intl={INTL_TAG[locale]} hidden></p>
       </div>
       <WaitlistForm locale={locale} />

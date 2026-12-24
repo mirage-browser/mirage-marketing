@@ -5,10 +5,10 @@
   "title": "Mirage vs Octo Browser",
   "seoTitle": "Mirage vs Octo Browser (2026): prices, engine, free plan",
   "description": "Mirage Browser and Octo Browser compared: engine, free plan, API access and prices read from the public pricing page on a stated date.",
-  "answer": "Octo Browser is an established Chromium-based antidetect browser with paid plans from €10 a month and no free plan on its pricing page. Mirage is a Firefox-based newcomer in closed alpha with a free plan of {free.profiles}, an API on every plan and end-to-end encrypted cloud profiles. Choose Octo Browser if you need Chromium today.",
+  "answer": "Octo Browser is an established Chromium-based antidetect browser with paid plans from €10 a month and no free plan on its pricing page. Mirage is a Firefox-based newcomer in public beta with a free plan of {free.profiles}, an API on every plan and end-to-end encrypted cloud profiles. Choose Octo Browser if you need Chromium today.",
   "chooseThem": [
     "Your work depends on a Chromium-based browser or on Chrome extensions. Mirage's first core is Firefox-based.",
-    "You need a browser you can download today. Mirage is in closed alpha and sends builds by invitation.",
+    "You work on Windows today. Mirage is in public beta for macOS and Linux, and Windows comes later.",
     "You want to move without rebuilding. Mirage has no Octo Browser importer yet."
   ],
   "chooseMirage": [
