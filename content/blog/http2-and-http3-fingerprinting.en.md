@@ -46,7 +46,7 @@ Ordinary HTTP clients—Python `httpx`, Node `undici` or Go `net/http`—hardcod
 
 ## Why do real browser engines matter for network fingerprints?
 
-Running a genuine browser engine aligns TLS, HTTP/2, HTTP/3 and JavaScript automatically because all four come from the same compiled codebase. On Mirage's [browser cores](/features/browser-cores/), Firefox profiles use a compiled Firefox engine (Camoufox) rather than a wrapper claiming to be Chrome, and the Chromium core in development uses Chromium's native networking stack. Pairing the right TLS and HTTP layer with JavaScript is explained further in [What is TLS fingerprinting (JA3 and JA4)?](/blog/what-is-tls-and-ja4-fingerprinting/).
+Running a genuine browser engine aligns TLS, HTTP/2, HTTP/3 and JavaScript automatically because all four come from the same compiled codebase. On Mirage's [browser cores](/features/browser-cores/), Firefox profiles use a compiled Firefox engine (Camoucat, formerly Camoufox) rather than a wrapper claiming to be Chrome, and the Chromium core in development uses Chromium's native networking stack. Pairing the right TLS and HTTP layer with JavaScript is explained further in [What is TLS fingerprinting (JA3 and JA4)?](/blog/what-is-tls-and-ja4-fingerprinting/).
 
 ## Where do these facts come from?
 

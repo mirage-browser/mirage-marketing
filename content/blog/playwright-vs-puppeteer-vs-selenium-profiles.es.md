@@ -79,7 +79,7 @@ Para profundizar en la diferencia entre `connect` y `connectOverCDP`, consulta [
 
 ## ¿Cuándo elegir Playwright frente a Puppeteer o Selenium?
 
-1. **Usas perfiles de Firefox o quieres flexibilidad de motor**: solo Playwright funciona tanto con el núcleo Firefox (Camoufox) de Mirage como con el futuro núcleo Chrome.
+1. **Usas perfiles de Firefox o quieres flexibilidad de motor**: solo Playwright funciona tanto con el núcleo Firefox (Camoucat, antes Camoufox) de Mirage como con el futuro núcleo Chrome.
 2. **Quieres menos esperas inestables**: las comprobaciones de acción de Playwright esperan a que los elementos sean visibles, estables y clicables antes de pulsar.
 3. **Necesitas trazas y codegen integrados**: el inspector y el Trace Viewer de Playwright reducen el tiempo de depuración en flujos complejos.
 

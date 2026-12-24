@@ -54,7 +54,7 @@ No. Moving it would change the whole fingerprint at once, and sites would see a 
 
 ## Where do these facts come from?
 
-- [Camoufox project](https://camoufox.com/)
+- [Camoucat project (formerly Camoufox)](https://camoubrowser.com/)
 - [The Chromium Projects](https://www.chromium.org/Home/)
 - [Chrome DevTools Protocol](https://chromedevtools.github.io/devtools-protocol/)
 - [Gecko, MDN Web Docs glossary](https://developer.mozilla.org/en-US/docs/Glossary/Gecko)

@@ -38,7 +38,7 @@ author: "Mirage Browser"
 
 ## Як це зроблено в Mirage?
 
-- **Ядро на Firefox.** Побудоване на Camoufox, відкритому форку Firefox, який змінює значення відбитка на C++. Значення профілю передаються браузеру під час запуску. Mirage не вбудовує в сторінки скрипти, щоб змінювати відбиток.
+- **Ядро на Firefox.** Побудоване на Camoucat (раніше Camoufox), відкритому форку Firefox, який змінює значення відбитка на C++. Значення профілю передаються браузеру під час запуску. Mirage не вбудовує в сторінки скрипти, щоб змінювати відбиток.
 - **Ядро на Chromium.** Будується так само, на відкритому форку Chromium, який змінює значення на C++ і отримує їх під час запуску. Воно в розробці й у застосунку поки не пропонується. Стан описано на сторінці [ядра браузера](/features/browser-cores/).
 - **Однакові правила для обох.** Кожен профіль отримує цілий пристрій, записаний зі справжнього комп'ютера, за замовчуванням із тією самою операційною системою, що у вашого комп'ютера. Часовий пояс, мова й координати йдуть за проксі. Як працюють ці правила, описано на сторінці [відбитки браузера](/features/browser-fingerprints/).
 
@@ -54,7 +54,7 @@ author: "Mirage Browser"
 
 ## Звідки ці факти?
 
-- [Проєкт Camoufox](https://camoufox.com/)
+- [Проєкт Camoucat](https://camoubrowser.com/)
 - [CreepJS, відкритий тест відбитка](https://github.com/abrahamjuliot/creepjs)
 - [Function.prototype.toString(), MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/toString)
 - [Web Workers API, MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API)

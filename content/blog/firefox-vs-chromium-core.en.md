@@ -21,7 +21,7 @@ The core, or engine, is the part of the browser that loads and draws pages and r
 | Share of real visitors | The large majority | A small share |
 | Extensions | Chrome Web Store | Firefox add-ons |
 | Automation | Playwright, Puppeteer, Selenium | Playwright |
-| Source of changes | Chromium is open, most product patches are closed | Open projects such as Camoufox publish their patches |
+| Source of changes | Chromium is open, most product patches are closed | Open projects such as Camoucat (formerly Camoufox) publish their patches |
 | Update pace | A new major version every two weeks | A new major version every two weeks |
 
 ## Does the engine have to match the fingerprint?
@@ -38,7 +38,7 @@ Most use a Chromium-based core. A few offer a Firefox-based one too. Multilogin 
 
 ## What does Mirage use?
 
-The first core of Mirage is Firefox-based and built on the open-source Camoufox project. A Chromium-based core is in development and not yet offered: once it ships, you pick Firefox or Chrome when you create a profile. Until then, a workflow that depends on Chrome extensions or Puppeteer needs a Chromium-based product. See [browser cores](/features/browser-cores/).
+The first core of Mirage is Firefox-based and built on the open-source Camoucat project. A Chromium-based core is in development and not yet offered: once it ships, you pick Firefox or Chrome when you create a profile. Until then, a workflow that depends on Chrome extensions or Puppeteer needs a Chromium-based product. See [browser cores](/features/browser-cores/).
 
 ## How do I decide?
 
@@ -49,6 +49,6 @@ The first core of Mirage is Firefox-based and built on the open-source Camoufox 
 
 ## Where do these facts come from?
 
-- [Camoufox project](https://camoufox.com/)
+- [Camoucat project](https://camoubrowser.com/)
 - [Multilogin release notes](https://multilogin.com/release-notes/)
 - [Gecko, MDN Web Docs glossary](https://developer.mozilla.org/en-US/docs/Glossary/Gecko)

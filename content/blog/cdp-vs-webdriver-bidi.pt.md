@@ -26,7 +26,7 @@ O CDP surgiu como o protocolo interno do Chrome DevTools. Como expõe diretament
 
 O Chromium traz o CDP nativamente dentro do motor e também mantém uma implementação de WebDriver BiDi via ChromeDriver ou flags diretas. O Firefox usa o motor Gecko, que não implementa CDP; em vez disso, a Mozilla constrói suporte nativo ao WebDriver clássico e ao WebDriver BiDi diretamente no Firefox.
 
-No Mirage, essa fronteira de motor define como o script se conecta. O núcleo atual do Mirage é baseado no Firefox e construído sobre o Camoufox, enquanto um núcleo baseado em Chrome está em desenvolvimento. Você pode comparar como cada motor afeta extensões e scripts na página [núcleos do navegador](/features/browser-cores/).
+No Mirage, essa fronteira de motor define como o script se conecta. O núcleo atual do Mirage é baseado no Firefox e construído sobre o Camoucat (antes Camoufox), enquanto um núcleo baseado em Chrome está em desenvolvimento. Você pode comparar como cada motor afeta extensões e scripts na página [núcleos do navegador](/features/browser-cores/).
 
 ## Por que o Playwright suporta Firefox enquanto ferramentas CDP miram Chromium?
 

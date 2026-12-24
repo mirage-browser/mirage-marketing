@@ -21,7 +21,7 @@ El núcleo, o motor, es la parte del navegador que carga y dibuja las páginas y
 | Cuota de visitantes reales | La gran mayoría | Una cuota pequeña |
 | Extensiones | Chrome Web Store | Complementos de Firefox |
 | Automatización | Playwright, Puppeteer, Selenium | Playwright |
-| Origen de los cambios | Chromium es abierto, la mayoría de los parches de los productos son cerrados | Proyectos abiertos como Camoufox publican sus parches |
+| Origen de los cambios | Chromium es abierto, la mayoría de los parches de los productos son cerrados | Proyectos abiertos como Camoucat (antes Camoufox) publican sus parches |
 | Ritmo de actualización | Una nueva versión principal cada dos semanas | Una nueva versión principal cada dos semanas |
 
 ## ¿El motor tiene que coincidir con la huella?
@@ -38,7 +38,7 @@ La mayoría usa un núcleo basado en Chromium. Algunos ofrecen también uno basa
 
 ## ¿Qué usa Mirage?
 
-El primer núcleo de Mirage está basado en Firefox y construido sobre el proyecto de código abierto Camoufox. Un núcleo basado en Chromium está en desarrollo y aún no se ofrece: cuando se publique, elegirás Firefox o Chrome al crear un perfil. Hasta entonces, un flujo que depende de extensiones de Chrome o de Puppeteer necesita un producto basado en Chromium. Consulta [núcleos del navegador](/features/browser-cores/).
+El primer núcleo de Mirage está basado en Firefox y construido sobre el proyecto de código abierto Camoucat. Un núcleo basado en Chromium está en desarrollo y aún no se ofrece: cuando se publique, elegirás Firefox o Chrome al crear un perfil. Hasta entonces, un flujo que depende de extensiones de Chrome o de Puppeteer necesita un producto basado en Chromium. Consulta [núcleos del navegador](/features/browser-cores/).
 
 ## ¿Cómo decido?
 
@@ -49,6 +49,6 @@ El primer núcleo de Mirage está basado en Firefox y construido sobre el proyec
 
 ## ¿De dónde salen estos datos?
 
-- [Camoufox project](https://camoufox.com/)
+- [Camoucat project](https://camoubrowser.com/)
 - [Multilogin release notes](https://multilogin.com/release-notes/)
 - [Gecko, MDN Web Docs glossary](https://developer.mozilla.org/en-US/docs/Glossary/Gecko)

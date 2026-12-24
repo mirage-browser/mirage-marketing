@@ -38,7 +38,7 @@ El coste recae en el proveedor: hay que compilar el navegador desde el código f
 
 ## ¿Cómo lo hace Mirage?
 
-- **Núcleo Firefox.** Basado en Camoufox, un fork de Firefox de código abierto que cambia los valores de la huella en C++. Los valores del perfil se entregan al navegador al arrancar. Mirage no inyecta scripts en las páginas para cambiar la huella.
+- **Núcleo Firefox.** Basado en Camoucat (antes Camoufox), un fork de Firefox de código abierto que cambia los valores de la huella en C++. Los valores del perfil se entregan al navegador al arrancar. Mirage no inyecta scripts en las páginas para cambiar la huella.
 - **Núcleo Chromium.** Se construye igual, sobre un fork de Chromium de código abierto que cambia los valores en C++ y los recibe al arrancar. Está en desarrollo y todavía no se ofrece en la aplicación. Su estado está en [núcleos del navegador](/features/browser-cores/).
 - **Las mismas reglas para ambos.** Cada perfil recibe un dispositivo completo grabado de un ordenador real, por defecto con el mismo sistema operativo que tu ordenador. La zona horaria, el idioma y la ubicación siguen al proxy. Cómo funcionan estas reglas está en [huellas del navegador](/features/browser-fingerprints/).
 
@@ -54,7 +54,7 @@ No. Elimina un tipo de contradicciones, nada más. Algunos valores los produce t
 
 ## ¿De dónde salen estos datos?
 
-- [Proyecto Camoufox](https://camoufox.com/)
+- [Proyecto Camoucat](https://camoubrowser.com/)
 - [CreepJS, prueba de huella de código abierto](https://github.com/abrahamjuliot/creepjs)
 - [Function.prototype.toString(), MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/toString)
 - [Web Workers API, MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API)
