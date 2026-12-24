@@ -8,7 +8,7 @@ The [Local API](/docs/automation/) works only while Mirage is open on your compu
 The Mirage server cannot read your profiles: they are encrypted on your devices. So the script encrypts and decrypts them itself, with the [SDK](/docs/automation/sdk/) or the `mirage` command line. A plain HTTP request cannot see profile names.
 
 :::note
-The SDK and the command line are published on npm together with the public beta. Until then these commands do not find the packages.
+The SDKs and the command line are not published on npm and PyPI yet, so these commands do not find the packages. *What's new* on the site will say when they are.
 :::
 
 ## Connect a script
@@ -76,7 +76,7 @@ cloud.profiles.update(p.id, status="Warm-up")
 
 The apps pick up the changes on their next sync. A profile created by a script gets its fingerprint in the app from the OS you chose and a random seed, the same way on every device.
 
-An Android phone runs in Chrome only: `--os android --browser chrome` on the command line, `{ os: "android", coreKind: "chromium" }` from TypeScript, `os="android", core_kind="chromium"` from Python. Without Chrome the script gets an error and nothing is written. The app picks the phone model from the seed.
+An Android phone runs in Chrome only: `--os android --browser chrome` on the command line, `{ os: "android", coreKind: "chromium" }` from TypeScript, `os="android", core_kind="chromium"` from Python. Without Chrome the script gets an error and nothing is written. At the first sync the app gives the profile a phone that none of your other profiles on that computer has. There are 14 models: when all of them are taken, phones repeat.
 
 ## Revoke
 

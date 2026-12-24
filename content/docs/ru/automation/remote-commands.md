@@ -18,6 +18,10 @@ description: Как запустить и остановить профиль н
 
 ## Отправить команду
 
+:::note
+SDK и командная строка ещё не опубликованы в npm и PyPI: см. [SDK](/docs/ru/automation/sdk/).
+:::
+
 ```sh
 mirage cloud remote targets
 mirage cloud remote start "Shop 12" --device <id>

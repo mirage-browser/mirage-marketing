@@ -38,7 +38,7 @@ Each member has a role. The **Roles** tab shows them:
 - **Member**: edits the profiles and folders given to them, edits automation, sees proxies, extensions and members.
 - **Viewer**: sees the profiles and folders given to them, extensions and members; no automation.
 
-On plans with roles of your own, **New role** sets the rights per section (profiles, proxies, extensions, automation, members, billing, journal, settings): **None**, **View**, **Edit** or **Manage**. The **Base role** decides which system role the member counts as, for example who may change the team's members. A role that someone still has, or that an open invitation gives, cannot be deleted or get another base role: give them another role or revoke the invitation first.
+On plans with roles of your own, **New role** sets the rights per section (profiles, proxies, extensions, automation, members, billing, journal, settings): **None**, **View**, **Edit** or **Manage**. The **Base role** decides which system role the member counts as, for example who may change the team's members. A role that someone still has, or that an open invitation gives, cannot be deleted or get another base role: give them another role or revoke the invitation first. A role with **Members** set to **Manage** and **Profiles** below **Manage** can open folders its holder does not see to someone else, by giving that person a role or a group that has them: Mirage warns about it when you set up such a role.
 
 To change a member's role, pick it next to their name on the members tab.
 

@@ -6,7 +6,7 @@ description: Run Mirage profiles on a Linux server without the desktop app, in a
 The headless runner is Mirage without a window: the same engine that starts profiles in the desktop app, with the same [Local API](/docs/automation/), on a Linux server. A script creates profiles, starts them and connects with Playwright exactly as it does on your computer.
 
 :::note
-The image is published together with the public beta. Until then it is available on request from Mirage support.
+The image is not published yet. Until it is, ask Mirage support for it.
 :::
 
 ## What the runner does and does not do yet

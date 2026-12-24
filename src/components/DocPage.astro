@@ -2,6 +2,7 @@
 import Base from "../layouts/Base.astro";
 import ContentCta from "./ContentCta.astro";
 import FeatureDemo from "./FeatureDemo.astro";
+import PackagesNote from "./PackagesNote.astro";
 import { CONTENT_UI } from "../i18n/content.js";
 import {
   CLUSTER_CTA_PATH,
@@ -11,6 +12,7 @@ import {
 } from "../lib/blog.js";
 import { doc } from "../lib/content/load.js";
 import { fill, formatDay, renderMarkdown } from "../lib/content/render.js";
+import { needsPackagesNote } from "../lib/packages.js";
 import { articleLd, faqPageLd, pageHref } from "../lib/seo.js";
 import { siteConfig } from "../lib/site.js";
 import type { DocCollection } from "../lib/content/schema.js";
@@ -68,6 +70,7 @@ const jsonLd = [
       </p>
       <p class="lead">{meta.answer}</p>
       {collection === "features" && <FeatureDemo locale={locale} slug={slug} demo={meta.demo} />}
+      {needsPackagesNote(`${collection}/${slug}`, markdown) && <PackagesNote locale={locale} />}
       <Fragment set:html={html} />
       {
         collection === "blog" && related.length > 0 && (

@@ -6,7 +6,7 @@ description: The mirage command lists, starts and stops profiles, changes their 
 `mirage` works with the [Local API](/docs/automation/) of the running app. It needs a key *for Scripts and SDK*.
 
 :::note
-The SDKs and the command line are published on npm and PyPI together with the public beta. Until then these commands do not find the packages.
+The SDKs and the command line are not published on npm and PyPI yet, so these commands do not find the packages. *What's new* on the site will say when they are.
 :::
 
 ```sh

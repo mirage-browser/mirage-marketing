@@ -1,4 +1,5 @@
 ---
+import { mainAction } from "../lib/cta.js";
 import { localized, pageHref, softwareLd } from "../lib/seo.js";
 import { siteConfig } from "../lib/site.js";
 import Base from "../layouts/Base.astro";
@@ -24,6 +25,7 @@ const { locale } = Astro.props;
 const s = STRINGS[locale];
 const t = s.pricing;
 const list = addons();
+const action = await mainAction(locale);
 const free = plans().find((p) => p.id === PLAN_ORDER[0]);
 const payForVars = { free: free?.limits.profiles ?? 0, devices: SEAT_DEVICES };
 const { siteUrl, cardPayments } = siteConfig();
@@ -42,7 +44,7 @@ const jsonLd = [
     <div class="wrap">
       <p><span class="badge">{t.payStatus}</span></p>
       <PlanCards locale={locale} level={1} />
-      <p><a class="btn btn-primary" href={`${pageHref(locale, "/")}#waitlist`} data-umami-event="cta" data-umami-event-place="pricing">{s.nav.join}</a></p>
+      <p><a class="btn btn-primary" href={action.href} data-umami-event="cta" data-umami-event-place="pricing">{action.label}</a></p>
     </div>
   </section>
 

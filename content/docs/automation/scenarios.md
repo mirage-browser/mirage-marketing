@@ -140,6 +140,10 @@ Instead of writing steps by hand, record yourself doing the task in a profile wi
 
 The code does what the scenario does, step by step: the same ways of finding elements, human-like input when `humanize` is on, and `{{templates}}` as variables in a `v` object. Its `run(context)` function works on any Playwright browser context; the end of the file connects to a profile by name:
 
+:::note
+The SDKs and the command line are not published on npm and PyPI yet: see [SDK](/docs/automation/sdk/).
+:::
+
 ```bash
 MIRAGE_API_KEY=mrg_... npx tsx sign-in.ts "Shop 1"     # needs @mirage-browser/sdk and playwright-core
 MIRAGE_API_KEY=mrg_... python sign_in.py "Shop 1"      # needs mirage-browser-sdk and playwright

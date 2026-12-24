@@ -258,6 +258,8 @@ export const PT_CONTENT: Partial<ContentUi> = {
   updated: "Atualizado em {date}",
   cta: "Entrar na lista de espera",
   ctaNote: "O Mirage Browser está em alfa fechado. As versões são enviadas por convite.",
+  packagesNote:
+    "O SDK, a linha de comando e a imagem Docker do Mirage ainda não foram publicados: não estão no npm, no PyPI nem no registro de imagens. O código desta página mostra como vão funcionar.",
   checkNav: "Teste do navegador",
 };
 
