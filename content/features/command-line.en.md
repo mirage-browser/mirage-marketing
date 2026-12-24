@@ -2,7 +2,7 @@
 slug: "command-line"
 title: "How do I manage browser profiles from the command line?"
 description: "The mirage command lists, creates, starts and stops profiles, imports proxies and cookies, installs the right Playwright and connects AI agents, with JSON output for shell scripts."
-answer: "Install the mirage command and sign in once with an API key. Then list, create, start and stop profiles, move them between folders and tags, import proxies and cookies, and install the Playwright version the app needs. Every command can print JSON and returns clear exit codes, so it fits shell scripts and cron. It ships with the public beta."
+answer: "Install the mirage command and sign in once with an API key. Then list, create, start and stop profiles, move them between folders and tags, import proxies and cookies, and install the Playwright version the app needs. Every command can print JSON and returns clear exit codes, so it fits shell scripts and cron. It is not published yet."
 updated: "2026-12-05"
 order: 10
 demo: "cli"

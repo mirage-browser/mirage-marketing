@@ -5,12 +5,12 @@
   "title": "Mirage vs Kameleo",
   "seoTitle": "Mirage vs Kameleo (2026): precios, motor, plan gratis",
   "description": "Mirage Browser y Kameleo comparados: motores, cobro por navegadores simultáneos o por perfiles, trabajo en equipo, API y precios leídos en una fecha indicada.",
-  "answer": "Kameleo está hecho para desarrolladores: cobra por navegadores abiertos a la vez, incluye perfiles locales ilimitados y ofrece núcleos basados en Chromium y en Firefox. Mirage es un recién llegado basado en Firefox, en alfa cerrada, para equipos que trabajan en los perfiles a mano y con scripts. Kameleo para grandes flotas de automatización, Mirage para equipos con nube cifrada.",
+  "answer": "Kameleo está hecho para desarrolladores: cobra por navegadores abiertos a la vez, incluye perfiles locales ilimitados y ofrece núcleos basados en Chromium y en Firefox. Mirage es un recién llegado basado en Firefox, en beta pública, para equipos que trabajan en los perfiles a mano y con scripts. Kameleo para grandes flotas de automatización, Mirage para equipos con nube cifrada.",
   "chooseThem": [
     "Automatizas a gran escala. Kameleo cobra por navegadores abiertos a la vez, con perfiles locales ilimitados y miembros de equipo ilimitados en los planes de pago.",
     "Necesitas los dos motores o emulación de navegador móvil hoy. La página de precios de Kameleo incluye ambos. Mirage tiene un núcleo de escritorio basado en Firefox.",
-    "Despliegas en contenedores. La página de precios de Kameleo menciona imágenes oficiales de Docker. El ejecutor headless y la imagen Docker de Mirage llegan con la beta pública.",
-    "Necesitas un navegador que puedas descargar hoy. Mirage está en alfa cerrada y envía las versiones por invitación."
+    "Despliegas en contenedores. La página de precios de Kameleo menciona imágenes oficiales de Docker. El ejecutor headless y la imagen Docker de Mirage aún no están publicados.",
+    "Trabajas en Windows hoy. Mirage está en beta pública para macOS y Linux, y Windows llega después."
   ],
   "chooseMirage": [
     "En tu equipo hay personas que trabajan en los perfiles a mano. Mirage tiene roles, carpetas, un sincronizador de ventanas y el grabador de sesiones Caja negra.",

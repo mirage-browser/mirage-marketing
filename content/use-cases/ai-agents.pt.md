@@ -54,12 +54,12 @@ await page.goto("https://example.com");
 await browser.close(); // the profile stays open
 ```
 
-Os pacotes do SDK são publicados junto com a beta pública.
+Os pacotes do SDK ainda não foram publicados.
 
 ## Dá para testar de graça?
 
-O plano gratuito tem {free.profiles} e inclui a API e o servidor MCP. O Mirage está em alfa fechada, então as versões são enviadas por convite. Veja os [preços](/pricing/).
+O plano gratuito tem {free.profiles} e inclui a API e o servidor MCP. O Mirage está em beta público para macOS e Linux. Veja os [preços](/pricing/).
 
 ## O que não devo esperar?
 
-O Mirage não tem agente próprio: você traz o modelo e o cliente. Até a versão headless para servidor chegar com o beta público, o agente e o app rodam no mesmo computador de mesa. O agente continua sujeito às regras dos sites que visita, e você responde pelo que ele faz lá.
+O Mirage não tem agente próprio: você traz o modelo e o cliente. Até a versão headless para servidor ser publicada, o agente e o app rodam no mesmo computador de mesa. O agente continua sujeito às regras dos sites que visita, e você responde pelo que ele faz lá.

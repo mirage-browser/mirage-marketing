@@ -33,8 +33,8 @@ El sincronizador repite las acciones de una ventana en las demás. Los escenario
 
 ## ¿Cuánto cuesta para un equipo?
 
-Free y Pro son para una persona. Team incluye {team.members}, Agency incluye {agency.members#}. Un puesto extra cuesta $6 al mes en Team y $4 en Agency. Los precios son preliminares hasta la beta pública. Consulta los [precios](/pricing/) y la comparativa con otros productos en la [página de comparación](/compare/).
+Free y Pro son para una persona. Team incluye {team.members}, Agency incluye {agency.members#}. Un puesto extra cuesta $6 al mes en Team y $4 en Agency. Consulta los [precios](/pricing/) y la comparativa con otros productos en la [página de comparación](/compare/).
 
 ## ¿Qué debe comprobar primero una agencia?
 
-Las plataformas de tus clientes tienen sus propias reglas sobre quién puede acceder a una cuenta y cómo. Mirage separa y protege las sesiones. No cambia lo que permiten esas reglas. Mirage está en alfa cerrada, así que planifica un piloto con unos pocos perfiles antes de mover a todo el equipo.
+Las plataformas de tus clientes tienen sus propias reglas sobre quién puede acceder a una cuenta y cómo. Mirage separa y protege las sesiones. No cambia lo que permiten esas reglas. Mirage está en beta pública, así que planifica un piloto con unos pocos perfiles antes de mover a todo el equipo.

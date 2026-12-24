@@ -10,7 +10,7 @@ export const USE_CASES = [
   "other",
 ] as const;
 export type UseCase = (typeof USE_CASES)[number];
-/** The system a person wants the alpha build for, in release order: Windows comes last. */
+/** The system a person wants the build for, in release order: Windows comes last. */
 export const PLATFORMS = ["macos", "linux", "windows"] as const;
 export type Platform = (typeof PLATFORMS)[number];
 /**

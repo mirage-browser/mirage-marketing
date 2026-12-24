@@ -34,16 +34,16 @@ AppImage se monta mediante FUSE al iniciarse. En contenedores o sistemas mínimo
 
 ## ¿Cómo verificar las descargas y tratar alertas de Gatekeeper o antivirus?
 
-Los navegadores antidetect modifican cómo se presenta el navegador, lo que puede activar avisos heurísticos en antivirus, y las primeras compilaciones alfa pueden no llevar firma completa de plataforma. Antes de abrir cualquier instalador o imagen de disco:
+Los navegadores antidetect modifican cómo se presenta el navegador, lo que puede activar avisos heurísticos en antivirus. Comprueba el archivo antes de decidir si el aviso es cierto. Antes de abrir cualquier instalador o imagen de disco:
 
-1. Descarga compilaciones solo desde la [página de descarga](/download/) o enlaces de invitación verificados.
+1. Descarga compilaciones solo desde la [página de descarga](/download/).
 2. Comprueba el hash SHA-256 frente a la suma publicada con esa versión:
 
 ```sh
 shasum -a 256 mirage-browser-build.dmg
 ```
 
-En macOS, las versiones firmadas y notarizadas pasan Gatekeeper automáticamente. En las primeras alfa sin firma, macOS detiene el primer arranque: abre **Ajustes del Sistema → Privacidad y seguridad** y elige **Abrir igualmente** solo tras confirmar que el SHA-256 coincide.
+En macOS, las versiones firmadas y notarizadas pasan Gatekeeper automáticamente. Si macOS detiene el primer arranque, no lo fuerces: descarga el archivo de nuevo y compara su checksum SHA-256.
 
 ## ¿Debe coincidir la huella del SO del perfil con tu macOS o Linux?
 

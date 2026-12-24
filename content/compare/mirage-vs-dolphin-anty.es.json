@@ -5,10 +5,10 @@
   "title": "Mirage vs Dolphin Anty",
   "seoTitle": "Mirage vs Dolphin Anty (2026): precios, motor, plan gratis",
   "description": "Mirage Browser y Dolphin Anty comparados: motor, plan gratuito, puestos del equipo, API y precios leídos en la página pública de precios en una fecha indicada.",
-  "answer": "Dolphin Anty es un navegador antidetect consolidado basado en Chromium que puedes descargar hoy. Mirage es más nuevo, basado en Firefox, en alfa cerrada, con perfiles en la nube cifrados de extremo a extremo y plan gratuito de {free.profiles} con API y MCP. Dolphin Anty para Chromium ya, Mirage si pesan más las claves propias y la automatización.",
+  "answer": "Dolphin Anty es un navegador antidetect consolidado basado en Chromium que puedes descargar hoy. Mirage es más nuevo, basado en Firefox, en beta pública, con perfiles en la nube cifrados de extremo a extremo y plan gratuito de {free.profiles} con API y MCP. Dolphin Anty para Chromium ya, Mirage si pesan más las claves propias y la automatización.",
   "chooseThem": [
     "Tu trabajo depende de un navegador basado en Chromium o de extensiones de Chrome. El primer núcleo de Mirage está basado en Firefox.",
-    "Necesitas un navegador que puedas descargar hoy. Mirage está en alfa cerrada y envía las versiones por invitación.",
+    "Trabajas en Windows hoy. Mirage está en beta pública para macOS y Linux, y Windows llega después.",
     "Tienes cientos de perfiles que los sitios ya conocen con huellas de Chromium. Un perfil migrado recibe un nuevo dispositivo basado en Firefox, y los sitios pueden pedirte que confirmes que eres tú."
   ],
   "chooseMirage": [

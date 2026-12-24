@@ -32,8 +32,8 @@ The synchronizer repeats the actions of one window in the others. Scenarios with
 
 ## What does it cost for a team?
 
-Free and Pro are for one person. Team includes {team.members}, Agency includes {agency.members#}. An extra seat is $6 a month on Team and $4 on Agency. Prices are preliminary until the public beta. See [pricing](/pricing/) and how this compares with other products on the [comparison page](/compare/).
+Free and Pro are for one person. Team includes {team.members}, Agency includes {agency.members#}. An extra seat is $6 a month on Team and $4 on Agency. See [pricing](/pricing/) and how this compares with other products on the [comparison page](/compare/).
 
 ## What should an agency check first?
 
-Your clients' platforms have their own rules about who may access an account and how. Mirage separates and protects sessions. It does not change what those rules allow. Mirage is in closed alpha, so plan a pilot with a few profiles before you move the whole team.
+Your clients' platforms have their own rules about who may access an account and how. Mirage separates and protects sessions. It does not change what those rules allow. Mirage is in public beta, so plan a pilot with a few profiles before you move the whole team.

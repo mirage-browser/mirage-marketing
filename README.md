@@ -49,6 +49,8 @@ Without configuration the build is a preview: legal pages show visible placehold
 | `MIRAGE_CONTACT_EMAIL`, `MIRAGE_PRIVACY_EMAIL`, `MIRAGE_ABUSE_EMAIL` | Mailboxes |
 | `MIRAGE_TURNSTILE_SITE_KEY` | Public Cloudflare Turnstile key |
 | `MIRAGE_UMAMI_SRC`, `MIRAGE_UMAMI_WEBSITE_ID` | Cookieless Umami analytics, optional |
+| `MIRAGE_SITE_STAGE` | `waitlist` (the default of a local build), `beta` or `stable`. The deploy uses `beta`: the main button of every page leads to the download page, and a publishing build without installers in the update bucket fails, so the live site keeps its last version |
+| `MIRAGE_PAYMENTS_OPEN` | `1` once paid plans are sold, the default of the deploy; needs `MIRAGE_OPERATOR_NAME` |
 | `MIRAGE_RELEASE_URL` | Public address of the update bucket, optional: the changelog compares the browser core there with stable Firefox (Mozilla's release data), and from the beta stage the download page lists the installers |
 | `MIRAGE_HEADLINE_TEST=1` | Headline test on the home page, optional (see below) |
 | `MIRAGE_DNS_CHECK_ZONE`, `MIRAGE_DNS_CHECK_API` | DNS leak check on `/check/`: the probe zone served by our name server and the Cloud API origin that lists the resolvers it saw; optional, the DNS card is hidden without the zone |

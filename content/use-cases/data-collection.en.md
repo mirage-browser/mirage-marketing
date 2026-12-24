@@ -2,7 +2,7 @@
 slug: "data-collection"
 title: "A browser with profiles for collecting public web data"
 description: "How to collect public web data with real browser profiles driven by Playwright, and the rules to follow: robots.txt, terms of service, rate limits and personal data."
-answer: "For public data that needs a real browser, Mirage runs profiles you drive with Playwright through a Local API, each with its own cookies, proxy and consistent fingerprint. Collect only what is public and permitted: respect robots.txt and site terms, keep request rates low and avoid personal data. A headless build for servers comes with the public beta."
+answer: "For public data that needs a real browser, Mirage runs profiles you drive with Playwright through a Local API, each with its own cookies, proxy and consistent fingerprint. Collect only what is public and permitted: respect robots.txt and site terms, keep request rates low and avoid personal data. A headless build for servers is not published yet."
 updated: "2026-12-05"
 ---
 
@@ -40,8 +40,8 @@ Separate profiles keep separate jobs apart: each has its own cookies, proxy regi
 
 ## What are the limits?
 
-Today Mirage is a desktop app. A headless runner and a Docker image for Linux servers are coming with the public beta; until then, large fleets are better served by tools built for that. The free plan allows {free.apiBrowsers} through the API at once, Pro {pro.apiBrowsers#} and Team {team.apiBrowsers#}. The first core is Firefox-based and is driven through Playwright.
+Today Mirage is a desktop app. A headless runner and a Docker image for Linux servers are not published yet; until then, large fleets are better served by tools built for that. The free plan allows {free.apiBrowsers} through the API at once, Pro {pro.apiBrowsers#} and Team {team.apiBrowsers#}. The first core is Firefox-based and is driven through Playwright.
 
 ## How do I start?
 
-The free plan includes the API. Mirage is in closed alpha by invitation. See [pricing](/pricing/).
+The free plan includes the API. Mirage is in public beta for macOS and Linux. See [pricing](/pricing/).
