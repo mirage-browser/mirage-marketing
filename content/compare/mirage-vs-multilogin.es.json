@@ -1,7 +1,7 @@
 {
   "kind": "vs",
   "competitor": "multilogin",
-  "updated": "2026-12-05",
+  "updated": "2026-12-24",
   "title": "Mirage vs Multilogin",
   "seoTitle": "Mirage vs Multilogin (2026): precios, motor, plan gratis",
   "description": "Mirage Browser y Multilogin comparados: perfiles basados en Firefox, plan gratuito, puestos del equipo, API y precios leídos en la página pública de precios en una fecha indicada.",
@@ -16,7 +16,7 @@
   "chooseMirage": [
     "Necesitas perfiles nuevos basados en Firefox. Las notas de la versión 12.19 de Multilogin dicen que los perfiles Stealthfox ya no se pueden crear ni clonar. El núcleo de Mirage está basado en Firefox.",
     "Quieres la API en el plan gratuito. Mirage Free incluye la Local API y el servidor MCP. La página de precios de Multilogin dice que su plan gratuito no tiene acceso a la API.",
-    "Quieres pagar al mes desde $9. La página de precios de Multilogin mostraba precios anuales en la fecha de la comprobación.",
+    "Tienes muchos perfiles locales. Mirage Pro no limita su número, mientras que el precio de Multilogin depende del número de perfiles.",
     "Quieres perfiles en la nube que el proveedor no pueda leer. Mirage los cifra en tu dispositivo y sus servidores no guardan claves.",
     "Conectas agentes de IA. Mirage tiene un servidor MCP con una política por perfil: sitios permitidos, acciones que piden tu aprobación, sin acceso a contraseñas."
   ],
