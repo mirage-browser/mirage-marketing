@@ -20,7 +20,7 @@ export const COMPETITOR_PRICES: readonly CompetitorPrice[] = [
   {
     product: "Dolphin Anty",
     source: "https://docs.dolphin-anty.com/en/personal-cabinet/plans-in-dolphin-anty",
-    checkedOn: "2026-12-04",
+    checkedOn: "2026-12-23",
     teamOf3With100Profiles: {
       en: "~$89 + extra seats",
       ru: "~$89 + доплата за места",
@@ -32,7 +32,7 @@ export const COMPETITOR_PRICES: readonly CompetitorPrice[] = [
   {
     product: "GoLogin",
     source: "https://gologin.com/pricing/",
-    checkedOn: "2026-12-04",
+    checkedOn: "2026-12-24",
     teamOf3With100Profiles: {
       en: "~$39, teams only on Business",
       ru: "~$39, команда только на Business",
@@ -44,7 +44,7 @@ export const COMPETITOR_PRICES: readonly CompetitorPrice[] = [
   {
     product: "AdsPower",
     source: "https://www.adspower.com/pricing",
-    checkedOn: "2026-12-04",
+    checkedOn: "2026-12-24",
     teamOf3With100Profiles: {
       en: "~$36 + seats",
       ru: "~$36 + места",
@@ -56,7 +56,7 @@ export const COMPETITOR_PRICES: readonly CompetitorPrice[] = [
   {
     product: "MoreLogin",
     source: "https://www.morelogin.com/pricing/",
-    checkedOn: "2026-12-04",
+    checkedOn: "2026-12-24",
     teamOf3With100Profiles: {
       en: "~$35 + $5 per seat",
       ru: "~$35 + $5 за место",

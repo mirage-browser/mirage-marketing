@@ -1,7 +1,7 @@
 {
   "kind": "alternatives",
   "competitor": "multilogin",
-  "updated": "2026-12-05",
+  "updated": "2026-12-24",
   "options": [
     {
       "product": "mirage"
@@ -29,7 +29,7 @@
   "answer": "Las principales alternativas a Multilogin son AdsPower, Kameleo, Dolphin Anty, Octo Browser y Mirage Browser. Si te vas porque desde la versión 12.19 ya no se pueden crear perfiles nuevos basados en Firefox, mira AdsPower, Kameleo y Mirage, que tienen núcleos basados en Firefox. Mirage está en alfa cerrada.",
   "reasons": [
     "Desde la versión 12.19 no se pueden crear ni clonar perfiles nuevos basados en Firefox (Stealthfox).",
-    "La página de precios mostraba precios anuales en la fecha de la comprobación, y algunos equipos prefieren pagar al mes.",
+    "El precio depende del número de perfiles, así que un conjunto grande cuesta más.",
     "El plan gratuito tiene 5 perfiles en la nube y no tiene acceso a la API.",
     "Algunos equipos traen sus propios proxies y no necesitan tráfico incluido en el plan."
   ],

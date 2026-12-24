@@ -5,7 +5,7 @@
       "slug": "dolphin-anty",
       "product": "Dolphin Anty",
       "source": "https://docs.dolphin-anty.com/en/personal-cabinet/plans-in-dolphin-anty",
-      "checkedOn": "2026-12-05",
+      "checkedOn": "2026-12-23",
       "engine": {
         "en": "Chromium-based",
         "ru": "На базе Chromium",
@@ -162,7 +162,7 @@
       "slug": "adspower",
       "product": "AdsPower",
       "source": "https://www.adspower.com/pricing",
-      "checkedOn": "2026-12-05",
+      "checkedOn": "2026-12-24",
       "engine": {
         "en": "Chromium-based and Firefox-based cores",
         "ru": "Ядра на базе Chromium и на базе Firefox",
@@ -178,18 +178,18 @@
         "es": "2 perfiles, sin Local API, sin miembros de equipo"
       },
       "entry": {
-        "en": "Professional: 10 to 100 profiles, price set by a calculator",
-        "ru": "Professional: от 10 до 100 профилей, цену считает калькулятор",
-        "uk": "Professional: від 10 до 100 профілів, ціну рахує калькулятор",
-        "pt": "Professional: de 10 a 100 perfis, preço definido por uma calculadora",
-        "es": "Professional: de 10 a 100 perfiles, precio según una calculadora"
+        "en": "Professional: from $9 a month for 10 profiles",
+        "ru": "Professional: от $9 в месяц за 10 профилей",
+        "uk": "Professional: від $9 на місяць за 10 профілів",
+        "pt": "Professional: a partir de US$ 9 por mês para 10 perfis",
+        "es": "Professional: desde 9 $ al mes por 10 perfiles"
       },
       "discount": {
-        "en": "15% for 90 days, 50% for 360 days",
-        "ru": "15% за 90 дней, 50% за 360 дней",
-        "uk": "15% за 90 днів, 50% за 360 днів",
-        "pt": "15% por 90 dias, 50% por 360 dias",
-        "es": "15 % por 90 días, 50 % por 360 días"
+        "en": "15% for 90 days, 50% for 360 days, 60% for 540 days",
+        "ru": "15% за 90 дней, 50% за 360 дней, 60% за 540 дней",
+        "uk": "15% за 90 днів, 50% за 360 днів, 60% за 540 днів",
+        "pt": "15% por 90 dias, 50% por 360 dias, 60% por 540 dias",
+        "es": "15 % por 90 días, 50 % por 360 días, 60 % por 540 días"
       },
       "plans": [
         {
@@ -219,11 +219,11 @@
         {
           "name": "Professional",
           "price": {
-            "en": "by calculator",
-            "ru": "по калькулятору",
-            "uk": "за калькулятором",
-            "pt": "pela calculadora",
-            "es": "según calculadora"
+            "en": "from $9 a month",
+            "ru": "от $9 в месяц",
+            "uk": "від $9 на місяць",
+            "pt": "a partir de US$ 9 por mês",
+            "es": "desde 9 $ al mes"
           },
           "profiles": {
             "en": "10–100",
@@ -295,7 +295,7 @@
       "slug": "gologin",
       "product": "GoLogin",
       "source": "https://gologin.com/pricing/",
-      "checkedOn": "2026-12-05",
+      "checkedOn": "2026-12-24",
       "engine": {
         "en": "Chromium-based (Orbita)",
         "ru": "На базе Chromium (Orbita)",
@@ -428,7 +428,7 @@
       "slug": "multilogin",
       "product": "Multilogin",
       "source": "https://multilogin.com/pricing/",
-      "checkedOn": "2026-12-05",
+      "checkedOn": "2026-12-24",
       "engine": {
         "en": "Chromium-based (Mimic). New Firefox-based (Stealthfox) profiles can no longer be created since version 12.19",
         "ru": "На базе Chromium (Mimic). Новые профили на базе Firefox (Stealthfox) нельзя создавать с версии 12.19",
@@ -444,18 +444,18 @@
         "es": "5 perfiles en la nube, sin acceso a la API"
       },
       "entry": {
-        "en": "Pro: $159 a year, shown as $13.25 a month, for 10 profiles",
-        "ru": "Pro: $159 в год, на странице показано как $13,25 в месяц, за 10 профилей",
-        "uk": "Pro: $159 на рік, показано як $13.25 на місяць, за 10 профілів",
-        "pt": "Pro: US$ 159 por ano, exibido como US$ 13,25 por mês, para 10 perfis",
-        "es": "Pro: 159 $ al año, mostrado como 13,25 $ al mes, por 10 perfiles"
+        "en": "Pro: $11 a month or $92 a year for 10 profiles",
+        "ru": "Pro: $11 в месяц или $92 в год за 10 профилей",
+        "uk": "Pro: $11 на місяць або $92 на рік за 10 профілів",
+        "pt": "Pro: US$ 11 por mês ou US$ 92 por ano para 10 perfis",
+        "es": "Pro: 11 $ al mes o 92 $ al año por 10 perfiles"
       },
       "discount": {
-        "en": "The page shows yearly prices; ask the vendor about monthly billing",
-        "ru": "На странице показаны годовые цены; про помесячную оплату уточняйте у вендора",
-        "uk": "На сторінці вказано річні ціни; про помісячну оплату питайте постачальника",
-        "pt": "A página mostra preços anuais; pergunte ao fornecedor sobre cobrança mensal",
-        "es": "La página muestra precios anuales; consulte al proveedor por la facturación mensual"
+        "en": "30% when paid yearly",
+        "ru": "30% при оплате за год",
+        "uk": "30% при оплаті за рік",
+        "pt": "30% no pagamento anual",
+        "es": "30 % con pago anual"
       },
       "plans": [
         {
@@ -485,11 +485,11 @@
         {
           "name": "Pro",
           "price": {
-            "en": "from $159 a year",
-            "ru": "от $159 в год",
-            "uk": "від $159 на рік",
-            "pt": "a partir de US$ 159 por ano",
-            "es": "desde 159 $ al año"
+            "en": "from $11 a month or $92 a year",
+            "ru": "от $11 в месяц или $92 в год",
+            "uk": "від $11 на місяць або $92 на рік",
+            "pt": "a partir de US$ 11 por mês ou US$ 92 por ano",
+            "es": "desde 11 $ al mes o 92 $ al año"
           },
           "profiles": {
             "en": "10–50",
@@ -509,11 +509,11 @@
         {
           "name": "Business",
           "price": {
-            "en": "from $336 a year",
-            "ru": "от $336 в год",
-            "uk": "від $336 на рік",
-            "pt": "a partir de US$ 336 por ano",
-            "es": "desde 336 $ al año"
+            "en": "from $40 a month or $336 a year",
+            "ru": "от $40 в месяц или $336 в год",
+            "uk": "від $40 на місяць або $336 на рік",
+            "pt": "a partir de US$ 40 por mês ou US$ 336 por ano",
+            "es": "desde 40 $ al mes o 336 $ al año"
           },
           "profiles": {
             "en": "100–10,000",
@@ -548,7 +548,7 @@
       "slug": "octo-browser",
       "product": "Octo Browser",
       "source": "https://octobrowser.net/pricing/",
-      "checkedOn": "2026-12-05",
+      "checkedOn": "2026-12-24",
       "engine": {
         "en": "Chromium-based",
         "ru": "На базе Chromium",
@@ -705,7 +705,7 @@
       "slug": "kameleo",
       "product": "Kameleo",
       "source": "https://kameleo.io/pricing",
-      "checkedOn": "2026-12-05",
+      "checkedOn": "2026-12-24",
       "engine": {
         "en": "Chromium-based (Chroma) and Firefox-based (Junglefox) cores",
         "ru": "Ядра на базе Chromium (Chroma) и на базе Firefox (Junglefox)",
