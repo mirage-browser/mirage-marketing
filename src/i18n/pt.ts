@@ -257,7 +257,7 @@ export const PT_CONTENT: Partial<ContentUi> = {
   inAppNote: "Telas da versão atual com dados de demonstração, não um mock-up.",
   updated: "Atualizado em {date}",
   cta: "Entrar na lista de espera",
-  ctaNote: "O Mirage Browser está em alfa fechado. As versões são enviadas por convite.",
+  ctaNote: "O Mirage Browser está em desenvolvimento. O alfa fechado abre primeiro para a lista de espera.",
   packagesNote:
     "O SDK, a linha de comando e a imagem Docker do Mirage ainda não foram publicados: não estão no npm, no PyPI nem no registro de imagens. O código desta página mostra como vão funcionar.",
   checkNav: "Teste do navegador",
@@ -684,11 +684,11 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
     title: "Baixar",
     metaDescription:
       "Mirage Browser para macOS e Linux, Windows depois: o que dá para obter agora, sistemas suportados e como verificar uma versão.",
-    lead: "Ainda não há download público. O Mirage Browser está em alfa fechado para macOS e Linux: as versões vão por convite para quem está na lista de espera. O Windows vem quando a versão estiver assinada. Os downloads públicos abrem com o beta.",
+    lead: "Ainda não há download público. O Mirage Browser está em desenvolvimento. O alfa fechado ainda não começou: ele abre para macOS e Linux, e quem está na lista de espera recebe os convites primeiro. O Windows vem quando a versão estiver assinada. Os downloads públicos abrem com o beta.",
     systems: "Sistemas suportados",
     systemsList: [
-      "macOS 12 ou mais recente (Apple silicon e Intel): alfa por convite",
-      "Ubuntu 22.04 ou mais recente e outros Linux modernos (x64): alfa por convite",
+      "macOS 12 ou mais recente (Apple silicon e Intel): com o alfa fechado",
+      "Ubuntu 22.04 ou mais recente e outros Linux modernos (x64): com o alfa fechado",
       "Windows 10 e 11 (x64): depois",
     ],
     warningsTitle: "Por que seu sistema pode avisar",
@@ -852,13 +852,16 @@ export const PT_LANDING_MAIN: Omit<LandingStrings, "nav" | "tour"> = {
       { name: "Categoria", value: "Navegador antidetect, automação de navegador" },
       {
         name: "Plataformas",
-        value: "Agora macOS 12+, Ubuntu 22.04+ e outros Linux x64; Windows 10 e 11 depois",
+        value: "Primeiro macOS 12+, Ubuntu 22.04+ e outros Linux x64; Windows 10 e 11 depois",
       },
       {
         name: "Planos",
         value: `Free, Pro, Team, Agency. Team grátis por ${trialDays("pt")}: o teste é ativado no app`,
       },
-      { name: "Status", value: "Alfa fechado por convite. Downloads públicos abrem com o beta" },
+      {
+        name: "Status",
+        value: "Em desenvolvimento, o alfa fechado ainda não começou. Downloads públicos abrem com o beta",
+      },
     ],
   },
   features: {
@@ -964,7 +967,7 @@ export const PT_LANDING_MAIN: Omit<LandingStrings, "nav" | "tour"> = {
       enterprise: "Mais do que cabe no Agency: escreva para nós",
     },
   },
-  cta: { kicker: "Alfa fechado", waiting: "Já na lista de espera: {count}." },
+  cta: { kicker: "Alfa fechado em breve", waiting: "Já na lista de espera: {count}." },
   news: {
     title: "Novidades",
     building: "Em desenvolvimento agora",

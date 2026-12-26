@@ -108,7 +108,7 @@ When the profile, not the script, is the thing you look after:
 | Limit what an AI agent may do | Up to the MCP client | Policy per profile, depending on the product |
 | See what happened last week | Your own logs | Journal or recordings, depending on the product |
 
-Mirage is one of these. It runs profiles on the Firefox-based core, gives scripts a Playwright connection through its [SDK](/features/automation-sdk/) and gives agents access through its own [MCP server](/features/ai-agents-mcp/). It is in closed alpha by invitation, so for something you must ship this week, take a library or an [established product](/compare/).
+Mirage is one of these. It runs profiles on the Firefox-based core, gives scripts a Playwright connection through its [SDK](/features/automation-sdk/) and gives agents access through its own [MCP server](/features/ai-agents-mcp/). It is still in development and cannot be downloaded yet, so for something you must ship this week, take a library or an [established product](/compare/).
 
 ## Where do these facts come from?
 

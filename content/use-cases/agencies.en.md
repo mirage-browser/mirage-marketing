@@ -36,4 +36,4 @@ Free and Pro are for one person. Team includes {team.members}, Agency includes {
 
 ## What should an agency check first?
 
-Your clients' platforms have their own rules about who may access an account and how. Mirage separates and protects sessions. It does not change what those rules allow. Mirage is in closed alpha, so plan a pilot with a few profiles before you move the whole team.
+Your clients' platforms have their own rules about who may access an account and how. Mirage separates and protects sessions. It does not change what those rules allow. Mirage is still in development and its closed alpha has not started yet. When you get an invitation, begin with a few profiles before you move the whole team.

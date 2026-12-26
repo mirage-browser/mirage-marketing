@@ -37,4 +37,4 @@ Free y Pro son para una persona. Team incluye {team.members}, Agency incluye {ag
 
 ## ¿Qué debe comprobar primero una agencia?
 
-Las plataformas de tus clientes tienen sus propias reglas sobre quién puede acceder a una cuenta y cómo. Mirage separa y protege las sesiones. No cambia lo que permiten esas reglas. Mirage está en alfa cerrada, así que planifica un piloto con unos pocos perfiles antes de mover a todo el equipo.
+Las plataformas de tus clientes tienen sus propias reglas sobre quién puede acceder a una cuenta y cómo. Mirage separa y protege las sesiones. No cambia lo que permiten esas reglas. Mirage sigue en desarrollo y la alfa cerrada aún no ha empezado. Cuando recibas la invitación, empieza con unos pocos perfiles antes de mover a todo el equipo.

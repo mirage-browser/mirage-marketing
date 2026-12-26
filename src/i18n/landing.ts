@@ -110,13 +110,16 @@ const en = {
       { name: "Category", value: "Antidetect browser, browser automation" },
       {
         name: "Platforms",
-        value: "macOS 12+, Ubuntu 22.04+ and other Linux x64 now; Windows 10 and 11 later",
+        value: "macOS 12+, Ubuntu 22.04+ and other Linux x64 first; Windows 10 and 11 later",
       },
       {
         name: "Plans",
         value: `Free, Pro, Team, Agency. Team free for ${trialDays("en")}: you turn it on in the app`,
       },
-      { name: "Status", value: "Closed alpha by invitation. Public downloads open with the beta" },
+      {
+        name: "Status",
+        value: "In development, the closed alpha has not started yet. Public downloads open with the beta",
+      },
     ],
   },
   features: {
@@ -223,7 +226,7 @@ const en = {
     },
   },
   cta: {
-    kicker: "Closed alpha",
+    kicker: "Closed alpha soon",
     waiting: "Already on the waitlist: {count}.",
   },
   news: {
@@ -339,13 +342,16 @@ const ru: LandingStrings = {
       { name: "Категория", value: "Антидетект-браузер, автоматизация браузера" },
       {
         name: "Платформы",
-        value: "Сейчас macOS 12+, Ubuntu 22.04+ и другой Linux x64; Windows 10 и 11 позже",
+        value: "Сначала macOS 12+, Ubuntu 22.04+ и другой Linux x64; Windows 10 и 11 позже",
       },
       {
         name: "Тарифы",
         value: `Free, Pro, Team, Agency. Team бесплатно на ${trialDays("ru")}: проба включается в приложении`,
       },
-      { name: "Статус", value: "Закрытая альфа по приглашениям. Публичные загрузки откроются с бетой" },
+      {
+        name: "Статус",
+        value: "В разработке, закрытая альфа ещё не началась. Публичные загрузки откроются с бетой",
+      },
     ],
   },
   features: {
@@ -446,7 +452,7 @@ const ru: LandingStrings = {
     },
   },
   cta: {
-    kicker: "Закрытая альфа",
+    kicker: "Скоро закрытая альфа",
     waiting: "Уже в листе ожидания: {count}.",
   },
   news: {

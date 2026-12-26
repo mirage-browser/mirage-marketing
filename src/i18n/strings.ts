@@ -451,11 +451,11 @@ const en = {
     title: "Download",
     metaDescription:
       "Mirage Browser for macOS and Linux, Windows later: what you can get now, supported systems and how to verify a build.",
-    lead: "There is nothing to download publicly yet. Mirage Browser is in closed alpha for macOS and Linux: builds go to people from the waitlist by invitation. Windows follows once its build is signed. Public downloads open with the beta.",
+    lead: "There is nothing to download publicly yet. Mirage Browser is in development. The closed alpha has not started yet: it opens on macOS and Linux, and people from the waitlist get invitations first. Windows follows once its build is signed. Public downloads open with the beta.",
     systems: "Supported systems",
     systemsList: [
-      "macOS 12 or later (Apple silicon and Intel): alpha by invitation",
-      "Ubuntu 22.04 or later and other modern Linux (x64): alpha by invitation",
+      "macOS 12 or later (Apple silicon and Intel): with the closed alpha",
+      "Ubuntu 22.04 or later and other modern Linux (x64): with the closed alpha",
       "Windows 10 and 11 (x64): later",
     ],
     warningsTitle: "Why your system may warn you",
@@ -1054,11 +1054,11 @@ const ru: Strings = {
     title: "Скачать",
     metaDescription:
       "Mirage Browser для macOS и Linux, Windows позже: что доступно сейчас, поддерживаемые системы и как проверить сборку.",
-    lead: "Публично скачать пока нечего. Mirage Browser в закрытой альфе для macOS и Linux: сборки рассылаются по приглашениям из листа ожидания. Windows выйдет, когда её сборка будет подписана. Публичные загрузки откроются с бетой.",
+    lead: "Публично скачать пока нечего. Mirage Browser в разработке. Закрытая альфа ещё не началась: она откроется для macOS и Linux, первыми приглашения получат люди из листа ожидания. Windows выйдет, когда её сборка будет подписана. Публичные загрузки откроются с бетой.",
     systems: "Поддерживаемые системы",
     systemsList: [
-      "macOS 12 и новее (Apple silicon и Intel): альфа по приглашению",
-      "Ubuntu 22.04 и новее и другие современные Linux (x64): альфа по приглашению",
+      "macOS 12 и новее (Apple silicon и Intel): с закрытой альфой",
+      "Ubuntu 22.04 и новее и другие современные Linux (x64): с закрытой альфой",
       "Windows 10 и 11 (x64): позже",
     ],
     warningsTitle: "Почему система может предупреждать",

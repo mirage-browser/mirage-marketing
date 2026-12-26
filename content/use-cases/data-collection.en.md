@@ -44,4 +44,4 @@ Today Mirage is a desktop app. A headless runner and a Docker image for Linux se
 
 ## How do I start?
 
-The free plan includes the API. Mirage is in closed alpha by invitation. See [pricing](/pricing/).
+The free plan includes the API. Mirage is still in development; its closed alpha has not started yet. See [pricing](/pricing/).

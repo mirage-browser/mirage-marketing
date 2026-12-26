@@ -108,7 +108,7 @@ Cuando lo que cuidas es el perfil y no el script:
 | Limitar lo que hace un agente de IA | Depende del cliente MCP | Reglas por perfil, según el producto |
 | Ver qué pasó la semana pasada | Tus propios registros | Registro o grabaciones, según el producto |
 
-Mirage es de estos. Abre perfiles sobre un núcleo basado en Firefox, da a los scripts una conexión de Playwright mediante el [SDK](/features/automation-sdk/) y a los agentes acceso mediante su propio [servidor MCP](/features/ai-agents-mcp/). Ahora está en alfa cerrada por invitación, así que para una tarea de esta semana elige una biblioteca o un [producto con trayectoria](/compare/).
+Mirage es de estos. Abre perfiles sobre un núcleo basado en Firefox, da a los scripts una conexión de Playwright mediante el [SDK](/features/automation-sdk/) y a los agentes acceso mediante su propio [servidor MCP](/features/ai-agents-mcp/). Ahora sigue en desarrollo y no se puede descargar, así que para una tarea de esta semana elige una biblioteca o un [producto con trayectoria](/compare/).
 
 ## ¿De dónde salen estos datos?
 

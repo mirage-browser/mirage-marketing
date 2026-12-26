@@ -77,7 +77,7 @@ Consistency matters more than randomness. A fingerprint with rare or contradicto
 
 ## Is there a free antidetect browser?
 
-Yes, several products have a free plan. It usually includes few profiles, and the API and team seats often come only with paid plans. Our [comparison](/compare/) lists the free plans of six established products, one of which has none, each with the date we checked it. Mirage plans a free plan too, but it is in closed alpha and has no public download yet. What makes up the price for a team is in [how pricing works](/blog/how-antidetect-browser-pricing-works/).
+Yes, several products have a free plan. It usually includes few profiles, and the API and team seats often come only with paid plans. Our [comparison](/compare/) lists the free plans of six established products, one of which has none, each with the date we checked it. Mirage plans a free plan too, but it is still in development and has no public download yet. What makes up the price for a team is in [how pricing works](/blog/how-antidetect-browser-pricing-works/).
 
 Do not install cracked builds of paid products: profiles hold the open sessions of your accounts, and such a program can read them.
 

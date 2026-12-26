@@ -5,10 +5,10 @@
   "title": "Mirage vs Multilogin",
   "seoTitle": "Mirage vs Multilogin (2026): prices, engine, free plan",
   "description": "Mirage Browser and Multilogin compared: Firefox-based profiles, free plan, team seats, API and prices read from the public pricing page on a stated date.",
-  "answer": "Multilogin is a long-established antidetect browser on a Chromium-based core, with proxy traffic in its plans. Since version 12.19 it no longer lets you create new Firefox-based profiles. Mirage is Firefox-based and in closed alpha, with end-to-end encrypted cloud profiles. Choose Multilogin for Chromium and bundled proxies, and Mirage for a Firefox-based core.",
+  "answer": "Multilogin is a long-established antidetect browser on a Chromium-based core, with proxy traffic in its plans. Since version 12.19 it no longer lets you create new Firefox-based profiles. Mirage is Firefox-based and still in development, with end-to-end encrypted cloud profiles. Choose Multilogin for Chromium and bundled proxies, and Mirage for a Firefox-based core.",
   "chooseThem": [
     "Your work depends on a Chromium-based browser or on Chrome extensions. Mirage's first core is Firefox-based.",
-    "You need a browser you can download today. Mirage is in closed alpha and sends builds by invitation.",
+    "You need a browser you can download today. Mirage is still in development: its closed alpha has not started yet.",
     "You want proxy traffic in the plan. Multilogin plans include 1 to 5 GB. Mirage sells no proxies, you bring your own.",
     "You have a large team on about 100 profiles. Multilogin Business lists unlimited seats, and at the price its page showed on the check date it can cost less than Mirage Team with extra seats.",
     "You need cloud phones. Multilogin sells them. Mirage has desktop profiles only."

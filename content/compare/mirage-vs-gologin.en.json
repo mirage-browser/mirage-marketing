@@ -5,10 +5,10 @@
   "title": "Mirage vs GoLogin",
   "seoTitle": "Mirage vs GoLogin (2026): prices, engine, free plan",
   "description": "Mirage Browser and GoLogin compared: engine, free plan, team access, API and prices read from the public pricing page on a stated date.",
-  "answer": "GoLogin is an established Chromium-based antidetect browser with a low entry price and public downloads. Mirage is a Firefox-based newcomer in closed alpha, with end-to-end encrypted cloud profiles and team seats and an API on its free plan. Choose GoLogin if you need Chromium today, and Mirage if you work as a team from the start.",
+  "answer": "GoLogin is an established Chromium-based antidetect browser with a low entry price and public downloads. Mirage is a Firefox-based newcomer in development, with end-to-end encrypted cloud profiles and team seats and an API on its free plan. Choose GoLogin if you need Chromium today, and Mirage if you work as a team from the start.",
   "chooseThem": [
     "Your work depends on a Chromium-based browser or on Chrome extensions. Mirage's first core is Firefox-based.",
-    "You need a browser you can download today. Mirage is in closed alpha and sends builds by invitation.",
+    "You need a browser you can download today. Mirage is still in development: its closed alpha has not started yet.",
     "You want to move without rebuilding. Mirage has no GoLogin importer yet.",
     "You pay yearly and work alone. The GoLogin yearly discount is 50%, and its entry plan starts lower than Mirage Pro."
   ],
