@@ -1,61 +1,136 @@
 ---
 slug: "user-agent-vs-client-hints"
-title: "User-Agent і Client Hints: у чому різниця й де конфлікт?"
-description: "Чим рядок User-Agent відрізняється від Client Hints і navigator.userAgentData, чому їх немає у Firefox і чому часткова підміна одразу помітна."
-answer: "User-Agent — це застарілий текстовий рядок у заголовках HTTP та JavaScript, який сучасні браузери скорочують і заморожують. Client Hints у Chromium передають ці дані у структурованих заголовках Sec-CH-UA та об'єкті navigator.userAgentData. Підміна лише одного шару створює суперечність, яку сайти одразу помічають."
-updated: "2026-12-06"
+title: "Що таке User-Agent Client Hints і які браузери їх надсилають?"
+seoTitle: "User-Agent Client Hints у Chrome, Firefox і Safari"
+description: "Які браузери надсилають Client Hints, усі заголовки Sec-CH-UA в одній таблиці, приклад на JavaScript із запасним шляхом і чому помітні розбіжності."
+answer: "User-Agent Client Hints це заголовки Sec-CH-UA й об'єкт navigator.userAgentData, які повідомляють сайту браузер, версію та систему. Їх надсилають Chrome, Edge, Opera і Samsung Internet, а Firefox і Safari ні. Три підказки йдуть із кожним запитом, решта лише на прохання сайту. Рядок User-Agent залишився, але в браузерах на Chromium він скорочений."
+updated: "2026-12-26"
 published: "2026-12-06"
 tags: ["basics", "fingerprint"]
 author: "Mirage Browser"
 ---
 
+## Які браузери підтримують Client Hints?
+
+Лише браузери на базі Chromium. Перевірено 26 грудня 2026 року за таблицями сумісності, посилання наприкінці статті:
+
+| Браузер | Заголовки `Sec-CH-UA` і `navigator.userAgentData` | З версії |
+|---|---|---|
+| Chrome, комп'ютер і Android | Так | 90 |
+| Edge | Так | 90 |
+| Opera | Так | 76 |
+| Samsung Internet | Так | 15 |
+| Firefox, комп'ютер і Android | Ні | |
+| Safari, macOS і iOS | Ні | |
+
+Тож сайт не може покладатися лише на підказки. Відвідувач із Firefox чи Safari надсилає заголовок `User-Agent`, і більше нічого на цю тему.
+
 ## У чому різниця між User-Agent і Client Hints?
 
-Обидва механізми повідомляють серверу та скриптам, який браузер і яка платформа відкрили сторінку, але передають ці відомості по-різному.
+Обидва способи повідомляють серверу, який браузер і яка система відкрили сторінку. Різниця в тому, скільки вони розповідають без прохання.
 
-| Аспект | Звичайний `User-Agent` | User-Agent Client Hints |
+| | `User-Agent` | User-Agent Client Hints |
 |---|---|---|
-| Передача в HTTP | Один заголовок `User-Agent` у кожному запиті | Структуровані заголовки: `Sec-CH-UA`, `Sec-CH-UA-Mobile`, `Sec-CH-UA-Platform` |
-| Доступ у JavaScript | `navigator.userAgent` і `navigator.platform` | Об'єкт `navigator.userAgentData` |
-| Детальні поля | Вбудовані пасивно в одному рядку | Надсилаються лише за запитом через `Accept-CH` або `getHighEntropyValues()` |
-| Приклади додаткових полів | Збірка ОС і модель у старіших рядках | `Sec-CH-UA-Model`, `Sec-CH-UA-Platform-Version`, `Sec-CH-UA-Arch` |
+| В HTTP | Один текстовий рядок у кожному запиті | Окремі заголовки, що починаються з `Sec-CH-UA` |
+| У JavaScript | `navigator.userAgent`, `navigator.platform` | `navigator.userAgentData` |
+| Подробиці на кшталт моделі телефону | Раніше були в рядку, у браузерах на Chromium їх прибрали | Надсилаються, лише якщо сайт попросив |
+| Як читати | Розбирати рядок | Брати поле за назвою |
+| Де працює | В усіх браузерах | У браузерах на Chromium, через HTTPS |
 
-Оскільки Client Hints розділяють базові відомості про бренд і високоентропійні значення на кшталт точної версії ОС чи архітектури, сайти можуть одночасно перевіряти і HTTP-запити, і об'єкти JavaScript.
+## Які підказки надсилаються за замовчуванням?
 
-## Чому браузери скорочують рядок User-Agent?
+Три. Специфікація називає їх низькоентропійними: кожна мало говорить про окрему людину. Усе інше сайт має запросити.
 
-Десятиліттями заголовок `User-Agent` передавав точний випуск ОС, розрядність процесора та модель пристрою в кожному запиті. Це полегшувало пасивне відстеження без жодного рядка JavaScript.
+| Заголовок | Що повідомляє | Коли надсилається |
+|---|---|---|
+| `Sec-CH-UA` | Назви браузера й основна версія | За замовчуванням |
+| `Sec-CH-UA-Mobile` | `?1` для мобільного пристрою, інакше `?0` | За замовчуванням |
+| `Sec-CH-UA-Platform` | Операційна система, наприклад `"Windows"` | За замовчуванням |
+| `Sec-CH-UA-Platform-Version` | Версія системи | На запит |
+| `Sec-CH-UA-Full-Version-List` | Повна версія для кожної назви | На запит |
+| `Sec-CH-UA-Model` | Модель пристрою, переважно в телефонів | На запит |
+| `Sec-CH-UA-Arch`, `Sec-CH-UA-Bitness` | Архітектура процесора, 32 чи 64 біти | На запит |
+| `Sec-CH-UA-WoW64` | 32-бітний браузер у 64-бітній Windows | На запит |
+| `Sec-CH-UA-Form-Factors` | Комп'ютер, телефон, планшет та інші види пристроїв | На запит |
 
-Сучасні браузери на базі Chromium заморожують частину `User-Agent` у скороченому вигляді — наприклад, фіксують Windows на `Windows NT 10.0` або фіксують мінорні номери версій — і виносять необов'язкові деталі за окремі запити Client Hints.
+Заголовок `Sec-CH-UA-Full-Version` ще існує, але специфікація вважає його застарілим і радить список.
 
-## Чим відрізняється поведінка Chromium і Firefox щодо Client Hints?
+У списку назв є дивний запис на кшталт `"Not?A_Brand"`. Він там навмисно: вигадані назви в мінливому порядку не дають сайтам звіряти один застиглий рядок. Шукайте в списку потрібний браузер, а не порівнюйте значення цілком.
 
-Браузери на базі Chromium надсилають заголовки `Sec-CH-UA` за замовчуванням і відкривають `navigator.userAgentData`. Firefox навмисно не реалізує ані `navigator.userAgentData`, ані заголовки запиту `Sec-CH-UA`, оскільки Mozilla вважає їх додатковою поверхнею для зняття відбитка.
+## Як запросити додаткові підказки із сервера?
 
-Це створює чітку перевірку рушія:
+Дайте у відповіді заголовок `Accept-CH` і перелічіть у ньому те, що потрібно:
 
-- Якщо профіль заявляє Chrome у `User-Agent`, сайт очікує побачити `navigator.userAgentData` і заголовки `Sec-CH-UA`.
-- Якщо профіль заявляє Firefox, `navigator.userAgentData` має дорівнювати `undefined`, а заголовків `Sec-CH-UA` не повинно бути.
+```http
+Accept-CH: Sec-CH-UA-Platform-Version, Sec-CH-UA-Full-Version-List
+```
 
-Поставити User-Agent від Chrome на ядро Firefox — або навпаки — означає миттєво провалити перевірку рушія. Докладніше про відмінності читайте у статті [Ядро Firefox чи Chromium в антидетект-браузері: що обрати?](/blog/firefox-vs-chromium-core/).
+Браузер додасть ці заголовки до наступних запитів на ваш сайт, але не до того, який уже надіслав. Що варто знати:
 
-## Які помилки виникають при підміні лише одного шару?
+- Якщо від підказки залежить найперша відповідь, повторіть її в `Critical-CH`. Браузер одразу повторить запит, а це ще один обмін із сервером.
+- Кожен новий `Accept-CH` замінює попередній список, тож віддавайте повний набір на кожній сторінці.
+- Інші домени на вашій сторінці не отримають підказок, доки ви не передасте їх через `Permissions-Policy`.
 
-Часткова підміна — один із найпростіших для виявлення сигналів:
+## Як працює Client Hints API у JavaScript?
 
-1. Зміна HTTP-заголовка `User-Agent` через проксі чи розширення, тоді як `navigator.userAgent` у JavaScript усе ще повідомляє справжній браузер.
-2. Зміна `navigator.userAgent` у JavaScript без оновлення `Sec-CH-UA-Platform`, `Sec-CH-UA-Model` або `navigator.userAgentData.platform`.
-3. Різна основна версія браузера в `User-Agent` та в заголовках `Sec-CH-UA` і `Sec-CH-UA-Full-Version-List`.
-4. Значення `navigator.platform` на кшталт `MacIntel` або `Linux x86_64`, коли заголовки заявляють Windows.
+Основні поля доступні одразу, детальні надходять через проміс. Завжди залишайте гілку для браузерів, де цього API немає:
 
-Кожен шар — HTTP-заголовки, властивості JavaScript і поведінка рушія — має розповідати ту саму історію.
+```js
+if (navigator.userAgentData) {
+  const { brands, mobile, platform } = navigator.userAgentData;
+  const details = await navigator.userAgentData.getHighEntropyValues([
+    "platformVersion",
+    "fullVersionList",
+    "model",
+  ]);
+  console.log(platform, mobile, brands, details.platformVersion);
+} else {
+  // Firefox, Safari або сторінка без HTTPS
+  console.log(navigator.userAgent);
+}
+```
 
-## Як перевірити, які заголовки й підказки отримує сайт?
+Якщо ви хочете дізнатися, чи працює функція браузера, перевіряйте саму функцію. Ні підказки, ні старий рядок на це питання добре не відповідають.
 
-Відкрийте нашу безкоштовну перевірку на сторінці [/check/](/check/) у браузері або профілі, який хочете перевірити. Вона зіставляє значення `User-Agent` і `Sec-CH-UA` разом із платформою, часовим поясом і даними WebGL, не зберігаючи жодних відомостей.
+## Навіщо браузери на Chromium скорочують рядок User-Agent?
+
+Багато років рядок передавав точну версію системи й модель телефону в кожному запиті, і це спрощувало пасивне відстеження. Тепер браузери на Chromium ставлять на ці місця сталі значення:
+
+| Частина | Що видно у скороченому рядку |
+|---|---|
+| Версія браузера | Лише основна, наприклад `Chrome/143.0.0.0` |
+| Windows | `Windows NT 10.0; Win64; x64`, зокрема й у Windows 11 |
+| macOS | `Intel Mac OS X 10_15_7` за будь-якої справжньої версії |
+| Android | `Android 10; K` замість версії та моделі |
+
+Щоб відрізнити Windows 11 від Windows 10, сайту доводиться запитувати `Sec-CH-UA-Platform-Version`.
+
+## Чому помітні розбіжності між ними?
+
+Бо сайт бере ті самі відомості з кількох місць і порівнює. Перша перевірка стосується рушія:
+
+- Якщо відвідувач називає себе Chrome, у нього має бути `navigator.userAgentData`, а через HTTPS мають іти заголовки `Sec-CH-UA`.
+- Якщо відвідувач називає себе Firefox, не має бути ні того, ні іншого. Об'єкт там дорівнює `undefined`.
+
+Рядок Chrome поверх ядра Firefox, як і навпаки, не проходить одразу. Чим ядра відрізняються, читайте у статті [Ядро Firefox чи Chromium](/blog/firefox-vs-chromium-core/).
+
+Інші розбіжності з'являються, коли змінюють один шар і забувають про решту:
+
+1. Розширення або проксі переписує заголовок `User-Agent`, а `navigator.userAgent` і далі називає справжній браузер.
+2. Скрипт змінює `navigator.userAgent`, але в `Sec-CH-UA-Platform` і `navigator.userAgentData.platform` лишається попередня система.
+3. Основна версія в рядку не збігається з версією в `Sec-CH-UA`.
+4. У `navigator.platform` стоїть `MacIntel`, а заголовки повідомляють Windows.
+
+Заголовки, значення в JavaScript і поведінка рушія мають розповідати те саме. Тому [узгоджені значення кращі за випадкові](/blog/fingerprint-consistency-vs-randomization/).
+
+## Як побачити, які підказки надсилає мій браузер?
+
+Відкрийте нашу безкоштовну [перевірку браузера](/check/) у тому браузері чи профілі, який вас цікавить. Вона покаже `User-Agent` поруч із підказками, системою, часовим поясом і WebGL і нічого не збереже. У Chrome можна відкрити інструменти розробника й переглянути заголовки запиту будь-якої сторінки на вкладці Network.
 
 ## Звідки ці факти?
 
+- [User-Agent Client Hints, специфікація WICG](https://wicg.github.io/ua-client-hints/)
 - [User-Agent Client Hints API, MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/API/User-Agent_Client_Hints_API)
-- [Заголовок Sec-CH-UA-Platform, MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Sec-CH-UA-Platform)
-- [User-Agent Client Hints, WICG Draft Community Group Report](https://wicg.github.io/ua-client-hints/)
+- [Скорочення User-Agent, MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/User-agent_reduction)
+- [Підтримка Client Hints у браузерах, Can I use](https://caniuse.com/wf-ua-client-hints)
+- [Перехід на User-Agent Client Hints, web.dev](https://web.dev/articles/migrate-to-ua-ch)

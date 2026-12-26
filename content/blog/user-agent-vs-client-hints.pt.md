@@ -1,61 +1,136 @@
 ---
 slug: "user-agent-vs-client-hints"
-title: "User-Agent vs Client Hints: por que discrepâncias aparecem?"
-description: "Como a string User-Agent se compara aos Client Hints e navigator.userAgentData, por que o Firefox os omite e por que a troca parcial falha em verificações."
-answer: "User-Agent é a string de texto legada enviada em cabeçalhos HTTP e JavaScript, hoje congelada e reduzida nos navegadores modernos. Client Hints dividem esses detalhes em cabeçalhos Sec-CH-UA e navigator.userAgentData no Chromium. Alterar apenas uma camada deixa uma contradição que os sites notam na hora."
-updated: "2026-12-06"
+title: "O que são User-Agent Client Hints e quais navegadores os enviam?"
+seoTitle: "User-Agent Client Hints no Chrome, Firefox e Safari"
+description: "Quais navegadores enviam Client Hints, todos os cabeçalhos Sec-CH-UA em uma tabela, a API JavaScript com alternativa e por que divergências chamam atenção."
+answer: "User-Agent Client Hints são os cabeçalhos Sec-CH-UA e o objeto navigator.userAgentData, que informam ao site o navegador, a versão e o sistema. Chrome, Edge, Opera e Samsung Internet os enviam; Firefox e Safari, não. Três vão em toda requisição, os outros só quando o site pede. A string User-Agent continua, mas reduzida nos navegadores Chromium."
+updated: "2026-12-26"
 published: "2026-12-06"
 tags: ["basics", "fingerprint"]
 author: "Mirage Browser"
 ---
 
+## Quais navegadores aceitam Client Hints?
+
+Só os baseados em Chromium. Conferido em 26 de dezembro de 2026 nas tabelas de compatibilidade citadas no fim:
+
+| Navegador | Cabeçalhos `Sec-CH-UA` e `navigator.userAgentData` | Desde a versão |
+|---|---|---|
+| Chrome, computador e Android | Sim | 90 |
+| Edge | Sim | 90 |
+| Opera | Sim | 76 |
+| Samsung Internet | Sim | 15 |
+| Firefox, computador e Android | Não | |
+| Safari, macOS e iOS | Não | |
+
+Por isso um site não pode depender só dos hints. Quem visita com Firefox ou Safari envia o cabeçalho `User-Agent` e nada mais sobre esse assunto.
+
 ## Qual é a diferença entre User-Agent e Client Hints?
 
-Os dois mecanismos informam ao servidor ou script qual navegador e plataforma estão visitando, mas expõem esses fatos de maneiras diferentes.
+Os dois dizem ao servidor qual navegador e qual sistema abriram a página. A diferença está em quanto contam sem que ninguém pergunte.
 
-| Aspecto | `User-Agent` legado | User-Agent Client Hints |
+| | `User-Agent` | User-Agent Client Hints |
 |---|---|---|
-| Entrega em HTTP | Um único cabeçalho `User-Agent` em cada requisição | Cabeçalhos estruturados como `Sec-CH-UA`, `Sec-CH-UA-Mobile` e `Sec-CH-UA-Platform` |
-| Entrega em JavaScript | `navigator.userAgent` e `navigator.platform` | Objeto `navigator.userAgentData` |
-| Campos detalhados | Embutidos passivamente em uma única string | Enviados só quando solicitados via `Accept-CH` ou `getHighEntropyValues()` |
-| Exemplos de campos extras | Compilação do SO e modelo em strings antigas | `Sec-CH-UA-Model`, `Sec-CH-UA-Platform-Version`, `Sec-CH-UA-Arch` |
+| Em HTTP | Um único texto em cada requisição | Cabeçalhos separados que começam com `Sec-CH-UA` |
+| Em JavaScript | `navigator.userAgent`, `navigator.platform` | `navigator.userAgentData` |
+| Detalhes como o modelo do celular | Ficavam no texto; os navegadores Chromium os retiraram | Enviados só quando o site pede |
+| Como ler | Analisar um texto | Ler um campo pelo nome |
+| Onde funciona | Em todos os navegadores | Em navegadores Chromium, por HTTPS |
 
-Como os Client Hints separam informações básicas de marca dos valores de alta entropia, como versão exata do SO ou arquitetura, os sites podem inspecionar requisições HTTP e objetos JavaScript ao mesmo tempo.
+## Quais hints são enviados por padrão?
 
-## Por que os navegadores estão reduzindo a string User-Agent?
+Três. A especificação os chama de baixa entropia, porque cada um diz pouco sobre uma pessoa. O resto precisa ser pedido.
 
-Por décadas, o cabeçalho `User-Agent` carregou a versão exata do sistema operacional, arquitetura de CPU e modelo do aparelho em toda requisição. Isso facilitava o rastreamento passivo sem executar uma linha sequer de JavaScript.
+| Cabeçalho | O que informa | Envio |
+|---|---|---|
+| `Sec-CH-UA` | Marcas do navegador e versão principal | Por padrão |
+| `Sec-CH-UA-Mobile` | `?1` em aparelho móvel, `?0` nos demais | Por padrão |
+| `Sec-CH-UA-Platform` | Sistema operacional, por exemplo `"Windows"` | Por padrão |
+| `Sec-CH-UA-Platform-Version` | Versão do sistema | Sob pedido |
+| `Sec-CH-UA-Full-Version-List` | Versão completa de cada marca | Sob pedido |
+| `Sec-CH-UA-Model` | Modelo do aparelho, sobretudo em celulares | Sob pedido |
+| `Sec-CH-UA-Arch`, `Sec-CH-UA-Bitness` | Arquitetura do processador e 32 ou 64 bits | Sob pedido |
+| `Sec-CH-UA-WoW64` | Navegador de 32 bits em Windows de 64 bits | Sob pedido |
+| `Sec-CH-UA-Form-Factors` | Computador, celular, tablet e outros tipos de aparelho | Sob pedido |
 
-Navegadores modernos baseados em Chromium congelam partes do `User-Agent` em formato reduzido — por exemplo, mantendo o Windows em `Windows NT 10.0` ou fixando números menores de versão — e movem detalhes opcionais para solicitações explícitas de Client Hints.
+O `Sec-CH-UA-Full-Version` ainda existe, mas a especificação o marca como obsoleto e indica a lista.
 
-## Como Chromium e Firefox diferem nos Client Hints?
+A lista de marcas traz também uma entrada estranha, algo como `"Not?A_Brand"`. Ela está ali de propósito: marcas inventadas em ordem variável impedem que os sites comparem um texto fixo. Procure a marca de que precisa em vez de comparar o valor inteiro.
 
-Navegadores baseados em Chromium enviam cabeçalhos `Sec-CH-UA` por padrão e expõem `navigator.userAgentData`. O Firefox intencionalmente não implementa nem `navigator.userAgentData` nem os cabeçalhos `Sec-CH-UA`, pois a Mozilla os considera uma superfície extra de impressão digital.
+## Como o servidor pede mais hints?
 
-Isso cria uma checagem direta de motor:
+Responda com um cabeçalho `Accept-CH` que liste o que você precisa:
 
-- Se um perfil informa Chrome no `User-Agent`, o site espera que `navigator.userAgentData` e cabeçalhos `Sec-CH-UA` existam.
-- Se um perfil informa Firefox, `navigator.userAgentData` precisa ser `undefined` e cabeçalhos `Sec-CH-UA` devem estar ausentes.
+```http
+Accept-CH: Sec-CH-UA-Platform-Version, Sec-CH-UA-Full-Version-List
+```
 
-Colocar um user agent de Chrome sobre um núcleo Firefox — ou o inverso — quebra essa verificação imediatamente. Veja [Núcleo Firefox ou Chromium em um navegador antidetect: qual escolher?](/blog/firefox-vs-chromium-core/) para saber como os dois núcleos diferem.
+O navegador acrescenta esses cabeçalhos às próximas requisições ao seu site, não à que já enviou. Três pontos importantes:
 
-## Quais erros acontecem quando apenas uma camada é alterada?
+- Se a primeira resposta depende de um hint, repita-o em `Critical-CH`. O navegador refaz a requisição na hora, o que custa mais uma ida e volta.
+- Cada `Accept-CH` substitui a lista anterior, então envie o conjunto completo em todas as páginas.
+- Outros domínios na sua página não recebem hints até você delegá-los com `Permissions-Policy`.
 
-A alteração parcial é um dos sinais mais fáceis para um site detectar:
+## Como funciona a API Client Hints em JavaScript?
 
-1. Mudar o cabeçalho HTTP `User-Agent` via proxy ou extensão enquanto `navigator.userAgent` no JavaScript ainda informa o navegador real.
-2. Modificar `navigator.userAgent` no JavaScript sem atualizar `Sec-CH-UA-Platform`, `Sec-CH-UA-Model` ou `navigator.userAgentData.platform`.
-3. Declarar no `User-Agent` uma versão principal do navegador diferente daquela em `Sec-CH-UA` e `Sec-CH-UA-Full-Version-List`.
-4. Deixar `navigator.platform` como `MacIntel` ou `Linux x86_64` enquanto os cabeçalhos declaram Windows.
+Os campos básicos estão disponíveis de imediato. Os detalhados chegam por uma promise. Mantenha sempre um caminho para navegadores sem essa API:
 
-Cada camada — cabeçalhos HTTP, propriedades JavaScript e comportamento do motor — precisa contar a mesma história.
+```js
+if (navigator.userAgentData) {
+  const { brands, mobile, platform } = navigator.userAgentData;
+  const details = await navigator.userAgentData.getHighEntropyValues([
+    "platformVersion",
+    "fullVersionList",
+    "model",
+  ]);
+  console.log(platform, mobile, brands, details.platformVersion);
+} else {
+  // Firefox, Safari ou uma página sem HTTPS
+  console.log(navigator.userAgent);
+}
+```
 
-## Como verificar quais cabeçalhos e hints um site recebe?
+Se você só quer saber se um recurso funciona, teste o recurso. Nem os hints nem o texto antigo respondem bem a essa pergunta.
 
-Abra nossa verificação gratuita em [/check/](/check/) no navegador ou perfil que deseja conferir. Ela compara os valores de `User-Agent` e `Sec-CH-UA` junto da sua plataforma, fuso horário e dados de WebGL sem salvar nenhuma informação.
+## Por que os navegadores Chromium reduzem a string User-Agent?
+
+Durante anos o texto levou a versão exata do sistema e o modelo do celular em cada requisição, o que facilitava o rastreamento passivo. Agora os navegadores Chromium põem valores fixos nesses lugares:
+
+| Parte | O que a string reduzida mostra |
+|---|---|
+| Versão do navegador | Só a principal, por exemplo `Chrome/143.0.0.0` |
+| Windows | `Windows NT 10.0; Win64; x64`, também no Windows 11 |
+| macOS | `Intel Mac OS X 10_15_7`, seja qual for a versão real |
+| Android | `Android 10; K` no lugar da versão e do modelo |
+
+Para distinguir o Windows 11 do Windows 10, o site precisa pedir `Sec-CH-UA-Platform-Version`.
+
+## Por que as divergências entre os dois chamam atenção?
+
+Porque o site lê os mesmos dados em vários lugares e compara. A primeira checagem é a do motor:
+
+- Quem se apresenta como Chrome deve ter `navigator.userAgentData` e enviar `Sec-CH-UA` por HTTPS.
+- Quem se apresenta como Firefox não deve ter nenhum dos dois. Ali o objeto é `undefined`.
+
+Um texto de Chrome sobre um núcleo Firefox, ou o contrário, falha na hora. A diferença entre os dois está em [Núcleo Firefox ou Chromium](/blog/firefox-vs-chromium-core/).
+
+As outras divergências surgem quando se muda uma camada e se esquecem as demais:
+
+1. Uma extensão ou um proxy reescreve o cabeçalho `User-Agent`, enquanto `navigator.userAgent` ainda informa o navegador real.
+2. Um script muda `navigator.userAgent`, mas `Sec-CH-UA-Platform` e `navigator.userAgentData.platform` mantêm o sistema antigo.
+3. A versão principal no texto difere da que aparece em `Sec-CH-UA`.
+4. `navigator.platform` diz `MacIntel` e os cabeçalhos dizem Windows.
+
+Cabeçalhos, valores em JavaScript e o comportamento do motor precisam contar a mesma história. Por isso [valores coerentes são melhores que aleatórios](/blog/fingerprint-consistency-vs-randomization/).
+
+## Como vejo quais hints o meu navegador envia?
+
+Abra a nossa [verificação de navegador](/check/) gratuita no navegador ou perfil que quer examinar. Ela mostra o `User-Agent` ao lado dos hints, do sistema, do fuso horário e do WebGL, e não guarda nada. No Chrome também dá para abrir as ferramentas do desenvolvedor e ver os cabeçalhos de qualquer página na aba Network.
 
 ## De onde vêm esses fatos?
 
+- [User-Agent Client Hints, especificação do WICG](https://wicg.github.io/ua-client-hints/)
 - [User-Agent Client Hints API, MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/API/User-Agent_Client_Hints_API)
-- [Cabeçalho Sec-CH-UA-Platform, MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Sec-CH-UA-Platform)
-- [User-Agent Client Hints, WICG Draft Community Group Report](https://wicg.github.io/ua-client-hints/)
+- [Redução do User-Agent, MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/User-agent_reduction)
+- [Compatibilidade dos Client Hints, Can I use](https://caniuse.com/wf-ua-client-hints)
+- [Migração para User-Agent Client Hints, web.dev](https://web.dev/articles/migrate-to-ua-ch)
