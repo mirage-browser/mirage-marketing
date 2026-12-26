@@ -47,7 +47,7 @@ La automatización suele quedar restringida a planes intermedios o de empresa. A
 2. Cuántos perfiles de navegador puede ejecutar un script a la vez y cuántas ventanas controla el sincronizador simultáneamente.
 3. Si hay límites por minuto o por día para crear perfiles, sincronizar en la nube o usar el ejecutor sin cabeza.
 
-Si el equipo planea lanzar comprobaciones nocturnas con Playwright o conectar un agente de IA por MCP, un plan barato solo para interfaz gráfica obliga a subir de plan la segunda semana.
+Si el equipo planea lanzar comprobaciones nocturnas con Playwright o conectar un agente de IA por MCP, un plan barato solo para interfaz gráfica obliga a subir de plan la segunda semana. La [comparativa de planes gratuitos](/blog/free-antidetect-browsers/) muestra cuáles incluyen la API.
 
 ## ¿Qué límites se aplican al almacenamiento, al tamaño de perfil y a las subidas?
 
