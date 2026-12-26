@@ -82,6 +82,8 @@ import TelegramLink from "./TelegramLink.astro";
       if (!status) return;
       status.dataset.kind = kind;
       status.textContent = text;
+      // The consent banner or the edge of the screen can hide the line under the button.
+      if (text) status.scrollIntoView({ block: "nearest" });
     };
     const check = form.querySelector<HTMLElement>(".cf-turnstile");
     // Sent before the anti-bot check was done: the form goes out by itself once the check passes.
