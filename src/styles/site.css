@@ -38,6 +38,11 @@ html {
   text-size-adjust: 100%;
   scroll-padding-top: calc(var(--header-h) + 16px);
 }
+/* While the consent banner is open, whatever the page scrolls to (a focused field, a form message)
+   stops above it. The banner takes up to 214 px with its gap, in Russian on a 320 px screen. */
+html:has(#consent:not([hidden])) {
+  scroll-padding-bottom: 230px;
+}
 
 body {
   margin: 0;
