@@ -2,8 +2,8 @@
 slug: "firefox-based-antidetect-browsers"
 title: "Какие антидетект-браузеры работают на Firefox?"
 seoTitle: "Антидетект-браузеры на Firefox: версии, тарифы, API"
-description: "Шесть продуктов, где сегодня можно создать профиль на Firefox: версия ядра, бесплатный тариф и API. И два, которые от Firefox отказались. Декабрь 2026 года."
-answer: "На 26 декабря 2026 года профили на базе Firefox можно создать в AdsPower, AliasMode, BitBrowser, Hidemyacc, Kameleo и MoreLogin. У AliasMode, BitBrowser, Kameleo и MoreLogin в бесплатном тарифе указаны и Firefox, и API. В Multilogin и Donut Browser новых профилей на Firefox больше нет. Mirage построен на Firefox, но ещё не вышел."
+description: "Пять продуктов, где сегодня можно создать профиль на Firefox: версия ядра, бесплатный тариф и API. И два, которые от Firefox отказались. Декабрь 2026 года."
+answer: "На 26 декабря 2026 года профили на базе Firefox можно создать в AdsPower, AliasMode, BitBrowser, Kameleo и MoreLogin. У AliasMode, BitBrowser, Kameleo и MoreLogin в бесплатном тарифе указаны и Firefox, и API. В Multilogin и Donut Browser новых профилей на Firefox больше нет. Mirage построен на Firefox, но ещё не вышел."
 updated: "2026-12-26"
 published: "2026-12-26"
 tags: ["choosing", "engine"]
@@ -18,8 +18,7 @@ author: "Mirage Browser"
 |---|---|---|---|---|
 | AdsPower | 159 для Windows и macOS | По таблице цен неясно | Нет | Windows, macOS, Linux |
 | AliasMode | 159 | Да, профили без лимита | Да | Windows, macOS, Linux |
-| BitBrowser | Не указана | Да, 10 профилей | Да | Windows, macOS |
-| Hidemyacc | 160 | Бесплатного тарифа нет, пробный период 7 дней | Нет, с тарифа Team | Windows, macOS |
+| BitBrowser | Не указана | Да, 10 | Да | Windows, macOS |
 | Kameleo | 162 | Да, 2 браузера одновременно, 300 минут в месяц | Да | Windows, macOS, Docker |
 | MoreLogin | Не указана | Да, 2 профиля | Да | Windows, macOS, Linux |
 | Mirage | Ещё не вышел | Планируется | Планируется | Сначала macOS и Linux |
@@ -31,13 +30,13 @@ author: "Mirage Browser"
 Две перемены этого года застают врасплох тех, кто читает старые обзоры:
 
 - **Multilogin.** С версии 12.19 от 1 декабря 2026 года нельзя создавать и клонировать профили Stealthfox, то есть профили на базе Firefox. Новые профили работают на браузере на базе Chromium.
-- **Donut Browser.** В описании версии 0.28.0 сказано, что поддержка Camoufox, его ядра на Firefox, полностью удалена. Теперь проект называет одно ядро, и это форк Chromium.
+- **Donut Browser.** По списку изменений поддержка Camoufox, его ядра на Firefox, закончилась в версии 0.28.0 от 8 июля 2026 года. Теперь проект называет одно ядро, и это форк Chromium.
 
-GoLogin, Dolphin Anty, Octo Browser, Incogniton и Nstbrowser пишут, что их браузеры построены на Chromium.
+GoLogin, Dolphin Anty, Octo Browser и Incogniton пишут, что их браузеры построены на Chromium. У Nstbrowser страница продукта упоминает Firefox, но в руководстве сказано, что профили работают только на его ядре Chrome.
 
 ## Зачем может понадобиться ядро Firefox?
 
-- **Это другая толпа.** Большинство антидетект-браузеров работает на Chromium. У профиля на Firefox движок другой.
+- **Вы не в общей массе.** Большинство антидетект-браузеров работает на Chromium. У профиля на Firefox движок другой.
 - **Нет Client Hints.** Firefox не отправляет заголовки `Sec-CH-UA`, поэтому согласовывать нужно на один набор значений меньше. Подробнее в статье [о Client Hints](/blog/user-agent-vs-client-hints/).
 - **Движок открыт.** Производитель может менять значения в коде самого браузера. Спросите, делает ли он это там или скриптами на странице: [разница важна](/blog/engine-level-fingerprint-spoofing/).
 - **Вы проверяете сайты.** В Firefox видны ошибки, которых не покажет ни один браузер на Chromium.
@@ -46,7 +45,7 @@ Firefox не делает человека незаметным. Им польз
 
 ## Когда лучше Chromium?
 
-Когда работа держится на расширениях Chrome, на Puppeteer или на сайте, который проверяют в основном в Chrome. В AdsPower, AliasMode, BitBrowser, Hidemyacc, Kameleo и MoreLogin есть оба ядра, так что выбирать можно для каждого профиля. Полное сравнение в статье [Ядро Firefox или Chromium](/blog/firefox-vs-chromium-core/).
+Когда работа держится на расширениях Chrome, на Puppeteer или на сайте, который проверяют в основном в Chrome. В AdsPower, AliasMode, BitBrowser, Kameleo и MoreLogin есть оба ядра, так что выбирать можно для каждого профиля. Полное сравнение в статье [Ядро Firefox или Chromium](/blog/firefox-vs-chromium-core/).
 
 ## Как автоматизировать профиль на Firefox?
 
@@ -57,8 +56,8 @@ Firefox не делает человека незаметным. Им польз
 | AdsPower | Selenium через порт Marionette, Firefox 123 и новее |
 | AliasMode | Playwright, `firefox.connect()` с адресом из Local API |
 | BitBrowser | Скрипты по протоколу BiDi, с версии 7.2.1 |
-| Kameleo | Playwright, запуск через помощник из SDK |
-| Hidemyacc, MoreLogin | Примера для Firefox мы не нашли, уточните до оплаты |
+| Kameleo | Playwright, запуск через вспомогательный класс SDK |
+| MoreLogin | Примера для Firefox мы не нашли, уточните до оплаты |
 
 Чем различаются протоколы, читайте в статье [CDP или WebDriver BiDi](/blog/cdp-vs-webdriver-bidi/).
 
@@ -80,20 +79,23 @@ Firefox не делает человека незаметным. Им польз
 
 ## Откуда эти факты?
 
-- [Список версий AdsPower](https://www.adspower.com/release)
+- [Список версий AdsPower](https://www.adspower.com/release/2026-11-week-4)
 - [Цены AdsPower](https://www.adspower.com/pricing)
 - [Local API, Selenium и Firefox, AdsPower](https://localapi-doc-en.adspower.com/docs/K4IsTq)
 - [AliasMode Firefox](https://aliasmode.com/firefox/)
 - [Local API, AliasMode](https://aliasmode.com/docs/local-api/)
 - [Цены BitBrowser](https://www.bitbrowser.net/price)
 - [Версия 7.2.1, BitBrowser](https://www.bitbrowser.net/updatelog/bitbrowser-7.2.1-upgrade-log)
-- [Список версий Hidemyacc](https://hidemyacc.com/release-notes)
-- [Цены Hidemyacc](https://hidemyacc.com/pricing)
 - [Версии ядер, Kameleo](https://kameleo.io/browser-kernel-releases)
 - [Тарифы, справка Kameleo](https://help.kameleo.io/article/51-subscription-plans-overview)
 - [Playwright, документация Kameleo](https://developer.kameleo.io/integrations/playwright/)
 - [Цены MoreLogin](https://www.morelogin.com/pricing/)
 - [Создание профиля, справка MoreLogin](https://support.morelogin.com/en/articles/10198892-advanced-create)
 - [Список версий Multilogin](https://multilogin.com/release-notes/)
-- [Репозиторий Donut Browser](https://github.com/zhom/donutbrowser)
+- [Список изменений Donut Browser](https://github.com/donutbrowser/donutbrowser/blob/main/CHANGELOG.md)
+- [Orbita, документация GoLogin](https://gologin.com/docs/orbita-browser)
+- [Руководство по профилям, Dolphin Anty](https://docs.dolphin-anty.com/en/getting-started/guidelines-for-setting-up-a-profile-dolphin-anty)
+- [Обновления Chromium, блог Octo Browser](https://blog.octobrowser.net/chromium-updates-for-antidetect-multiaccounting-browsers)
+- [Список изменений Incogniton](https://docs.incogniton.com/changelog)
+- [Создание профиля, Nstbrowser](https://docs.nstbrowser.io/guide/fingerprint-browser/create.html)
 - [Список версий Firefox](https://www.firefox.com/en-US/firefox/notes/)

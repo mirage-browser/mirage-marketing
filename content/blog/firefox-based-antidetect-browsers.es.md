@@ -2,8 +2,8 @@
 slug: "firefox-based-antidetect-browsers"
 title: "¿Qué navegadores antidetect se basan en Firefox?"
 seoTitle: "Navegadores antidetect con Firefox: versiones, planes y API"
-description: "Seis productos que hoy permiten crear perfiles Firefox, por versión, plan gratuito y API, y dos que dejaron Firefox. Comprobado en diciembre de 2026."
-answer: "A 26 de diciembre de 2026, AdsPower, AliasMode, BitBrowser, Hidemyacc, Kameleo y MoreLogin permiten crear perfiles basados en Firefox. AliasMode, BitBrowser, Kameleo y MoreLogin incluyen Firefox y API en su plan gratuito. Multilogin y Donut Browser ya no ofrecen Firefox para perfiles nuevos. Mirage se construye sobre Firefox, pero aún no ha salido."
+description: "Cinco productos que hoy permiten crear perfiles Firefox, por versión, plan gratuito y API, y dos que dejaron Firefox. Comprobado en diciembre de 2026."
+answer: "A 26 de diciembre de 2026, AdsPower, AliasMode, BitBrowser, Kameleo y MoreLogin permiten crear perfiles basados en Firefox. AliasMode, BitBrowser, Kameleo y MoreLogin indican Firefox y API en su plan gratuito. Multilogin y Donut Browser ya no ofrecen Firefox para perfiles nuevos. Mirage se construye sobre Firefox, pero aún no ha salido."
 updated: "2026-12-26"
 published: "2026-12-26"
 tags: ["choosing", "engine"]
@@ -18,8 +18,7 @@ Hacemos Mirage, así que lee esto como la lista de un fabricante y comprueba las
 |---|---|---|---|---|
 | AdsPower | 159 en Windows y macOS | La tabla de precios no lo deja claro | No | Windows, macOS, Linux |
 | AliasMode | 159 | Sí, perfiles sin límite | Sí | Windows, macOS, Linux |
-| BitBrowser | No la indica | Sí, 10 perfiles | Sí | Windows, macOS |
-| Hidemyacc | 160 | Sin plan gratuito, prueba de 7 días | No, desde el plan Team | Windows, macOS |
+| BitBrowser | No la indica | Sí, 10 | Sí | Windows, macOS |
 | Kameleo | 162 | Sí, 2 navegadores a la vez, 300 minutos al mes | Sí | Windows, macOS, Docker |
 | MoreLogin | No la indica | Sí, 2 perfiles | Sí | Windows, macOS, Linux |
 | Mirage | Aún no ha salido | Previsto | Prevista | Primero macOS y Linux |
@@ -31,9 +30,9 @@ La lista no es completa. Hay productos más pequeños que también ofrecen Firef
 Dos cambios de este año sorprenden a quien sigue análisis antiguos:
 
 - **Multilogin.** Desde la versión 12.19, del 1 de diciembre de 2026, ya no se pueden crear ni clonar perfiles Stealthfox, los basados en Firefox. Los perfiles nuevos funcionan con su navegador basado en Chromium.
-- **Donut Browser.** Las notas de la versión 0.28.0 dicen que la compatibilidad con Camoufox, su motor Firefox, se ha eliminado por completo. Ahora el proyecto menciona un solo motor, un fork de Chromium.
+- **Donut Browser.** Su registro de cambios pone fin a la compatibilidad con Camoufox, su motor Firefox, en la versión 0.28.0, del 8 de julio de 2026. Ahora el proyecto menciona un solo motor, un fork de Chromium.
 
-GoLogin, Dolphin Anty, Octo Browser, Incogniton y Nstbrowser describen sus navegadores como basados en Chromium.
+GoLogin, Dolphin Anty, Octo Browser e Incogniton describen sus navegadores como basados en Chromium. La página de Nstbrowser menciona Firefox, pero su guía dice que los perfiles solo funcionan con su núcleo Chrome.
 
 ## ¿Por qué querría un núcleo Firefox?
 
@@ -46,7 +45,7 @@ Firefox no hace invisible a nadie. Lo usa menos gente que Chrome, así que en al
 
 ## ¿Cuándo es mejor Chromium?
 
-Cuando tu trabajo depende de extensiones de Chrome, de Puppeteer o de un sitio que se prueba sobre todo en Chrome. AdsPower, AliasMode, BitBrowser, Hidemyacc, Kameleo y MoreLogin ofrecen los dos motores, así que puedes decidir perfil por perfil. La comparación completa está en [Núcleo Firefox o Chromium](/blog/firefox-vs-chromium-core/).
+Cuando tu trabajo depende de extensiones de Chrome, de Puppeteer o de un sitio que se prueba sobre todo en Chrome. AdsPower, AliasMode, BitBrowser, Kameleo y MoreLogin ofrecen los dos motores, así que puedes decidir perfil por perfil. La comparación completa está en [Núcleo Firefox o Chromium](/blog/firefox-vs-chromium-core/).
 
 ## ¿Cómo automatizo un perfil Firefox?
 
@@ -57,10 +56,10 @@ No con el Chrome DevTools Protocol, que usa la mayoría de los ejemplos ya hecho
 | AdsPower | Selenium por el puerto Marionette, Firefox 123 o posterior |
 | AliasMode | Playwright, `firefox.connect()` con la dirección de su Local API |
 | BitBrowser | Scripts por el protocolo BiDi, desde la versión 7.2.1 |
-| Kameleo | Playwright, abierto mediante un ayudante de su SDK |
-| Hidemyacc, MoreLogin | No encontramos ejemplo para Firefox; pregunta antes de pagar |
+| Kameleo | Playwright, abierto mediante una clase auxiliar de su SDK |
+| MoreLogin | No encontramos ejemplo para Firefox; pregunta antes de pagar |
 
-En qué se distinguen los protocolos está en [CDP o WebDriver BiDi](/blog/cdp-vs-webdriver-bidi/).
+Las diferencias entre los protocolos se explican en [CDP o WebDriver BiDi](/blog/cdp-vs-webdriver-bidi/).
 
 ## ¿Cómo elijo entre ellos?
 
@@ -80,20 +79,23 @@ Los límites: Mirage está en desarrollo y no se puede descargar, la alfa cerrad
 
 ## ¿De dónde salen estos datos?
 
-- [Notas de versión, AdsPower](https://www.adspower.com/release)
+- [Notas de versión, AdsPower](https://www.adspower.com/release/2026-11-week-4)
 - [Precios, AdsPower](https://www.adspower.com/pricing)
 - [Local API, Selenium con Firefox, AdsPower](https://localapi-doc-en.adspower.com/docs/K4IsTq)
 - [AliasMode Firefox](https://aliasmode.com/firefox/)
 - [Local API, AliasMode](https://aliasmode.com/docs/local-api/)
 - [Precios, BitBrowser](https://www.bitbrowser.net/price)
 - [Versión 7.2.1, BitBrowser](https://www.bitbrowser.net/updatelog/bitbrowser-7.2.1-upgrade-log)
-- [Notas de versión, Hidemyacc](https://hidemyacc.com/release-notes)
-- [Precios, Hidemyacc](https://hidemyacc.com/pricing)
 - [Versiones de los núcleos, Kameleo](https://kameleo.io/browser-kernel-releases)
 - [Planes, ayuda de Kameleo](https://help.kameleo.io/article/51-subscription-plans-overview)
 - [Playwright, documentación de Kameleo](https://developer.kameleo.io/integrations/playwright/)
 - [Precios, MoreLogin](https://www.morelogin.com/pricing/)
 - [Crear un perfil, ayuda de MoreLogin](https://support.morelogin.com/en/articles/10198892-advanced-create)
 - [Notas de versión, Multilogin](https://multilogin.com/release-notes/)
-- [Repositorio de Donut Browser](https://github.com/zhom/donutbrowser)
+- [Registro de cambios de Donut Browser](https://github.com/donutbrowser/donutbrowser/blob/main/CHANGELOG.md)
+- [Orbita, documentación de GoLogin](https://gologin.com/docs/orbita-browser)
+- [Guía de perfiles, Dolphin Anty](https://docs.dolphin-anty.com/en/getting-started/guidelines-for-setting-up-a-profile-dolphin-anty)
+- [Actualizaciones de Chromium, blog de Octo Browser](https://blog.octobrowser.net/chromium-updates-for-antidetect-multiaccounting-browsers)
+- [Registro de cambios de Incogniton](https://docs.incogniton.com/changelog)
+- [Crear un perfil, Nstbrowser](https://docs.nstbrowser.io/guide/fingerprint-browser/create.html)
 - [Notas de versión, Firefox](https://www.firefox.com/en-US/firefox/notes/)

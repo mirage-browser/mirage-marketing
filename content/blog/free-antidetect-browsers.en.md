@@ -21,7 +21,7 @@ We make Mirage, so read this as a vendor's list and check the linked pages. Ever
 | Donut Browser | No limit, stored locally | Profile management only | Commercial use needs a paid plan |
 | GoLogin | 3 | No | 25 profile creations a month; deleting one does not give it back |
 | Incogniton | 10 for two months, then 3 | No, but an MCP server is included | Cookie export is paid |
-| Kameleo | No limit locally, 100 in the cloud | Yes | 2 browsers at once, 300 minutes of browser time, the page does not say per month or in total |
+| Kameleo | No limit locally, 100 in the cloud | Yes | 2 browsers at once, 300 minutes of browser time a month |
 | MoreLogin | 2 | Yes | 2 users |
 | Multilogin | 5, all in the cloud | No | Profiles are deleted after 7 days in a row without a launch |
 | Nstbrowser | 500 | Yes | 30 launches a day, each one after that is billed |
@@ -83,6 +83,7 @@ Before you pay, count the whole bill: seats, API and storage are often separate.
 - [Pricing, GoLogin help center](https://support.gologin.com/en/articles/14617029-pricing)
 - [Pricing, Incogniton](https://incogniton.com/pricing/)
 - [Pricing, Kameleo](https://kameleo.io/pricing)
+- [Subscription plans, Kameleo help](https://help.kameleo.io/article/51-subscription-plans-overview)
 - [Pricing, MoreLogin](https://www.morelogin.com/pricing/)
 - [Pricing, Multilogin](https://multilogin.com/pricing/)
 - [Free plan, Multilogin help](https://multilogin.com/help/multilogin-free-plan/)
