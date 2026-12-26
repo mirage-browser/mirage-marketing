@@ -16,6 +16,8 @@ Las páginas de inicio muestran la tarifa mensual más baja para una persona con
 
 Desglosar cualquier tarifa en cinco ejes concretos permite calcular el gasto mensual real del equipo antes de comprometer perfiles con un proveedor.
 
+Qué es este programa y cómo funciona: [¿Qué es un navegador antidetect?](/blog/what-is-an-antidetect-browser/).
+
 ## ¿En qué se diferencian los límites de perfiles locales y en la nube?
 
 Los proveedores dividen las cuotas de perfiles de dos maneras:

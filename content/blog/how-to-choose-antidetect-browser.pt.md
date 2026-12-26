@@ -13,6 +13,8 @@ author: "Mirage Browser"
 
 A maioria dos produtos é baseada no Chromium, alguns oferecem um núcleo baseado no Firefox. Comece pelas suas extensões e ferramentas de automação: extensões do Chrome e o Puppeteer precisam do Chromium. Mais em [Núcleo Firefox ou Chromium](/blog/firefox-vs-chromium-core/).
 
+O que é esse programa e como ele funciona: [O que é um navegador antidetect?](/blog/what-is-an-antidetect-browser/).
+
 ## Quem pode ler meus perfis na nuvem?
 
 Um perfil guarda cookies, que são sessões abertas das suas contas. Pergunte ao fornecedor onde os perfis ficam armazenados e quem guarda as chaves de criptografia. Com criptografia de ponta a ponta as chaves ficam nos seus dispositivos e o fornecedor armazena dados que não consegue ler. Sem ela, um vazamento no fornecedor expõe suas sessões.

@@ -1,9 +1,10 @@
 ---
 slug: "what-is-an-antidetect-browser"
 title: "What is an antidetect browser?"
-description: "An antidetect browser runs many isolated browser profiles, each with its own cookies, proxy and consistent fingerprint. What it is for, how it works and what it cannot do."
+seoTitle: "Antidetect browser: what it is, how it works, how to choose"
+description: "An antidetect browser in plain words: what it changes, how it differs from a VPN and incognito, when you need one, whether it can be free, and how to choose."
 answer: "An antidetect browser is a browser that runs many separate profiles on one computer. Each profile has its own cookies, storage, proxy and a consistent device fingerprint, so websites see each profile as a different ordinary browser. Teams use it to keep clients, stores and projects apart, to test sites as other visitors see them and to automate work."
-updated: "2026-12-05"
+updated: "2026-12-26"
 published: "2026-12-05"
 tags: ["basics"]
 author: "Mirage Browser"
@@ -23,6 +24,32 @@ An antidetect browser separates both. Every profile is a full environment with i
 | Team access | Not built in | Roles, sharing, journal |
 | Automation | Through developer tools | API, Playwright, often MCP |
 
+## How does it differ from a VPN, incognito mode and Tor?
+
+| Tool | What it changes | What stays the same |
+|---|---|---|
+| Private window | Deletes cookies and history when you close it | IP address and most of the fingerprint |
+| VPN or proxy | IP address | Cookies and fingerprint |
+| Tor Browser | IP address, and makes its users' fingerprints look alike | No separate profiles for different accounts |
+| Antidetect browser | Cookies, fingerprint and proxy of every profile | Your behaviour, payment details and the rules of the sites |
+
+More: [browser profiles or incognito mode](/blog/browser-profiles-vs-incognito/) and [a proxy per profile or a VPN](/blog/proxy-vs-vpn-for-browser-profiles/).
+
+## Which parameters does it change?
+
+- **Graphics and sound:** the way [Canvas](/blog/what-is-canvas-fingerprinting/) and [WebGL](/blog/what-is-webgl-fingerprinting/) draw, and the [audio fingerprint](/blog/what-is-audio-fingerprinting/).
+- **Fonts and device:** the [list of fonts](/blog/what-is-font-fingerprinting/), the [screen, processor cores and memory](/blog/screen-resolution-and-hardware-signals/).
+- **Browser and system version:** [User-Agent and Client Hints](/blog/user-agent-vs-client-hints/).
+- **Place:** the [time zone and language](/blog/timezone-and-language-mismatch/) follow the proxy, and [WebRTC](/blog/what-is-a-webrtc-leak/) must not reveal the real address.
+
+How these values add up to one identifier: [What is browser fingerprinting?](/blog/what-is-browser-fingerprinting/).
+
+## How does it work inside?
+
+The product ships a modified browser engine, Chromium-based or Firefox-based. When a profile starts, the engine reports the parameters stored for that profile. Good products change values inside the engine and keep them consistent with each other and with the proxy: a profile whose IP is in Germany reports a matching time zone and language.
+
+Consistency matters more than randomness. A fingerprint with rare or contradictory values stands out more than an ordinary one.
+
 ## Who uses one and why?
 
 - Agencies that manage accounts of many clients and must not mix their sessions.
@@ -31,11 +58,35 @@ An antidetect browser separates both. Every profile is a full environment with i
 - Developers who automate browser work or give an AI agent a browser of its own.
 - People who want their work and personal browsing to stay unlinked.
 
-## How does it work inside?
+## When do you not need an antidetect browser?
 
-The product ships a modified browser engine, Chromium-based or Firefox-based. When a profile starts, the engine reports the parameters stored for that profile. Good products change values inside the engine and keep them consistent with each other and with the proxy: a profile whose IP is in Germany reports a matching time zone and language.
+- **You separate work from personal browsing.** For two or three accounts of your own, the profiles of an ordinary browser are enough.
+- **You only need another IP address.** Take a VPN or a proxy.
+- **You need anonymity.** Tor Browser is made for that.
+- **The platform allows one account.** A second profile does not change that rule.
 
-Consistency matters more than randomness. A fingerprint with rare or contradictory values stands out more than an ordinary one.
+## How do I start working with one?
+
+1. Create a separate profile for each client, store or project.
+2. [Add a proxy to the profile](/blog/proxy-in-browser-profile/). The time zone and language should match its address.
+3. Open our free [browser check](/check/) in the profile and see whether any values contradict each other.
+4. Sign in to the account, and from then on open it only in this profile.
+5. Give a colleague access to the profile, not the password of the account.
+
+## Is there a free antidetect browser?
+
+Yes, several products have a free plan. It usually includes few profiles, and the API and team seats often come only with paid plans. Our [comparison](/compare/) shows what the free plan of each of seven products includes and when we checked it. What makes up the price for a team is in [how pricing works](/blog/how-antidetect-browser-pricing-works/).
+
+Do not install cracked builds of paid products: profiles hold the open sessions of your accounts, and such a program can read them.
+
+## Is there an antidetect browser for a phone?
+
+These are usually desktop programs. There are two ways to work with a phone:
+
+- **An app from the vendor.** GoLogin, for example, says that it has apps for Android, iPhone and iPad.
+- **A cloud phone.** Multilogin, for example, gives access to Android devices in the cloud, which you control from your computer.
+
+Mirage profiles run on a computer only.
 
 ## What can it not do?
 
@@ -47,10 +98,20 @@ The software is legal in most countries. What matters is what you do with it. Se
 
 ## How do I choose one?
 
-Look at the engine, who holds the keys to cloud profiles, how team seats are priced, where the API starts and how you would move in. Our [comparison of antidetect browsers for teams](/compare/) lists these for seven products with dated prices.
+- **Engine.** Chrome extensions and Puppeteer need a Chromium-based product. The difference is explained in [Firefox and Chromium](/blog/firefox-vs-chromium-core/).
+- **Keys to cloud profiles.** Ask whether the vendor can read your profiles.
+- **Team seats.** How many the plan includes and what each extra one costs.
+- **API and automation.** Which plan they start with.
+- **Moving in.** What the import carries over: cookies, proxies, tags.
+
+The full list of questions: [How to choose an antidetect browser](/blog/how-to-choose-antidetect-browser/). Seven products with dated prices are in our [comparison of antidetect browsers for teams](/compare/).
 
 ## Where do these facts come from?
 
 - [Fingerprinting, MDN Web Docs glossary](https://developer.mozilla.org/en-US/docs/Glossary/Fingerprinting)
 - [Mitigating Browser Fingerprinting in Web Specifications, W3C](https://www.w3.org/TR/fingerprinting-guidance/)
 - [Cover Your Tracks, Electronic Frontier Foundation](https://coveryourtracks.eff.org/)
+- [Common myths about private browsing, Mozilla Support](https://support.mozilla.org/en-US/kb/common-myths-about-private-browsing)
+- [Fingerprinting protection in Tor Browser, Tor Project](https://support.torproject.org/anti-fingerprinting/)
+- [Antidetect browsers for Android, GoLogin blog](https://gologin.com/blog/best-antidetect-browser-for-android/)
+- [Cloud phones, Multilogin](https://multilogin.com/academy/multilogin-cloud-phones-real-android-devices-in-the-cloud/)

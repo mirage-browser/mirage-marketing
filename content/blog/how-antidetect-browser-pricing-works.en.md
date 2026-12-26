@@ -15,6 +15,8 @@ Landing pages highlight the lowest monthly rate for one person running a small b
 
 Evaluating an antidetect browser by its entry card alone hides where the actual cost scales. Breaking pricing down into five concrete axes lets you model your real monthly total before committing profiles to a vendor.
 
+What the program is and how it works: [What is an antidetect browser?](/blog/what-is-an-antidetect-browser/).
+
 ## How do local and cloud profile limits differ?
 
 Vendors split profile allowances in two ways:

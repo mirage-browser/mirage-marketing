@@ -1,9 +1,10 @@
 ---
 slug: "what-is-an-antidetect-browser"
 title: "O que é um navegador antidetect?"
-description: "Um navegador antidetect roda muitos perfis isolados, cada um com seus próprios cookies, proxy e impressão digital coerente. Para que serve, como funciona e o que não consegue fazer."
+seoTitle: "Navegador antidetect: o que é, como funciona e como escolher"
+description: "Navegador antidetect em palavras simples: o que ele muda, em que difere de uma VPN e do modo anônimo, quando é necessário, se existe grátis e como escolher."
 answer: "Um navegador antidetect roda muitos perfis separados num só computador. Cada perfil tem cookies, armazenamento, proxy e uma impressão digital de dispositivo coerente, então os sites veem cada perfil como um navegador comum diferente. Equipes o usam para separar clientes, lojas e projetos, testar sites como outros visitantes os veem e automatizar o trabalho."
-updated: "2026-12-05"
+updated: "2026-12-26"
 published: "2026-12-05"
 tags: ["basics"]
 author: "Mirage Browser"
@@ -23,6 +24,32 @@ Um navegador antidetect separa as duas coisas. Cada perfil é um ambiente comple
 | Acesso de equipe | Não existe | Papéis, compartilhamento, diário |
 | Automação | Pelas ferramentas de desenvolvedor | API, Playwright, muitas vezes MCP |
 
+## Em que ele difere de uma VPN, do modo anônimo e do Tor?
+
+| Ferramenta | O que muda | O que continua igual |
+|---|---|---|
+| Janela anônima | Apaga cookies e histórico ao ser fechada | O endereço IP e quase toda a impressão digital |
+| VPN ou proxy | O endereço IP | Os cookies e a impressão digital |
+| Tor Browser | O endereço IP, e deixa parecidas as impressões digitais dos seus usuários | Não há perfis separados para contas diferentes |
+| Navegador antidetect | Cookies, impressão digital e proxy de cada perfil | Seu comportamento, os dados de pagamento e as regras dos sites |
+
+Mais: [perfis de navegador ou modo anônimo](/blog/browser-profiles-vs-incognito/) e [proxy por perfil ou VPN](/blog/proxy-vs-vpn-for-browser-profiles/).
+
+## Quais parâmetros ele muda?
+
+- **Gráficos e som:** o modo como [Canvas](/blog/what-is-canvas-fingerprinting/) e [WebGL](/blog/what-is-webgl-fingerprinting/) desenham, e a [impressão digital de áudio](/blog/what-is-audio-fingerprinting/).
+- **Fontes e dispositivo:** a [lista de fontes](/blog/what-is-font-fingerprinting/), a [tela, os núcleos do processador e a memória](/blog/screen-resolution-and-hardware-signals/).
+- **Versão do navegador e do sistema:** [User-Agent e Client Hints](/blog/user-agent-vs-client-hints/).
+- **Lugar:** o [fuso horário e o idioma](/blog/timezone-and-language-mismatch/) seguem o proxy, e o [WebRTC](/blog/what-is-a-webrtc-leak/) não deve revelar o endereço real.
+
+Como esses valores formam um único identificador: [O que é a impressão digital do navegador?](/blog/what-is-browser-fingerprinting/).
+
+## Como ele funciona por dentro?
+
+O produto traz um motor de navegador modificado, baseado no Chromium ou no Firefox. Quando um perfil inicia, o motor informa os parâmetros guardados para aquele perfil. Bons produtos mudam os valores dentro do motor e os mantêm coerentes entre si e com o proxy: um perfil com IP na Alemanha informa fuso horário e idioma correspondentes.
+
+Coerência importa mais que aleatoriedade. Uma impressão digital com valores raros ou contraditórios chama mais atenção que uma comum.
+
 ## Quem usa e para quê?
 
 - Agências que gerenciam contas de muitos clientes e não podem misturar as sessões.
@@ -31,11 +58,35 @@ Um navegador antidetect separa as duas coisas. Cada perfil é um ambiente comple
 - Desenvolvedores que automatizam o trabalho no navegador ou dão a um agente de IA um navegador próprio.
 - Pessoas que não querem ligar a navegação de trabalho à pessoal.
 
-## Como ele funciona por dentro?
+## Quando um navegador antidetect não é necessário?
 
-O produto traz um motor de navegador modificado, baseado no Chromium ou no Firefox. Quando um perfil inicia, o motor informa os parâmetros guardados para aquele perfil. Bons produtos mudam os valores dentro do motor e os mantêm coerentes entre si e com o proxy: um perfil com IP na Alemanha informa fuso horário e idioma correspondentes.
+- **Você separa o trabalho da vida pessoal.** Para duas ou três contas suas, bastam os perfis de um navegador comum.
+- **Você só precisa de outro endereço IP.** Use uma VPN ou um proxy.
+- **Você precisa de anonimato.** O Tor Browser é feito para isso.
+- **A plataforma permite uma só conta.** Um segundo perfil não muda essa regra.
 
-Coerência importa mais que aleatoriedade. Uma impressão digital com valores raros ou contraditórios chama mais atenção que uma comum.
+## Como começo a trabalhar com um?
+
+1. Crie um perfil separado para cada cliente, loja ou projeto.
+2. [Adicione um proxy ao perfil](/blog/proxy-in-browser-profile/). O fuso horário e o idioma devem combinar com o endereço dele.
+3. Abra no perfil a nossa [verificação do navegador](/check/) gratuita e veja se algum valor contradiz outro.
+4. Entre na conta e, a partir daí, abra-a só nesse perfil.
+5. Dê ao colega acesso ao perfil, não a senha da conta.
+
+## Existe navegador antidetect grátis?
+
+Sim, vários produtos têm um plano gratuito. Ele costuma incluir poucos perfis, e a API e os assentos de equipe muitas vezes só vêm nos planos pagos. Nossa [comparação](/compare/) mostra o que inclui o plano gratuito de cada um dos sete produtos e quando verificamos. Do que se compõe o preço para uma equipe está em [como funcionam os preços](/blog/how-antidetect-browser-pricing-works/).
+
+Não instale versões crackeadas de produtos pagos: os perfis guardam as sessões abertas das suas contas, e um programa assim pode lê-las.
+
+## Existe navegador antidetect para celular?
+
+Normalmente são programas de computador. Para o celular há dois caminhos:
+
+- **Um app do fornecedor.** A GoLogin, por exemplo, diz que tem apps para Android, iPhone e iPad.
+- **Um celular na nuvem.** A Multilogin, por exemplo, dá acesso a aparelhos Android na nuvem, que você controla pelo computador.
+
+Os perfis do Mirage funcionam só no computador.
 
 ## O que ele não consegue fazer?
 
@@ -47,10 +98,20 @@ O software é legal na maioria dos países. O que importa é o que você faz com
 
 ## Como escolher um?
 
-Olhe o motor, quem tem as chaves dos perfis na nuvem, como são cobrados os assentos da equipe, a partir de qual plano há API e como seria a mudança. Nossa [comparação de navegadores antidetect para equipes](/compare/) reúne isso para sete produtos, com preços datados.
+- **Motor.** Extensões do Chrome e o Puppeteer precisam de um produto baseado no Chromium. A diferença é explicada em [Firefox e Chromium](/blog/firefox-vs-chromium-core/).
+- **Chaves dos perfis na nuvem.** Pergunte se o fornecedor consegue ler os seus perfis.
+- **Assentos da equipe.** Quantos o plano inclui e quanto custa cada um a mais.
+- **API e automação.** A partir de qual plano estão disponíveis.
+- **Mudança.** O que a importação leva: cookies, proxies, tags.
+
+A lista completa de perguntas: [Como escolher um navegador antidetect](/blog/how-to-choose-antidetect-browser/). Sete produtos com preços datados estão na nossa [comparação de navegadores antidetect para equipes](/compare/).
 
 ## De onde vêm esses fatos?
 
 - [Fingerprinting, glossário do MDN Web Docs](https://developer.mozilla.org/en-US/docs/Glossary/Fingerprinting)
 - [Mitigating Browser Fingerprinting in Web Specifications, W3C](https://www.w3.org/TR/fingerprinting-guidance/)
 - [Cover Your Tracks, Electronic Frontier Foundation](https://coveryourtracks.eff.org/)
+- [Mitos sobre a navegação privativa, suporte da Mozilla](https://support.mozilla.org/en-US/kb/common-myths-about-private-browsing)
+- [Proteção contra impressão digital no Tor Browser, Tor Project](https://support.torproject.org/anti-fingerprinting/)
+- [Navegadores antidetect para Android, blog da GoLogin](https://gologin.com/blog/best-antidetect-browser-for-android/)
+- [Celulares na nuvem, Multilogin](https://multilogin.com/academy/multilogin-cloud-phones-real-android-devices-in-the-cloud/)

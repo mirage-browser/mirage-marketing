@@ -13,6 +13,8 @@ author: "Mirage Browser"
 
 La mayoría de los productos se basan en Chromium, unos pocos ofrecen un núcleo basado en Firefox. Empieza por tus extensiones y herramientas de automatización: las extensiones de Chrome y Puppeteer necesitan Chromium. Más en [Núcleo Firefox o Chromium](/blog/firefox-vs-chromium-core/).
 
+Qué es este programa y cómo funciona: [¿Qué es un navegador antidetect?](/blog/what-is-an-antidetect-browser/).
+
 ## ¿Quién puede leer mis perfiles en la nube?
 
 Un perfil guarda cookies, que son sesiones abiertas de tus cuentas. Pregunta al proveedor dónde se almacenan los perfiles y quién guarda las claves de cifrado. Con cifrado de extremo a extremo las claves se quedan en tus dispositivos y el proveedor almacena datos que no puede leer. Sin él, una brecha en el proveedor expone tus sesiones.

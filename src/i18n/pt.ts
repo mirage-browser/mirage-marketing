@@ -842,6 +842,7 @@ export const PT_LANDING_MAIN: Omit<LandingStrings, "nav" | "tour"> = {
   answer: {
     kicker: "Resposta curta",
     text: "O Mirage Browser é um navegador antidetect para quem cuida de muitos clientes, lojas e projetos em um só computador. Cada perfil é um navegador separado, com cookies, impressão digital e proxy próprios; as cópias na nuvem são criptografadas no seu dispositivo, e uma API deixa scripts e agentes de IA trabalharem nos perfis sob as suas regras.",
+    more: "O que é um navegador antidetect e como ele funciona",
     facts: [
       { name: "Categoria", value: "Navegador antidetect, automação de navegador" },
       {

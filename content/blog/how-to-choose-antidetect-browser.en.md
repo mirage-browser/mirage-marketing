@@ -13,6 +13,8 @@ author: "Mirage Browser"
 
 Most products are Chromium-based, a few offer a Firefox-based core. Start from your extensions and automation tools: Chrome extensions and Puppeteer need Chromium. More in [Firefox or Chromium core](/blog/firefox-vs-chromium-core/).
 
+What the program is and how it works: [What is an antidetect browser?](/blog/what-is-an-antidetect-browser/).
+
 ## Who can read my cloud profiles?
 
 A profile holds cookies, which are open sessions of your accounts. Ask the vendor where profiles are stored and who holds the encryption keys. With end-to-end encryption the keys stay on your devices and the vendor stores data it cannot read. Without it, a breach at the vendor exposes your sessions.

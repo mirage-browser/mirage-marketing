@@ -837,6 +837,7 @@ export const ES_LANDING_MAIN: Omit<LandingStrings, "nav" | "tour"> = {
   answer: {
     kicker: "Respuesta corta",
     text: "Mirage Browser es un navegador antidetect para quienes gestionan muchos clientes, tiendas y proyectos desde un solo equipo. Cada perfil es un navegador separado con sus propias cookies, huella y proxy; las copias en la nube se cifran en tu dispositivo, y una API permite que scripts y agentes de IA trabajen en los perfiles con tus reglas.",
+    more: "Qué es un navegador antidetect y cómo funciona",
     facts: [
       { name: "Categoría", value: "Navegador antidetect, automatización del navegador" },
       {
