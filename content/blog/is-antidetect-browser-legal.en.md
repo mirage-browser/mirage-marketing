@@ -17,6 +17,8 @@ author: "Mirage Browser"
 - Automate your own routine work with scripts or AI agents.
 - Keep work and personal browsing unlinked for privacy.
 
+New to the topic? Start with [What is an antidetect browser?](/blog/what-is-an-antidetect-browser/).
+
 ## What is not allowed whatever tool you use?
 
 - Fraud, including payment fraud and applying for money under a false identity.

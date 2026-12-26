@@ -17,6 +17,8 @@ author: "Mirage Browser"
 - Automatizar seu próprio trabalho rotineiro com scripts ou agentes de IA.
 - Manter a navegação pessoal e a de trabalho desvinculadas, por privacidade.
 
+Se o tema é novo para você, comece por [O que é um navegador antidetect?](/blog/what-is-an-antidetect-browser/).
+
 ## O que não é permitido, seja qual for a ferramenta?
 
 - Fraude, incluindo fraude de pagamento e pedidos de dinheiro com identidade falsa.

@@ -105,6 +105,7 @@ const en = {
   answer: {
     kicker: "Short answer",
     text: "Mirage Browser is an antidetect browser for people who run many clients, stores and projects from one computer. Every profile is a separate browser with its own cookies, fingerprint and proxy; cloud copies are encrypted on your device, and an API lets scripts and AI agents work in profiles under your rules.",
+    more: "What an antidetect browser is and how it works",
     facts: [
       { name: "Category", value: "Antidetect browser, browser automation" },
       {
@@ -333,6 +334,7 @@ const ru: LandingStrings = {
   answer: {
     kicker: "Короткий ответ",
     text: "Mirage Browser — антидетект-браузер для тех, кто ведёт много клиентов, магазинов и проектов с одного компьютера. Каждый профиль — отдельный браузер со своими cookies, отпечатком и прокси; облачные копии шифруются на вашем устройстве, а через API в профилях работают скрипты и ИИ-агенты по вашим правилам.",
+    more: "Что такое антидетект-браузер и как он работает",
     facts: [
       { name: "Категория", value: "Антидетект-браузер, автоматизация браузера" },
       {

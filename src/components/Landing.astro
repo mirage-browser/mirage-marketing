@@ -109,6 +109,7 @@ const tileHref = (i: number) => (TILE_PAGES[i] ? pageHref(locale, `/features/${T
     <div class="answer-main" data-reveal>
       <h2 class="kicker" id="answer-title">{l.answer.kicker}</h2>
       <p>{l.answer.text}</p>
+      <p class="more"><a href={pageHref(locale, "/blog/what-is-an-antidetect-browser/")}>{l.answer.more}</a></p>
     </div>
     <dl class="facts">
       {l.answer.facts.map((f) => (
@@ -555,6 +556,10 @@ const tileHref = (i: number) => (TILE_PAGES[i] ? pageHref(locale, `/features/${T
     margin: 0;
     font-size: 1.08rem;
     line-height: 1.55;
+  }
+  .answer-main .more {
+    margin-top: 14px;
+    font-size: 1rem;
   }
   .facts {
     margin: 0;

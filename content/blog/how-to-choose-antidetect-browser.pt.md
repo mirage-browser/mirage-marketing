@@ -47,6 +47,8 @@ Um produto estabelecido, com downloads públicos e um histórico de atualizaçõ
 
 Leia a política de uso aceitável. Um fornecedor que proíbe fraude abertamente e responde a denúncias de abuso tem mais chance de manter seus provedores de pagamento e, portanto, de continuar existindo no ano que vem.
 
+Se o tema é novo para você, comece por [O que é um navegador antidetect?](/blog/what-is-an-antidetect-browser/).
+
 ## De onde vêm esses fatos?
 
 - [Navegadores antidetect para equipes: uma comparação](/compare/)

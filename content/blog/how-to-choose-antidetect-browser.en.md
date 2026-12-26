@@ -47,6 +47,8 @@ An established product with public downloads and a visible update history is a l
 
 Read the acceptable use policy. A vendor that openly forbids fraud and answers abuse reports is more likely to keep its payment providers, and therefore to still exist next year.
 
+New to the topic? Start with [What is an antidetect browser?](/blog/what-is-an-antidetect-browser/).
+
 ## Where do these facts come from?
 
 - [Antidetect browsers for teams: a comparison](/compare/)
