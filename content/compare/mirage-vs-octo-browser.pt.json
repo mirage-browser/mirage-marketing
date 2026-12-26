@@ -12,7 +12,7 @@
     "Você quer migrar sem reconstruir. O Mirage ainda não tem importador do Octo Browser."
   ],
   "chooseMirage": [
-    "Você quer começar de graça. O Mirage Free tem {free.profiles}. O Octo Browser só tem planos pagos, e o teste exige um código promocional.",
+    "Você quer começar de graça. O Mirage Free tem {free.profiles}. O Octo Browser só tem planos pagos, com um teste por meio de um código promocional enviado por e-mail após o cadastro.",
     "Você precisa da API num plano pequeno. O Mirage inclui a Local API em todos os planos. A página do Octo Browser lista a API a partir do plano Base, de €79 por mês.",
     "Você quer todos os perfis na nuvem criptografados de ponta a ponta. No Octo Browser isso é uma opção ativada com uma senha por perfil. O Mirage criptografa todos os perfis na nuvem no seu dispositivo e seus servidores não guardam chaves.",
     "Você conecta agentes de IA. O Mirage tem um servidor MCP embutido em todos os planos, com uma política por perfil: sites permitidos, ações que pedem sua aprovação, senhas salvas ocultas do agente."

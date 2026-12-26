@@ -31,7 +31,7 @@
     "The free plan has up to 3 profiles and no REST API.",
     "Team members cost extra on the Professional plan, from $10 a month each.",
     "GoLogin runs a Chromium-based core, and some teams want a Firefox-based one.",
-    "Some teams want cloud profiles that the vendor cannot read."
+    "The Professional plan includes 10 profile shares, so handing over more takes a bigger plan or paid seats."
   ],
   "stay": [
     "You work alone, and the Professional plan with the yearly discount covers your profiles.",

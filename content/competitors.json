@@ -487,6 +487,16 @@
             "es": "Documentación de GoLogin, miembros del equipo"
           },
           "url": "https://gologin.com/docs/general/team-collaboration/team-members"
+        },
+        {
+          "label": {
+            "en": "GoLogin blog, seat and plan prices",
+            "ru": "Блог GoLogin, цены мест и тарифов",
+            "uk": "Блог GoLogin, ціни місць і тарифів",
+            "pt": "Blog do GoLogin, preços de assentos e planos",
+            "es": "Blog de GoLogin, precios de puestos y planes"
+          },
+          "url": "https://gologin.com/blog/incogniton-vs-gologin/"
         }
       ]
     },

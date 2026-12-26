@@ -13,9 +13,9 @@
     "Você paga por ano e trabalha sozinho. O desconto anual do GoLogin é de 50%, e o plano de entrada dele começa abaixo do Mirage Pro."
   ],
   "chooseMirage": [
-    "Vocês são uma equipe com orçamento pequeno. O Mirage inclui {team.members} no Team por $29 por mês. O GoLogin vende assentos à parte, a partir de $10 por mês cada, e o plano de 100 perfis com dois colegas sai por cerca de $59.",
+    "Vocês são uma equipe com orçamento pequeno. O Mirage inclui {team.members} no Team por $29 por mês. O GoLogin vende assentos à parte, a partir de $10 por mês cada, e o plano de 100 perfis com dois colegas sai por cerca de $59 por mês na cobrança mensal. Compartilhar perfis avulsos não exige assento.",
     "Você quer a API antes de pagar. O Mirage Free inclui a Local API e o servidor MCP. O plano gratuito do GoLogin não tem REST API.",
-    "Você quer ter certeza de quem guarda as chaves. O GoLogin também diz que criptografa os dados sincronizados, então pergunte quem pode decifrá-los. O Mirage criptografa os perfis na nuvem no seu dispositivo e seus servidores não guardam chaves.",
+    "Você quer comparar como as chaves são guardadas. O GoLogin também afirma ter criptografia de ponta a ponta e diz que não consegue ver seus perfis. O Mirage criptografa os perfis na nuvem no seu dispositivo e seus servidores não guardam chaves.",
     "Você conecta agentes de IA e quer começar no plano gratuito. O GoLogin também tem um servidor MCP. O Mirage inclui o dele em todos os planos, com uma política por perfil: sites permitidos, ações que pedem sua aprovação, senhas salvas ocultas do agente."
   ],
   "migration": "Ainda não com um importador. O Mirage tem importadores só para Dolphin Anty e AdsPower. Do GoLogin você pode recriar perfis em massa a partir de uma lista CSV, TXT ou XLSX com nomes, proxies e notas, e importar cookies exportados como JSON ou arquivos Netscape. Cada perfil recebe uma nova impressão digital de dispositivo, então os sites podem pedir login de novo."

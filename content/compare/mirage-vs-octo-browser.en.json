@@ -12,7 +12,7 @@
     "You want to move without rebuilding. Mirage has no Octo Browser importer yet."
   ],
   "chooseMirage": [
-    "You want to start for free. Mirage Free has {free.profiles}. Octo Browser has paid plans only, and a trial needs a promo code.",
+    "You want to start for free. Mirage Free has {free.profiles}. Octo Browser has paid plans only, with a trial through a promo code emailed after sign-up.",
     "You need the API on a small plan. Mirage includes the Local API on every plan. The Octo Browser page lists the API from the Base plan at €79 a month.",
     "You want every cloud profile encrypted end to end. In Octo Browser this is an option you switch on with a password per profile. Mirage encrypts all cloud profiles on your device and its servers hold no keys.",
     "You connect AI agents. Mirage has a built-in MCP server on every plan, with a policy per profile: allowed sites, actions that need your approval, saved passwords hidden from the agent."
