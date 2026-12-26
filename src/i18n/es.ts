@@ -641,7 +641,7 @@ export const ES_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
     title: "Hoja de ruta",
     metaDescription:
       "Qué estamos construyendo en Mirage Browser y qué viene después. Vota las funciones que necesitas primero.",
-    lead: "Lo que ya está hecho, en lo que trabajamos ahora y lo que estamos valorando. La etiqueta de cada tarjeta indica en qué versión se abre la función. Vota lo que necesitas primero: cambia nuestro orden de trabajo.",
+    lead: "Lo que ya está hecho, en lo que trabajamos ahora y lo que estamos valorando. La etiqueta de cada tarjeta indica para qué versión está prevista la función. Vota lo que necesitas primero: cambia nuestro orden de trabajo.",
     statuses: {
       built: "Listo",
       in_progress: "En curso",
@@ -650,7 +650,8 @@ export const ES_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
       shipped: "Lanzado",
     },
     stages: { alpha: "Alfa", beta: "Beta", v1: "1.0", later: "Más adelante" },
-    builtNote: "El trabajo está terminado, pero aún no hay descarga pública. Cada función se abre con la versión que indica su etiqueta.",
+    builtNote:
+      "El trabajo está terminado, pero aún no hay descarga pública. Cada función estará disponible, como muy tarde, con la versión de su etiqueta.",
     shippedEmpty: "Aún no hay nada aquí: las primeras funciones llegan con la alfa cerrada.",
     vote: "Votar",
     voted: "Votado",
