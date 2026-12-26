@@ -66,7 +66,7 @@ Comece com dois perfis que você pode perder e mova o resto depois de algumas se
 
 O plano gratuito tem {free.profiles}, {free.cloudProfiles#} deles na nuvem, e {free.members}, com a API local e o servidor MCP. Os perfis na nuvem têm [criptografia de ponta a ponta](/features/cloud-sync/), então não conseguimos lê-los. O núcleo é baseado no Firefox.
 
-Agora os limites. O Mirage está em alfa fechada: as versões são enviadas por convite e não há download público. Aqui também há um limite mensal de perfis novos, e a API abre até {free.apiBrowsers} ao mesmo tempo. Se você precisa de um navegador hoje, escolha outro da tabela. Se pode esperar, deixe seu e-mail na [página inicial](/). Todos os planos estão na [página de preços](/pricing/).
+Agora os limites. O Mirage está em alfa fechada: as versões são enviadas por convite e não há download público. Aqui também há um limite mensal de perfis novos, e a API abre até {free.apiBrowsers} ao mesmo tempo. Se você precisa de um navegador hoje, escolha outro da tabela. Se pode esperar, entre na lista de espera pela [página de download](/download/). Todos os planos estão na [página de preços](/pricing/).
 
 ## O gratuito basta ou devo pagar?
 

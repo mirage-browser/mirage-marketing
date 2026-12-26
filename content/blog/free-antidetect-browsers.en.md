@@ -66,7 +66,7 @@ Start with two profiles you can afford to lose, and move the rest after a couple
 
 The free plan has {free.profiles}, {free.cloudProfiles#} of them in the cloud, and {free.members}, with the local API and the MCP server. Cloud profiles are [end-to-end encrypted](/features/cloud-sync/), so we cannot read them. The core is based on Firefox.
 
-Now the limits. Mirage is in closed alpha: builds are sent by invitation, and there is no public download. New profiles are capped each month here too, and the API runs up to {free.apiBrowsers} at once. If you need a browser today, choose another one from the table. If you can wait, leave your email on the [home page](/). All plans are on the [pricing page](/pricing/).
+Now the limits. Mirage is in closed alpha: builds are sent by invitation, and there is no public download. New profiles are capped each month here too, and the API runs up to {free.apiBrowsers} at once. If you need a browser today, choose another one from the table. If you can wait, join the waitlist from the [download page](/download/). All plans are on the [pricing page](/pricing/).
 
 ## Is free enough, or should I pay?
 
