@@ -684,7 +684,7 @@ export const ES_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
     platforms: { windows: "Windows", macos: "macOS", linux: "Linux (x64)", "linux-arm64": "Linux (ARM64)" },
     title: "Descargar",
     metaDescription:
-      "Mirage Browser para macOS y Linux, Windows después: qué puede obtener ahora, sistemas compatibles y cómo verificar una versión.",
+      "Mirage Browser para macOS y Linux, Windows después: cuándo se podrá descargar, sistemas compatibles y cómo verificar una versión.",
     lead: "Todavía no hay descarga pública. Mirage Browser está en desarrollo. La alfa cerrada aún no ha empezado: se abrirá para macOS y Linux, y quienes están en la lista de espera recibirán primero las invitaciones. Windows llega cuando su versión esté firmada. Las descargas públicas se abren con la beta.",
     systems: "Sistemas compatibles",
     systemsList: [

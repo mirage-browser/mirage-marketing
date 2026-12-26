@@ -31,7 +31,7 @@ El modelo de perfil no depende del motor:
 | Se presenta como | Firefox | Un navegador Chromium |
 | Extensiones | Complementos de Firefox | Extensiones de Chrome |
 | Automatización | Playwright | Playwright, Puppeteer, Selenium, CDP |
-| Estado en Mirage | Disponible, por defecto en cada perfil | En desarrollo, aún no se ofrece |
+| Estado en Mirage | Listo, por defecto en cada perfil | En desarrollo, aún no se ofrece |
 
 El motor se elige al crear el perfil y no se puede cambiar después. Una huella pertenece a su motor: un perfil que dice ser Chrome mientras funciona con el interior de Firefox se contradice.
 

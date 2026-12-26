@@ -12,7 +12,7 @@ author: "Mirage Browser"
 
 ## Which antidetect browsers have a free plan?
 
-We make Mirage, so read this as a vendor's list and check the linked pages. Everything about the others comes from their own pricing or help pages, read on 26 December 2026. The order is alphabetical. Ours stands last and is a plan: Mirage is not out yet.
+We make Mirage, so read this as a vendor's list and check the linked pages. Everything about the others comes from their own pricing or help pages, read on 26 December 2026. The order is alphabetical. Ours stands last and is only planned: Mirage is not out yet.
 
 | Browser | Free profiles | API on the free plan | What to know first |
 |---|---|---|---|

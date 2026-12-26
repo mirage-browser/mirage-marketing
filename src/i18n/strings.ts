@@ -450,7 +450,7 @@ const en = {
     platforms: { windows: "Windows", macos: "macOS", linux: "Linux (x64)", "linux-arm64": "Linux (ARM64)" },
     title: "Download",
     metaDescription:
-      "Mirage Browser for macOS and Linux, Windows later: what you can get now, supported systems and how to verify a build.",
+      "Mirage Browser for macOS and Linux, Windows later: when you can get it, supported systems and how to verify a build.",
     lead: "There is nothing to download publicly yet. Mirage Browser is in development. The closed alpha has not started yet: it opens on macOS and Linux, and people from the waitlist get invitations first. Windows follows once its build is signed. Public downloads open with the beta.",
     systems: "Supported systems",
     systemsList: [
@@ -1053,7 +1053,7 @@ const ru: Strings = {
     platforms: { windows: "Windows", macos: "macOS", linux: "Linux (x64)", "linux-arm64": "Linux (ARM64)" },
     title: "Скачать",
     metaDescription:
-      "Mirage Browser для macOS и Linux, Windows позже: что доступно сейчас, поддерживаемые системы и как проверить сборку.",
+      "Mirage Browser для macOS и Linux, Windows позже: когда можно будет скачать, поддерживаемые системы и как проверить сборку.",
     lead: "Публично скачать пока нечего. Mirage Browser в разработке. Закрытая альфа ещё не началась: она откроется для macOS и Linux, первыми приглашения получат люди из листа ожидания. Windows выйдет, когда её сборка будет подписана. Публичные загрузки откроются с бетой.",
     systems: "Поддерживаемые системы",
     systemsList: [

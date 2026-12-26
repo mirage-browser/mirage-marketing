@@ -12,7 +12,7 @@ demo: "docker"
 
 Ele guarda perfis locais no seu próprio volume de dados, inicia-os no núcleo baseado no Firefox incluído na imagem e responde à mesma API do app de desktop. O SDK, o comando `mirage` e a Local API funcionam com ele do mesmo jeito.
 
-| Hoje | Ainda não |
+| Na primeira versão | Depois |
 |---|---|
 | Perfis locais no volume de dados e, depois de entrar numa conta Mirage, perfis na nuvem | Perfis Chrome |
 | Playwright, SDK, linha de comando | Selenium a partir de outra máquina |

@@ -369,7 +369,7 @@ export const UK_STRINGS: Omit<Strings, "roadmap" | "pages" | "telemetry"> = {
     platforms: { windows: "Windows", macos: "macOS", linux: "Linux (x64)", "linux-arm64": "Linux (ARM64)" },
     title: "Завантажити",
     metaDescription:
-      "Mirage Browser для macOS і Linux, Windows пізніше: що доступно зараз, підтримувані системи і як перевірити збірку.",
+      "Mirage Browser для macOS і Linux, Windows пізніше: коли можна буде завантажити, підтримувані системи і як перевірити збірку.",
     lead: "Публічно завантажити поки нічого. Mirage Browser у розробці. Закрита альфа ще не почалася: вона відкриється для macOS і Linux, першими запрошення отримають люди з листа очікування. Windows вийде, коли її збірку буде підписано. Публічні завантаження відкриються з бетою.",
     systems: "Підтримувані системи",
     systemsList: [
@@ -833,7 +833,7 @@ export const UK_CONTENT: Partial<ContentUi> = {
   inAppNote: "Екрани поточної збірки з демо-даними, не макет.",
   updated: "Оновлено {date}",
   cta: "До листа очікування",
-  ctaNote: "Mirage Browser у розробці. Закрита альфа спершу відкриється для списку очікування.",
+  ctaNote: "Mirage Browser у розробці. Закрита альфа спершу відкриється для листа очікування.",
   packagesNote:
     "SDK, командний рядок і Docker-образ Mirage ще не опубліковано: у npm, PyPI та реєстрі образів їх немає. Код на цій сторінці показує, як вони працюватимуть.",
   checkNav: "Перевірка браузера",

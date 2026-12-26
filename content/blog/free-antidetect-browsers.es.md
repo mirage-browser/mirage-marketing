@@ -12,7 +12,7 @@ author: "Mirage Browser"
 
 ## ¿Qué navegadores antidetect tienen un plan gratuito?
 
-Hacemos Mirage, así que lee esto como la lista de un fabricante y comprueba las páginas enlazadas. Todo lo que decimos de los demás viene de sus páginas de precios o de ayuda, consultadas el 26 de diciembre de 2026. El orden es alfabético. El nuestro va al final y es un plan: Mirage aún no ha salido.
+Hacemos Mirage, así que lee esto como la lista de un fabricante y comprueba las páginas enlazadas. Todo lo que decimos de los demás viene de sus páginas de precios o de ayuda, consultadas el 26 de diciembre de 2026. El orden es alfabético. El nuestro va al final y solo está previsto: Mirage aún no ha salido.
 
 | Navegador | Perfiles gratis | API en el plan gratuito | Qué saber antes |
 |---|---|---|---|

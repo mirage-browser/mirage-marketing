@@ -31,7 +31,7 @@ The profile model does not depend on the engine:
 | Presents itself as | Firefox | A Chromium browser |
 | Extensions | Firefox add-ons | Chrome extensions |
 | Automation | Playwright | Playwright, Puppeteer, Selenium, CDP |
-| Status in Mirage | Available, default for every profile | In development, not yet offered |
+| Status in Mirage | Built, default for every profile | In development, not yet offered |
 
 The engine is chosen when a profile is created and cannot be changed later. A fingerprint belongs to its engine: a profile that claims to be Chrome while running on Firefox internals contradicts itself.
 
