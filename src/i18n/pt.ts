@@ -601,7 +601,7 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
       check_first:
         "Falta um passo: conclua a verificação anti-bot acima do botão. Depois o formulário é enviado sozinho.",
       check_blocked:
-        "A verificação anti-bot não carregou. Desative o bloqueador nesta página e recarregue-a, ou escreva para {contact}.",
+        "A verificação anti-bot não terminou. Se ela não se repetir sozinha, desative o bloqueador nesta página e recarregue-a, ou escreva para {contact}.",
       mail_failed: "Não conseguimos enviar o email. Tente de novo em alguns minutos.",
       not_configured: "A lista de espera abre muito em breve. Volte em um ou dois dias.",
       network: "Erro de rede. Tente de novo.",

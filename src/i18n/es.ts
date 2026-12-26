@@ -601,7 +601,7 @@ export const ES_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
       check_first:
         "Falta un paso: completa la comprobación anti-bots encima del botón. Después el formulario se envía solo.",
       check_blocked:
-        "La comprobación anti-bots no se ha cargado. Desactiva el bloqueador en esta página y recárgala, o escribe a {contact}.",
+        "La comprobación anti-bots no ha terminado. Si no se repite sola, desactiva el bloqueador en esta página y recárgala, o escribe a {contact}.",
       mail_failed: "No hemos podido enviar el email. Inténtalo de nuevo en unos minutos.",
       not_configured: "La lista de espera abre muy pronto. Vuelve en uno o dos días.",
       network: "Error de red. Inténtalo de nuevo.",

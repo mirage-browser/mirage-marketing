@@ -46,7 +46,7 @@ import TelegramLink from "./TelegramLink.astro";
     {USE_CASES.map((u) => <option value={u}>{t.useCases[u]}</option>)}
   </select>
   {/* The check comes before the button: some visitors have to tick it, and a form sent without it is refused. */}
-  {siteKey && <div class="cf-turnstile" data-sitekey={siteKey} data-language={locale} data-callback="mirageCheckPassed" data-error-callback="mirageCheckFailed"></div>}
+  {siteKey && <div class="cf-turnstile" data-sitekey={siteKey} data-language={locale} data-callback="mirageCheckPassed" data-error-callback="mirageCheckFailed" data-unsupported-callback="mirageCheckFailed"></div>}
   <button class="btn btn-primary" type="submit">{t.submit}</button>
   <p class="status" role="status" aria-live="polite"></p>
   <p class="muted small">{t.consent} <a href={pageHref(locale, "/legal/privacy/")}>{t.privacyLink}</a>.</p>
@@ -63,7 +63,7 @@ import TelegramLink from "./TelegramLink.astro";
 
   type TurnstilePage = Window & {
     turnstile?: { reset: () => void };
-    /** Named in the widget's data-callback and data-error-callback. */
+    /** Named in the widget's data-callback, data-error-callback and data-unsupported-callback. */
     mirageCheckPassed?: () => void;
     mirageCheckFailed?: () => void;
   };
@@ -101,6 +101,11 @@ import TelegramLink from "./TelegramLink.astro";
         checkFailed = true;
         if (waiting) say("error", errors.check_blocked);
       };
+      // An address that is being corrected must not go out half-typed.
+      form.querySelector("#wl-email")?.addEventListener("input", () => {
+        if (waiting) say("ok");
+        waiting = false;
+      });
       const load = () => {
         observer.disconnect();
         if (document.querySelector("script[data-turnstile]")) return;
@@ -109,6 +114,10 @@ import TelegramLink from "./TelegramLink.astro";
         script.async = true;
         script.dataset.turnstile = "";
         script.addEventListener("error", () => page.mirageCheckFailed?.());
+        // Some blockers answer with an empty script instead of an error.
+        script.addEventListener("load", () => {
+          if (!page.turnstile) page.mirageCheckFailed?.();
+        });
         document.head.append(script);
       };
       const observer = new IntersectionObserver((entries) => entries.some((e) => e.isIntersecting) && load(), { rootMargin: "600px" });
@@ -189,9 +198,9 @@ import TelegramLink from "./TelegramLink.astro";
         track("waitlist-submit", { result: "network", os: body.platform ?? "none" });
         say("error", errors.network);
       } finally {
-        if (check && tokenSpent) (window as TurnstilePage).turnstile?.reset();
         button.disabled = false;
         button.textContent = label;
+        if (check && tokenSpent) (window as TurnstilePage).turnstile?.reset();
       }
     });
   }
@@ -214,6 +223,10 @@ import TelegramLink from "./TelegramLink.astro";
   select {
     width: 100%;
     min-width: 0;
+  }
+  /* The check's own height, held in advance so the button does not move when it appears. */
+  .cf-turnstile {
+    min-height: 65px;
   }
   .os {
     border: 0;

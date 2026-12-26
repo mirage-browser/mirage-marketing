@@ -326,7 +326,7 @@ const en = {
       check_first:
         "One more step: complete the anti-bot check above the button. The form will then send itself.",
       check_blocked:
-        "The anti-bot check could not load. Turn off your blocker for this page and reload it, or write to {contact}.",
+        "The anti-bot check could not finish. If it does not repeat by itself, turn off your blocker for this page and reload it, or write to {contact}.",
       mail_failed: "We couldn't send the email. Please try again in a few minutes.",
       not_configured: "The waitlist opens very soon. Please come back in a day or two.",
       network: "Network error. Please try again.",
@@ -932,7 +932,7 @@ const ru: Strings = {
       check_first:
         "Остался один шаг: пройдите проверку на бота над кнопкой. После этого форма отправится сама.",
       check_blocked:
-        "Проверка на бота не загрузилась. Отключите блокировщик на этой странице и обновите её или напишите нам: {contact}.",
+        "Проверка на бота не завершилась. Если она не повторится сама, отключите блокировщик на этой странице и обновите её или напишите нам: {contact}.",
       mail_failed: "Не получилось отправить письмо. Попробуйте через несколько минут.",
       not_configured: "Лист ожидания откроется совсем скоро. Загляните через день-два.",
       network: "Ошибка сети. Попробуйте ещё раз.",
