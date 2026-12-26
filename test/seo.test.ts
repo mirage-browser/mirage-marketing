@@ -3,6 +3,7 @@ import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { PLAN_PRICES } from "../src/lib/billing.js";
 import { describe, expect, it } from "vitest";
+import { competitors } from "../src/lib/content/load.js";
 import { LEGAL_DOCS } from "../src/lib/legal.js";
 import { LOCALES } from "../src/lib/locales.js";
 import {
@@ -123,6 +124,13 @@ describe("sitemap and robots", () => {
     }
   });
 
+  it("dates a comparison by its newest fact, not only by its text", () => {
+    for (const c of competitors()) {
+      const date = lastModified(`/compare/mirage-vs-${c.slug}/`, "en") ?? "";
+      expect(date >= c.checkedOn, c.slug).toBe(true);
+    }
+  });
+
   it("points crawlers at the site and docs sitemaps, and keeps previews out", () => {
     const robots = robotsTxt("https://example.com", true);
     expect(robots).toContain("Sitemap: https://example.com/sitemap.xml");
@@ -219,7 +227,7 @@ describe("structured data of content pages", () => {
     // The same organization as on the home page, not a second one with the same name.
     const [home] = homeJsonLd({
       locale: "en",
-      siteUrl: "https://example.com",
+      siteUrl: "https://example.com/",
       pageUrl: "https://example.com/",
       description: "d",
       faq: [],
