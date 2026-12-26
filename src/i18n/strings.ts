@@ -321,6 +321,12 @@ const en = {
     errors: {
       invalid: "That email address doesn't look right.",
       bot: "The anti-bot check failed. Reload the page and try again.",
+      /** Shown by the form's script instead of `bot`, whose text is for the error page. */
+      check_again: "The anti-bot check failed. Complete it again above the button and resend the form.",
+      check_first:
+        "One more step: complete the anti-bot check above the button. The form will then send itself.",
+      check_blocked:
+        "The anti-bot check could not load. Turn off your blocker for this page and reload it, or write to {contact}.",
       mail_failed: "We couldn't send the email. Please try again in a few minutes.",
       not_configured: "The waitlist opens very soon. Please come back in a day or two.",
       network: "Network error. Please try again.",
@@ -922,6 +928,11 @@ const ru: Strings = {
     errors: {
       invalid: "Похоже, в адресе почты ошибка.",
       bot: "Проверка на бота не прошла. Обновите страницу и попробуйте снова.",
+      check_again: "Проверка на бота не прошла. Пройдите её ещё раз над кнопкой и отправьте форму снова.",
+      check_first:
+        "Остался один шаг: пройдите проверку на бота над кнопкой. После этого форма отправится сама.",
+      check_blocked:
+        "Проверка на бота не загрузилась. Отключите блокировщик на этой странице и обновите её или напишите нам: {contact}.",
       mail_failed: "Не получилось отправить письмо. Попробуйте через несколько минут.",
       not_configured: "Лист ожидания откроется совсем скоро. Загляните через день-два.",
       network: "Ошибка сети. Попробуйте ещё раз.",

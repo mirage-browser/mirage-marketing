@@ -596,6 +596,12 @@ export const ES_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
     errors: {
       invalid: "Esa dirección de email no parece correcta.",
       bot: "La comprobación anti-bots ha fallado. Recarga la página e inténtalo de nuevo.",
+      check_again:
+        "La comprobación anti-bots ha fallado. Repítela encima del botón y envía de nuevo el formulario.",
+      check_first:
+        "Falta un paso: completa la comprobación anti-bots encima del botón. Después el formulario se envía solo.",
+      check_blocked:
+        "La comprobación anti-bots no se ha cargado. Desactiva el bloqueador en esta página y recárgala, o escribe a {contact}.",
       mail_failed: "No hemos podido enviar el email. Inténtalo de nuevo en unos minutos.",
       not_configured: "La lista de espera abre muy pronto. Vuelve en uno o dos días.",
       network: "Error de red. Inténtalo de nuevo.",

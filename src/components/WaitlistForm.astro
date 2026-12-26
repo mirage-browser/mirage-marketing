@@ -1,6 +1,8 @@
 ---
 import { pageHref } from "../lib/seo.js";
 import { STRINGS } from "../i18n/strings.js";
+import { fullLocale } from "../lib/locales.js";
+import { fill } from "../lib/pricing.js";
 import { PLATFORMS, USE_CASES } from "../lib/waitlist/types.js";
 import type { Locale } from "../lib/legal.js";
 import { siteConfig } from "../lib/site.js";
@@ -10,12 +12,13 @@ interface Props {
 }
 const { locale } = Astro.props;
 const t = STRINGS[locale].waitlist;
-const { turnstileSiteKey: siteKey, siteUrl } = siteConfig();
+const { turnstileSiteKey: siteKey, siteUrl, legal } = siteConfig();
+const errors = { ...t.errors, check_blocked: fill(t.errors.check_blocked, { contact: legal[fullLocale(locale)].contact_email }) };
 // The page a friend gets: the home page in this language, marked so analytics counts invitations.
 const inviteUrl = new URL(`${pageHref(locale, "/")}?utm_source=invite&utm_medium=waitlist`, siteUrl).href;
 import TelegramLink from "./TelegramLink.astro";
 ---
-<form class="waitlist card" method="post" action="/api/waitlist" data-errors={JSON.stringify(t.errors)} data-success={t.success} data-sending={t.sending}>
+<form class="waitlist card" method="post" action="/api/waitlist" data-errors={JSON.stringify(errors)} data-success={t.success} data-sending={t.sending}>
   <input type="hidden" name="locale" value={locale} />
   <div class="hp" aria-hidden="true">
     <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
@@ -36,18 +39,17 @@ import TelegramLink from "./TelegramLink.astro";
     {PLATFORMS.map((os) => <p class="os-note muted small" data-os={os}>{t.platforms[os].note}</p>)}
   </fieldset>
   <label for="wl-email">{t.email}</label>
-  <div class="row">
-    <input id="wl-email" type="email" name="email" required maxlength="254" autocomplete="email" placeholder={t.emailPlaceholder} />
-    <button class="btn btn-primary" type="submit">{t.submit}</button>
-  </div>
+  <input id="wl-email" type="email" name="email" required maxlength="254" autocomplete="email" placeholder={t.emailPlaceholder} />
   <label for="wl-use">{t.useCase}</label>
   <select id="wl-use" name="useCase">
     <option value="">{t.useCaseNone}</option>
     {USE_CASES.map((u) => <option value={u}>{t.useCases[u]}</option>)}
   </select>
-  {siteKey && <div class="cf-turnstile" data-sitekey={siteKey} data-language={locale}></div>}
-  <p class="muted small">{t.consent} <a href={pageHref(locale, "/legal/privacy/")}>{t.privacyLink}</a>.</p>
+  {/* The check comes before the button: some visitors have to tick it, and a form sent without it is refused. */}
+  {siteKey && <div class="cf-turnstile" data-sitekey={siteKey} data-language={locale} data-callback="mirageCheckPassed" data-error-callback="mirageCheckFailed"></div>}
+  <button class="btn btn-primary" type="submit">{t.submit}</button>
   <p class="status" role="status" aria-live="polite"></p>
+  <p class="muted small">{t.consent} <a href={pageHref(locale, "/legal/privacy/")}>{t.privacyLink}</a>.</p>
   <p class="after-success" hidden>
     <button class="btn btn-ghost share" type="button" data-url={inviteUrl} data-copied={t.shareCopied}>{t.share}</button>
   </p>
@@ -59,6 +61,13 @@ import TelegramLink from "./TelegramLink.astro";
 
   const TURNSTILE = "https://challenges.cloudflare.com/turnstile/v0/api.js";
 
+  type TurnstilePage = Window & {
+    turnstile?: { reset: () => void };
+    /** Named in the widget's data-callback and data-error-callback. */
+    mirageCheckPassed?: () => void;
+    mirageCheckFailed?: () => void;
+  };
+
   // Progressive enhancement: without JS the form posts and the function redirects to a page.
   for (const form of document.querySelectorAll<HTMLFormElement>("form.waitlist")) {
     const status = form.querySelector<HTMLElement>(".status");
@@ -69,8 +78,29 @@ import TelegramLink from "./TelegramLink.astro";
       const linux = form.querySelector<HTMLInputElement>("input[name=platform][value=linux]");
       if (linux) linux.checked = true;
     }
+    const say = (kind: "ok" | "error", text = "") => {
+      if (!status) return;
+      status.dataset.kind = kind;
+      status.textContent = text;
+    };
+    const check = form.querySelector<HTMLElement>(".cf-turnstile");
+    // Sent before the anti-bot check was done: the form goes out by itself once the check passes.
+    let waiting = false;
+    let checkFailed = false;
     // Turnstile loads only when the form comes near the screen or gets focus, not for every visitor.
-    if (form.querySelector(".cf-turnstile")) {
+    if (check) {
+      const page = window as TurnstilePage;
+      page.mirageCheckPassed = () => {
+        checkFailed = false;
+        if (!waiting) return;
+        waiting = false;
+        form.requestSubmit();
+      };
+      // Turnstile's own errors and a blocker that stops its script: common among visitors with a proxy.
+      page.mirageCheckFailed = () => {
+        checkFailed = true;
+        if (waiting) say("error", errors.check_blocked);
+      };
       const load = () => {
         observer.disconnect();
         if (document.querySelector("script[data-turnstile]")) return;
@@ -78,6 +108,7 @@ import TelegramLink from "./TelegramLink.astro";
         script.src = TURNSTILE;
         script.async = true;
         script.dataset.turnstile = "";
+        script.addEventListener("error", () => page.mirageCheckFailed?.());
         document.head.append(script);
       };
       const observer = new IntersectionObserver((entries) => entries.some((e) => e.isIntersecting) && load(), { rootMargin: "600px" });
@@ -123,6 +154,17 @@ import TelegramLink from "./TelegramLink.astro";
         website: data.website,
         humanToken: data["cf-turnstile-response"],
       };
+      if (check && !body.humanToken) {
+        waiting = true;
+        const reason = checkFailed ? "check_blocked" : "check_first";
+        track("waitlist-submit", { result: reason, os: body.platform ?? "none" });
+        say("error", errors[reason]);
+        check.scrollIntoView({ block: "nearest" });
+        return;
+      }
+      waiting = false;
+      // A token works once: after the server has read it the next try needs a new one.
+      let tokenSpent = true;
       const label = button.textContent;
       button.disabled = true;
       button.textContent = form.dataset.sending ?? "…";
@@ -134,20 +176,20 @@ import TelegramLink from "./TelegramLink.astro";
         });
         const result = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
         track("waitlist-submit", { result: result.ok ? "ok" : (result.error ?? "unknown"), os: body.platform ?? "none" });
+        // The server checks the address first, so a typo leaves the token unused.
+        tokenSpent = result.error !== "invalid";
         if (result.ok) {
-          status.dataset.kind = "ok";
-          status.textContent = form.dataset.success ?? "";
+          say("ok", form.dataset.success);
           for (const el of form.querySelectorAll<HTMLElement>(".after-success")) el.removeAttribute("hidden");
           form.reset();
         } else {
-          status.dataset.kind = "error";
-          status.textContent = errors[result.error ?? "network"] ?? errors.network ?? "";
+          say("error", (result.error === "bot" ? errors.check_again : errors[result.error ?? "network"]) ?? errors.network);
         }
       } catch {
         track("waitlist-submit", { result: "network", os: body.platform ?? "none" });
-        status.dataset.kind = "error";
-        status.textContent = errors.network ?? "";
+        say("error", errors.network);
       } finally {
+        if (check && tokenSpent) (window as TurnstilePage).turnstile?.reset();
         button.disabled = false;
         button.textContent = label;
       }
@@ -168,19 +210,10 @@ import TelegramLink from "./TelegramLink.astro";
     font-weight: 600;
     font-size: 0.92rem;
   }
-  .row {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
   input[type="email"],
   select {
-    flex: 1 1 240px;
+    width: 100%;
     min-width: 0;
-    max-width: 100%;
-  }
-  .row .btn {
-    flex: 0 1 auto;
   }
   .os {
     border: 0;
@@ -254,10 +287,5 @@ import TelegramLink from "./TelegramLink.astro";
   }
   p {
     margin: 4px 0 0;
-  }
-  @media (max-width: 480px) {
-    .row .btn {
-      flex: 1 1 100%;
-    }
   }
 </style>

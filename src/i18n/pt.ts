@@ -597,6 +597,11 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
     errors: {
       invalid: "Esse endereço de email não parece correto.",
       bot: "A verificação anti-bot falhou. Recarregue a página e tente de novo.",
+      check_again: "A verificação anti-bot falhou. Refaça-a acima do botão e envie de novo.",
+      check_first:
+        "Falta um passo: conclua a verificação anti-bot acima do botão. Depois o formulário é enviado sozinho.",
+      check_blocked:
+        "A verificação anti-bot não carregou. Desative o bloqueador nesta página e recarregue-a, ou escreva para {contact}.",
       mail_failed: "Não conseguimos enviar o email. Tente de novo em alguns minutos.",
       not_configured: "A lista de espera abre muito em breve. Volte em um ou dois dias.",
       network: "Erro de rede. Tente de novo.",
