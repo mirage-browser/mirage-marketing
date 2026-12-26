@@ -15,6 +15,11 @@ const NOT_TRANSLATED = new Set([
   ..."Origin Private File System (OPFS),Cmd+Shift+M,Ctrl+Shift+M".split(","),
   // Buttons of other products: n8n, Make and AdsPower.
   ..."Raw Body,Custom webhook,Execute Command".split(","),
+  // Buttons of the browsers' developer tools, which often stay in English.
+  ..."Preserve log,Export HAR (sanitized),Export HAR (with sensitive data),Import HAR".split(","),
+  "Settings > Preferences > Network > Allow to generate HAR with sensitive data",
+  ..."Safari > Settings > Advanced,Show features for web developers,Develop".split(","),
+  ..."Develop > Show Web Inspector,Preserve Log,Export,Import".split(","),
   // The Telegram bot answers in English, Russian and Ukrainian only.
   ..."Start,Allow once".split(","),
   // An example of a profile's name, and a word that Portuguese shares with English.

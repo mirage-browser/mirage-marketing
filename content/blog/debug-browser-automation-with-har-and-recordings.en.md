@@ -5,7 +5,7 @@ seoTitle: "Debug flaky browser automation with HAR and recordings"
 description: "Console logs miss 429 rate limits, auth redirects and dropped proxies. Pair HAR 1.2 traces with encrypted Black Box session recordings and sanitize secrets."
 answer: "Console logs rarely show failed auth redirects, HTTP 429 rate limits, dropped proxy tunnels or silent DOM drift. Pair a HAR 1.2 network log with an encrypted Black Box session recording that aligns clicks, screenshots, console errors and status codes on one timeline, and strip cookies and tokens before sharing HAR files."
 published: "2026-12-08"
-updated: "2026-12-08"
+updated: "2026-12-26"
 tags: ["automation", "debugging", "recordings"]
 author: "Mirage Browser"
 ---
@@ -75,3 +75,4 @@ In Mirage's recording player, **Save HAR** omits cookies and tokens by default u
 - [HTTP Archive (HAR) format, W3C draft](https://w3c.github.io/web-performance/specs/HAR/Overview.html)
 - [429 Too Many Requests, MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/429)
 - [Trace Viewer, Playwright docs](https://playwright.dev/docs/trace-viewer)
+- [Network features reference, Chrome DevTools](https://developer.chrome.com/docs/devtools/network/reference)
