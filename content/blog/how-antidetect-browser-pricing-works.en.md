@@ -46,7 +46,7 @@ Automation is frequently gated behind mid-tier or enterprise plans. Before choos
 2. How many browser profiles an automation script can run concurrently or how many windows the synchronizer can drive at once.
 3. Whether rate limits on profile creation, cloud sync or headless server runs apply per minute or per day.
 
-If a team plans to run nightly Playwright checks or connect an AI agent via MCP, paying for a cheap UI-only tier forces an unplanned upgrade in week two.
+If a team plans to run nightly Playwright checks or connect an AI agent via MCP, paying for a cheap UI-only tier forces an unplanned upgrade in week two. [Free plans compared](/blog/free-antidetect-browsers/) shows which ones include the API.
 
 ## What storage, profile size and upload caps apply?
 

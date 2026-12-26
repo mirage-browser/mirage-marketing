@@ -29,7 +29,7 @@ O preço da página de preços raramente é o preço que você paga. Calcule par
 | Período de cobrança | Se o preço exibido exige pagamento anual |
 | Adicionais | Tráfego de proxy, armazenamento, espaços de trabalho extras |
 
-Nossa [comparação](/compare/) lista os planos de entrada de sete produtos com a data e a fonte de cada preço.
+Nossa [comparação](/compare/) lista os planos de entrada de sete produtos com a data e a fonte de cada preço. O que dá para ter sem pagar está em [navegadores antidetect grátis](/blog/free-antidetect-browsers/).
 
 ## Eu preciso de uma API?
 

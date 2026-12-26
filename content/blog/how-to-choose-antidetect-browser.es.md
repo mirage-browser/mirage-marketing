@@ -29,7 +29,7 @@ El precio de la página de precios casi nunca es el que pagas. Calcúlalo para t
 | Periodo de facturación | Si el precio mostrado exige pago anual |
 | Complementos | Tráfico de proxy, almacenamiento, espacios de trabajo extra |
 
-Nuestra [comparativa](/compare/) recoge los planes de entrada de siete productos con la fecha y la fuente de cada precio.
+Nuestra [comparativa](/compare/) recoge los planes de entrada de siete productos con la fecha y la fuente de cada precio. Lo que se puede tener sin pagar está en [navegadores antidetect gratis](/blog/free-antidetect-browsers/).
 
 ## ¿Necesito una API?
 
