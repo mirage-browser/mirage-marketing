@@ -17,7 +17,7 @@ author: "Mirage Browser"
 - Automatizar tu propio trabajo rutinario con scripts o agentes de IA.
 - Mantener desvinculadas la navegación personal y la de trabajo, por privacidad.
 
-Qué es este programa y cómo funciona: [¿Qué es un navegador antidetect?](/blog/what-is-an-antidetect-browser/).
+Si el tema es nuevo para ti, empieza por [¿Qué es un navegador antidetect?](/blog/what-is-an-antidetect-browser/).
 
 ## ¿Qué no está permitido, uses la herramienta que uses?
 

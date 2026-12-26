@@ -16,7 +16,7 @@ As páginas iniciais destacam a menor mensalidade para uma pessoa com poucos per
 
 Dividir os preços em cinco eixos concretos permite estimar o gasto mensal real antes de prender perfis em um fornecedor.
 
-O que é esse programa e como ele funciona: [O que é um navegador antidetect?](/blog/what-is-an-antidetect-browser/).
+Se o tema é novo para você, comece por [O que é um navegador antidetect?](/blog/what-is-an-antidetect-browser/).
 
 ## Como diferem os limites de perfis locais e na nuvem?
 
