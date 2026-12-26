@@ -1,7 +1,8 @@
 // Search-engine files and structured data. Pure functions, so tests run without a build.
 import { PLAN_PRICES, type BillingPeriod, type PlanId } from "./billing.js";
 import { planName } from "./pricing.js";
-import { comparePages, docs } from "./content/load.js";
+import { comparePage, comparePages, competitors, doc, docs } from "./content/load.js";
+import { DOC_COLLECTIONS, type ComparePage } from "./content/schema.js";
 import { LEGAL_DOCS } from "./legal.js";
 import {
   FULL_LOCALES,
@@ -135,7 +136,33 @@ export function localized(locale: Locale, path: string): string {
 const xmlEscape = (s: string): string =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-/** sitemap.xml with every locale of a page and hreflang alternates, as Google recommends. */
+/** The products whose facts a comparison page shows. */
+function comparedProducts(page: ComparePage): string[] {
+  if (page.kind === "hub") return competitors().map((c) => c.slug);
+  if (page.kind === "vs") return [page.competitor];
+  return [page.competitor, ...page.options.map((o) => o.product)];
+}
+
+/**
+ * The date a content page shows its readers, for the sitemap's lastmod. A comparison page also shows
+ * when each competitor's facts were checked, so the latest of its dates counts. Pages without a date in
+ * their content (home, pricing, section lists) get none: search engines stop trusting a date that is
+ * guessed. The legal texts keep theirs on the page only.
+ */
+export function lastModified(path: string, locale: Locale): string | undefined {
+  const [, dir = "", slug = "index"] = /^\/([a-z-]+)\/(?:([a-z0-9-]+)\/)?$/.exec(path) ?? [];
+  if (dir === "compare" && comparePages().some((p) => p.slug === slug && p.locale === locale)) {
+    const page = comparePage(slug, locale);
+    const products = comparedProducts(page);
+    const checked = competitors().filter((c) => products.includes(c.slug));
+    return [page.updated, ...checked.map((c) => c.checkedOn)].sort().at(-1);
+  }
+  const collection = DOC_COLLECTIONS.find((c) => c === dir);
+  if (!collection || !docs(collection).some((p) => p.slug === slug && p.locale === locale)) return undefined;
+  return doc(collection, slug, locale).meta.updated;
+}
+
+/** sitemap.xml with every locale of a page, its date and hreflang alternates, as Google recommends. */
 export function sitemapXml(siteUrl: string, paths: readonly string[] = INDEXED_PATHS): string {
   const abs = (p: string) => xmlEscape(new URL(p, siteUrl).href);
   const urls = paths.flatMap((path) =>
@@ -146,7 +173,9 @@ export function sitemapXml(siteUrl: string, paths: readonly string[] = INDEXED_P
         ),
         `    <xhtml:link rel="alternate" hreflang="x-default" href="${abs(path)}"/>`,
       ];
-      return `  <url>\n    <loc>${abs(localized(locale, path))}</loc>\n${alternates.join("\n")}\n  </url>`;
+      const updated = lastModified(path, locale);
+      const lastmod = updated ? `    <lastmod>${updated}</lastmod>\n` : "";
+      return `  <url>\n    <loc>${abs(localized(locale, path))}</loc>\n${lastmod}${alternates.join("\n")}\n  </url>`;
     }),
   );
   return `<?xml version="1.0" encoding="UTF-8"?>
@@ -206,6 +235,16 @@ export function robotsTxt(siteUrl: string, publish: boolean, docs = true): strin
   return `${lines.join("\n")}\n`;
 }
 
+/** Public profiles that are ours, so a search or AI engine can tell this Mirage from its namesakes. */
+const SAME_AS = ["https://github.com/mirage-browser"];
+
+/** The one organization behind every page: the same @id everywhere joins the pages into one entity. */
+function organization(siteUrl: string) {
+  // Callers pass the address with and without the closing slash: the @id must not depend on it.
+  const url = new URL("/", siteUrl).href;
+  return { "@type": "Organization", "@id": `${url}#org`, name: "Mirage Browser", url };
+}
+
 export interface HomeLdInput {
   locale: Locale;
   siteUrl: string;
@@ -217,12 +256,12 @@ export interface HomeLdInput {
 /** schema.org data for the home page: who we are, what the app is and costs, and the FAQ. */
 export function homeJsonLd(input: HomeLdInput): object[] {
   const { locale, siteUrl, pageUrl, description, faq } = input;
-  const org = { "@type": "Organization", "@id": `${siteUrl}#org`, name: "Mirage Browser", url: siteUrl };
   return [
     {
       "@context": "https://schema.org",
-      ...org,
+      ...organization(siteUrl),
       logo: new URL("/apple-touch-icon.png", siteUrl).href,
+      sameAs: SAME_AS,
     },
     {
       "@context": "https://schema.org",
@@ -231,7 +270,7 @@ export function homeJsonLd(input: HomeLdInput): object[] {
       name: "Mirage Browser",
       url: siteUrl,
       inLanguage: [...LOCALES],
-      publisher: { "@id": `${siteUrl}#org` },
+      publisher: { "@id": organization(siteUrl)["@id"] },
     },
     softwareLd({ siteUrl, url: pageUrl, locale, description }),
     {
@@ -277,7 +316,7 @@ export function softwareLd(input: SoftwareLdInput): object {
     applicationCategory: "BrowserApplication",
     // Windows follows once its build is signed: the site promises macOS and Linux first.
     operatingSystem: "macOS, Linux",
-    publisher: { "@id": `${siteUrl}#org` },
+    publisher: { "@id": organization(siteUrl)["@id"] },
     offers: [offer("free", 0), ...paid.map(([plan, prices]) => offer(plan, prices.month))],
   };
 }
@@ -316,7 +355,7 @@ export interface ArticleLdInput {
 
 /** schema.org Article with the dates the page shows; the publisher is the site itself. */
 export function articleLd(input: ArticleLdInput): object {
-  const org = { "@type": "Organization", name: "Mirage Browser", url: input.siteUrl };
+  const org = organization(input.siteUrl);
   return {
     "@context": "https://schema.org",
     "@type": input.type,
@@ -327,7 +366,7 @@ export function articleLd(input: ArticleLdInput): object {
     datePublished: input.published ?? input.updated,
     dateModified: input.updated,
     image: new URL(ogImagePath(new URL(input.url).pathname), input.siteUrl).href,
-    author: input.author ? { "@type": "Organization", name: input.author } : org,
+    author: input.author && input.author !== org.name ? { "@type": "Organization", name: input.author } : org,
     publisher: org,
   };
 }
