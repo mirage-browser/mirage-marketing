@@ -3,7 +3,7 @@ slug: "free-antidetect-browsers"
 title: "¿Qué navegadores antidetect tienen un plan gratuito?"
 seoTitle: "Navegadores antidetect gratis: qué incluye cada plan"
 description: "Diez planes gratuitos comparados: perfiles, API y el límite que aparece primero. Leídos en la página de cada proveedor el 26 de diciembre de 2026, con enlaces."
-answer: "A 26 de diciembre de 2026, AdsPower, Dolphin Anty, Donut Browser, GoLogin, Incogniton, Kameleo, MoreLogin, Multilogin y Nstbrowser tienen plan gratuito, y Mirage tiene uno en alfa cerrada. La mayoría da de dos a cinco perfiles. El límite que molesta primero suele ser otro: API, creaciones al mes, tiempo de uso o reglas de eliminación."
+answer: "A 26 de diciembre de 2026, AdsPower, Dolphin Anty, Donut Browser, GoLogin, Incogniton, Kameleo, MoreLogin, Multilogin y Nstbrowser tienen plan gratuito, y Mirage tiene uno en alfa cerrada. La mitad da de dos a cinco perfiles. El límite que molesta primero suele ser otro: API, creaciones al mes, tiempo de uso o reglas de eliminación."
 updated: "2026-12-26"
 published: "2026-12-26"
 tags: ["choosing", "basics"]
@@ -21,7 +21,7 @@ Hacemos Mirage, así que lee esto como la lista de un fabricante y comprueba las
 | Donut Browser | Sin límite, guardados en local | Solo para gestionar perfiles | El uso comercial exige un plan de pago |
 | GoLogin | 3 | No | 25 creaciones de perfil al mes; eliminar uno no devuelve la creación |
 | Incogniton | 10 durante dos meses, luego 3 | No, pero incluye un servidor MCP | Exportar cookies es de pago |
-| Kameleo | Sin límite en local, 100 en la nube | Sí | 2 navegadores a la vez, 300 minutos de uso |
+| Kameleo | Sin límite en local, 100 en la nube | Sí | 2 navegadores a la vez, 300 minutos de uso, la página no dice si al mes o en total |
 | MoreLogin | 2 | Sí | 2 usuarios |
 | Multilogin | 5, todos en la nube | No | Los perfiles se eliminan tras 7 días seguidos sin abrir ninguno |
 | Nstbrowser | 500 | Sí | 30 aperturas al día; cada una de más se cobra |
@@ -42,13 +42,13 @@ Apunta cómo trabajas ahora: cuántos perfiles abres al día, cada cuánto creas
 
 ## ¿Qué planes gratuitos permiten conectar scripts o agentes de IA?
 
-Kameleo, MoreLogin y Nstbrowser incluyen la API. En AdsPower, GoLogin y Multilogin empieza en los planes de pago. Donut Browser da gratis una API para gestionar perfiles y cobra la que controla las páginas. Incogniton incluye un servidor MCP en todos los planes, pero su API REST es de pago.
+Kameleo, MoreLogin y Nstbrowser incluyen la API. En AdsPower, GoLogin y Multilogin empieza en los planes de pago, y la página de planes de Dolphin Anty no lo dice. Donut Browser da gratis una API para gestionar perfiles y cobra la que controla las páginas. Incogniton incluye un servidor MCP en todos los planes, pero su API REST es de pago.
 
 Si el agente solo gestiona perfiles o también hace clic en las páginas es otra cuestión. Lo comparamos en [navegadores antidetect con servidor MCP](/blog/antidetect-browsers-with-mcp/).
 
 ## ¿Puede un equipo trabajar con un plan gratuito?
 
-Uno pequeño sí, en algunos productos. Kameleo y Nstbrowser cuentan tres personas; MoreLogin, dos. AdsPower no da miembros adicionales, y GoLogin y Multilogin dejan el uso compartido o el trabajo en equipo para los planes de pago.
+Uno pequeño sí, en algunos productos. Kameleo cuenta tres personas, Nstbrowser indica tres miembros de equipo y MoreLogin, dos usuarios. AdsPower no da miembros adicionales, y GoLogin y Multilogin dejan el uso compartido o el trabajo en equipo para los planes de pago.
 
 Un único acceso para todos es una mala solución. No se sabe quién hizo qué, y quitar a una persona obliga a cambiar la contraseña de todos. Mira cómo [compartir perfiles con el equipo](/blog/share-browser-profiles-with-team/) sin eso.
 
@@ -66,7 +66,7 @@ Empieza con dos perfiles que puedas permitirte perder y mueve el resto al cabo d
 
 El plan gratuito tiene {free.profiles}, {free.cloudProfiles#} de ellos en la nube, y {free.members}, con la API local y el servidor MCP. Los perfiles en la nube tienen [cifrado de extremo a extremo](/features/cloud-sync/), así que no podemos leerlos. El núcleo se basa en Firefox.
 
-Ahora los límites. Mirage está en alfa cerrada: las versiones se envían por invitación y no hay descarga pública. Si necesitas un navegador hoy, elige otro de la tabla. Si puedes esperar, deja tu correo en la [página de inicio](/). Todos los planes están en la [página de precios](/pricing/).
+Ahora los límites. Mirage está en alfa cerrada: las versiones se envían por invitación y no hay descarga pública. Aquí también hay un tope mensual de perfiles nuevos, y la API abre hasta {free.apiBrowsers} a la vez. Si necesitas un navegador hoy, elige otro de la tabla. Si puedes esperar, deja tu correo en la [página de inicio](/). Todos los planes están en la [página de precios](/pricing/).
 
 ## ¿Basta con el plan gratuito o conviene pagar?
 

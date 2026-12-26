@@ -3,7 +3,7 @@ slug: "free-antidetect-browsers"
 title: "Quais navegadores antidetect têm plano gratuito?"
 seoTitle: "Navegadores antidetect grátis: o que cada plano inclui"
 description: "Dez planos gratuitos comparados: perfis, API e o limite que aparece primeiro. Lidos nas páginas dos fabricantes em 26 de dezembro de 2026, com links."
-answer: "Em 26 de dezembro de 2026, AdsPower, Dolphin Anty, Donut Browser, GoLogin, Incogniton, Kameleo, MoreLogin, Multilogin e Nstbrowser têm plano gratuito, e o Mirage tem um em alfa fechada. A maioria dá de dois a cinco perfis. O limite que atrapalha primeiro costuma ser outro: API, criações por mês, tempo de uso ou regras de exclusão."
+answer: "Em 26 de dezembro de 2026, AdsPower, Dolphin Anty, Donut Browser, GoLogin, Incogniton, Kameleo, MoreLogin, Multilogin e Nstbrowser têm plano gratuito, e o Mirage tem um em alfa fechada. Metade dá de dois a cinco perfis. O limite que atrapalha primeiro costuma ser outro: API, criações por mês, tempo de uso ou regras de exclusão."
 updated: "2026-12-26"
 published: "2026-12-26"
 tags: ["choosing", "basics"]
@@ -21,7 +21,7 @@ Nós fazemos o Mirage, então leia isto como a lista de um fabricante e confira 
 | Donut Browser | Sem limite, guardados localmente | Só para gerenciar perfis | O uso comercial exige plano pago |
 | GoLogin | 3 | Não | 25 criações de perfil por mês; excluir um não devolve a criação |
 | Incogniton | 10 por dois meses, depois 3 | Não, mas o servidor MCP está incluído | Exportar cookies é pago |
-| Kameleo | Sem limite local, 100 na nuvem | Sim | 2 navegadores ao mesmo tempo, 300 minutos de uso |
+| Kameleo | Sem limite local, 100 na nuvem | Sim | 2 navegadores ao mesmo tempo, 300 minutos de uso, a página não diz se por mês ou no total |
 | MoreLogin | 2 | Sim | 2 usuários |
 | Multilogin | 5, todos na nuvem | Não | Os perfis são excluídos após 7 dias seguidos sem abrir nenhum |
 | Nstbrowser | 500 | Sim | 30 aberturas por dia; cada uma a mais é cobrada |
@@ -33,7 +33,7 @@ O Octo Browser não mostra plano gratuito na página de preços.
 
 Quatro deles decidem se dá para trabalhar em um plano gratuito:
 
-- **Criações por mês.** Se você cria um perfil novo para cada teste, 20 ou 25 criações acabam muito antes do mês.
+- **Criações por mês.** Se você cria um perfil novo para cada teste, 20 ou 25 criações acabam muito antes do fim do mês.
 - **Tempo de uso.** O Kameleo guarda quantos perfis você quiser, mas conta os minutos dos navegadores abertos.
 - **Inatividade.** O Multilogin apaga os perfis de uma conta gratuita que passa uma semana sem abrir nenhum. Umas férias bastam.
 - **Cobrança do excedente.** O Nstbrowser deixa passar do limite diário de aberturas e cobra as extras. Se o plano continua grátis depende de quanto você usa.
@@ -42,13 +42,13 @@ Anote como você trabalha hoje: quantos perfis abre por dia, com que frequência
 
 ## Quais planos gratuitos permitem conectar scripts ou agentes de IA?
 
-Kameleo, MoreLogin e Nstbrowser incluem a API. No AdsPower, no GoLogin e no Multilogin ela começa nos planos pagos. O Donut Browser dá de graça uma API para gerenciar perfis e cobra pela que controla as páginas. O Incogniton inclui um servidor MCP em todos os planos, mas a API REST é paga.
+Kameleo, MoreLogin e Nstbrowser incluem a API. No AdsPower, no GoLogin e no Multilogin ela começa nos planos pagos, e a página de planos do Dolphin Anty não diz. O Donut Browser dá de graça uma API para gerenciar perfis e cobra pela que controla as páginas. O Incogniton inclui um servidor MCP em todos os planos, mas a API REST é paga.
 
 Se o agente só gerencia perfis ou também clica nas páginas é outra questão. Comparamos isso em [navegadores antidetect com servidor MCP](/blog/antidetect-browsers-with-mcp/).
 
 ## Uma equipe consegue trabalhar em um plano gratuito?
 
-Uma equipe pequena sim, em alguns produtos. Kameleo e Nstbrowser contam três pessoas; o MoreLogin, duas. O AdsPower não dá membros extras, e GoLogin e Multilogin deixam o compartilhamento ou o trabalho em equipe para os planos pagos.
+Uma equipe pequena sim, em alguns produtos. O Kameleo conta três pessoas; o Nstbrowser indica três membros de equipe, e o MoreLogin, dois usuários. O AdsPower não dá membros extras, e GoLogin e Multilogin deixam o compartilhamento ou o trabalho em equipe para os planos pagos.
 
 Um login único para todos é uma saída ruim. Não dá para saber quem fez o quê, e tirar uma pessoa obriga a trocar a senha de todos. Veja como [compartilhar perfis com a equipe](/blog/share-browser-profiles-with-team/) sem isso.
 
@@ -66,7 +66,7 @@ Comece com dois perfis que você pode perder e mova o resto depois de algumas se
 
 O plano gratuito tem {free.profiles}, {free.cloudProfiles#} deles na nuvem, e {free.members}, com a API local e o servidor MCP. Os perfis na nuvem têm [criptografia de ponta a ponta](/features/cloud-sync/), então não conseguimos lê-los. O núcleo é baseado no Firefox.
 
-Agora os limites. O Mirage está em alfa fechada: as versões são enviadas por convite e não há download público. Se você precisa de um navegador hoje, escolha outro da tabela. Se pode esperar, deixe seu e-mail na [página inicial](/). Todos os planos estão na [página de preços](/pricing/).
+Agora os limites. O Mirage está em alfa fechada: as versões são enviadas por convite e não há download público. Aqui também há um limite mensal de perfis novos, e a API abre até {free.apiBrowsers} ao mesmo tempo. Se você precisa de um navegador hoje, escolha outro da tabela. Se pode esperar, deixe seu e-mail na [página inicial](/). Todos os planos estão na [página de preços](/pricing/).
 
 ## O gratuito basta ou devo pagar?
 

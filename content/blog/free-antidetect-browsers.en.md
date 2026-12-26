@@ -3,7 +3,7 @@ slug: "free-antidetect-browsers"
 title: "Which antidetect browsers have a free plan?"
 seoTitle: "Free antidetect browsers: what each free plan includes"
 description: "Ten free plans compared: profiles, API access and the limit you meet first. Read on the vendors' own pages on 26 December 2026, with a link to each."
-answer: "On 26 December 2026, AdsPower, Dolphin Anty, Donut Browser, GoLogin, Incogniton, Kameleo, MoreLogin, Multilogin and Nstbrowser offer a free plan, and Mirage has one in its closed alpha. Most give two to five profiles. The profile count is rarely the limit you meet first: check the API, monthly creations, usage time and deletion rules."
+answer: "On 26 December 2026, AdsPower, Dolphin Anty, Donut Browser, GoLogin, Incogniton, Kameleo, MoreLogin, Multilogin and Nstbrowser offer a free plan, and Mirage has one in its closed alpha. Half of them give two to five profiles. The profile count is rarely the limit you meet first: check the API, monthly creations, usage time and deletion rules."
 updated: "2026-12-26"
 published: "2026-12-26"
 tags: ["choosing", "basics"]
@@ -21,7 +21,7 @@ We make Mirage, so read this as a vendor's list and check the linked pages. Ever
 | Donut Browser | No limit, stored locally | Profile management only | Commercial use needs a paid plan |
 | GoLogin | 3 | No | 25 profile creations a month; deleting one does not give it back |
 | Incogniton | 10 for two months, then 3 | No, but an MCP server is included | Cookie export is paid |
-| Kameleo | No limit locally, 100 in the cloud | Yes | 2 browsers at once, 300 minutes of browser time |
+| Kameleo | No limit locally, 100 in the cloud | Yes | 2 browsers at once, 300 minutes of browser time, the page does not say per month or in total |
 | MoreLogin | 2 | Yes | 2 users |
 | Multilogin | 5, all in the cloud | No | Profiles are deleted after 7 days in a row without a launch |
 | Nstbrowser | 500 | Yes | 30 launches a day, each one after that is billed |
@@ -42,13 +42,13 @@ Write down how you work now: how many profiles you open in a day, how often you 
 
 ## Which free plans let me connect scripts or AI agents?
 
-Kameleo, MoreLogin and Nstbrowser include their API. AdsPower, GoLogin and Multilogin start it on paid plans. Donut Browser gives an API for managing profiles for free and charges for the one that controls pages. Incogniton includes an MCP server on every plan, while its REST API is paid.
+Kameleo, MoreLogin and Nstbrowser include their API. AdsPower, GoLogin and Multilogin start it on paid plans, and Dolphin Anty's plan page does not say. Donut Browser gives an API for managing profiles for free and charges for the one that controls pages. Incogniton includes an MCP server on every plan, while its REST API is paid.
 
 Whether an agent can only manage profiles or also click inside pages is a separate question. We compare that in [antidetect browsers with an MCP server](/blog/antidetect-browsers-with-mcp/).
 
 ## Can a team work on a free plan?
 
-A small one can, in a few products. Kameleo and Nstbrowser count three people, MoreLogin two. AdsPower gives no extra members, and GoLogin and Multilogin leave sharing or team features to paid plans.
+A small one can, in a few products. Kameleo counts three people, Nstbrowser lists three team members, MoreLogin two users. AdsPower gives no extra members, and GoLogin and Multilogin leave sharing or team features to paid plans.
 
 One shared login is a poor way around that. You cannot tell who did what, and removing one person means changing the password for everyone. See how [sharing profiles with a team](/blog/share-browser-profiles-with-team/) works without it.
 
@@ -66,7 +66,7 @@ Start with two profiles you can afford to lose, and move the rest after a couple
 
 The free plan has {free.profiles}, {free.cloudProfiles#} of them in the cloud, and {free.members}, with the local API and the MCP server. Cloud profiles are [end-to-end encrypted](/features/cloud-sync/), so we cannot read them. The core is based on Firefox.
 
-Now the limits. Mirage is in closed alpha: builds are sent by invitation, and there is no public download. If you need a browser today, choose another one from the table. If you can wait, leave your email on the [home page](/). All plans are on the [pricing page](/pricing/).
+Now the limits. Mirage is in closed alpha: builds are sent by invitation, and there is no public download. New profiles are capped each month here too, and the API runs up to {free.apiBrowsers} at once. If you need a browser today, choose another one from the table. If you can wait, leave your email on the [home page](/). All plans are on the [pricing page](/pricing/).
 
 ## Is free enough, or should I pay?
 

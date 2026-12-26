@@ -29,7 +29,7 @@ The price on the pricing page is rarely the price you pay. Count it for your cas
 | Billing period | Whether the shown price needs yearly payment |
 | Add-ons | Proxy traffic, storage, extra workspaces |
 
-Our [comparison](/compare/) lists entry plans of seven products with the date and source of each price. What costs nothing is in [free antidetect browsers](/blog/free-antidetect-browsers/).
+Our [comparison](/compare/) lists entry plans of seven products with the date and source of each price. Plans that cost nothing are in [free antidetect browsers](/blog/free-antidetect-browsers/).
 
 ## Do I need an API?
 
