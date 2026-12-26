@@ -11,7 +11,7 @@ author: "Mirage Browser"
 
 ## Яке ядро мені потрібне?
 
-Більшість продуктів працює на основі Chromium, небагато пропонують ядро на основі Firefox. Почніть зі своїх розширень та інструментів автоматизації: розширенням Chrome і Puppeteer потрібен Chromium. Докладніше у статті [Ядро Firefox чи Chromium](/blog/firefox-vs-chromium-core/).
+Більшість продуктів працює на основі Chromium, [небагато пропонують ядро на основі Firefox](/blog/firefox-based-antidetect-browsers/). Почніть зі своїх розширень та інструментів автоматизації: розширенням Chrome і Puppeteer потрібен Chromium. Докладніше у статті [Ядро Firefox чи Chromium](/blog/firefox-vs-chromium-core/).
 
 ## Хто може прочитати мої хмарні профілі?
 

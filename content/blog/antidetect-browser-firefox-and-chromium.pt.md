@@ -12,7 +12,7 @@ author: "Mirage Browser"
 
 ## Por que não um só motor?
 
-Cada motor fecha algumas portas. Um navegador baseado em Chromium roda extensões do Chrome e fala o Chrome DevTools Protocol, então Puppeteer, Selenium e a maioria dos scripts existentes funcionam com ele. Um navegador baseado em Firefox pode ser modificado a fundo a partir do código aberto e se destaca da multidão de navegadores Chromium. Um produto com um só motor pede que você abra mão de uma dessas coisas. Uma tabela comparativa está em [Núcleo Firefox ou Chromium num navegador antidetect?](/blog/firefox-vs-chromium-core/).
+Cada motor fecha algumas portas. Um navegador baseado em Chromium roda extensões do Chrome e fala o Chrome DevTools Protocol, então Puppeteer, Selenium e a maioria dos scripts existentes funcionam com ele. Um navegador baseado em Firefox pode ser modificado a fundo a partir do código aberto e se destaca da multidão de navegadores Chromium. Um produto com um só motor pede que você abra mão de uma dessas coisas. Uma tabela comparativa está em [Núcleo Firefox ou Chromium num navegador antidetect?](/blog/firefox-vs-chromium-core/). Quais produtos oferecem Firefox hoje está em [navegadores antidetect baseados no Firefox](/blog/firefox-based-antidetect-browsers/).
 
 ## O que é igual nos dois núcleos do Mirage?
 

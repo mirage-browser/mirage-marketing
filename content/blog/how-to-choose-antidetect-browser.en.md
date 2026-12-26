@@ -11,7 +11,7 @@ author: "Mirage Browser"
 
 ## Which engine do I need?
 
-Most products are Chromium-based, a few offer a Firefox-based core. Start from your extensions and automation tools: Chrome extensions and Puppeteer need Chromium. More in [Firefox or Chromium core](/blog/firefox-vs-chromium-core/).
+Most products are Chromium-based, [a few offer a Firefox-based core](/blog/firefox-based-antidetect-browsers/). Start from your extensions and automation tools: Chrome extensions and Puppeteer need Chromium. More in [Firefox or Chromium core](/blog/firefox-vs-chromium-core/).
 
 ## Who can read my cloud profiles?
 

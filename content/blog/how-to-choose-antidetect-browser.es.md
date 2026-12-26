@@ -11,7 +11,7 @@ author: "Mirage Browser"
 
 ## ¿Qué motor necesito?
 
-La mayoría de los productos se basan en Chromium, unos pocos ofrecen un núcleo basado en Firefox. Empieza por tus extensiones y herramientas de automatización: las extensiones de Chrome y Puppeteer necesitan Chromium. Más en [Núcleo Firefox o Chromium](/blog/firefox-vs-chromium-core/).
+La mayoría de los productos se basan en Chromium, [unos pocos ofrecen un núcleo basado en Firefox](/blog/firefox-based-antidetect-browsers/). Empieza por tus extensiones y herramientas de automatización: las extensiones de Chrome y Puppeteer necesitan Chromium. Más en [Núcleo Firefox o Chromium](/blog/firefox-vs-chromium-core/).
 
 ## ¿Quién puede leer mis perfiles en la nube?
 
