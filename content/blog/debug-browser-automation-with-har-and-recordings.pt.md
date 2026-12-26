@@ -59,7 +59,7 @@ Como cada gravação é criptografada com a chave do seu dispositivo, ela nunca 
 
 ## Como higienizar segredos de um HAR antes de compartilhar?
 
-Exportações HAR brutas das DevTools incluem cabeçalhos `Cookie`, `Set-Cookie` e `Authorization`, além de tokens de sessão em query strings e corpos JSON. Enviar um HAR bruto para um rastreador de bugs ou chat entrega sessões ativas.
+Uma exportação HAR completa inclui os cabeçalhos `Cookie`, `Set-Cookie` e `Authorization`, além de tokens de sessão em query strings e corpos JSON. O Chrome e o Edge omitem esses três cabeçalhos por padrão, mas tokens em outras partes do arquivo podem permanecer. Enviar um HAR bruto para um rastreador de bugs ou chat entrega sessões ativas.
 
 Antes de mandar um arquivo HAR para outro desenvolvedor:
 

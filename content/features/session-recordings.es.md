@@ -36,7 +36,7 @@ Las contraseñas y los números de tarjeta se enmascaran, y cada grabación se c
 
 ## ¿Qué es el mapa de la API?
 
-Las peticiones se agrupan en endpoints por método, host y ruta, con los ids sustituidos por `{id}`, `{uuid}` y `{token}`. Cada endpoint lista sus llamadas, estados, parámetros y campos JSON. Las credenciales aparecen por nombre y tipo, nunca por valor. **Comparar con la grabación** muestra qué endpoints aparecieron, desaparecieron o cambiaron. **Guardar HAR** escribe HAR 1.2 para DevTools, con cookies y tokens ocultos salvo que los marques. **Guardar Markdown** escribe el mapa como texto, por ejemplo para un agente de IA.
+Las peticiones se agrupan en endpoints por método, host y ruta, con los ids sustituidos por `{id}`, `{uuid}` y `{token}`. Cada endpoint lista sus llamadas, estados, parámetros y campos JSON. Las credenciales aparecen por nombre y tipo, nunca por valor. **Comparar con la grabación** muestra qué endpoints aparecieron, desaparecieron o cambiaron. **Guardar HAR** escribe [HAR 1.2](/blog/what-is-a-har-file/) para DevTools, con cookies y tokens ocultos salvo que los marques. **Guardar Markdown** escribe el mapa como texto, por ejemplo para un agente de IA.
 
 ## ¿Puedo seguir una lista de comprobación durante una grabación?
 

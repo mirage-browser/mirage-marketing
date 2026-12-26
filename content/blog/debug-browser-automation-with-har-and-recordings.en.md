@@ -60,7 +60,7 @@ Because every recording is encrypted with your device's key, it never leaves you
 
 ## How do you sanitize HAR secrets before sharing with a team?
 
-Raw HAR exports from browser DevTools include `Cookie`, `Set-Cookie` and `Authorization` headers, plus session tokens inside query strings and JSON bodies. Sharing a raw HAR in an issue tracker or team chat hands over live account sessions.
+A full HAR export includes `Cookie`, `Set-Cookie` and `Authorization` headers, plus session tokens inside query strings and JSON bodies. Chrome and Edge leave out these three headers by default, but tokens elsewhere in the file can remain. Sharing a raw HAR in an issue tracker or team chat hands over live account sessions.
 
 Before sending a HAR file to another developer:
 

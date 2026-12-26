@@ -59,7 +59,7 @@ Como cada grabación se cifra con la clave de tu dispositivo, nunca sale de tu o
 
 ## ¿Cómo limpias los secretos de un HAR antes de compartirlo?
 
-Las exportaciones HAR en bruto de las DevTools incluyen cabeceras `Cookie`, `Set-Cookie` y `Authorization`, además de tokens de sesión en cadenas de consulta y cuerpos JSON. Subir un HAR sin limpiar a un gestor de incidencias o chat entrega sesiones activas.
+Una exportación HAR completa incluye las cabeceras `Cookie`, `Set-Cookie` y `Authorization`, además de tokens de sesión en cadenas de consulta y cuerpos JSON. Chrome y Edge omiten estas tres cabeceras de forma predeterminada, pero pueden quedar tokens en otras partes del archivo. Subir un HAR sin limpiar a un gestor de incidencias o chat entrega sesiones activas.
 
 Antes de enviar un archivo HAR a otro desarrollador:
 
