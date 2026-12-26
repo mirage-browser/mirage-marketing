@@ -4,7 +4,7 @@ title: "Як розбирати збої автоматизації за HAR-л�
 description: "Одні логи консолі пропускають відповіді 429, редиректи й збої проксі. Як поєднати HAR 1.2 із шифрованим записом «Чорної скриньки» та очистити секрети."
 answer: "Логи консолі рідко показують зірваний редирект авторизації, ліміт HTTP 429, обрив проксі чи непомітно змінений селектор. Поєднайте мережевий журнал HAR 1.2 із шифрованим записом сесії в «Чорній скриньці», де на одній шкалі видно кліки, скріншоти й помилки, а перед надсиланням HAR приберіть cookies і токени."
 published: "2026-12-08"
-updated: "2026-12-08"
+updated: "2026-12-26"
 tags: ["automation", "debugging", "recordings"]
 author: "Mirage Browser"
 ---
@@ -59,7 +59,7 @@ author: "Mirage Browser"
 
 ## Як очистити секрети HAR перед надсиланням команді?
 
-Сирий експорт HAR із DevTools браузера містить заголовки `Cookie`, `Set-Cookie` й `Authorization`, а також токени сесії в параметрах URL і тілах JSON. Надсилання сирого HAR у баг-трекер або командний чат передає активні сесії акаунтів.
+Повний експорт HAR містить заголовки `Cookie`, `Set-Cookie` й `Authorization`, а також токени сесії в параметрах URL і тілах JSON. Chrome і Edge типово прибирають ці три заголовки, але токени в інших місцях файлу можуть лишитися. Надсилання сирого HAR у баг-трекер або командний чат передає активні сесії акаунтів.
 
 Перед тим як передати HAR іншому розробнику:
 
@@ -74,3 +74,4 @@ author: "Mirage Browser"
 - [HTTP Archive (HAR) format, чернетка W3C](https://w3c.github.io/web-performance/specs/HAR/Overview.html)
 - [429 Too Many Requests, MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/429)
 - [Trace Viewer, документація Playwright](https://playwright.dev/docs/trace-viewer)
+- [Довідка з вкладки Network, Chrome DevTools](https://developer.chrome.com/docs/devtools/network/reference)
