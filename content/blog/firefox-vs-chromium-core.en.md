@@ -1,28 +1,58 @@
 ---
 slug: "firefox-vs-chromium-core"
-title: "Firefox or Chromium core in an antidetect browser: which to choose?"
-seoTitle: "Firefox or Chromium core in an antidetect browser?"
-description: "How a Firefox-based and a Chromium-based core differ in an antidetect browser: fingerprint, extensions, automation tools and what sites expect to see."
-answer: "Choose by what your work needs. A Chromium-based core matches the browser most visitors use, runs Chrome extensions and works with Puppeteer and Selenium. A Firefox-based core is easier to modify deeply, works with Playwright and suits people who want a different engine than everyone else in their niche. Neither engine is safer by itself: consistency of the profile decides."
-updated: "2026-12-05"
+title: "Firefox vs Chromium: is Firefox based on Chromium?"
+description: "No, Firefox is not based on Chromium: it runs on Gecko, not Blink. Which browsers are Chromium-based, how they differ and which core fits an antidetect browser."
+answer: "No. Firefox is not based on Chromium. It runs on Gecko, an engine that Mozilla builds itself, while Chrome, Edge, Opera and Brave share Chromium and its Blink engine. In practice they differ in extensions, automation tools and which one sites are tested in. For an antidetect browser, choose the core by the tools you cannot work without."
+updated: "2026-12-26"
 published: "2026-12-05"
 tags: ["basics", "engine"]
 author: "Mirage Browser"
 ---
 
-## What is a browser core?
+## What does Firefox use instead of Chromium?
 
-The core, or engine, is the part of the browser that loads and draws pages and runs their scripts. Chrome, Edge, Brave and Opera share the Chromium engine. Firefox has its own engine, Gecko. An antidetect browser ships a modified build of one of them, and that build decides which fingerprint the profile can honestly present.
+Firefox draws pages with Gecko and runs their scripts with SpiderMonkey. Mozilla develops both. Chromium is Google's open-source browser project, the base of Chrome: it draws pages with Blink and runs scripts with V8. Mozilla's own FAQ says that Firefox is not based on Chromium and is one of the last major browsers that isn't.
 
-## How do the two differ in practice?
+iPhone and iPad are the exception: Firefox for iOS does not use Gecko. It shows pages through WebKit, Apple's engine.
 
-| | Chromium-based | Firefox-based |
+## Which browsers are based on Chromium and which are not?
+
+| Browser | Rendering engine | Based on Chromium? |
 |---|---|---|
-| Share of real visitors | The large majority | A small share |
-| Extensions | Chrome Web Store | Firefox add-ons |
-| Automation | Playwright, Puppeteer, Selenium | Playwright |
-| Source of changes | Chromium is open, most product patches are closed | Open projects such as Camoucat (formerly Camoufox) publish their patches |
-| Update pace | A new major version every two weeks | A new major version every two weeks |
+| Chrome, Edge, Opera, Brave | Blink | Yes |
+| Firefox, Tor Browser | Gecko | No |
+| Safari | WebKit | No |
+
+Blink itself began as a fork of a part of WebKit, so Chromium and Safari share an ancestor. Gecko does not come from that line.
+
+## How do Firefox and Chromium differ in practice?
+
+| | Chromium-based browsers | Firefox |
+|---|---|---|
+| JavaScript engine | V8 | SpiderMonkey |
+| Share of usage on all devices, November 2026 | Chrome alone has about 70% | About 2.5% |
+| Extensions | Chrome Web Store | Firefox Add-ons |
+| Automation | Playwright, Puppeteer, Selenium | Playwright, Selenium, Puppeteer over WebDriver BiDi |
+| New major version | Every two weeks since September 2026 | Every two weeks since September 2026 |
+
+In everyday browsing you will hardly notice the engine. You notice it when an extension exists for one browser only, when a script expects the Chrome DevTools Protocol, or when a page was tested only in Chrome. More about the protocols: [CDP vs WebDriver BiDi](/blog/cdp-vs-webdriver-bidi/).
+
+## Which is better, Firefox or Chromium?
+
+Neither is better at everything:
+
+- **Take a Chromium-based browser** if you need extensions from the Chrome Web Store, scripts that speak the Chrome DevTools Protocol, or the same engine as most visitors of your site.
+- **Take Firefox** if you want a browser that does not depend on Google's engine.
+- **Keep both** if you build or test websites: a page that works in Blink can still break in Gecko.
+
+## Firefox or Chromium core in an antidetect browser: which to choose?
+
+An antidetect browser ships a modified build of one of the engines, and that build decides which fingerprint a profile can honestly present. So choose by what your work depends on:
+
+1. List the extensions and automation tools you cannot work without.
+2. Check that the sites you work on behave well in the engine.
+3. Decide whether you need new profiles on that engine for years, and check that the vendor still creates them.
+4. Run a few profiles for a week before you move everything.
 
 ## Does the engine have to match the fingerprint?
 
@@ -40,15 +70,16 @@ Most use a Chromium-based core. A few offer a Firefox-based one too. Multilogin 
 
 The first core of Mirage is Firefox-based and built on the open-source Camoucat project. A Chromium-based core is in development and not yet offered: once it ships, you pick Firefox or Chrome when you create a profile. Until then, a workflow that depends on Chrome extensions or Puppeteer needs a Chromium-based product. See [browser cores](/features/browser-cores/).
 
-## How do I decide?
-
-1. List the extensions and automation tools you cannot work without.
-2. Check that the sites you work on behave well in the engine.
-3. Decide whether you need new profiles on that engine for years, and check that the vendor still creates them.
-4. Run a few profiles for a week before you move everything.
-
 ## Where do these facts come from?
 
+- [Firefox FAQ, Mozilla](https://www.firefox.com/en-US/more/faq/)
+- [Gecko, MDN Web Docs glossary](https://developer.mozilla.org/en-US/docs/Glossary/Gecko)
+- [Blink, MDN Web Docs glossary](https://developer.mozilla.org/en-US/docs/Glossary/Blink)
+- [Firefox for iOS, Firefox source docs](https://source.firefox.dev/docs/overview/ios.html)
+- [About Tor Browser, Tor Project](https://support.torproject.org/tor-browser/getting-started/about-tor-browser/)
+- [Browser market share worldwide, StatCounter](https://gs.statcounter.com/browser-market-share)
+- [WebDriver BiDi support, Puppeteer docs](https://pptr.dev/webdriver-bidi)
+- [Firefox's new release cadence, Mozilla blog](https://blog.mozilla.org/sumo/2026/08/19/firefox-new-release-cadence-and-what-to-expect/)
+- [Chrome's two-week release cycle, Chrome for Developers](https://developer.chrome.com/blog/chrome-two-week-start)
 - [Camoucat project](https://camoubrowser.com/)
 - [Multilogin release notes](https://multilogin.com/release-notes/)
-- [Gecko, MDN Web Docs glossary](https://developer.mozilla.org/en-US/docs/Glossary/Gecko)
