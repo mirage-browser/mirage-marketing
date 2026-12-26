@@ -21,7 +21,7 @@ author: "Mirage Browser"
 | Donut Browser | Без ліміту, зберігаються локально | Лише керування профілями | Для комерційної роботи потрібен платний тариф |
 | GoLogin | 3 | Ні | До 25 нових профілів на місяць, видалення профілю ліміт не повертає |
 | Incogniton | 10 у перші два місяці, потім 3 | Ні, але MCP-сервер входить | Вивантаження cookies платне |
-| Kameleo | Локально без ліміту, 100 у хмарі | Так | 2 браузери одночасно, 300 хвилин роботи браузера, на місяць чи всього, не вказано |
+| Kameleo | Локально без ліміту, 100 у хмарі | Так | 2 браузери одночасно, 300 хвилин роботи браузера на місяць |
 | MoreLogin | 2 | Так | 2 користувачі |
 | Multilogin | 5, усі в хмарі | Ні | Профілі видаляють після 7 днів поспіль без запусків |
 | Nstbrowser | 500 | Так | 30 запусків на день, кожен наступний платний |
@@ -83,6 +83,7 @@ author: "Mirage Browser"
 - [Ціни, довідка GoLogin](https://support.gologin.com/en/articles/14617029-pricing)
 - [Ціни, Incogniton](https://incogniton.com/pricing/)
 - [Ціни, Kameleo](https://kameleo.io/pricing)
+- [Тарифи, довідка Kameleo](https://help.kameleo.io/article/51-subscription-plans-overview)
 - [Ціни, MoreLogin](https://www.morelogin.com/pricing/)
 - [Ціни, Multilogin](https://multilogin.com/pricing/)
 - [Безкоштовний тариф, довідка Multilogin](https://multilogin.com/help/multilogin-free-plan/)

@@ -12,7 +12,7 @@ author: "Mirage Browser"
 
 ## Why not just one engine?
 
-Each engine closes some doors. A Chromium-based browser runs Chrome extensions and speaks the Chrome DevTools Protocol, so Puppeteer, Selenium and most existing scripts work with it. A Firefox-based browser can be changed deeply from open source and stands apart from the crowd of Chromium browsers. A product with one engine asks its users to give up one of these. A side-by-side table is in [Firefox or Chromium core in an antidetect browser](/blog/firefox-vs-chromium-core/).
+Each engine closes some doors. A Chromium-based browser runs Chrome extensions and speaks the Chrome DevTools Protocol, so Puppeteer, Selenium and most existing scripts work with it. A Firefox-based browser can be changed deeply from open source and stands apart from the crowd of Chromium browsers. A product with one engine asks its users to give up one of these. A side-by-side table is in [Firefox or Chromium core in an antidetect browser](/blog/firefox-vs-chromium-core/). Which products offer Firefox today is in [Firefox-based antidetect browsers](/blog/firefox-based-antidetect-browsers/).
 
 ## What is the same on both cores in Mirage?
 
