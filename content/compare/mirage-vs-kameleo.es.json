@@ -18,5 +18,5 @@
     "Quieres perfiles en la nube que el proveedor no pueda leer. Mirage los cifra en tu dispositivo y sus servidores no guardan claves.",
     "Conectas agentes de IA. Mirage tiene un servidor MCP integrado en todos los planes, con una política por perfil: sitios permitidos, acciones que piden tu aprobación, contraseñas guardadas ocultas para el agente."
   ],
-  "migration": "Todavía no con un importador. Mirage tiene importadores para Dolphin Anty, AdsPower, Multilogin, GoLogin y Octo Browser. Desde Kameleo puedes recrear perfiles en bloque a partir de una lista CSV, TXT o XLSX con nombres, proxies y notas, e importar cookies exportadas como JSON o archivos Netscape. Cada perfil recibe una nueva huella de dispositivo, así que los sitios pueden pedirte que inicies sesión de nuevo."
+  "migration": "Todavía no con un importador. Mirage tiene importadores solo para Dolphin Anty y AdsPower. Desde Kameleo puedes recrear perfiles en bloque a partir de una lista CSV, TXT o XLSX con nombres, proxies y notas, e importar cookies exportadas como JSON o archivos Netscape. Cada perfil recibe una nueva huella de dispositivo, así que los sitios pueden pedirte que inicies sesión de nuevo."
 }

@@ -18,5 +18,5 @@
     "Quieres saber con certeza quién tiene las claves. AdsPower también dice que cifra los datos sincronizados, así que pregunta quién puede descifrarlos. Mirage cifra los perfiles en la nube en tu dispositivo y sus servidores no guardan claves.",
     "Conectas agentes de IA y quieres empezar en el plan gratuito. AdsPower también tiene un servidor MCP. Mirage incluye el suyo en todos los planes, con una política por perfil: sitios permitidos, acciones que piden tu aprobación, contraseñas guardadas ocultas para el agente."
   ],
-  "migration": "Sí. Exporta los perfiles en AdsPower a Excel con las columnas de cookies y proxy, y elige el archivo en Mirage. Se leen XLSX, CSV y la plantilla TXT de AdsPower. Pasan los nombres, notas, grupos, páginas de inicio, el sistema operativo, proxies, cookies y el usuario del sitio con su contraseña y su clave 2FA. Mirage guarda esos accesos cifrados en tu ordenador, y la vista previa cuenta lo que se queda atrás."
+  "migration": "Sí. Exporta los perfiles en AdsPower a Excel con las columnas de cookies y proxy, y elige el archivo en Mirage. Se leen XLSX, CSV y la plantilla TXT de AdsPower. Pasan los nombres, notas, grupos, páginas de inicio, el sistema operativo, proxies y cookies. Las contraseñas y claves 2FA no se guardan, y la vista previa cuenta lo que se queda atrás."
 }

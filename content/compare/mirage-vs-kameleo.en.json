@@ -18,5 +18,5 @@
     "You want cloud profiles that the vendor cannot read. Mirage encrypts them on your device and its servers hold no keys.",
     "You connect AI agents. Mirage has a built-in MCP server on every plan, with a policy per profile: allowed sites, actions that need your approval, saved passwords hidden from the agent."
   ],
-  "migration": "Not with an importer yet. Mirage has importers for Dolphin Anty, AdsPower, Multilogin, GoLogin and Octo Browser. From Kameleo you can recreate profiles in bulk from a CSV, TXT or XLSX list with names, proxies and notes, and import cookies exported as JSON or Netscape files. Each profile gets a new device fingerprint, so sites may ask you to sign in again."
+  "migration": "Not with an importer yet. Mirage has importers for Dolphin Anty and AdsPower only. From Kameleo you can recreate profiles in bulk from a CSV, TXT or XLSX list with names, proxies and notes, and import cookies exported as JSON or Netscape files. Each profile gets a new device fingerprint, so sites may ask you to sign in again."
 }

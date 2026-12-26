@@ -20,5 +20,5 @@
     "Você quer ter certeza de quem guarda as chaves. O Multilogin também diz que criptografa os dados sincronizados, então pergunte quem pode decifrá-los. O Mirage criptografa os perfis na nuvem no seu dispositivo e seus servidores não guardam chaves.",
     "Você conecta agentes de IA. O Mirage tem um servidor MCP embutido em todos os planos, com uma política por perfil: sites permitidos, ações que pedem sua aprovação, senhas salvas ocultas do agente."
   ],
-  "migration": "Sim. Cole um token de API do Multilogin no Mirage e confira a prévia antes de criar qualquer coisa. Nomes, notas, pastas, tags, o sistema operacional, páginas iniciais e seus próprios proxies são levados, até 1.000 perfis de uma vez. O token vai só para o Multilogin, é usado uma vez e não é guardado. Os cookies não fazem parte dessa API: exporte-os no Multilogin e solte os arquivos sobre os perfis. Cada perfil recebe uma nova impressão digital de dispositivo, então os sites podem pedir login de novo."
+  "migration": "Ainda não com um importador. O Mirage tem importadores só para Dolphin Anty e AdsPower. Do Multilogin você pode recriar perfis em massa a partir de uma lista CSV, TXT ou XLSX com nomes, proxies e notas, e importar cookies exportados como JSON ou arquivos Netscape. Cada perfil recebe uma nova impressão digital de dispositivo, então os sites podem pedir login de novo."
 }

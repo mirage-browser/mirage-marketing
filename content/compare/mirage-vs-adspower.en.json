@@ -18,5 +18,5 @@
     "You want to be sure who holds the keys. AdsPower also says that it encrypts synced data, so ask who can decrypt it. Mirage encrypts cloud profiles on your device and its servers hold no keys.",
     "You connect AI agents and want the free plan to cover it. AdsPower has an MCP server too. Mirage includes its own on every plan, with a policy per profile: allowed sites, actions that need your approval, saved passwords hidden from the agent."
   ],
-  "migration": "Yes. Export the profiles in AdsPower to Excel with cookies and proxy columns, then pick the file in Mirage. XLSX, CSV and the AdsPower TXT template are read. Names, notes, groups, start pages, the OS, proxies, cookies and the site login with its password and 2FA key come across. Mirage keeps the logins encrypted on your computer, and the preview counts what stays behind."
+  "migration": "Yes. Export the profiles in AdsPower to Excel with cookies and proxy columns, then pick the file in Mirage. XLSX, CSV and the AdsPower TXT template are read. Names, notes, groups, start pages, the OS, proxies and cookies come across. Passwords and 2FA keys are not stored, and the preview counts what stays behind."
 }

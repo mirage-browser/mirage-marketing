@@ -41,6 +41,7 @@ const en = {
     classes: "Actions",
     decisions: { allow: "Allow", ask: "Ask", deny: "Deny" },
     classNames: { SEND: "Send messages", DOWNLOAD: "Download files", SPEND: "Payments" },
+    always: "always asks",
     steps: [
       "Read shop.example/orders",
       "Click “Track order” on shop.example",
@@ -51,7 +52,7 @@ const en = {
     ],
     result: "What the agent gets",
     outcome: { allow: "Allowed", ask: "Asks you first", deny: "Denied" },
-    note: "By default payments, typing passwords and granting access wait for your approval, one step at a time. The agent never sees saved passwords.",
+    note: "Payments, saved passwords and granting access always need your approval, whatever the policy says. The agent never sees passwords.",
   },
 };
 
@@ -93,6 +94,7 @@ const ru: DemoStrings = {
     classes: "Действия",
     decisions: { allow: "Разрешить", ask: "Спросить", deny: "Запретить" },
     classNames: { SEND: "Отправка сообщений", DOWNLOAD: "Скачивание файлов", SPEND: "Платежи" },
+    always: "всегда спрашивает",
     steps: [
       "Прочитать shop.example/orders",
       "Нажать «Отследить заказ» на shop.example",
@@ -103,7 +105,7 @@ const ru: DemoStrings = {
     ],
     result: "Что получит агент",
     outcome: { allow: "Разрешено", ask: "Сначала спросит вас", deny: "Запрещено" },
-    note: "По умолчанию платежи, ввод паролей и выдача доступа ждут вашего подтверждения, каждый шаг отдельно. Сохранённых паролей агент не видит.",
+    note: "Платежи, сохранённые пароли и выдача доступа всегда требуют вашего подтверждения, что бы ни было в политике. Паролей агент не видит.",
   },
 };
 

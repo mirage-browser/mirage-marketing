@@ -105,7 +105,7 @@ export const ES_LANDING: Pick<LandingStrings, "nav" | "tour"> = {
       },
       agents: {
         title: "Agentes de IA",
-        text: "Los agentes de IA solo usan perfiles con una política, y los pagos, las contraseñas y la concesión de acceso te esperan por defecto.",
+        text: "Los agentes de IA solo usan perfiles con una política, y los pagos, las contraseñas y la concesión de acceso siempre te esperan.",
       },
     },
     rows: [
@@ -127,7 +127,7 @@ export const ES_LANDING: Pick<LandingStrings, "nav" | "tour"> = {
       },
       {
         title: "Agentes de IA con tus reglas",
-        text: "Claude, Cursor y otros clientes MCP solo trabajan en los perfiles que permitiste. Gastar dinero, escribir contraseñas y conceder acceso esperan tu respuesta por defecto.",
+        text: "Claude, Cursor y otros clientes MCP solo trabajan en los perfiles que permitiste. Gastar dinero, escribir contraseñas y conceder acceso siempre esperan tu respuesta.",
       },
       {
         title: "Una acción para muchos perfiles",
@@ -301,6 +301,7 @@ export const ES_DEMOS: DemoStrings = {
     classes: "Acciones",
     decisions: { allow: "Permitir", ask: "Preguntar", deny: "Denegar" },
     classNames: { SEND: "Enviar mensajes", DOWNLOAD: "Descargar archivos", SPEND: "Pagos" },
+    always: "siempre pregunta",
     steps: [
       "Leer shop.example/orders",
       "Pulsar “Seguir pedido” en shop.example",
@@ -311,7 +312,7 @@ export const ES_DEMOS: DemoStrings = {
     ],
     result: "Qué obtiene el agente",
     outcome: { allow: "Permitido", ask: "Le pregunta antes", deny: "Denegado" },
-    note: "Por defecto, los pagos, la escritura de contraseñas y la concesión de acceso esperan su aprobación, paso a paso. El agente nunca ve contraseñas guardadas.",
+    note: "Los pagos, las contraseñas guardadas y la concesión de acceso siempre necesitan su aprobación, diga lo que diga la política. El agente nunca ve contraseñas.",
   },
 };
 
@@ -342,7 +343,7 @@ export const ES_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
       },
       {
         title: "Agentes de IA con límites",
-        text: "Conecta agentes por MCP con una política por perfil: sitios permitidos, acciones que necesitan tu aprobación y contraseñas guardadas ocultas para el agente.",
+        text: "Conecta agentes por MCP con una política por perfil: sitios permitidos, acciones que necesitan tu aprobación y ningún acceso a contraseñas.",
       },
       {
         title: "Sincronizador a nivel de motor",
@@ -640,14 +641,17 @@ export const ES_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
     title: "Hoja de ruta",
     metaDescription:
       "Qué estamos construyendo en Mirage Browser y qué viene después. Vota las funciones que necesitas primero.",
-    lead: "Lo que construimos ahora, lo que llega con la alfa, la beta y la 1.0, y lo que estamos valorando. Vota lo que necesitas primero: cambia nuestro orden de trabajo.",
+    lead: "Lo que ya está hecho, en lo que trabajamos ahora y lo que estamos valorando. La etiqueta de cada tarjeta indica para qué versión está prevista la función. Vota lo que necesitas primero: cambia nuestro orden de trabajo.",
     statuses: {
+      built: "Listo",
       in_progress: "En curso",
       planned: "Planificado",
       considering: "En estudio",
       shipped: "Lanzado",
     },
     stages: { alpha: "Alfa", beta: "Beta", v1: "1.0", later: "Más adelante" },
+    builtNote:
+      "El trabajo está terminado, pero aún no hay descarga pública. Cada función estará disponible, como muy tarde, con la versión de su etiqueta.",
     shippedEmpty: "Aún no hay nada aquí: las primeras funciones llegan con la alfa cerrada.",
     vote: "Votar",
     voted: "Votado",

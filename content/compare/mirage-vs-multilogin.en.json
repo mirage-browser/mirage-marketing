@@ -20,5 +20,5 @@
     "You want to be sure who holds the keys. Multilogin also says that it encrypts synced data, so ask who can decrypt it. Mirage encrypts cloud profiles on your device and its servers hold no keys.",
     "You connect AI agents. Mirage has a built-in MCP server on every plan, with a policy per profile: allowed sites, actions that need your approval, saved passwords hidden from the agent."
   ],
-  "migration": "Yes. Paste a Multilogin API token in Mirage and check the preview before anything is created. Names, notes, folders, tags, the OS, start pages and your own proxies come across, up to 1,000 profiles in one go. The token goes only to Multilogin, is used once and is not kept. Cookies are not part of its API: export them in Multilogin and drop the files on the profiles. Each profile gets a new device fingerprint, so sites may ask you to sign in again."
+  "migration": "Not with an importer yet. Mirage has importers for Dolphin Anty and AdsPower only. From Multilogin you can recreate profiles in bulk from a CSV, TXT or XLSX list with names, proxies and notes, and import cookies exported as JSON or Netscape files. Each profile gets a new device fingerprint, so sites may ask you to sign in again."
 }

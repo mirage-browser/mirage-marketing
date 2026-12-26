@@ -9,7 +9,7 @@
   "chooseThem": [
     "Tu trabajo depende de un navegador basado en Chromium o de extensiones de Chrome. El primer núcleo de Mirage está basado en Firefox.",
     "Necesitas un navegador que puedas descargar hoy. Mirage sigue en desarrollo: la alfa cerrada aún no ha empezado.",
-    "Los sitios ya conocen tus perfiles con huellas de Chromium. Un perfil migrado recibe un nuevo dispositivo basado en Firefox, y los sitios pueden pedirte que confirmes que eres tú.",
+    "Quieres mudarte sin reconstruir nada. Mirage todavía no tiene importador de GoLogin.",
     "Pagas por año y trabajas solo. El descuento anual de GoLogin es del 50%, y su plan de entrada empieza por debajo de Mirage Pro."
   ],
   "chooseMirage": [
@@ -18,5 +18,5 @@
     "Quieres saber con certeza quién tiene las claves. GoLogin también dice que cifra los datos sincronizados, así que pregunta quién puede descifrarlos. Mirage cifra los perfiles en la nube en tu dispositivo y sus servidores no guardan claves.",
     "Conectas agentes de IA y quieres empezar en el plan gratuito. GoLogin también tiene un servidor MCP. Mirage incluye el suyo en todos los planes, con una política por perfil: sitios permitidos, acciones que piden tu aprobación, contraseñas guardadas ocultas para el agente."
   ],
-  "migration": "Sí. Pega un token de API de GoLogin en Mirage y revisa la vista previa antes de crear nada. Pasan los nombres, notas, carpetas, etiquetas, el sistema operativo, las páginas de inicio y tus propios proxies, hasta 1000 perfiles de una vez. El token va solo a GoLogin, se usa una vez y no se guarda. Las cookies también pasan. GoLogin da acceso a la API en los planes de pago. Cada perfil recibe una nueva huella de dispositivo, así que los sitios pueden pedirte que inicies sesión de nuevo."
+  "migration": "Todavía no con un importador. Mirage tiene importadores solo para Dolphin Anty y AdsPower. Desde GoLogin puedes recrear perfiles en bloque a partir de una lista CSV, TXT o XLSX con nombres, proxies y notas, e importar cookies exportadas como JSON o archivos Netscape. Cada perfil recibe una nueva huella de dispositivo, así que los sitios pueden pedirte que inicies sesión de nuevo."
 }

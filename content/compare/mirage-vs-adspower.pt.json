@@ -18,5 +18,5 @@
     "Você quer ter certeza de quem guarda as chaves. O AdsPower também diz que criptografa os dados sincronizados, então pergunte quem pode decifrá-los. O Mirage criptografa os perfis na nuvem no seu dispositivo e seus servidores não guardam chaves.",
     "Você conecta agentes de IA e quer começar no plano gratuito. O AdsPower também tem um servidor MCP. O Mirage inclui o dele em todos os planos, com uma política por perfil: sites permitidos, ações que pedem sua aprovação, senhas salvas ocultas do agente."
   ],
-  "migration": "Sim. Exporte os perfis no AdsPower para Excel com as colunas de cookies e proxy e escolha o arquivo no Mirage. XLSX, CSV e o modelo TXT do AdsPower são lidos. Nomes, notas, grupos, páginas iniciais, o sistema operacional, proxies, cookies e o login do site com a senha e a chave 2FA são levados. O Mirage guarda os logins criptografados no seu computador, e a prévia conta o que fica para trás."
+  "migration": "Sim. Exporte os perfis no AdsPower para Excel com as colunas de cookies e proxy e escolha o arquivo no Mirage. XLSX, CSV e o modelo TXT do AdsPower são lidos. Nomes, notas, grupos, páginas iniciais, o sistema operacional, proxies e cookies são levados. Senhas e chaves 2FA não são armazenadas, e a prévia conta o que fica para trás."
 }

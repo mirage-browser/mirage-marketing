@@ -9,7 +9,7 @@
   "chooseThem": [
     "Tu trabajo depende de un navegador basado en Chromium o de extensiones de Chrome. El primer núcleo de Mirage está basado en Firefox.",
     "Necesitas un navegador que puedas descargar hoy. Mirage sigue en desarrollo: la alfa cerrada aún no ha empezado.",
-    "Los sitios ya conocen tus perfiles con huellas de Chromium. Un perfil migrado recibe un nuevo dispositivo basado en Firefox, y los sitios pueden pedirte que confirmes que eres tú."
+    "Quieres mudarte sin reconstruir nada. Mirage todavía no tiene importador de Octo Browser."
   ],
   "chooseMirage": [
     "Quieres empezar gratis. Mirage Free tiene {free.profiles}. Octo Browser solo tiene planes de pago, y la prueba requiere un código promocional.",
@@ -17,5 +17,5 @@
     "Quieres todos los perfiles en la nube cifrados de extremo a extremo. En Octo Browser es una opción que se activa con una contraseña por perfil. Mirage cifra todos los perfiles en la nube en tu dispositivo y sus servidores no guardan claves.",
     "Conectas agentes de IA. Mirage tiene un servidor MCP integrado en todos los planes, con una política por perfil: sitios permitidos, acciones que piden tu aprobación, contraseñas guardadas ocultas para el agente."
   ],
-  "migration": "Sí. Pega un token de API de Octo Browser en Mirage y revisa la vista previa antes de crear nada. Pasan los nombres, notas, carpetas, etiquetas, el sistema operativo, las páginas de inicio y tus propios proxies, hasta 1000 perfiles de una vez. El token va solo a Octo Browser, se usa una vez y no se guarda. La API requiere el plan Base o superior. Las cookies no forman parte de esa API: expórtalas en Octo Browser y suelta los archivos sobre los perfiles. Cada perfil recibe una nueva huella de dispositivo, así que los sitios pueden pedirte que inicies sesión de nuevo."
+  "migration": "Todavía no con un importador. Mirage tiene importadores solo para Dolphin Anty y AdsPower. Desde Octo Browser puedes recrear perfiles en bloque a partir de una lista CSV, TXT o XLSX con nombres, proxies y notas, e importar cookies exportadas como JSON o archivos Netscape. Cada perfil recibe una nueva huella de dispositivo, así que los sitios pueden pedirte que inicies sesión de nuevo."
 }

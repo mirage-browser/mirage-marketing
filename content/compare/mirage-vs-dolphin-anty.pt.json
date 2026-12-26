@@ -18,5 +18,5 @@
     "Você automatiza com scripts. O Mirage responde aos endpoints da API local do Dolphin Anty que os scripts usam, então um script existente precisa de um novo endereço, um novo token e uma linha alterada para o Playwright.",
     "Você conecta agentes de IA e quer começar no plano gratuito. O Dolphin Anty também tem um servidor MCP. O Mirage inclui o dele em todos os planos, com uma política por perfil: sites permitidos, ações que pedem sua aprovação, senhas salvas ocultas do agente."
   ],
-  "migration": "Sim. O Mirage lê os perfis do Dolphin Anty pela Dolphin API com um token que você cria, e mostra uma prévia antes de criar qualquer coisa. Nomes, tags, notas, status, o sistema operacional, páginas iniciais, proxies e o login do site com a senha são levados. Os cookies são exportados no Dolphin Anty e importados à parte. Cada perfil recebe uma nova impressão digital de dispositivo porque os motores são diferentes."
+  "migration": "Sim. O Mirage lê os perfis do Dolphin Anty pela Dolphin API com um token que você cria, e mostra uma prévia antes de criar qualquer coisa. Nomes, tags, notas, status, o sistema operacional, páginas iniciais e proxies são levados. Os cookies são exportados no Dolphin Anty e importados à parte. Cada perfil recebe uma nova impressão digital de dispositivo porque os motores são diferentes."
 }
