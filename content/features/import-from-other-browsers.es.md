@@ -3,7 +3,7 @@ slug: "import-from-other-browsers"
 title: "¿Cómo mover perfiles y scripts desde Dolphin Anty o AdsPower?"
 description: "Mirage importa perfiles de Dolphin Anty y AdsPower con proxies, cookies, carpetas, etiquetas y notas, muestra qué cambia antes de crear nada y ejecuta scripts de Dolphin Anty casi sin cambios."
 answer: "Abre la migración en Mirage, elige Dolphin Anty o AdsPower y dale el archivo de exportación de AdsPower o un token de Dolphin. Antes de crear nada ves cuántos perfiles pasan, qué cambia y qué se queda fuera. Proxies, cookies, carpetas, etiquetas y notas pasan, cada perfil recibe un dispositivo coherente nuevo, y un botón deshace la migración."
-updated: "2026-12-05"
+updated: "2026-12-26"
 order: 18
 demo: "import"
 ---
@@ -20,11 +20,13 @@ demo: "import"
 
 Mirage envía el token solo a la API de Dolphin, lo usa una vez y no lo guarda. Las cookies no forman parte de esa API: expórtalas en Dolphin y suelta los archivos sobre los perfiles en Mirage.
 
+Multilogin, GoLogin y Octo Browser funcionan igual, con un token suyo: consulta la [guía de migración](/docs/guides/migration/).
+
 ## ¿Qué pasa y qué no?
 
 | Pasa | Se queda fuera |
 |---|---|
-| Nombre, notas, carpeta o grupo, etiquetas, estado | Contraseñas de cuentas y claves 2FA |
+| Nombre, notas, carpeta o grupo, etiquetas, estado, usuario del sitio con su contraseña | Claves 2FA que no son un secreto base32 |
 | Páginas de inicio | Proxies rotativos gestionados por el proveedor, túneles SSH |
 | Proxy con usuario, contraseña y enlace de cambio de IP | Dispositivos Android e iOS, que pasan a ser de escritorio |
 | Cookies (archivo de AdsPower o archivos de cookies de Dolphin) | Zona horaria o idioma fijos, que ahora siguen al proxy |

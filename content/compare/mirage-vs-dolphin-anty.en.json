@@ -1,7 +1,7 @@
 {
   "kind": "vs",
   "competitor": "dolphin-anty",
-  "updated": "2026-12-05",
+  "updated": "2026-12-26",
   "title": "Mirage vs Dolphin Anty",
   "seoTitle": "Mirage vs Dolphin Anty (2026): prices, engine, free plan",
   "description": "Mirage Browser and Dolphin Anty compared: engine, free plan, team seats, API and prices read from the public pricing page on a stated date.",
@@ -16,7 +16,7 @@
     "You do not want to pay for every teammate. Mirage includes {team.members} on Team and {agency.members#} on Agency.",
     "You want cloud profiles that the vendor cannot read. Mirage encrypts them on your device and its servers hold no keys.",
     "You automate with scripts. Mirage answers the Dolphin Anty local API endpoints that scripts use, so an existing script needs a new address, a new token and one changed line for Playwright.",
-    "You connect AI agents. Mirage has an MCP server with a policy per profile: allowed sites, actions that need your approval, no access to passwords."
+    "You connect AI agents and want the free plan to cover it. Dolphin Anty has an MCP server too. Mirage includes its own on every plan, with a policy per profile: allowed sites, actions that need your approval, saved passwords hidden from the agent."
   ],
-  "migration": "Yes. Mirage reads Dolphin Anty profiles through the Dolphin API with a token you create, and shows a preview before anything is created. Names, tags, notes, statuses, the OS, start pages and proxies come across. Cookies are exported in Dolphin Anty and imported separately. Each profile gets a new device fingerprint because the engines differ."
+  "migration": "Yes. Mirage reads Dolphin Anty profiles through the Dolphin API with a token you create, and shows a preview before anything is created. Names, tags, notes, statuses, the OS, start pages, proxies and the site login with its password come across. Cookies are exported in Dolphin Anty and imported separately. Each profile gets a new device fingerprint because the engines differ."
 }

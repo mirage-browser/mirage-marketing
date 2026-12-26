@@ -5,7 +5,7 @@ seoTitle: "Migrar perfiles de navegador de Chromium a Firefox"
 description: "Qué se transfiere sin pérdidas al mover perfiles de navegadores Chromium a Firefox, qué debe cambiar y cómo probar extensiones y scripts con seguridad."
 answer: "Nombres, carpetas, etiquetas, notas, páginas de inicio, proxies y cookies pasan sin pérdidas de Chromium a un núcleo Firefox. Las huellas de dispositivo, las extensiones de Chrome y los scripts de Puppeteer o Selenium no pasan tal cual: cada perfil recibe un dispositivo coherente para Firefox, complementos Firefox y conexión vía Playwright."
 published: "2026-12-09"
-updated: "2026-12-09"
+updated: "2026-12-26"
 tags: ["engine", "choosing"]
 author: "Mirage Browser"
 ---
@@ -35,7 +35,7 @@ Por eso cada perfil migrado recibe un dispositivo nuevo y coherente del mismo si
 
 Las extensiones de Chrome Web Store no funcionan en Firefox. Se sustituyen por complementos equivalentes de Firefox (archivos `.xpi` o del catálogo Mozilla Add-ons) dentro del nuevo entorno. Si tu flujo depende de una extensión interna de Chrome sin versión para Firefox, mantenlo en Chromium hasta que exista versión Firefox o haya un núcleo Chromium disponible.
 
-Las contraseñas guardadas y las claves 2FA integradas tampoco pasan durante la importación. Añádelas de nuevo al gestor de contraseñas del perfil en ejecución tras comprobar que la sesión trasladada funciona.
+Los usuarios y contraseñas de los sitios pasan desde AdsPower y Dolphin Anty, y también la clave 2FA de una exportación de AdsPower cuando es un secreto base32. Mirage los guarda cifrados en tu ordenador. Conserva las demás claves 2FA en tu app de autenticación.
 
 ## ¿En qué se diferencian los scripts de Puppeteer y Selenium frente a Playwright?
 

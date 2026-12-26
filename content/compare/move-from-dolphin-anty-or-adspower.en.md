@@ -2,8 +2,8 @@
 slug: "move-from-dolphin-anty-or-adspower"
 title: "How to move from Dolphin Anty or AdsPower to Mirage"
 description: "What the Mirage importer carries over from Dolphin Anty and AdsPower, what changes for your profiles and what you set up again."
-answer: "Mirage imports profiles from Dolphin Anty through the Dolphin API and from AdsPower through an Excel export. Names, notes, folders or tags, start pages and proxies come across, and you see a preview before anything is created. Each profile gets a new device fingerprint, because Mirage runs a Firefox-based core. Passwords and 2FA keys are not moved."
-updated: "2026-12-05"
+answer: "Mirage imports profiles from Dolphin Anty through the Dolphin API and from AdsPower through an Excel export. Names, notes, folders or tags, start pages and proxies come across, and you see a preview before anything is created. Each profile gets a new device fingerprint, because Mirage runs a Firefox-based core. Site logins and passwords move too."
+updated: "2026-12-26"
 ---
 
 ## What comes across?
@@ -16,7 +16,8 @@ updated: "2026-12-05"
 | Start pages | Yes | Yes |
 | Proxy with login, password and change-IP link | Yes | Yes |
 | Cookies | Exported in Dolphin Anty and imported separately | Yes, if you tick cookies in the export |
-| Passwords and 2FA keys | No | No |
+| Site login and password | Yes | Yes |
+| 2FA key | No | Yes, a base32 secret |
 | Device fingerprint | No, a new one is generated | No, a new one is generated |
 
 ## What changes for a moved profile?
@@ -29,7 +30,7 @@ Sites may notice the new browser and ask you to sign in again or confirm it is y
 
 The preview counts each of these before you import:
 
-- account passwords and 2FA keys, which you add to the running profile under Saved passwords;
+- 2FA keys that are not a base32 secret, which you keep in your authenticator app;
 - rotating proxies managed by a provider and SSH tunnels;
 - AdsPower proxies that are given only by their number in the AdsPower proxy list;
 - cookies cut off by the Excel cell limit, which you export separately;
@@ -61,6 +62,6 @@ Scripts written for the Dolphin Anty local API can run against Mirage: you chang
 
 ## What about GoLogin, Multilogin and Octo Browser?
 
-There is no importer for them yet. You can recreate profiles in bulk from a CSV, TXT or XLSX list and import cookies from JSON or Netscape files.
+Mirage reads their profiles too, with an API token you paste. It sends the token only to that service, uses it once and does not keep it. GoLogin gives API access on paid plans, and Octo Browser from the Base plan. Cookies come across from GoLogin. From Multilogin and Octo Browser you export them and drop the files on the profiles.
 
 The full steps are in the guide [Move from Dolphin Anty or AdsPower](/docs/guides/migration/). Compare the products first: [Mirage vs Dolphin Anty](/compare/mirage-vs-dolphin-anty/), [Mirage vs AdsPower](/compare/mirage-vs-adspower/).

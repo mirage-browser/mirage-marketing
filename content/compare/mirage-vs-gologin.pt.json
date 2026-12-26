@@ -1,22 +1,22 @@
 {
   "kind": "vs",
   "competitor": "gologin",
-  "updated": "2026-12-05",
+  "updated": "2026-12-26",
   "title": "Mirage vs GoLogin",
   "seoTitle": "Mirage vs GoLogin (2026): preços, motor, plano grátis",
   "description": "Mirage Browser e GoLogin comparados: motor, plano gratuito, acesso da equipe, API e preços lidos na página pública de preços numa data informada.",
-  "answer": "O GoLogin é um navegador antidetect estabelecido baseado no Chromium, com preço de entrada baixo e downloads públicos. O Mirage é um recém-chegado baseado no Firefox, em desenvolvimento, com perfis na nuvem criptografados de ponta a ponta e assentos e API no plano gratuito. GoLogin se precisa de Chromium hoje, Mirage se trabalha em equipe desde o início.",
+  "answer": "O GoLogin é um navegador antidetect estabelecido baseado no Chromium, com preço de entrada baixo e downloads públicos. O Mirage é um recém-chegado baseado no Firefox, em desenvolvimento, com perfis na nuvem criptografados de ponta a ponta e API e MCP no plano gratuito. GoLogin se precisa de Chromium hoje, Mirage se quer assentos incluídos no preço do plano.",
   "chooseThem": [
     "Seu trabalho depende de um navegador baseado no Chromium ou de extensões do Chrome. O primeiro núcleo do Mirage é baseado no Firefox.",
     "Você precisa de um navegador que possa baixar hoje. O Mirage ainda está em desenvolvimento: a alfa fechada não começou.",
-    "Você quer migrar sem reconstruir. O Mirage ainda não tem importador do GoLogin.",
+    "Os sites já conhecem seus perfis com impressões digitais do Chromium. Um perfil migrado recebe um novo dispositivo baseado no Firefox, e os sites podem pedir que você confirme que é você.",
     "Você paga por ano e trabalha sozinho. O desconto anual do GoLogin é de 50%, e o plano de entrada dele começa abaixo do Mirage Pro."
   ],
   "chooseMirage": [
-    "Vocês são uma equipe com orçamento pequeno. O Mirage inclui {team.members} no Team por $29 por mês. A tabela de preços do GoLogin lista membro de equipe a partir do plano Business, de $99 por mês.",
+    "Vocês são uma equipe com orçamento pequeno. O Mirage inclui {team.members} no Team por $29 por mês. O GoLogin vende assentos à parte, a partir de $10 por mês cada, e o plano de 100 perfis com dois colegas sai por cerca de $59.",
     "Você quer a API antes de pagar. O Mirage Free inclui a Local API e o servidor MCP. O plano gratuito do GoLogin não tem REST API.",
-    "Você quer perfis na nuvem que o fornecedor não consegue ler. O Mirage os criptografa no seu dispositivo e seus servidores não guardam chaves.",
-    "Você conecta agentes de IA. O Mirage tem um servidor MCP com uma política por perfil: sites permitidos, ações que pedem sua aprovação, sem acesso a senhas."
+    "Você quer ter certeza de quem guarda as chaves. O GoLogin também diz que criptografa os dados sincronizados, então pergunte quem pode decifrá-los. O Mirage criptografa os perfis na nuvem no seu dispositivo e seus servidores não guardam chaves.",
+    "Você conecta agentes de IA e quer começar no plano gratuito. O GoLogin também tem um servidor MCP. O Mirage inclui o dele em todos os planos, com uma política por perfil: sites permitidos, ações que pedem sua aprovação, senhas salvas ocultas do agente."
   ],
-  "migration": "Ainda não com um importador. O Mirage tem importadores só para Dolphin Anty e AdsPower. Do GoLogin você pode recriar perfis em massa a partir de uma lista CSV, TXT ou XLSX com nomes, proxies e notas, e importar cookies exportados como JSON ou arquivos Netscape. Cada perfil recebe uma nova impressão digital de dispositivo, então os sites podem pedir login de novo."
+  "migration": "Sim. Cole um token de API do GoLogin no Mirage e confira a prévia antes de criar qualquer coisa. Nomes, notas, pastas, tags, o sistema operacional, páginas iniciais e seus próprios proxies são levados, até 1.000 perfis de uma vez. O token vai só para o GoLogin, é usado uma vez e não é guardado. Os cookies também são levados. O GoLogin dá acesso à API nos planos pagos. Cada perfil recebe uma nova impressão digital de dispositivo, então os sites podem pedir login de novo."
 }

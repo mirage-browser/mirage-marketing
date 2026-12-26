@@ -1,22 +1,22 @@
 {
   "kind": "vs",
   "competitor": "gologin",
-  "updated": "2026-12-05",
+  "updated": "2026-12-26",
   "title": "Mirage vs GoLogin",
   "seoTitle": "Mirage vs GoLogin (2026): prices, engine, free plan",
   "description": "Mirage Browser and GoLogin compared: engine, free plan, team access, API and prices read from the public pricing page on a stated date.",
-  "answer": "GoLogin is an established Chromium-based antidetect browser with a low entry price and public downloads. Mirage is a Firefox-based newcomer in development, with end-to-end encrypted cloud profiles and team seats and an API on its free plan. Choose GoLogin if you need Chromium today, and Mirage if you work as a team from the start.",
+  "answer": "GoLogin is an established Chromium-based antidetect browser with a low entry price and public downloads. Mirage is a Firefox-based newcomer in development, with end-to-end encrypted cloud profiles and an API and MCP server on its free plan. Choose GoLogin if you need Chromium today, and Mirage if you want seats included in the plan price.",
   "chooseThem": [
     "Your work depends on a Chromium-based browser or on Chrome extensions. Mirage's first core is Firefox-based.",
     "You need a browser you can download today. Mirage is still in development: its closed alpha has not started yet.",
-    "You want to move without rebuilding. Mirage has no GoLogin importer yet.",
+    "Sites already know your profiles with Chromium fingerprints. A moved profile gets a new Firefox-based device, and sites may ask you to confirm it is you.",
     "You pay yearly and work alone. The GoLogin yearly discount is 50%, and its entry plan starts lower than Mirage Pro."
   ],
   "chooseMirage": [
-    "You are a team on a small budget. Mirage includes {team.members} on Team at $29 a month. The GoLogin pricing table lists a team member from the Business plan at $99 a month.",
+    "You are a team on a small budget. Mirage includes {team.members} on Team at $29 a month. GoLogin sells seats on top of a plan, from $10 a month each, so its 100-profile plan with two teammates comes to about $59.",
     "You want the API before you pay. Mirage Free includes the Local API and MCP server. The GoLogin free plan has no REST API.",
-    "You want cloud profiles that the vendor cannot read. Mirage encrypts them on your device and its servers hold no keys.",
-    "You connect AI agents. Mirage has an MCP server with a policy per profile: allowed sites, actions that need your approval, no access to passwords."
+    "You want to be sure who holds the keys. GoLogin also says that it encrypts synced data, so ask who can decrypt it. Mirage encrypts cloud profiles on your device and its servers hold no keys.",
+    "You connect AI agents and want the free plan to cover it. GoLogin has an MCP server too. Mirage includes its own on every plan, with a policy per profile: allowed sites, actions that need your approval, saved passwords hidden from the agent."
   ],
-  "migration": "Not with an importer yet. Mirage has importers for Dolphin Anty and AdsPower only. From GoLogin you can recreate profiles in bulk from a CSV, TXT or XLSX list with names, proxies and notes, and import cookies exported as JSON or Netscape files. Each profile gets a new device fingerprint, so sites may ask you to sign in again."
+  "migration": "Yes. Paste a GoLogin API token in Mirage and check the preview before anything is created. Names, notes, folders, tags, the OS, start pages and your own proxies come across, up to 1,000 profiles in one go. The token goes only to GoLogin, is used once and is not kept. Cookies come across as well. GoLogin gives API access on paid plans. Each profile gets a new device fingerprint, so sites may ask you to sign in again."
 }

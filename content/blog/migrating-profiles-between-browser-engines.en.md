@@ -5,7 +5,7 @@ seoTitle: "Moving browser profiles from Chromium to Firefox"
 description: "What transfers cleanly when moving profiles from Chromium browsers to Firefox, what must change, and how to test scripts and extensions safely."
 answer: "Names, folders, tags, notes, start pages, proxies and cookies transfer cleanly from Chromium browsers to a Firefox-based core. Device fingerprints, Chrome extensions and Puppeteer or Selenium scripts do not transfer as-is: each profile gets a new Firefox-consistent device, Firefox add-ons replace Chrome extensions, and automation connects through Playwright."
 published: "2026-12-09"
-updated: "2026-12-09"
+updated: "2026-12-26"
 tags: ["engine", "choosing"]
 author: "Mirage Browser"
 ---
@@ -35,7 +35,7 @@ Instead, every moved profile receives a new, consistent device profile of the sa
 
 Chrome Web Store extensions do not run in Firefox. You install the equivalent Firefox add-ons (`.xpi` packages or Mozilla Add-ons listings) inside the new environment. If your workflow relies on a custom internal Chrome extension with no Firefox build, keep that workflow on Chromium until a Firefox version exists or a Chromium core is available.
 
-Saved account passwords and built-in 2FA secrets also stay behind during profile imports. Add them back into the running profile's password manager once you verify the moved session works.
+Site logins and passwords come across from AdsPower and Dolphin Anty, and so does the 2FA key from an AdsPower export when it is a base32 secret. Mirage keeps them encrypted on your computer. Keep any other 2FA key in your authenticator app.
 
 ## How do Puppeteer and Selenium scripts differ from Playwright?
 

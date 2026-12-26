@@ -2,8 +2,8 @@
 slug: "ai-agents-mcp"
 title: "How do I let an AI agent work in a browser profile safely?"
 description: "Mirage is an MCP server: connect Claude, Cursor or Codex to your browser profiles, with policies per profile, confirmations for risky steps, a protected mode and a journal of every action."
-answer: "Mirage is itself an MCP server. Connect Claude, Cursor, Codex or another MCP client, and the agent can open a profile, read pages, click and type. Every step is checked against the profile's policy: allowed domains, which risky actions need your approval, and limits. Payments and credentials always wait for you, and every call goes into a journal."
-updated: "2026-12-22"
+answer: "Mirage is itself an MCP server. Connect Claude, Cursor, Codex or another MCP client, and the agent can open a profile, read pages, click and type. Every step is checked against the profile's policy: allowed domains, which risky actions need your approval, and limits. By default payments and credentials wait for you, and every call goes into a journal."
+updated: "2026-12-26"
 order: 8
 demo: "mcp"
 ---

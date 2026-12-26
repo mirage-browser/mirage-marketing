@@ -3,7 +3,7 @@ slug: "ai-agents"
 title: "Un navegador para agentes de IA con perfiles separados"
 description: "Cómo dar a un agente de IA su propio perfil de navegador mediante MCP, con sitios permitidos, aprobación para pasos arriesgados y un diario de cada acción."
 answer: "Mirage Browser da a un agente de IA un perfil de navegador real con su servidor MCP integrado. Cada perfil tiene sus propias cookies, proxy y huella, y una política con los sitios permitidos y las acciones que piden tu aprobación. Claude, Cursor, Codex y otros clientes MCP se conectan sin software extra. El agente nunca ve contraseñas guardadas."
-updated: "2026-12-05"
+updated: "2026-12-26"
 ---
 
 ## ¿Por qué un agente de IA necesita su propio perfil de navegador?
@@ -62,4 +62,4 @@ El plan gratuito tiene {free.profiles} e incluye la API y el servidor MCP. Mirag
 
 ## ¿Qué no debo esperar?
 
-Mirage no tiene agente propio: tú aportas el modelo y el cliente. Hasta que la versión headless para servidor llegue con la beta pública, el agente y la app funcionan en el mismo ordenador de escritorio. El agente sigue sujeto a las reglas de los sitios que visita, y tú respondes de lo que hace allí.
+Mirage no pone el modelo. Los agentes externos traen el suyo, y el [asistente](/docs/automation/assistant/) integrado funciona con tu propia clave de API. Hasta que la versión headless para servidor llegue con la beta pública, el agente y la app funcionan en el mismo ordenador de escritorio. El agente sigue sujeto a las reglas de los sitios que visita, y tú respondes de lo que hace allí.

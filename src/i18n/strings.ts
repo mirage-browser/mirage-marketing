@@ -67,7 +67,7 @@ const en = {
       },
       {
         title: "AI agents with guardrails",
-        text: "Connect agents through MCP with a per-profile policy: allowed sites, actions that need your approval, and no access to passwords.",
+        text: "Connect agents through MCP with a per-profile policy: allowed sites, actions that need your approval, and saved passwords hidden from the agent.",
       },
       {
         title: "Synchronizer at engine level",
@@ -676,7 +676,7 @@ const ru: Strings = {
       },
       {
         title: "ИИ-агенты под контролем",
-        text: "Подключайте агентов через MCP с политикой на профиль: разрешённые сайты, действия только с вашего подтверждения, без доступа к паролям.",
+        text: "Подключайте агентов через MCP с политикой на профиль: разрешённые сайты, действия только с вашего подтверждения, сохранённые пароли агенту не видны.",
       },
       {
         title: "Синхронизатор на уровне ядра",

@@ -1,7 +1,7 @@
 {
   "kind": "vs",
   "competitor": "multilogin",
-  "updated": "2026-12-24",
+  "updated": "2026-12-26",
   "title": "Mirage vs Multilogin",
   "seoTitle": "Mirage vs Multilogin (2026): prices, engine, free plan",
   "description": "Mirage Browser and Multilogin compared: Firefox-based profiles, free plan, team seats, API and prices read from the public pricing page on a stated date.",
@@ -9,7 +9,7 @@
   "chooseThem": [
     "Your work depends on a Chromium-based browser or on Chrome extensions. Mirage's first core is Firefox-based.",
     "You need a browser you can download today. Mirage is still in development: its closed alpha has not started yet.",
-    "You want proxy traffic in the plan. Multilogin plans include 1 to 5 GB. Mirage sells no proxies, you bring your own.",
+    "You want proxy traffic in the plan. Multilogin plans include 1 to 10 GB. Mirage sells no proxies, you bring your own.",
     "You have a large team on about 100 profiles. Multilogin Business lists unlimited seats, and at the price its page showed on the check date it can cost less than Mirage Team with extra seats.",
     "You need cloud phones. Multilogin sells them. Mirage has desktop profiles only."
   ],
@@ -17,8 +17,8 @@
     "You need new Firefox-based profiles. The Multilogin 12.19 release notes say Stealthfox profiles can no longer be created or cloned. The Mirage core is Firefox-based.",
     "You want the API on the free plan. Mirage Free includes the Local API and MCP server. The Multilogin pricing page says its free plan has no API access.",
     "You keep many local profiles. Mirage Pro has no limit on them, while the Multilogin price depends on the number of profiles.",
-    "You want cloud profiles that the vendor cannot read. Mirage encrypts them on your device and its servers hold no keys.",
-    "You connect AI agents. Mirage has an MCP server with a policy per profile: allowed sites, actions that need your approval, no access to passwords."
+    "You want to be sure who holds the keys. Multilogin also says that it encrypts synced data, so ask who can decrypt it. Mirage encrypts cloud profiles on your device and its servers hold no keys.",
+    "You connect AI agents. Mirage has a built-in MCP server on every plan, with a policy per profile: allowed sites, actions that need your approval, saved passwords hidden from the agent."
   ],
-  "migration": "Not with an importer yet. Mirage has importers for Dolphin Anty and AdsPower only. From Multilogin you can recreate profiles in bulk from a CSV, TXT or XLSX list with names, proxies and notes, and import cookies exported as JSON or Netscape files. Each profile gets a new device fingerprint, so sites may ask you to sign in again."
+  "migration": "Yes. Paste a Multilogin API token in Mirage and check the preview before anything is created. Names, notes, folders, tags, the OS, start pages and your own proxies come across, up to 1,000 profiles in one go. The token goes only to Multilogin, is used once and is not kept. Cookies are not part of its API: export them in Multilogin and drop the files on the profiles. Each profile gets a new device fingerprint, so sites may ask you to sign in again."
 }
