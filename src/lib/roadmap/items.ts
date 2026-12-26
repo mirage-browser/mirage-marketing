@@ -2,7 +2,8 @@
 // Keep it in step with ROADMAP.md, in words a user understands, without dates we cannot keep.
 import type { Locale } from "../locales.js";
 
-export const ROADMAP_STATUSES = ["in_progress", "planned", "considering", "shipped"] as const;
+// "built" is finished work with no public download yet; it becomes "shipped" once its release opens.
+export const ROADMAP_STATUSES = ["built", "in_progress", "planned", "considering", "shipped"] as const;
 export type RoadmapStatus = (typeof ROADMAP_STATUSES)[number];
 export const ROADMAP_STAGES = ["alpha", "beta", "v1", "later"] as const;
 export type RoadmapStage = (typeof ROADMAP_STAGES)[number];
@@ -18,7 +19,7 @@ export interface RoadmapItem {
 export const ROADMAP_ITEMS: readonly RoadmapItem[] = [
   {
     id: "local-profiles",
-    status: "in_progress",
+    status: "built",
     stage: "alpha",
     title: {
       en: "Local profiles and fingerprints",
@@ -37,7 +38,7 @@ export const ROADMAP_ITEMS: readonly RoadmapItem[] = [
   },
   {
     id: "proxy-manager",
-    status: "in_progress",
+    status: "built",
     stage: "alpha",
     title: {
       en: "Proxy manager",
@@ -56,7 +57,7 @@ export const ROADMAP_ITEMS: readonly RoadmapItem[] = [
   },
   {
     id: "local-api",
-    status: "in_progress",
+    status: "built",
     stage: "alpha",
     title: {
       en: "Local API and Playwright",
@@ -75,7 +76,7 @@ export const ROADMAP_ITEMS: readonly RoadmapItem[] = [
   },
   {
     id: "cloud-sync",
-    status: "planned",
+    status: "built",
     stage: "alpha",
     title: {
       en: "End-to-end encrypted cloud sync",
@@ -94,7 +95,7 @@ export const ROADMAP_ITEMS: readonly RoadmapItem[] = [
   },
   {
     id: "teams",
-    status: "planned",
+    status: "built",
     stage: "alpha",
     title: {
       en: "Teams, roles and profile sharing",
@@ -113,7 +114,7 @@ export const ROADMAP_ITEMS: readonly RoadmapItem[] = [
   },
   {
     id: "mcp-agents",
-    status: "planned",
+    status: "built",
     stage: "beta",
     title: {
       en: "MCP server for AI agents",
@@ -132,7 +133,7 @@ export const ROADMAP_ITEMS: readonly RoadmapItem[] = [
   },
   {
     id: "synchronizer",
-    status: "planned",
+    status: "built",
     stage: "beta",
     title: {
       en: "Window synchronizer",
@@ -151,7 +152,7 @@ export const ROADMAP_ITEMS: readonly RoadmapItem[] = [
   },
   {
     id: "blackbox",
-    status: "planned",
+    status: "built",
     stage: "beta",
     title: {
       en: "Black Box session recorder",
@@ -170,7 +171,7 @@ export const ROADMAP_ITEMS: readonly RoadmapItem[] = [
   },
   {
     id: "migration-dolphin",
-    status: "in_progress",
+    status: "built",
     stage: "beta",
     title: {
       en: "Move from Dolphin Anty and AdsPower",
@@ -189,26 +190,26 @@ export const ROADMAP_ITEMS: readonly RoadmapItem[] = [
   },
   {
     id: "payments",
-    status: "planned",
+    status: "in_progress",
     stage: "beta",
     title: {
-      en: "Paid plans by card and crypto",
-      ru: "Оплата картой и криптовалютой",
-      uk: "Платні тарифи карткою і криптовалютою",
-      pt: "Planos pagos com cartão e cripto",
-      es: "Planes de pago con tarjeta y cripto",
+      en: "Paid plans",
+      ru: "Платные тарифы",
+      uk: "Платні тарифи",
+      pt: "Planos pagos",
+      es: "Planes de pago",
     },
     summary: {
-      en: "Pro, Team and Agency plans with card payments and crypto; an email is all you need to sign up.",
-      ru: "Тарифы Pro, Team и Agency, оплата картой и криптовалютой; для регистрации достаточно почты.",
-      uk: "Тарифи Pro, Team і Agency з оплатою карткою і криптовалютою; для реєстрації достатньо email.",
-      pt: "Planos Pro, Team e Agency com pagamento por cartão e cripto; basta um email para se cadastrar.",
-      es: "Planes Pro, Team y Agency con pago con tarjeta y cripto; solo necesitas un email para registrarte.",
+      en: "Pro, Team and Agency plans, paid in crypto first. Card payments come later. An email is all you need to sign up.",
+      ru: "Тарифы Pro, Team и Agency: сначала оплата криптовалютой, оплата картой появится позже. Для регистрации достаточно почты.",
+      uk: "Тарифи Pro, Team і Agency: спочатку оплата криптовалютою, оплата карткою з’явиться пізніше. Для реєстрації достатньо email.",
+      pt: "Planos Pro, Team e Agency, primeiro com pagamento em cripto. O pagamento com cartão vem depois. Basta um email para se cadastrar.",
+      es: "Planes Pro, Team y Agency, primero con pago en cripto. El pago con tarjeta llegará más adelante. Solo necesitas un email para registrarte.",
     },
   },
   {
     id: "signed-builds",
-    status: "planned",
+    status: "in_progress",
     stage: "beta",
     title: {
       en: "Signed builds for Windows and macOS",
@@ -230,24 +231,24 @@ export const ROADMAP_ITEMS: readonly RoadmapItem[] = [
     status: "planned",
     stage: "beta",
     title: {
-      en: "Ukrainian interface",
-      ru: "Украинский интерфейс",
-      uk: "Український інтерфейс",
-      pt: "Interface em ucraniano",
-      es: "Interfaz en ucraniano",
+      en: "Help centre in Ukrainian",
+      ru: "Справка на украинском",
+      uk: "Довідковий центр українською",
+      pt: "Central de ajuda em ucraniano",
+      es: "Centro de ayuda en ucraniano",
     },
     summary: {
-      en: "The app, website and help centre in Ukrainian, alongside English and Russian.",
-      ru: "Приложение, сайт и справка на украинском, вместе с английским и русским.",
-      uk: "Застосунок, сайт і довідковий центр українською, поряд з англійською та російською.",
-      pt: "O app, o site e a central de ajuda em ucraniano, ao lado do inglês e do russo.",
-      es: "La app, el sitio y el centro de ayuda en ucraniano, junto al inglés y el ruso.",
+      en: "The app and the website already speak Ukrainian. The help centre comes next.",
+      ru: "Приложение и сайт уже на украинском. Следующая на очереди справка.",
+      uk: "Застосунок і сайт уже українською. Далі довідковий центр.",
+      pt: "O app e o site já estão em ucraniano. O próximo passo é a central de ajuda.",
+      es: "La app y el sitio ya están en ucraniano. Lo siguiente es el centro de ayuda.",
     },
   },
   {
     id: "no-code-scenarios",
-    status: "considering",
-    stage: "later",
+    status: "built",
+    stage: "beta",
     title: {
       en: "No-code scenarios",
       ru: "Сценарии без кода",
@@ -265,8 +266,8 @@ export const ROADMAP_ITEMS: readonly RoadmapItem[] = [
   },
   {
     id: "warmup",
-    status: "considering",
-    stage: "later",
+    status: "built",
+    stage: "beta",
     title: {
       en: "Profile warm-up and cookie robot",
       ru: "Прогрев профилей и cookie-робот",
@@ -284,8 +285,8 @@ export const ROADMAP_ITEMS: readonly RoadmapItem[] = [
   },
   {
     id: "integrations",
-    status: "considering",
-    stage: "later",
+    status: "built",
+    stage: "beta",
     title: {
       en: "Webhooks, n8n, Make and Zapier",
       ru: "Вебхуки, n8n, Make и Zapier",
@@ -294,17 +295,17 @@ export const ROADMAP_ITEMS: readonly RoadmapItem[] = [
       es: "Webhooks, n8n, Make y Zapier",
     },
     summary: {
-      en: "Trigger and react to profile events from your automation tools, plus a Telegram bot.",
-      ru: "Запуск и реакция на события профилей из ваших инструментов автоматизации и Telegram-бот.",
-      uk: "Запускайте події профілів і реагуйте на них із ваших інструментів автоматизації, а також Telegram-бот.",
-      pt: "Dispare e reaja a eventos de perfis pelas suas ferramentas de automação, além de um bot no Telegram.",
-      es: "Lanza eventos de perfiles y reacciona a ellos desde tus herramientas de automatización, además de un bot de Telegram.",
+      en: "Profile events go to n8n, Make, Zapier or your own server. n8n on the same computer can also start and stop profiles. Plus a Telegram bot.",
+      ru: "События профилей приходят в n8n, Make, Zapier или на ваш сервер. n8n на том же компьютере может запускать и останавливать профили. Есть и Telegram-бот.",
+      uk: "Події профілів надходять у n8n, Make, Zapier або на ваш сервер. n8n на тому самому комп’ютері може запускати й зупиняти профілі. Є і Telegram-бот.",
+      pt: "Os eventos de perfis chegam ao n8n, Make, Zapier ou ao seu servidor. O n8n no mesmo computador também pode abrir e parar perfis. E há um bot no Telegram.",
+      es: "Los eventos de perfiles llegan a n8n, Make, Zapier o a tu servidor. n8n en el mismo ordenador también puede iniciar y detener perfiles. Además, un bot de Telegram.",
     },
   },
   {
     id: "cloud-runner",
-    status: "considering",
-    stage: "later",
+    status: "built",
+    stage: "beta",
     title: {
       en: "Cloud API and headless runner",
       ru: "Облачный API и headless-раннер",
@@ -322,7 +323,7 @@ export const ROADMAP_ITEMS: readonly RoadmapItem[] = [
   },
   {
     id: "mobile-fingerprints",
-    status: "considering",
+    status: "in_progress",
     stage: "later",
     title: {
       en: "Mobile fingerprints",
@@ -332,17 +333,17 @@ export const ROADMAP_ITEMS: readonly RoadmapItem[] = [
       es: "Huellas móviles",
     },
     summary: {
-      en: "Profiles that look like Android and iOS browsers.",
-      ru: "Профили, которые выглядят как браузеры Android и iOS.",
-      uk: "Профілі, які виглядають як браузери Android та iOS.",
-      pt: "Perfis que parecem navegadores de Android e iOS.",
-      es: "Perfiles que parecen navegadores de Android e iOS.",
+      en: "Profiles that sites see as Chrome on an Android phone. They need the Chromium-based core and open after it. iPhone profiles are still under consideration.",
+      ru: "Профили, которые сайты видят как Chrome на телефоне Android. Им нужно ядро на Chromium, поэтому они откроются после него. Профили iPhone пока рассматриваем.",
+      uk: "Профілі, які сайти бачать як Chrome на телефоні Android. Їм потрібне ядро на Chromium, тому вони відкриються після нього. Профілі iPhone поки розглядаємо.",
+      pt: "Perfis que os sites veem como o Chrome em um celular Android. Eles precisam do núcleo baseado em Chromium e chegam depois dele. Perfis de iPhone ainda estão em avaliação.",
+      es: "Perfiles que los sitios ven como Chrome en un teléfono Android. Necesitan el núcleo basado en Chromium y llegarán después de él. Los perfiles de iPhone siguen en estudio.",
     },
   },
   {
     id: "import-more",
-    status: "considering",
-    stage: "later",
+    status: "in_progress",
+    stage: "beta",
     title: {
       en: "Import from GoLogin, Octo and Multilogin",
       ru: "Импорт из GoLogin, Octo и Multilogin",
@@ -398,7 +399,7 @@ export const ROADMAP_ITEMS: readonly RoadmapItem[] = [
   },
   {
     id: "self-hosted",
-    status: "considering",
+    status: "in_progress",
     stage: "later",
     title: {
       en: "Self-hosted server and SSO",
