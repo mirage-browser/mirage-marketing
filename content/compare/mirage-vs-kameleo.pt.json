@@ -1,7 +1,7 @@
 {
   "kind": "vs",
   "competitor": "kameleo",
-  "updated": "2026-12-05",
+  "updated": "2026-12-26",
   "title": "Mirage vs Kameleo",
   "seoTitle": "Mirage vs Kameleo (2026): preços, motor, plano grátis",
   "description": "Mirage Browser e Kameleo comparados: motores, cobrança por navegadores simultâneos ou por perfis, trabalho em equipe, API e preços lidos numa data informada.",
@@ -13,10 +13,10 @@
     "Você precisa de um navegador que possa baixar hoje. O Mirage ainda está em desenvolvimento: a alfa fechada não começou."
   ],
   "chooseMirage": [
-    "Pessoas da sua equipe trabalham nos perfis à mão. O Mirage tem papéis, pastas, sincronizador de janelas e o gravador de sessões Caixa-preta.",
+    "Pessoas da sua equipe trabalham nos perfis à mão. Os dois produtos têm papéis e grupos de perfis. O Mirage acrescenta um sincronizador de janelas e o gravador de sessões Caixa-preta.",
     "Você quer um plano gratuito sem limite de tempo. O nível gratuito do Kameleo tem 300 minutos de uso do navegador. O Mirage Free tem {free.profiles} e nenhum limite de minutos.",
     "Você quer perfis na nuvem que o fornecedor não consegue ler. O Mirage os criptografa no seu dispositivo e seus servidores não guardam chaves.",
-    "Você conecta agentes de IA. O Mirage tem um servidor MCP com uma política por perfil: sites permitidos, ações que pedem sua aprovação, sem acesso a senhas."
+    "Você conecta agentes de IA. O Mirage tem um servidor MCP embutido em todos os planos, com uma política por perfil: sites permitidos, ações que pedem sua aprovação, senhas salvas ocultas do agente."
   ],
-  "migration": "Ainda não com um importador. O Mirage tem importadores só para Dolphin Anty e AdsPower. Do Kameleo você pode recriar perfis em massa a partir de uma lista CSV, TXT ou XLSX com nomes, proxies e notas, e importar cookies exportados como JSON ou arquivos Netscape. Cada perfil recebe uma nova impressão digital de dispositivo, então os sites podem pedir login de novo."
+  "migration": "Ainda não com um importador. O Mirage tem importadores para Dolphin Anty, AdsPower, Multilogin, GoLogin e Octo Browser. Do Kameleo você pode recriar perfis em massa a partir de uma lista CSV, TXT ou XLSX com nomes, proxies e notas, e importar cookies exportados como JSON ou arquivos Netscape. Cada perfil recebe uma nova impressão digital de dispositivo, então os sites podem pedir login de novo."
 }

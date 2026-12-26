@@ -26,10 +26,10 @@
   "title": "Alternativas a GoLogin",
   "seoTitle": "Alternativas a GoLogin en 2026: precios y motores",
   "description": "Cinco alternativas a GoLogin comparadas por motor, plan gratuito y precio de entrada, con cada precio fechado y enlazado a su fuente.",
-  "answer": "Las principales alternativas a GoLogin son Dolphin Anty, AdsPower, Octo Browser, Kameleo y Mirage Browser. Dolphin Anty y AdsPower añaden herramientas de equipo en planes inferiores, Kameleo encaja con desarrolladores, y Mirage es una opción basada en Firefox, en desarrollo, con puestos y API en el plan gratuito.",
+  "answer": "Las principales alternativas a GoLogin son Dolphin Anty, AdsPower, Octo Browser, Kameleo y Mirage Browser. AdsPower cobra menos por puesto, Kameleo encaja con desarrolladores, y Mirage es una opción basada en Firefox, en desarrollo, con API y servidor MCP en el plan gratuito.",
   "reasons": [
     "El plan gratuito tiene hasta 3 perfiles y no tiene REST API.",
-    "La tabla de precios incluye miembros de equipo desde el plan Business, a $99 al mes.",
+    "Los miembros de equipo se pagan aparte en el plan Professional, desde $10 al mes cada uno.",
     "GoLogin usa un núcleo basado en Chromium, y algunos equipos quieren uno basado en Firefox.",
     "Algunos equipos quieren perfiles en la nube que el proveedor no pueda leer."
   ],

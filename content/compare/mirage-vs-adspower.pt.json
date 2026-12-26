@@ -1,7 +1,7 @@
 {
   "kind": "vs",
   "competitor": "adspower",
-  "updated": "2026-12-24",
+  "updated": "2026-12-26",
   "title": "Mirage vs AdsPower",
   "seoTitle": "Mirage vs AdsPower (2026): preços, motor, plano grátis",
   "description": "Mirage Browser e AdsPower comparados: motores, plano gratuito, assentos da equipe, Local API e preços lidos na página pública de preços numa data informada.",
@@ -9,14 +9,14 @@
   "chooseThem": [
     "Você precisa de perfis baseados no Chromium e no Firefox lado a lado hoje. O Mirage lança primeiro um núcleo baseado no Firefox.",
     "Você precisa de um navegador que possa baixar hoje. O Mirage ainda está em desenvolvimento: a alfa fechada não começou.",
-    "Você quer o agente de IA embutido no produto. A página de preços do AdsPower lista créditos de AI Agent nos planos pagos. O Mirage conecta agentes externos via MCP e não tem agente próprio.",
+    "Você quer um agente de IA cujo modelo o fornecedor oferece. O AdsPower tem agente próprio, e a página de preços lista créditos de AI Agent nos planos pagos. O assistente do Mirage precisa da sua própria chave de API de um provedor de modelos.",
     "Você roda uma frota grande. O preço por perfil do AdsPower cai conforme o número de perfis cresce."
   ],
   "chooseMirage": [
     "Você quer testar automação de graça. O Mirage Free tem {free.profiles} com a Local API. O plano gratuito do AdsPower tem 2 perfis e não tem Local API.",
     "Você quer assentos incluídos no preço do plano. O Mirage inclui {team.members} no Team e {agency.members#} no Agency. O AdsPower cobra $5 por mês por membro além do administrador.",
-    "Você quer perfis na nuvem que o fornecedor não consegue ler. O Mirage os criptografa no seu dispositivo e seus servidores não guardam chaves.",
-    "Você conecta agentes de IA. O Mirage tem um servidor MCP com uma política por perfil: sites permitidos, ações que pedem sua aprovação, sem acesso a senhas."
+    "Você quer ter certeza de quem guarda as chaves. O AdsPower também diz que criptografa os dados sincronizados, então pergunte quem pode decifrá-los. O Mirage criptografa os perfis na nuvem no seu dispositivo e seus servidores não guardam chaves.",
+    "Você conecta agentes de IA e quer começar no plano gratuito. O AdsPower também tem um servidor MCP. O Mirage inclui o dele em todos os planos, com uma política por perfil: sites permitidos, ações que pedem sua aprovação, senhas salvas ocultas do agente."
   ],
-  "migration": "Sim. Exporte os perfis no AdsPower para Excel com as colunas de cookies e proxy e escolha o arquivo no Mirage. XLSX, CSV e o modelo TXT do AdsPower são lidos. Nomes, notas, grupos, páginas iniciais, o sistema operacional, proxies e cookies são levados. Senhas e chaves 2FA não são armazenadas, e a prévia conta o que fica para trás."
+  "migration": "Sim. Exporte os perfis no AdsPower para Excel com as colunas de cookies e proxy e escolha o arquivo no Mirage. XLSX, CSV e o modelo TXT do AdsPower são lidos. Nomes, notas, grupos, páginas iniciais, o sistema operacional, proxies, cookies e o login do site com a senha e a chave 2FA são levados. O Mirage guarda os logins criptografados no seu computador, e a prévia conta o que fica para trás."
 }

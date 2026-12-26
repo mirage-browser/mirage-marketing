@@ -105,7 +105,7 @@ export const PT_LANDING: Pick<LandingStrings, "nav" | "tour"> = {
       },
       agents: {
         title: "Agentes de IA",
-        text: "Agentes de IA só usam perfis com uma política, e pagamentos, senhas e concessão de acesso sempre esperam por você.",
+        text: "Agentes de IA só usam perfis com uma política, e pagamentos, senhas e concessão de acesso esperam por você por padrão.",
       },
     },
     rows: [
@@ -127,7 +127,7 @@ export const PT_LANDING: Pick<LandingStrings, "nav" | "tour"> = {
       },
       {
         title: "Agentes de IA com as suas regras",
-        text: "Claude, Cursor e outros clientes MCP só trabalham nos perfis que você permitiu. Gastar dinheiro, digitar senhas e conceder acesso sempre esperam a sua resposta.",
+        text: "Claude, Cursor e outros clientes MCP só trabalham nos perfis que você permitiu. Gastar dinheiro, digitar senhas e conceder acesso esperam a sua resposta por padrão.",
       },
       {
         title: "Uma ação para muitos perfis",
@@ -299,7 +299,6 @@ export const PT_DEMOS: DemoStrings = {
     classes: "Ações",
     decisions: { allow: "Permitir", ask: "Perguntar", deny: "Negar" },
     classNames: { SEND: "Enviar mensagens", DOWNLOAD: "Baixar arquivos", SPEND: "Pagamentos" },
-    always: "sempre pergunta",
     steps: [
       "Ler shop.example/orders",
       "Clicar em “Rastrear pedido” em shop.example",
@@ -310,7 +309,7 @@ export const PT_DEMOS: DemoStrings = {
     ],
     result: "O que o agente recebe",
     outcome: { allow: "Permitido", ask: "Pergunta a você antes", deny: "Negado" },
-    note: "Pagamentos, senhas salvas e concessão de acesso sempre exigem sua aprovação, diga a política o que disser. O agente nunca vê senhas.",
+    note: "Por padrão, pagamentos, digitação de senhas e concessão de acesso esperam sua aprovação, um passo de cada vez. O agente nunca vê senhas salvas.",
   },
 };
 
@@ -341,7 +340,7 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
       },
       {
         title: "Agentes de IA com limites",
-        text: "Conecte agentes pelo MCP com uma política por perfil: sites permitidos, ações que precisam da sua aprovação e nenhum acesso a senhas.",
+        text: "Conecte agentes pelo MCP com uma política por perfil: sites permitidos, ações que precisam da sua aprovação e senhas salvas ocultas do agente.",
       },
       {
         title: "Sincronizador no nível do motor",

@@ -5,7 +5,7 @@
       "slug": "dolphin-anty",
       "product": "Dolphin Anty",
       "source": "https://docs.dolphin-anty.com/en/personal-cabinet/plans-in-dolphin-anty",
-      "checkedOn": "2026-12-23",
+      "checkedOn": "2026-12-26",
       "engine": {
         "en": "Chromium-based",
         "ru": "На базе Chromium",
@@ -162,7 +162,7 @@
       "slug": "adspower",
       "product": "AdsPower",
       "source": "https://www.adspower.com/pricing",
-      "checkedOn": "2026-12-24",
+      "checkedOn": "2026-12-26",
       "engine": {
         "en": "Chromium-based and Firefox-based cores",
         "ru": "Ядра на базе Chromium и на базе Firefox",
@@ -185,11 +185,11 @@
         "es": "Professional: desde 9 $ al mes por 10 perfiles"
       },
       "discount": {
-        "en": "15% for 90 days, 50% for 360 days, 60% for 540 days",
-        "ru": "15% за 90 дней, 50% за 360 дней, 60% за 540 дней",
-        "uk": "15% за 90 днів, 50% за 360 днів, 60% за 540 днів",
-        "pt": "15% por 90 dias, 50% por 360 dias, 60% por 540 dias",
-        "es": "15 % por 90 días, 50 % por 360 días, 60 % por 540 días"
+        "en": "Until 3 January 2027, on sale: 15% for 90 days, 50% for 360 days, 60% for 540 days. Usual renewal discount: 10% for 90 days, 15% for 180 days, 20% for 360 days",
+        "ru": "По акции до 3 января 2027: 15% за 90 дней, 50% за 360 дней, 60% за 540 дней. Обычная скидка при продлении: 10% за 90 дней, 15% за 180 дней, 20% за 360 дней",
+        "uk": "За акцією до 3 січня 2027: 15% за 90 днів, 50% за 360 днів, 60% за 540 днів. Звичайна знижка під час продовження: 10% за 90 днів, 15% за 180 днів, 20% за 360 днів",
+        "pt": "Em promoção até 3 de janeiro de 2027: 15% por 90 dias, 50% por 360 dias, 60% por 540 dias. Desconto normal na renovação: 10% por 90 dias, 15% por 180 dias, 20% por 360 dias",
+        "es": "En oferta hasta el 3 de enero de 2027: 15 % por 90 días, 50 % por 360 días, 60 % por 540 días. Descuento habitual al renovar: 10 % por 90 días, 15 % por 180 días, 20 % por 360 días"
       },
       "plans": [
         {
@@ -289,13 +289,34 @@
           }
         }
       ],
-      "moreSources": []
+      "moreSources": [
+        {
+          "label": {
+            "en": "AdsPower sale, November 2026 to January 2027",
+            "ru": "Акция AdsPower, ноябрь 2026 – январь 2027",
+            "uk": "Акція AdsPower, листопад 2026 – січень 2027",
+            "pt": "Promoção do AdsPower, novembro de 2026 a janeiro de 2027",
+            "es": "Oferta de AdsPower, de noviembre de 2026 a enero de 2027"
+          },
+          "url": "https://www.adspower.com/blog/black-friday-sale-2026"
+        },
+        {
+          "label": {
+            "en": "AdsPower renewal discounts",
+            "ru": "Скидки AdsPower при продлении",
+            "uk": "Знижки AdsPower під час продовження",
+            "pt": "Descontos de renovação do AdsPower",
+            "es": "Descuentos de renovación de AdsPower"
+          },
+          "url": "https://www.adspower.com/blog/annual-sale-2026"
+        }
+      ]
     },
     {
       "slug": "gologin",
       "product": "GoLogin",
       "source": "https://gologin.com/pricing/",
-      "checkedOn": "2026-12-24",
+      "checkedOn": "2026-12-26",
       "engine": {
         "en": "Chromium-based (Orbita)",
         "ru": "На базе Chromium (Orbita)",
@@ -366,21 +387,21 @@
             "es": "10–100"
           },
           "notes": {
-            "en": "REST API, 300 requests a minute",
-            "ru": "REST API, 300 запросов в минуту",
-            "uk": "REST API, 300 запитів на хвилину",
-            "pt": "REST API, 300 requisições por minuto",
-            "es": "REST API, 300 solicitudes por minuto"
+            "en": "Team members cost extra, from $10 a month each; REST API, 300 requests a minute",
+            "ru": "Участники за доплату, от $10 в месяц за каждого; REST API, 300 запросов в минуту",
+            "uk": "Учасники команди за доплату, від $10 на місяць за кожного; REST API, 300 запитів на хвилину",
+            "pt": "Membros da equipe à parte, a partir de US$ 10 por mês cada; REST API, 300 requisições por minuto",
+            "es": "Miembros del equipo aparte, desde 10 $ al mes cada uno; REST API, 300 solicitudes por minuto"
           }
         },
         {
           "name": "Business",
           "price": {
-            "en": "$99 a month",
-            "ru": "$99 в месяц",
-            "uk": "$99 на місяць",
-            "pt": "US$ 99 por mês",
-            "es": "99 $ al mes"
+            "en": "$99 a month for 300 profiles, $139 for 500",
+            "ru": "$99 в месяц за 300 профилей, $139 за 500",
+            "uk": "$99 на місяць за 300 профілів, $139 за 500",
+            "pt": "US$ 99 por mês para 300 perfis, US$ 139 para 500",
+            "es": "99 $ al mes por 300 perfiles, 139 $ por 500"
           },
           "profiles": {
             "en": "300 or 500",
@@ -420,15 +441,60 @@
             "pt": "1 membro da equipe incluído; REST API, 800 requisições por minuto",
             "es": "1 miembro del equipo incluido; REST API, 800 solicitudes por minuto"
           }
+        },
+        {
+          "name": "Custom",
+          "price": {
+            "en": "from $279 a month",
+            "ru": "от $279 в месяц",
+            "uk": "від $279 на місяць",
+            "pt": "a partir de US$ 279 por mês",
+            "es": "desde 279 $ al mes"
+          },
+          "profiles": {
+            "en": "2,000–100,000",
+            "ru": "2,000–100,000",
+            "uk": "2000–100 000",
+            "pt": "2.000–100.000",
+            "es": "2000–100 000"
+          },
+          "notes": {
+            "en": "1 team member included; REST API, 1,200 requests a minute",
+            "ru": "1 участник включён; REST API, 1,200 запросов в минуту",
+            "uk": "1 учасник команди включено; REST API, 1200 запитів на хвилину",
+            "pt": "1 membro da equipe incluído; REST API, 1.200 requisições por minuto",
+            "es": "1 miembro del equipo incluido; REST API, 1200 solicitudes por minuto"
+          }
         }
       ],
-      "moreSources": []
+      "moreSources": [
+        {
+          "label": {
+            "en": "GoLogin documentation, pricing",
+            "ru": "Документация GoLogin, тарифы",
+            "uk": "Документація GoLogin, тарифи",
+            "pt": "Documentação do GoLogin, preços",
+            "es": "Documentación de GoLogin, precios"
+          },
+          "url": "https://gologin.com/docs/general/account-and-billing/pricing"
+        },
+        {
+          "label": {
+            "en": "GoLogin documentation, team members",
+            "ru": "Документация GoLogin, участники команды",
+            "uk": "Документація GoLogin, учасники команди",
+            "pt": "Documentação do GoLogin, membros da equipe",
+            "es": "Documentación de GoLogin, miembros del equipo"
+          },
+          "url": "https://gologin.com/docs/general/team-collaboration/team-members"
+        }
+      ]
     },
     {
       "slug": "multilogin",
       "product": "Multilogin",
       "source": "https://multilogin.com/pricing/",
-      "checkedOn": "2026-12-24",
+      "checkedOn": "2026-12-26",
       "engine": {
         "en": "Chromium-based (Mimic). New Firefox-based (Stealthfox) profiles can no longer be created since version 12.19",
         "ru": "На базе Chromium (Mimic). Новые профили на базе Firefox (Stealthfox) нельзя создавать с версии 12.19",
@@ -523,11 +589,11 @@
             "es": "100–10 000"
           },
           "notes": {
-            "en": "Unlimited team seats; API; 5 GB of proxy traffic",
-            "ru": "Без ограничения мест в команде; API; 5 ГБ прокси-трафика",
-            "uk": "Необмежена кількість місць у команді; API; 5 ГБ проксі-трафіку",
-            "pt": "Lugares ilimitados na equipe; API; 5 GB de tráfego de proxy",
-            "es": "Puestos de equipo ilimitados; API; 5 GB de tráfico de proxy"
+            "en": "Unlimited team seats; API; 5 GB of proxy traffic at 100 profiles, 10 GB from 300",
+            "ru": "Без ограничения мест в команде; API; 5 ГБ прокси-трафика при 100 профилях, 10 ГБ от 300",
+            "uk": "Необмежена кількість місць у команді; API; 5 ГБ проксі-трафіку за 100 профілів, 10 ГБ від 300",
+            "pt": "Lugares ilimitados na equipe; API; 5 GB de tráfego de proxy com 100 perfis, 10 GB a partir de 300",
+            "es": "Puestos de equipo ilimitados; API; 5 GB de tráfico de proxy con 100 perfiles, 10 GB desde 300"
           }
         }
       ],
@@ -548,7 +614,7 @@
       "slug": "octo-browser",
       "product": "Octo Browser",
       "source": "https://octobrowser.net/pricing/",
-      "checkedOn": "2026-12-24",
+      "checkedOn": "2026-12-26",
       "engine": {
         "en": "Chromium-based",
         "ru": "На базе Chromium",
@@ -571,11 +637,11 @@
         "es": "Lite: 10 € al mes, sin IVA"
       },
       "discount": {
-        "en": "Lower monthly price when billed for 3, 6 or 12 months",
-        "ru": "Цена за месяц ниже при оплате за 3, 6 или 12 месяцев",
-        "uk": "Нижча ціна за місяць при оплаті за 3, 6 або 12 місяців",
-        "pt": "Preço mensal menor na cobrança de 3, 6 ou 12 meses",
-        "es": "Precio mensual menor al facturar 3, 6 o 12 meses"
+        "en": "10% for 3 months, 20% for 6, 30% for 12. Until 4 January 2027, on promotion: 20%, 30% and 40%",
+        "ru": "10% за 3 месяца, 20% за 6, 30% за 12. По акции до 4 января 2027: 20%, 30% и 40%",
+        "uk": "10% за 3 місяці, 20% за 6, 30% за 12. За акцією до 4 січня 2027: 20%, 30% і 40%",
+        "pt": "10% por 3 meses, 20% por 6, 30% por 12. Em promoção até 4 de janeiro de 2027: 20%, 30% e 40%",
+        "es": "10 % por 3 meses, 20 % por 6, 30 % por 12. En promoción hasta el 4 de enero de 2027: 20 %, 30 % y 40 %"
       },
       "plans": [
         {
@@ -612,11 +678,11 @@
             "es": "29 € al mes"
           },
           "profiles": {
-            "en": "see the source",
-            "ru": "см. источник",
-            "uk": "див. джерело",
-            "pt": "veja a fonte",
-            "es": "ver la fuente"
+            "en": "10, up to 30 for extra",
+            "ru": "10, до 30 за доплату",
+            "uk": "10, до 30 за доплату",
+            "pt": "10, até 30 pagando à parte",
+            "es": "10, hasta 30 con pago adicional"
           },
           "notes": {
             "en": "No API",
@@ -636,11 +702,11 @@
             "es": "79 € al mes"
           },
           "profiles": {
-            "en": "see the source",
-            "ru": "см. источник",
-            "uk": "див. джерело",
-            "pt": "veja a fonte",
-            "es": "ver la fuente"
+            "en": "100, up to 200 for extra",
+            "ru": "100, до 200 за доплату",
+            "uk": "100, до 200 за доплату",
+            "pt": "100, até 200 pagando à parte",
+            "es": "100, hasta 200 con pago adicional"
           },
           "notes": {
             "en": "API included",
@@ -660,18 +726,18 @@
             "es": "169 € al mes"
           },
           "profiles": {
-            "en": "see the source",
-            "ru": "см. источник",
-            "uk": "див. джерело",
-            "pt": "veja a fonte",
-            "es": "ver la fuente"
+            "en": "350, up to 600 for extra",
+            "ru": "350, до 600 за доплату",
+            "uk": "350, до 600 за доплату",
+            "pt": "350, até 600 pagando à parte",
+            "es": "350, hasta 600 con pago adicional"
           },
           "notes": {
-            "en": "Team members included; API included",
-            "ru": "Участники включены; API включён",
-            "uk": "Учасники команди включені; API включено",
-            "pt": "Membros da equipe incluídos; API incluída",
-            "es": "Miembros del equipo incluidos; API incluida"
+            "en": "3 team members included; API included",
+            "ru": "3 участника включены; API включён",
+            "uk": "3 учасники команди включені; API включено",
+            "pt": "3 membros da equipe incluídos; API incluída",
+            "es": "3 miembros del equipo incluidos; API incluida"
           }
         },
         {
@@ -684,28 +750,39 @@
             "es": "329 € al mes"
           },
           "profiles": {
-            "en": "see the source",
-            "ru": "см. источник",
-            "uk": "див. джерело",
-            "pt": "veja a fonte",
-            "es": "ver la fuente"
+            "en": "1,200, up to 100,000 for extra",
+            "ru": "1,200, до 100,000 за доплату",
+            "uk": "1200, до 100 000 за доплату",
+            "pt": "1.200, até 100.000 pagando à parte",
+            "es": "1200, hasta 100 000 con pago adicional"
           },
           "notes": {
-            "en": "API included",
-            "ru": "API включён",
-            "uk": "API включено",
-            "pt": "API incluída",
-            "es": "API incluida"
+            "en": "8 team members included; API included",
+            "ru": "8 участников включены; API включён",
+            "uk": "8 учасників команди включено; API включено",
+            "pt": "8 membros da equipe incluídos; API incluída",
+            "es": "8 miembros del equipo incluidos; API incluida"
           }
         }
       ],
-      "moreSources": []
+      "moreSources": [
+        {
+          "label": {
+            "en": "Octo Browser documentation, subscriptions",
+            "ru": "Документация Octo Browser, подписки",
+            "uk": "Документація Octo Browser, підписки",
+            "pt": "Documentação do Octo Browser, assinaturas",
+            "es": "Documentación de Octo Browser, suscripciones"
+          },
+          "url": "https://docs.octobrowser.net/en/payments/subscriptions/"
+        }
+      ]
     },
     {
       "slug": "kameleo",
       "product": "Kameleo",
       "source": "https://kameleo.io/pricing",
-      "checkedOn": "2026-12-24",
+      "checkedOn": "2026-12-26",
       "engine": {
         "en": "Chromium-based (Chroma) and Firefox-based (Junglefox) cores",
         "ru": "Ядра на базе Chromium (Chroma) и на базе Firefox (Junglefox)",

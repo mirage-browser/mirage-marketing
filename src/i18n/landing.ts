@@ -56,7 +56,7 @@ const en = {
       },
       agents: {
         title: "AI agents",
-        text: "AI agents reach only the profiles with a policy, and payments, passwords and access changes always wait for you.",
+        text: "AI agents reach only the profiles with a policy, and payments, passwords and access changes wait for you by default.",
       },
     },
     rows: [
@@ -78,7 +78,7 @@ const en = {
       },
       {
         title: "AI agents under your rules",
-        text: "Claude, Cursor and other MCP clients work only in the profiles you allowed. Spending money, entering passwords and granting access always wait for your answer.",
+        text: "Claude, Cursor and other MCP clients work only in the profiles you allowed. Spending money, entering passwords and granting access wait for your answer by default.",
       },
       {
         title: "One action for many profiles",
@@ -288,7 +288,7 @@ const ru: LandingStrings = {
       },
       agents: {
         title: "AI-агенты",
-        text: "AI-агенты работают только в профилях с политикой, а оплата, пароли и выдача доступа всегда ждут вашего ответа.",
+        text: "AI-агенты работают только в профилях с политикой, а оплата, пароли и выдача доступа по умолчанию ждут вашего ответа.",
       },
     },
     rows: [
@@ -310,7 +310,7 @@ const ru: LandingStrings = {
       },
       {
         title: "AI-агенты по вашим правилам",
-        text: "Claude, Cursor и другие MCP-клиенты работают только в разрешённых профилях. Траты, ввод паролей и выдача доступа всегда ждут вашего ответа.",
+        text: "Claude, Cursor и другие MCP-клиенты работают только в разрешённых профилях. Траты, ввод паролей и выдача доступа по умолчанию ждут вашего ответа.",
       },
       {
         title: "Одно действие для многих профилей",

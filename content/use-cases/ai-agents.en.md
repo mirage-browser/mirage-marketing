@@ -3,7 +3,7 @@ slug: "ai-agents"
 title: "A browser for AI agents with separate profiles"
 description: "How to give an AI agent its own browser profile through MCP, with allowed sites, approvals for risky steps and a journal of every action."
 answer: "Mirage Browser gives an AI agent a real browser profile through its built-in MCP server. Each profile has its own cookies, proxy and fingerprint, and a policy that says which sites the agent may open and which actions need your approval. Claude, Cursor, Codex and other MCP clients connect without extra software. The agent never sees saved passwords."
-updated: "2026-12-05"
+updated: "2026-12-26"
 ---
 
 ## Why does an AI agent need its own browser profile?
@@ -62,4 +62,4 @@ The free plan has {free.profiles} and includes the API and the MCP server. Mirag
 
 ## What should I not expect?
 
-Mirage has no agent of its own: you bring the model and the client. Until the headless server build arrives with the public beta, the agent and the app run on the same desktop computer. An agent is still bound by the rules of the sites it visits, and you are responsible for what it does there.
+Mirage does not supply a model. Outside agents bring their own, and the built-in [assistant](/docs/automation/assistant/) works with your own API key. Until the headless server build arrives with the public beta, the agent and the app run on the same desktop computer. An agent is still bound by the rules of the sites it visits, and you are responsible for what it does there.

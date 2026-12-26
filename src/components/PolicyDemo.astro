@@ -1,7 +1,7 @@
 ---
 // A model of an AI agent's profile policy: the same six steps, decided live by the policy the
-// visitor sets. It follows the app's rules: domains first, then the action's class; payments,
-// saved passwords and granting access always ask.
+// visitor sets. It follows the app's rules: domains first, then the action's class. Every class
+// starts at "ask" and can be allowed or denied, payments too.
 import { DEMOS } from "../i18n/demos.js";
 import type { Locale } from "../lib/legal.js";
 
@@ -20,7 +20,7 @@ const steps = [
   { domain: "shop.example", interact: true, cls: "DOWNLOAD" },
   { domain: "shop.example", interact: true, cls: "SPEND" },
 ] as const;
-const classes = ["SEND", "DOWNLOAD"] as const;
+const classes = ["SEND", "DOWNLOAD", "SPEND"] as const;
 const decisions = ["allow", "ask", "deny"] as const;
 ---
 <section class="policy card" data-policy data-outcomes={JSON.stringify(t.outcome)}>
@@ -51,10 +51,6 @@ const decisions = ["allow", "ask", "deny"] as const;
             </select>
           </div>
         ))}
-        <div class="cls">
-          <span>{t.classNames.SPEND}</span>
-          <span class="muted small">{t.always}</span>
-        </div>
       </fieldset>
     </form>
     <div class="steps">
@@ -76,7 +72,6 @@ const decisions = ["allow", "ask", "deny"] as const;
   type Decision = "allow" | "ask" | "deny";
   const rank: Record<Decision, number> = { allow: 0, ask: 1, deny: 2 };
   const worst = (a: Decision, b: Decision): Decision => (rank[a] >= rank[b] ? a : b);
-  const ALWAYS_ASK = new Set(["SPEND", "CREDENTIALS", "GRANT_ACCESS"]);
 
   for (const box of document.querySelectorAll<HTMLElement>("[data-policy]")) {
     const form = box.querySelector("form");
@@ -92,7 +87,7 @@ const decisions = ["allow", "ask", "deny"] as const;
         const { domain = "", cls = "" } = step.dataset;
         let decision: Decision = allowed.has(domain) ? "allow" : otherwise;
         if (step.dataset.interact === "true" && !interact) decision = "deny";
-        if (cls) decision = worst(decision, ALWAYS_ASK.has(cls) ? "ask" : ((data.get(cls) ?? "ask") as Decision));
+        if (cls) decision = worst(decision, (data.get(cls) ?? "ask") as Decision);
         step.dataset.decision = decision;
         const label = step.querySelector<HTMLElement>("[data-outcome]");
         if (label) label.textContent = outcomes[decision] ?? "";

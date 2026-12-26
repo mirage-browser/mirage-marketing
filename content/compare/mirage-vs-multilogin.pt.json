@@ -1,7 +1,7 @@
 {
   "kind": "vs",
   "competitor": "multilogin",
-  "updated": "2026-12-24",
+  "updated": "2026-12-26",
   "title": "Mirage vs Multilogin",
   "seoTitle": "Mirage vs Multilogin (2026): preços, motor, plano grátis",
   "description": "Mirage Browser e Multilogin comparados: perfis baseados no Firefox, plano gratuito, assentos da equipe, API e preços lidos na página pública de preços numa data informada.",
@@ -9,7 +9,7 @@
   "chooseThem": [
     "Seu trabalho depende de um navegador baseado no Chromium ou de extensões do Chrome. O primeiro núcleo do Mirage é baseado no Firefox.",
     "Você precisa de um navegador que possa baixar hoje. O Mirage ainda está em desenvolvimento: a alfa fechada não começou.",
-    "Você quer tráfego de proxy no plano. Os planos do Multilogin incluem de 1 a 5 GB. O Mirage não vende proxies, você traz os seus.",
+    "Você quer tráfego de proxy no plano. Os planos do Multilogin incluem de 1 a 10 GB. O Mirage não vende proxies, você traz os seus.",
     "Você tem uma equipe grande com cerca de 100 perfis. O Multilogin Business lista assentos ilimitados e, pelo preço que a página mostrava na data da verificação, pode custar menos que o Mirage Team com assentos extras.",
     "Você precisa de celulares na nuvem. O Multilogin os vende. O Mirage tem só perfis de desktop."
   ],
@@ -17,8 +17,8 @@
     "Você precisa de novos perfis baseados no Firefox. As notas da versão 12.19 do Multilogin dizem que perfis Stealthfox não podem mais ser criados nem clonados. O núcleo do Mirage é baseado no Firefox.",
     "Você quer a API no plano gratuito. O Mirage Free inclui a Local API e o servidor MCP. A página de preços do Multilogin diz que o plano gratuito não tem acesso à API.",
     "Você mantém muitos perfis locais. O Mirage Pro não limita o número deles, enquanto o preço do Multilogin depende do número de perfis.",
-    "Você quer perfis na nuvem que o fornecedor não consegue ler. O Mirage os criptografa no seu dispositivo e seus servidores não guardam chaves.",
-    "Você conecta agentes de IA. O Mirage tem um servidor MCP com uma política por perfil: sites permitidos, ações que pedem sua aprovação, sem acesso a senhas."
+    "Você quer ter certeza de quem guarda as chaves. O Multilogin também diz que criptografa os dados sincronizados, então pergunte quem pode decifrá-los. O Mirage criptografa os perfis na nuvem no seu dispositivo e seus servidores não guardam chaves.",
+    "Você conecta agentes de IA. O Mirage tem um servidor MCP embutido em todos os planos, com uma política por perfil: sites permitidos, ações que pedem sua aprovação, senhas salvas ocultas do agente."
   ],
-  "migration": "Ainda não com um importador. O Mirage tem importadores só para Dolphin Anty e AdsPower. Do Multilogin você pode recriar perfis em massa a partir de uma lista CSV, TXT ou XLSX com nomes, proxies e notas, e importar cookies exportados como JSON ou arquivos Netscape. Cada perfil recebe uma nova impressão digital de dispositivo, então os sites podem pedir login de novo."
+  "migration": "Sim. Cole um token de API do Multilogin no Mirage e confira a prévia antes de criar qualquer coisa. Nomes, notas, pastas, tags, o sistema operacional, páginas iniciais e seus próprios proxies são levados, até 1.000 perfis de uma vez. O token vai só para o Multilogin, é usado uma vez e não é guardado. Os cookies não fazem parte dessa API: exporte-os no Multilogin e solte os arquivos sobre os perfis. Cada perfil recebe uma nova impressão digital de dispositivo, então os sites podem pedir login de novo."
 }
