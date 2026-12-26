@@ -19,7 +19,7 @@ Solo los basados en Chromium. Comprobado el 26 de diciembre de 2026 en las tabla
 | Chrome, ordenador y Android | Sí | 90 |
 | Edge | Sí | 90 |
 | Opera | Sí | 76 |
-| Samsung Internet | Sí | 15 |
+| Samsung Internet | Sí | 15, según Can I use |
 | Firefox, ordenador y Android | No | |
 | Safari, macOS e iOS | No | |
 
@@ -69,11 +69,11 @@ El navegador añade esas cabeceras a las siguientes peticiones a tu sitio, no a 
 
 - Si la primera respuesta depende de un hint, repítelo en `Critical-CH`. El navegador vuelve a pedir la página al momento, lo que cuesta un viaje más.
 - Cada `Accept-CH` sustituye a la lista anterior, así que envía el conjunto completo en todas las páginas.
-- Otros dominios de tu página no reciben hints hasta que los delegues con `Permissions-Policy`.
+- Otros dominios de tu página solo reciben los tres hints por defecto hasta que delegues los demás con `Permissions-Policy`.
 
 ## ¿Cómo funciona la API Client Hints en JavaScript?
 
-Los campos básicos están disponibles al momento. Los detallados llegan mediante una promesa. Deja siempre una rama para los navegadores sin esta API:
+Los campos básicos están disponibles al momento. Los detallados llegan mediante una promesa. Deja siempre una rama para los navegadores sin esta API. Ejecuta el ejemplo en un módulo o en una función asíncrona:
 
 ```js
 if (navigator.userAgentData) {
@@ -112,7 +112,7 @@ Porque el sitio lee los mismos datos en varios lugares y los compara. La primera
 - Quien se presenta como Chrome debe tener `navigator.userAgentData` y enviar `Sec-CH-UA` por HTTPS.
 - Quien se presenta como Firefox no debe tener ninguno de los dos. Allí el objeto es `undefined`.
 
-Una cadena de Chrome sobre un núcleo Firefox, o al revés, falla al instante. En qué se distinguen está en [Núcleo Firefox o Chromium](/blog/firefox-vs-chromium-core/).
+Una cadena de Chrome sobre un núcleo Firefox, o al revés, falla al instante. Las diferencias se explican en [Núcleo Firefox o Chromium](/blog/firefox-vs-chromium-core/).
 
 Las demás diferencias aparecen cuando se cambia una capa y se olvidan las otras:
 

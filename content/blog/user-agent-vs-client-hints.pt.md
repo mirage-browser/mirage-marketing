@@ -19,7 +19,7 @@ Só os baseados em Chromium. Conferido em 26 de dezembro de 2026 nas tabelas de 
 | Chrome, computador e Android | Sim | 90 |
 | Edge | Sim | 90 |
 | Opera | Sim | 76 |
-| Samsung Internet | Sim | 15 |
+| Samsung Internet | Sim | 15, segundo o Can I use |
 | Firefox, computador e Android | Não | |
 | Safari, macOS e iOS | Não | |
 
@@ -69,11 +69,11 @@ O navegador acrescenta esses cabeçalhos às próximas requisições ao seu site
 
 - Se a primeira resposta depende de um hint, repita-o em `Critical-CH`. O navegador refaz a requisição na hora, o que custa mais uma ida e volta.
 - Cada `Accept-CH` substitui a lista anterior, então envie o conjunto completo em todas as páginas.
-- Outros domínios na sua página não recebem hints até você delegá-los com `Permissions-Policy`.
+- Outros domínios na sua página recebem só os três hints padrão até você delegar os demais com `Permissions-Policy`.
 
 ## Como funciona a API Client Hints em JavaScript?
 
-Os campos básicos estão disponíveis de imediato. Os detalhados chegam por uma promise. Mantenha sempre um caminho para navegadores sem essa API:
+Os campos básicos estão disponíveis de imediato. Os detalhados chegam por uma promise. Mantenha sempre um caminho para navegadores sem essa API. Rode o exemplo em um módulo ou em uma função assíncrona:
 
 ```js
 if (navigator.userAgentData) {

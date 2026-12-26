@@ -19,7 +19,7 @@ Only browsers built on Chromium. Checked on 26 December 2026 against the compati
 | Chrome, desktop and Android | Yes | 90 |
 | Edge | Yes | 90 |
 | Opera | Yes | 76 |
-| Samsung Internet | Yes | 15 |
+| Samsung Internet | Yes | 15, as Can I use lists it |
 | Firefox, desktop and Android | No | |
 | Safari, macOS and iOS | No | |
 
@@ -69,11 +69,11 @@ The browser adds these headers to its next requests to your site, not to the one
 
 - If the very first response depends on a hint, repeat it in `Critical-CH`. The browser then retries at once, which costs one more round trip.
 - Each `Accept-CH` replaces the previous list, so send the full set on every page.
-- Other domains on your page get no hints until you delegate them with `Permissions-Policy`.
+- Other domains on your page get only the three default hints until you delegate the rest with `Permissions-Policy`.
 
 ## How does the Client Hints API work in JavaScript?
 
-The basic fields are ready at once. Detailed ones come through a promise. Always keep a branch for browsers without the API:
+The basic fields are ready at once. Detailed ones come through a promise. Always keep a branch for browsers without the API. Run the example in a module or an async function:
 
 ```js
 if (navigator.userAgentData) {
