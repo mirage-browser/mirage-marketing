@@ -29,8 +29,8 @@ author: "Mirage Browser"
 
 Две перемены этого года застают врасплох тех, кто читает старые обзоры:
 
-- **Multilogin.** С версии 12.19 от 1 декабря 2026 года нельзя создавать и клонировать профили Stealthfox, то есть профили на базе Firefox. Новые профили работают на браузере на базе Chromium.
-- **Donut Browser.** По списку изменений поддержка Camoufox, его ядра на Firefox, закончилась в версии 0.28.0 от 8 июля 2026 года. Теперь проект называет одно ядро, и это форк Chromium.
+- Multilogin: с версии 12.19 от 1 декабря 2026 года нельзя создавать и клонировать профили Stealthfox, то есть профили на базе Firefox. Новые профили работают на браузере на базе Chromium.
+- Donut Browser: по списку изменений поддержка Camoufox, его ядра на Firefox, закончилась в версии 0.28.0 от 8 июля 2026 года. Теперь проект называет одно ядро, и это форк Chromium.
 
 GoLogin, Dolphin Anty, Octo Browser и Incogniton пишут, что их браузеры построены на Chromium. У Nstbrowser страница продукта упоминает Firefox, но в руководстве сказано, что профили работают только на его ядре Chrome.
 
@@ -95,7 +95,6 @@ Firefox не делает человека незаметным. Им польз
 - [Список изменений Donut Browser](https://github.com/donutbrowser/donutbrowser/blob/main/CHANGELOG.md)
 - [Orbita, документация GoLogin](https://gologin.com/docs/orbita-browser)
 - [Руководство по профилям, Dolphin Anty](https://docs.dolphin-anty.com/en/getting-started/guidelines-for-setting-up-a-profile-dolphin-anty)
-- [Обновления Chromium, блог Octo Browser](https://blog.octobrowser.net/chromium-updates-for-antidetect-multiaccounting-browsers)
 - [Список изменений Incogniton](https://docs.incogniton.com/changelog)
 - [Создание профиля, Nstbrowser](https://docs.nstbrowser.io/guide/fingerprint-browser/create.html)
 - [Список версий Firefox](https://www.firefox.com/en-US/firefox/notes/)

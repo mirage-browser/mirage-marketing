@@ -29,8 +29,8 @@ La lista no es completa. Hay productos más pequeños que también ofrecen Firef
 
 Dos cambios de este año sorprenden a quien sigue análisis antiguos:
 
-- **Multilogin.** Desde la versión 12.19, del 1 de diciembre de 2026, ya no se pueden crear ni clonar perfiles Stealthfox, los basados en Firefox. Los perfiles nuevos funcionan con su navegador basado en Chromium.
-- **Donut Browser.** Su registro de cambios pone fin a la compatibilidad con Camoufox, su motor Firefox, en la versión 0.28.0, del 8 de julio de 2026. Ahora el proyecto menciona un solo motor, un fork de Chromium.
+- Multilogin: desde la versión 12.19, del 1 de diciembre de 2026, ya no se pueden crear ni clonar perfiles Stealthfox, los basados en Firefox. Los perfiles nuevos funcionan con su navegador basado en Chromium.
+- Donut Browser: su registro de cambios pone fin a la compatibilidad con Camoufox, su motor Firefox, en la versión 0.28.0, del 8 de julio de 2026. Ahora el proyecto menciona un solo motor, un fork de Chromium.
 
 GoLogin, Dolphin Anty, Octo Browser e Incogniton describen sus navegadores como basados en Chromium. La página de Nstbrowser menciona Firefox, pero su guía dice que los perfiles solo funcionan con su núcleo Chrome.
 
@@ -95,7 +95,6 @@ Los límites: Mirage está en desarrollo y no se puede descargar, la alfa cerrad
 - [Registro de cambios de Donut Browser](https://github.com/donutbrowser/donutbrowser/blob/main/CHANGELOG.md)
 - [Orbita, documentación de GoLogin](https://gologin.com/docs/orbita-browser)
 - [Guía de perfiles, Dolphin Anty](https://docs.dolphin-anty.com/en/getting-started/guidelines-for-setting-up-a-profile-dolphin-anty)
-- [Actualizaciones de Chromium, blog de Octo Browser](https://blog.octobrowser.net/chromium-updates-for-antidetect-multiaccounting-browsers)
 - [Registro de cambios de Incogniton](https://docs.incogniton.com/changelog)
 - [Crear un perfil, Nstbrowser](https://docs.nstbrowser.io/guide/fingerprint-browser/create.html)
 - [Notas de versión, Firefox](https://www.firefox.com/en-US/firefox/notes/)

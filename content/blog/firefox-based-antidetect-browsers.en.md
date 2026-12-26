@@ -29,8 +29,8 @@ The list is not complete. Smaller products offer Firefox too, and some name it o
 
 Two changes from this year still catch people who follow older reviews:
 
-- **Multilogin.** Since version 12.19 of 1 December 2026 you can no longer create or clone Stealthfox profiles, its Firefox-based kind. New profiles run on its Chromium-based browser.
-- **Donut Browser.** Its changelog ends support for Camoufox, its Firefox engine, in version 0.28.0 of 8 July 2026. The project now names one engine, a Chromium fork.
+- Multilogin: since version 12.19 of 1 December 2026 you can no longer create or clone Stealthfox profiles, its Firefox-based kind. New profiles run on its Chromium-based browser.
+- Donut Browser: its changelog ends support for Camoufox, its Firefox engine, in version 0.28.0 of 8 July 2026. The project now names one engine, a Chromium fork.
 
 GoLogin, Dolphin Anty, Octo Browser and Incogniton describe their browsers as Chromium-based. Nstbrowser's product page names Firefox, but its guide says that profiles run only on its Chrome kernel.
 
@@ -95,7 +95,6 @@ The limits: Mirage is in development and cannot be downloaded, its closed alpha 
 - [Changelog, Donut Browser](https://github.com/donutbrowser/donutbrowser/blob/main/CHANGELOG.md)
 - [Orbita, GoLogin documentation](https://gologin.com/docs/orbita-browser)
 - [Profile guide, Dolphin Anty](https://docs.dolphin-anty.com/en/getting-started/guidelines-for-setting-up-a-profile-dolphin-anty)
-- [Chromium updates, Octo Browser blog](https://blog.octobrowser.net/chromium-updates-for-antidetect-multiaccounting-browsers)
 - [Changelog, Incogniton](https://docs.incogniton.com/changelog)
 - [Creating a profile, Nstbrowser](https://docs.nstbrowser.io/guide/fingerprint-browser/create.html)
 - [Firefox release notes](https://www.firefox.com/en-US/firefox/notes/)
