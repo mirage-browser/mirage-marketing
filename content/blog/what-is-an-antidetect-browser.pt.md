@@ -77,7 +77,7 @@ Coerência importa mais que aleatoriedade. Uma impressão digital com valores ra
 
 ## Existe navegador antidetect grátis?
 
-Sim, vários produtos têm um plano gratuito. Ele costuma incluir poucos perfis, e a API e os assentos de equipe muitas vezes só vêm nos planos pagos. Nossa [comparação](/compare/) reúne as condições de seis produtos estabelecidos, um deles sem plano gratuito, com a data de cada verificação. O Mirage também prevê um plano gratuito, mas está em alfa fechado e ainda não tem download público. O que compõe o preço para uma equipe está em [como funcionam os preços](/blog/how-antidetect-browser-pricing-works/).
+Sim, vários produtos têm um plano gratuito. Ele costuma incluir poucos perfis, e a API e os assentos de equipe muitas vezes só vêm nos planos pagos. Nossa [comparação](/compare/) reúne as condições de seis produtos estabelecidos, um deles sem plano gratuito, com a data de cada verificação. O Mirage também prevê um plano gratuito, mas está em desenvolvimento e ainda não tem download público. O que compõe o preço para uma equipe está em [como funcionam os preços](/blog/how-antidetect-browser-pricing-works/).
 
 Não instale versões crackeadas de produtos pagos: os perfis guardam as sessões abertas das suas contas, e um programa assim pode lê-las.
 

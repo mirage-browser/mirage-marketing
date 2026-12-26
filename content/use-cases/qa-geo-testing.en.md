@@ -43,4 +43,4 @@ Mirage has desktop profiles only, so mobile devices are not covered. Fonts and g
 
 ## How do I start?
 
-The free plan has {free.profiles} with the API included. Mirage is in closed alpha by invitation. See [pricing](/pricing/).
+The free plan has {free.profiles} with the API included. Mirage is still in development; its closed alpha has not started yet. See [pricing](/pricing/).

@@ -2,8 +2,8 @@
 slug: "free-antidetect-browsers"
 title: "¿Qué navegadores antidetect tienen un plan gratuito?"
 seoTitle: "Navegadores antidetect gratis: qué incluye cada plan"
-description: "Diez planes gratuitos comparados: perfiles, API y el límite que aparece primero. Leídos en la página de cada proveedor el 26 de diciembre de 2026, con enlaces."
-answer: "A 26 de diciembre de 2026, AdsPower, Dolphin Anty, Donut Browser, GoLogin, Incogniton, Kameleo, MoreLogin, Multilogin y Nstbrowser tienen plan gratuito, y Mirage tiene uno en alfa cerrada. La mitad da de dos a cinco perfiles. El límite que molesta primero suele ser otro: API, creaciones al mes, tiempo de uso o reglas de eliminación."
+description: "Nueve planes gratuitos comparados: perfiles, API y el límite que aparece primero. Leídos en la página de cada proveedor el 26 de diciembre de 2026, con enlaces."
+answer: "A 26 de diciembre de 2026, AdsPower, Dolphin Anty, Donut Browser, GoLogin, Incogniton, Kameleo, MoreLogin, Multilogin y Nstbrowser tienen plan gratuito. Seis de esos nueve se quedan entre dos y cinco perfiles. Mirage prevé uno, pero aún no ha salido. El límite que molesta primero suele ser otro: API, creaciones al mes, tiempo de uso o reglas de eliminación."
 updated: "2026-12-26"
 published: "2026-12-26"
 tags: ["choosing", "basics"]
@@ -12,7 +12,7 @@ author: "Mirage Browser"
 
 ## ¿Qué navegadores antidetect tienen un plan gratuito?
 
-Hacemos Mirage, así que lee esto como la lista de un fabricante y comprueba las páginas enlazadas. Todo lo que decimos de los demás viene de sus páginas de precios o de ayuda, consultadas el 26 de diciembre de 2026. El orden es alfabético y el nuestro va al final.
+Hacemos Mirage, así que lee esto como la lista de un fabricante y comprueba las páginas enlazadas. Todo lo que decimos de los demás viene de sus páginas de precios o de ayuda, consultadas el 26 de diciembre de 2026. El orden es alfabético. El nuestro va al final y solo está previsto: Mirage aún no ha salido.
 
 | Navegador | Perfiles gratis | API en el plan gratuito | Qué saber antes |
 |---|---|---|---|
@@ -25,7 +25,7 @@ Hacemos Mirage, así que lee esto como la lista de un fabricante y comprueba las
 | MoreLogin | 2 | Sí | 2 usuarios |
 | Multilogin | 5, todos en la nube | No | Los perfiles se eliminan tras 7 días seguidos sin abrir ninguno |
 | Nstbrowser | 500 | Sí | 30 aperturas al día; cada una de más se cobra |
-| Mirage | {free.profiles#}, {free.cloudProfiles#} de ellos en la nube | Sí, con servidor MCP | Alfa cerrada por invitación, aún sin descarga pública |
+| Mirage | {free.profiles#}, {free.cloudProfiles#} de ellos en la nube | Prevista, con servidor MCP | Aún no ha salido: en desarrollo, la alfa cerrada no ha empezado |
 
 Octo Browser no muestra ningún plan gratuito en su página de precios.
 
@@ -62,11 +62,11 @@ Un único acceso para todos es una mala solución. No se sabe quién hizo qué, 
 
 Empieza con dos perfiles que puedas permitirte perder y mueve el resto al cabo de un par de semanas.
 
-## ¿Qué incluye el plan gratuito de Mirage?
+## ¿Qué incluirá el plan gratuito de Mirage?
 
-El plan gratuito tiene {free.profiles}, {free.cloudProfiles#} de ellos en la nube, y {free.members}, con la API local y el servidor MCP. Los perfiles en la nube tienen [cifrado de extremo a extremo](/features/cloud-sync/), así que no podemos leerlos. El núcleo se basa en Firefox.
+El plan gratuito tendrá {free.profiles}, {free.cloudProfiles#} de ellos en la nube, y {free.members}, con la API local y el servidor MCP. Los perfiles en la nube tienen [cifrado de extremo a extremo](/features/cloud-sync/), así que no podemos leerlos. El núcleo se basa en Firefox.
 
-Ahora los límites. Mirage está en alfa cerrada: las versiones se envían por invitación y no hay descarga pública. Aquí también hay un tope mensual de perfiles nuevos, y la API abre hasta {free.apiBrowsers} a la vez. Si necesitas un navegador hoy, elige otro de la tabla. Si puedes esperar, apúntate a la lista de espera desde la [página de descarga](/download/). Todos los planes están en la [página de precios](/pricing/).
+Ahora los límites. Mirage sigue en desarrollo: la alfa cerrada no ha empezado y no hay nada que descargar. Aquí también habrá un tope mensual de perfiles nuevos, y la API abrirá hasta {free.apiBrowsers} a la vez. Si necesitas un navegador hoy, elige otro de la tabla. Si puedes esperar, apúntate a la lista de espera desde la [página de descarga](/download/). Todos los planes están en la [página de precios](/pricing/).
 
 ## ¿Basta con el plan gratuito o conviene pagar?
 

@@ -77,7 +77,7 @@ La coherencia importa más que el azar. Una huella con valores raros o contradic
 
 ## ¿Hay navegadores antidetect gratis?
 
-Sí, varios productos tienen un plan gratuito. Suele incluir pocos perfiles, y la API y los puestos de equipo a menudo llegan solo con los planes de pago. Nuestra [comparativa](/compare/) recoge las condiciones de seis productos consolidados, uno de ellos sin plan gratuito, con la fecha de cada comprobación. Mirage también prevé un plan gratuito, pero está en alfa cerrada y aún no tiene descarga pública. De qué se compone el precio para un equipo está en [cómo funcionan los precios](/blog/how-antidetect-browser-pricing-works/).
+Sí, varios productos tienen un plan gratuito. Suele incluir pocos perfiles, y la API y los puestos de equipo a menudo llegan solo con los planes de pago. Nuestra [comparativa](/compare/) recoge las condiciones de seis productos consolidados, uno de ellos sin plan gratuito, con la fecha de cada comprobación. Mirage también prevé un plan gratuito, pero está en desarrollo y aún no tiene descarga pública. De qué se compone el precio para un equipo está en [cómo funcionan los precios](/blog/how-antidetect-browser-pricing-works/).
 
 No instales versiones pirateadas de productos de pago: los perfiles guardan las sesiones abiertas de tus cuentas, y un programa así puede leerlas.
 

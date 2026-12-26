@@ -259,7 +259,7 @@ export const ES_CONTENT: Partial<ContentUi> = {
   inAppNote: "Pantallas de la versión actual con datos de demostración, no una maqueta.",
   updated: "Actualizado el {date}",
   cta: "Unirse a la lista de espera",
-  ctaNote: "Mirage Browser está en alfa cerrada. Las versiones se envían por invitación.",
+  ctaNote: "Mirage Browser está en desarrollo. La alfa cerrada se abre primero para la lista de espera.",
   packagesNote:
     "El SDK, la línea de comandos y la imagen de Docker de Mirage aún no están publicados: no están en npm, PyPI ni en el registro de imágenes. El código de esta página muestra cómo funcionarán.",
   checkNav: "Prueba del navegador",
@@ -684,12 +684,12 @@ export const ES_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
     platforms: { windows: "Windows", macos: "macOS", linux: "Linux (x64)", "linux-arm64": "Linux (ARM64)" },
     title: "Descargar",
     metaDescription:
-      "Mirage Browser para macOS y Linux, Windows después: qué puede obtener ahora, sistemas compatibles y cómo verificar una versión.",
-    lead: "Todavía no hay descarga pública. Mirage Browser está en alfa cerrada para macOS y Linux: las versiones llegan por invitación a quienes están en la lista de espera. Windows llega cuando su versión esté firmada. Las descargas públicas se abren con la beta.",
+      "Mirage Browser para macOS y Linux, Windows después: cuándo se podrá descargar, sistemas compatibles y cómo verificar una versión.",
+    lead: "Todavía no hay descarga pública. Mirage Browser está en desarrollo. La alfa cerrada aún no ha empezado: se abrirá para macOS y Linux, y quienes están en la lista de espera recibirán primero las invitaciones. Windows llega cuando su versión esté firmada. Las descargas públicas se abren con la beta.",
     systems: "Sistemas compatibles",
     systemsList: [
-      "macOS 12 o posterior (Apple silicon e Intel): alfa por invitación",
-      "Ubuntu 22.04 o posterior y otros Linux modernos (x64): alfa por invitación",
+      "macOS 12 o posterior (Apple silicon e Intel): con la alfa cerrada",
+      "Ubuntu 22.04 o posterior y otros Linux modernos (x64): con la alfa cerrada",
       "Windows 10 y 11 (x64): después",
     ],
     warningsTitle: "Por qué tu sistema puede avisarte",
@@ -848,13 +848,17 @@ export const ES_LANDING_MAIN: Omit<LandingStrings, "nav" | "tour"> = {
       { name: "Categoría", value: "Navegador antidetect, automatización del navegador" },
       {
         name: "Plataformas",
-        value: "Ahora macOS 12+, Ubuntu 22.04+ y otros Linux x64; Windows 10 y 11 después",
+        value: "Primero macOS 12+, Ubuntu 22.04+ y otros Linux x64; Windows 10 y 11 después",
       },
       {
         name: "Planes",
         value: `Free, Pro, Team, Agency. Team gratis durante ${trialDays("es")}: la prueba se activa en la app`,
       },
-      { name: "Estado", value: "Alfa cerrada por invitación. Las descargas públicas se abren con la beta" },
+      {
+        name: "Estado",
+        value:
+          "En desarrollo, la alfa cerrada aún no ha empezado. Las descargas públicas se abren con la beta",
+      },
     ],
   },
   features: {
@@ -957,7 +961,7 @@ export const ES_LANDING_MAIN: Omit<LandingStrings, "nav" | "tour"> = {
       enterprise: "Más de lo que cabe en Agency: escríbenos",
     },
   },
-  cta: { kicker: "Alfa cerrada", waiting: "Ya en la lista de espera: {count}." },
+  cta: { kicker: "Alfa cerrada pronto", waiting: "Ya en la lista de espera: {count}." },
   news: {
     title: "Novedades",
     building: "En desarrollo ahora",

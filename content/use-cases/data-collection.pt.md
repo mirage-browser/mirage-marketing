@@ -44,4 +44,4 @@ Hoje o Mirage é um app de desktop. Um executor headless e uma imagem Docker par
 
 ## Como começo?
 
-O plano gratuito inclui a API. O Mirage está em alfa fechada, por convite. Veja os [preços](/pricing/).
+O plano gratuito inclui a API. O Mirage ainda está em desenvolvimento: a alfa fechada não começou. Veja os [preços](/pricing/).

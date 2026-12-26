@@ -86,7 +86,7 @@ const en = {
     "Each page describes one kind of work: the problem, how separate profiles solve it, what the free plan covers and where the limits are.",
   updated: "Updated {date}",
   cta: "Join the waitlist",
-  ctaNote: "Mirage Browser is in closed alpha. Builds go out by invitation.",
+  ctaNote: "Mirage Browser is in development. The closed alpha opens to the waitlist first.",
   packagesNote:
     "The Mirage SDK, command line and Docker image are not published yet: npm, PyPI and the image registry do not have them. The code on this page shows how they will work.",
   checkNav: "Browser check",
@@ -196,7 +196,7 @@ const ru: typeof en = {
     "Каждая страница описывает один вид работы: задачу, как её решают отдельные профили, что входит в бесплатный тариф и где ограничения.",
   updated: "Обновлено {date}",
   cta: "Записаться в лист ожидания",
-  ctaNote: "Mirage Browser в закрытой альфе. Сборки рассылаются по приглашениям.",
+  ctaNote: "Mirage Browser в разработке. Закрытая альфа сначала откроется для листа ожидания.",
   packagesNote:
     "SDK, командная строка и Docker-образ Mirage ещё не опубликованы: в npm, PyPI и реестре образов их нет. Код на этой странице показывает, как они будут работать.",
   checkNav: "Проверка браузера",

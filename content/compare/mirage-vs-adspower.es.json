@@ -5,10 +5,10 @@
   "title": "Mirage vs AdsPower",
   "seoTitle": "Mirage vs AdsPower (2026): precios, motor, plan gratis",
   "description": "Mirage Browser y AdsPower comparados: motores, plan gratuito, puestos del equipo, Local API y precios leídos en la página pública de precios en una fecha indicada.",
-  "answer": "AdsPower es un navegador antidetect consolidado, con núcleos basados en Chromium y en Firefox y una escala de planes con calculadora. Mirage es un recién llegado basado en Firefox, en alfa cerrada, con perfiles en la nube cifrados de extremo a extremo y API en el plan gratuito. AdsPower si necesitas ambos motores hoy, Mirage si quieres claves solo tuyas.",
+  "answer": "AdsPower es un navegador antidetect consolidado, con núcleos basados en Chromium y en Firefox y una escala de planes con calculadora. Mirage es un recién llegado basado en Firefox, en desarrollo, con perfiles en la nube cifrados de extremo a extremo y API en el plan gratuito. AdsPower si necesitas ambos motores hoy, Mirage si quieres claves solo tuyas.",
   "chooseThem": [
     "Necesitas perfiles basados en Chromium y en Firefox juntos hoy. Mirage lanza primero un núcleo basado en Firefox.",
-    "Necesitas un navegador que puedas descargar hoy. Mirage está en alfa cerrada y envía las versiones por invitación.",
+    "Necesitas un navegador que puedas descargar hoy. Mirage sigue en desarrollo: la alfa cerrada aún no ha empezado.",
     "Quieres el agente de IA integrado en el producto. La página de precios de AdsPower incluye créditos de AI Agent en los planes de pago. Mirage conecta agentes externos por MCP y no tiene agente propio.",
     "Gestionas una flota grande. El precio por perfil de AdsPower baja a medida que crece el número de perfiles."
   ],

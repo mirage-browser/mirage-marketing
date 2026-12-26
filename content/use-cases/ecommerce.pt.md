@@ -37,4 +37,4 @@ Depende de onde você vende. Administrar suas próprias lojas nos seus próprios
 
 ## Como começo?
 
-O plano gratuito tem {free.profiles}, {free.cloudProfiles#} deles na nuvem, o que basta para algumas lojas. O Mirage está em alfa fechada, e as versões são enviadas por convite. Veja os [preços](/pricing/).
+O plano gratuito tem {free.profiles}, {free.cloudProfiles#} deles na nuvem, o que basta para algumas lojas. O Mirage ainda está em desenvolvimento: a alfa fechada não começou. Veja os [preços](/pricing/).

@@ -41,12 +41,12 @@
   },
   "mirage": {
     "engine": "Núcleo basado en Firefox, construido sobre el proyecto de código abierto Camoucat (antes Camoufox). Un núcleo basado en Chrome está en desarrollo",
-    "availability": "Alfa cerrada por invitación. Las descargas públicas se abren con la beta",
+    "availability": "En desarrollo, la alfa cerrada aún no ha empezado. Las descargas públicas se abren con la beta",
     "free": "{free.profiles}, {free.cloudProfiles#} de ellos en la nube, {free.members}, API y MCP incluidos",
     "entry": "Pro: $15 al mes o $10 al mes con pago anual, perfiles locales ilimitados, 50 perfiles en la nube, {pro.members}",
     "discount": "Alrededor de un tercio menos con pago anual",
     "sync": "Solo tú: los perfiles se cifran en tu dispositivo, los servidores guardan texto cifrado y no tienen las claves",
-    "fits": "Quieres un núcleo basado en Firefox, perfiles en la nube que el proveedor no puede leer, y API y servidor MCP en el plan gratuito. Está en alfa cerrada, así que encaja con equipos que pueden esperar una invitación",
+    "fits": "Quieres un núcleo basado en Firefox, perfiles en la nube que el proveedor no puede leer, y API y servidor MCP en el plan gratuito. Sigue en desarrollo, así que encaja con equipos que pueden esperar a la alfa cerrada",
     "plans": [
       {
         "name": "Free",
@@ -80,6 +80,6 @@
     "Cómo se cobran los puestos. Un plan barato puede costar el doble cuando cada compañero es un complemento de pago.",
     "Dónde empieza la API. Algunos proveedores la incluyen en el plan gratuito, otros solo en un plan intermedio.",
     "El coste de mudarse. Comprueba qué traslada el importador y qué tendrás que configurar de nuevo.",
-    "Trayectoria. Un producto consolidado con descargas públicas es una opción más segura que uno en alfa, incluido el nuestro."
+    "Trayectoria. Un producto consolidado con descargas públicas es una opción más segura que uno en desarrollo, incluido el nuestro."
   ]
 }

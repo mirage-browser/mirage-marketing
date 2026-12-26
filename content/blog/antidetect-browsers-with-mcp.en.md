@@ -80,7 +80,7 @@ Two limits. This works for Chromium profiles, not for Firefox ones. And the gene
 - **Closed by default.** An agent sees only profiles that have a policy.
 - **Approval in the browser.** Payments, credentials and access grants wait for you under the default Careful template, whatever the AI client allows.
 - **Journal.** Every call is recorded, including the denied ones.
-- **Limits of its own.** An agent cannot create or delete profiles through MCP; that needs the [SDK](/features/automation-sdk/) or the app. And Mirage is in closed alpha by invitation, while the other products here have public downloads.
+- **Limits of its own.** An agent cannot create or delete profiles through MCP; that needs the [SDK](/features/automation-sdk/) or the app. And Mirage is still in development, while the other products here have public downloads.
 
 Details are on [AI agents and MCP](/features/ai-agents-mcp/).
 

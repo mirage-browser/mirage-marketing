@@ -43,4 +43,4 @@ O Mirage tem só perfis de desktop, então dispositivos móveis não são cobert
 
 ## Como começo?
 
-O plano gratuito tem {free.profiles} com a API incluída. O Mirage está em alfa fechada, por convite. Veja os [preços](/pricing/).
+O plano gratuito tem {free.profiles} com a API incluída. O Mirage ainda está em desenvolvimento: a alfa fechada não começou. Veja os [preços](/pricing/).

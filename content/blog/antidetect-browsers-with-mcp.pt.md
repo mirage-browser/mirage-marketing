@@ -80,7 +80,7 @@ Há dois limites. Funciona com perfis do Chromium, não do Firefox. E um servido
 - **Fechado por padrão.** O agente só vê os perfis que têm uma política.
 - **Confirmação no próprio navegador.** No modelo Cuidadoso, que é o padrão, pagamentos, credenciais e concessão de acesso esperam por você, não importa o que o cliente de IA permita.
 - **Registro.** Cada chamada é anotada, inclusive as negadas.
-- **Os limites dele.** Pelo MCP o agente não pode criar nem excluir perfis: para isso há o [SDK](/features/automation-sdk/) e o aplicativo. E o Mirage ainda está em alfa fechado por convite, enquanto os outros produtos podem simplesmente ser baixados.
+- **Os limites dele.** Pelo MCP o agente não pode criar nem excluir perfis: para isso há o [SDK](/features/automation-sdk/) e o aplicativo. E o Mirage ainda está em desenvolvimento, enquanto os outros produtos podem simplesmente ser baixados.
 
 Os detalhes estão em [agentes de IA e MCP](/features/ai-agents-mcp/).
 

@@ -43,4 +43,4 @@ Mirage solo tiene perfiles de escritorio, así que no cubre dispositivos móvile
 
 ## ¿Cómo empiezo?
 
-El plan gratuito tiene {free.profiles} con la API incluida. Mirage está en alfa cerrada, por invitación. Consulta los [precios](/pricing/).
+El plan gratuito tiene {free.profiles} con la API incluida. Mirage sigue en desarrollo: la alfa cerrada aún no ha empezado. Consulta los [precios](/pricing/).
