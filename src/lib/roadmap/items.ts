@@ -2,7 +2,8 @@
 // Keep it in step with ROADMAP.md, in words a user understands, without dates we cannot keep.
 import type { Locale } from "../locales.js";
 
-export const ROADMAP_STATUSES = ["in_progress", "planned", "considering", "shipped"] as const;
+// "built" is finished work with no public download yet; it becomes "shipped" once its release opens.
+export const ROADMAP_STATUSES = ["built", "in_progress", "planned", "considering", "shipped"] as const;
 export type RoadmapStatus = (typeof ROADMAP_STATUSES)[number];
 export const ROADMAP_STAGES = ["alpha", "beta", "v1", "later"] as const;
 export type RoadmapStage = (typeof ROADMAP_STAGES)[number];
@@ -18,7 +19,7 @@ export interface RoadmapItem {
 export const ROADMAP_ITEMS: readonly RoadmapItem[] = [
   {
     id: "local-profiles",
-    status: "in_progress",
+    status: "built",
     stage: "alpha",
     title: {
       en: "Local profiles and fingerprints",
@@ -37,7 +38,7 @@ export const ROADMAP_ITEMS: readonly RoadmapItem[] = [
   },
   {
     id: "proxy-manager",
-    status: "in_progress",
+    status: "built",
     stage: "alpha",
     title: {
       en: "Proxy manager",
@@ -56,7 +57,7 @@ export const ROADMAP_ITEMS: readonly RoadmapItem[] = [
   },
   {
     id: "local-api",
-    status: "in_progress",
+    status: "built",
     stage: "alpha",
     title: {
       en: "Local API and Playwright",
@@ -75,7 +76,7 @@ export const ROADMAP_ITEMS: readonly RoadmapItem[] = [
   },
   {
     id: "cloud-sync",
-    status: "planned",
+    status: "built",
     stage: "alpha",
     title: {
       en: "End-to-end encrypted cloud sync",
@@ -94,7 +95,7 @@ export const ROADMAP_ITEMS: readonly RoadmapItem[] = [
   },
   {
     id: "teams",
-    status: "planned",
+    status: "built",
     stage: "alpha",
     title: {
       en: "Teams, roles and profile sharing",
@@ -113,7 +114,7 @@ export const ROADMAP_ITEMS: readonly RoadmapItem[] = [
   },
   {
     id: "mcp-agents",
-    status: "planned",
+    status: "built",
     stage: "beta",
     title: {
       en: "MCP server for AI agents",
@@ -132,7 +133,7 @@ export const ROADMAP_ITEMS: readonly RoadmapItem[] = [
   },
   {
     id: "synchronizer",
-    status: "planned",
+    status: "built",
     stage: "beta",
     title: {
       en: "Window synchronizer",
@@ -151,7 +152,7 @@ export const ROADMAP_ITEMS: readonly RoadmapItem[] = [
   },
   {
     id: "blackbox",
-    status: "planned",
+    status: "built",
     stage: "beta",
     title: {
       en: "Black Box session recorder",
@@ -170,7 +171,7 @@ export const ROADMAP_ITEMS: readonly RoadmapItem[] = [
   },
   {
     id: "migration-dolphin",
-    status: "in_progress",
+    status: "built",
     stage: "beta",
     title: {
       en: "Move from Dolphin Anty and AdsPower",
@@ -189,7 +190,7 @@ export const ROADMAP_ITEMS: readonly RoadmapItem[] = [
   },
   {
     id: "payments",
-    status: "planned",
+    status: "in_progress",
     stage: "beta",
     title: {
       en: "Paid plans by card and crypto",
@@ -208,7 +209,7 @@ export const ROADMAP_ITEMS: readonly RoadmapItem[] = [
   },
   {
     id: "signed-builds",
-    status: "planned",
+    status: "in_progress",
     stage: "beta",
     title: {
       en: "Signed builds for Windows and macOS",
@@ -227,7 +228,7 @@ export const ROADMAP_ITEMS: readonly RoadmapItem[] = [
   },
   {
     id: "ukrainian",
-    status: "planned",
+    status: "in_progress",
     stage: "beta",
     title: {
       en: "Ukrainian interface",
@@ -246,8 +247,8 @@ export const ROADMAP_ITEMS: readonly RoadmapItem[] = [
   },
   {
     id: "no-code-scenarios",
-    status: "considering",
-    stage: "later",
+    status: "built",
+    stage: "beta",
     title: {
       en: "No-code scenarios",
       ru: "Сценарии без кода",
@@ -265,8 +266,8 @@ export const ROADMAP_ITEMS: readonly RoadmapItem[] = [
   },
   {
     id: "warmup",
-    status: "considering",
-    stage: "later",
+    status: "built",
+    stage: "beta",
     title: {
       en: "Profile warm-up and cookie robot",
       ru: "Прогрев профилей и cookie-робот",
@@ -284,8 +285,8 @@ export const ROADMAP_ITEMS: readonly RoadmapItem[] = [
   },
   {
     id: "integrations",
-    status: "considering",
-    stage: "later",
+    status: "built",
+    stage: "beta",
     title: {
       en: "Webhooks, n8n, Make and Zapier",
       ru: "Вебхуки, n8n, Make и Zapier",
@@ -303,8 +304,8 @@ export const ROADMAP_ITEMS: readonly RoadmapItem[] = [
   },
   {
     id: "cloud-runner",
-    status: "considering",
-    stage: "later",
+    status: "built",
+    stage: "beta",
     title: {
       en: "Cloud API and headless runner",
       ru: "Облачный API и headless-раннер",
@@ -322,7 +323,7 @@ export const ROADMAP_ITEMS: readonly RoadmapItem[] = [
   },
   {
     id: "mobile-fingerprints",
-    status: "considering",
+    status: "in_progress",
     stage: "later",
     title: {
       en: "Mobile fingerprints",
@@ -332,17 +333,17 @@ export const ROADMAP_ITEMS: readonly RoadmapItem[] = [
       es: "Huellas móviles",
     },
     summary: {
-      en: "Profiles that look like Android and iOS browsers.",
-      ru: "Профили, которые выглядят как браузеры Android и iOS.",
-      uk: "Профілі, які виглядають як браузери Android та iOS.",
-      pt: "Perfis que parecem navegadores de Android e iOS.",
-      es: "Perfiles que parecen navegadores de Android e iOS.",
+      en: "Profiles that sites see as Chrome on an Android phone, once the Chrome-based core ships. iPhone profiles are still under consideration.",
+      ru: "Профили, которые сайты видят как Chrome на телефоне Android. Откроются, когда выйдет ядро на базе Chrome. Профили iPhone пока рассматриваем.",
+      uk: "Профілі, які сайти бачать як Chrome на телефоні Android. Відкриються, коли вийде ядро на базі Chrome. Профілі iPhone поки розглядаємо.",
+      pt: "Perfis que os sites veem como o Chrome em um celular Android, quando o núcleo baseado no Chrome for lançado. Perfis de iPhone ainda estão em avaliação.",
+      es: "Perfiles que los sitios ven como Chrome en un teléfono Android, cuando salga el núcleo basado en Chrome. Los perfiles de iPhone siguen en estudio.",
     },
   },
   {
     id: "import-more",
-    status: "considering",
-    stage: "later",
+    status: "built",
+    stage: "beta",
     title: {
       en: "Import from GoLogin, Octo and Multilogin",
       ru: "Импорт из GoLogin, Octo и Multilogin",
@@ -398,7 +399,7 @@ export const ROADMAP_ITEMS: readonly RoadmapItem[] = [
   },
   {
     id: "self-hosted",
-    status: "considering",
+    status: "in_progress",
     stage: "later",
     title: {
       en: "Self-hosted server and SSO",

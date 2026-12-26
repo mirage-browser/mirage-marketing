@@ -366,8 +366,9 @@ const en = {
     title: "Roadmap",
     metaDescription:
       "What we are building in Mirage Browser and what comes next. Vote for the features you need first.",
-    lead: "What we are building now, what comes with the alpha, beta and 1.0, and what we are considering. Vote for what you need first: it changes our order of work.",
+    lead: "What is already built, what we are working on now and what we are considering. The label on each card names the release it opens in. Vote for what you need first: it changes our order of work.",
     statuses: {
+      built: "Built",
       in_progress: "In progress",
       planned: "Planned",
       considering: "Considering",
@@ -377,6 +378,7 @@ const en = {
       RoadmapStage,
       string
     >,
+    builtNote: "The work is finished, but there is no public download yet. Each feature opens with the release on its label.",
     shippedEmpty: "Nothing here yet: the first features ship with the closed alpha.",
     vote: "Vote",
     voted: "Voted",
@@ -972,14 +974,16 @@ const ru: Strings = {
     title: "Роадмап",
     metaDescription:
       "Что мы делаем в Mirage Browser и что будет дальше. Голосуйте за функции, которые нужны вам в первую очередь.",
-    lead: "Что делаем сейчас, что выйдет к альфе, бете и 1.0 и что рассматриваем. Голосуйте за то, что нужно вам раньше: от голосов зависит порядок работы.",
+    lead: "Что уже сделано, над чем работаем сейчас и что рассматриваем. Метка на карточке показывает, в каком выпуске функция откроется. Голосуйте за то, что нужно вам раньше: от голосов зависит порядок работы.",
     statuses: {
+      built: "Готово",
       in_progress: "В работе",
       planned: "Запланировано",
       considering: "Рассматриваем",
       shipped: "Вышло",
     },
     stages: { alpha: "Альфа", beta: "Бета", v1: "1.0", later: "Позже" },
+    builtNote: "Работа закончена, но открытой загрузки пока нет. Каждая функция откроется в выпуске, который указан на метке.",
     shippedEmpty: "Пока пусто: первые функции выйдут с закрытой альфой.",
     vote: "Голосовать",
     voted: "Ваш голос",
