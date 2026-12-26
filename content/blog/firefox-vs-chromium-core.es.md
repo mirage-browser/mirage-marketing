@@ -9,11 +9,15 @@ tags: ["basics", "engine"]
 author: "Mirage Browser"
 ---
 
+## ¿Qué es Chromium?
+
+Chromium es el proyecto de navegador de código abierto de Google y la base de Chrome. También funciona como navegador independiente; Chrome añade códecs multimedia, servicios ligados a una cuenta de Google y actualizaciones automáticas. Edge, Opera, Brave, Vivaldi y Samsung Internet también se basan en Chromium.
+
 ## ¿Qué motor usa Firefox en lugar de Chromium?
 
-Firefox dibuja las páginas con Gecko y ejecuta sus scripts con SpiderMonkey. Mozilla desarrolla ambos. Chromium es el proyecto de navegador de código abierto de Google, la base de Chrome: dibuja las páginas con Blink y ejecuta los scripts con V8. La propia ayuda de Mozilla dice que Firefox no se basa en Chromium y que es uno de los últimos grandes navegadores de los que se puede decir eso.
+Firefox dibuja las páginas con Gecko y ejecuta sus scripts con SpiderMonkey. Mozilla desarrolla ambos. Chromium dibuja las páginas con Blink y ejecuta los scripts con V8. La propia ayuda de Mozilla dice que Firefox no se basa en Chromium y que es uno de los últimos grandes navegadores de los que se puede decir eso.
 
-La excepción son el iPhone y el iPad: Firefox para iOS no usa Gecko. Muestra las páginas con WebKit, el motor de Apple.
+En el iPhone y el iPad es distinto: Firefox, Chrome y los demás navegadores muestran allí las páginas con WebKit, el motor de Apple.
 
 ## ¿Qué navegadores se basan en Chromium y cuáles no?
 
@@ -30,10 +34,10 @@ Blink nació como una bifurcación de una parte de WebKit, así que Chromium y S
 | | Navegadores basados en Chromium | Firefox |
 |---|---|---|
 | Motor de JavaScript | V8 | SpiderMonkey |
-| Cuota en todos los dispositivos, noviembre de 2026 | Solo Chrome tiene cerca del 70 % | Cerca del 2,5 % |
+| Cuota en todos los dispositivos, noviembre de 2026 | Chrome por sí solo: cerca del 70 % | Cerca del 2,5 % |
 | Extensiones | Chrome Web Store | Complementos de Firefox |
-| Automatización | Playwright, Puppeteer, Selenium | Playwright, Selenium, Puppeteer con WebDriver BiDi |
-| Nueva versión principal | Cada dos semanas desde septiembre de 2026 | Cada dos semanas desde septiembre de 2026 |
+| Automatización | Playwright, Puppeteer, Selenium | Selenium, Puppeteer con WebDriver BiDi, Playwright con su propia compilación |
+| Nueva versión principal | Chrome: cada dos semanas desde septiembre de 2026 | Cada dos semanas desde septiembre de 2026 |
 
 En el uso diario apenas notarás el motor. Se nota cuando una extensión existe solo para un navegador, cuando un script espera el Chrome DevTools Protocol o cuando una página se probó solo en Chrome. Más sobre los protocolos: [CDP y WebDriver BiDi](/blog/cdp-vs-webdriver-bidi/).
 
@@ -54,6 +58,8 @@ Un navegador antidetect incluye una versión modificada de uno de los motores, y
 3. Decide si necesitarás perfiles nuevos en ese motor durante años y comprueba que el proveedor todavía los crea.
 4. Usa unos cuantos perfiles durante una semana antes de mover todo.
 
+Por qué un producto puede necesitar los dos: [núcleos Firefox y Chromium en Mirage](/blog/antidetect-browser-firefox-and-chromium/).
+
 ## ¿El motor tiene que coincidir con la huella?
 
 Sí. Un perfil que dice ser Chrome mientras funciona sobre Firefox se contradice, y los scripts pueden notar la diferencia en cómo se comporta el motor. Un núcleo basado en Firefox debe presentarse como Firefox, y uno basado en Chromium, como un navegador Chromium.
@@ -68,18 +74,21 @@ La mayoría usa un núcleo basado en Chromium. Algunos ofrecen también uno basa
 
 ## ¿Qué usa Mirage?
 
-El primer núcleo de Mirage está basado en Firefox y construido sobre el proyecto de código abierto Camoucat. Un núcleo basado en Chromium está en desarrollo y aún no se ofrece: cuando se publique, elegirás Firefox o Chrome al crear un perfil. Hasta entonces, un flujo que depende de extensiones de Chrome o de Puppeteer necesita un producto basado en Chromium. Consulta [núcleos del navegador](/features/browser-cores/).
+El primer núcleo de Mirage está basado en Firefox y construido sobre el proyecto de código abierto Camoucat. Un núcleo basado en Chromium está en desarrollo y aún no se ofrece: cuando se publique, elegirás Firefox o Chrome al crear un perfil. El Firefox normal también funciona con Selenium y Puppeteer, pero el núcleo de Mirage basado en Firefox solo admite Playwright. Hasta que salga el núcleo Chromium, un flujo que depende de extensiones de Chrome, Puppeteer o Selenium necesita un producto basado en Chromium. Consulta [núcleos del navegador](/features/browser-cores/).
 
 ## ¿De dónde salen estos datos?
 
 - [Preguntas frecuentes de Firefox, Mozilla](https://www.firefox.com/en-US/more/faq/)
 - [Gecko, glosario de MDN Web Docs](https://developer.mozilla.org/en-US/docs/Glossary/Gecko)
 - [Blink, glosario de MDN Web Docs](https://developer.mozilla.org/en-US/docs/Glossary/Blink)
-- [Firefox para iOS, documentación del código de Firefox](https://source.firefox.dev/docs/overview/ios.html)
+- [Qué son Chromium y Chrome, Chrome for Developers](https://developer.chrome.com/docs/web-platform/chrome-chromium)
+- [Motores de navegador en iOS, blog de Mozilla](https://blog.mozilla.org/en/mozilla/internet-policy/apple-ios-browser-engine-rules/)
 - [Acerca de Tor Browser, Tor Project](https://support.torproject.org/tor-browser/getting-started/about-tor-browser/)
 - [Cuota de navegadores en el mundo, StatCounter](https://gs.statcounter.com/browser-market-share)
 - [Compatibilidad con WebDriver BiDi, documentación de Puppeteer](https://pptr.dev/webdriver-bidi)
+- [Navegadores, documentación de Playwright](https://playwright.dev/docs/browsers)
+- [Firefox, documentación de Selenium](https://www.selenium.dev/documentation/webdriver/browsers/firefox/)
 - [Nuevo ritmo de versiones de Firefox, blog de Mozilla](https://blog.mozilla.org/sumo/2026/08/19/firefox-new-release-cadence-and-what-to-expect/)
 - [Ciclo de dos semanas de Chrome, Chrome for Developers](https://developer.chrome.com/blog/chrome-two-week-start)
-- [Camoucat project](https://camoubrowser.com/)
-- [Multilogin release notes](https://multilogin.com/release-notes/)
+- [Proyecto Camoucat](https://camoubrowser.com/)
+- [Notas de versión de Multilogin](https://multilogin.com/release-notes/)

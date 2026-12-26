@@ -9,11 +9,15 @@ tags: ["basics", "engine"]
 author: "Mirage Browser"
 ---
 
+## What is Chromium?
+
+Chromium is Google's open-source browser project and the base of Chrome. You can also run it as a browser of its own; Chrome adds media codecs, services tied to a Google account and automatic updates. Edge, Opera, Brave, Vivaldi and Samsung Internet are built on Chromium too.
+
 ## What does Firefox use instead of Chromium?
 
-Firefox draws pages with Gecko and runs their scripts with SpiderMonkey. Mozilla develops both. Chromium is Google's open-source browser project, the base of Chrome: it draws pages with Blink and runs scripts with V8. Mozilla's own FAQ says that Firefox is not based on Chromium and is one of the last major browsers that isn't.
+Firefox draws pages with Gecko and runs their scripts with SpiderMonkey. Mozilla develops both. Chromium draws pages with Blink and runs scripts with V8. Mozilla's own FAQ says that Firefox is not based on Chromium and is one of the last major browsers that isn't.
 
-iPhone and iPad are the exception: Firefox for iOS does not use Gecko. It shows pages through WebKit, Apple's engine.
+On iPhone and iPad none of this applies: Firefox, Chrome and the rest show pages there through WebKit, Apple's engine.
 
 ## Which browsers are based on Chromium and which are not?
 
@@ -32,8 +36,8 @@ Blink itself began as a fork of a part of WebKit, so Chromium and Safari share a
 | JavaScript engine | V8 | SpiderMonkey |
 | Share of usage on all devices, November 2026 | Chrome alone has about 70% | About 2.5% |
 | Extensions | Chrome Web Store | Firefox Add-ons |
-| Automation | Playwright, Puppeteer, Selenium | Playwright, Selenium, Puppeteer over WebDriver BiDi |
-| New major version | Every two weeks since September 2026 | Every two weeks since September 2026 |
+| Automation | Playwright, Puppeteer, Selenium | Selenium, Puppeteer over WebDriver BiDi, Playwright in its own build |
+| New major version | Chrome: every two weeks since September 2026 | Every two weeks since September 2026 |
 
 In everyday browsing you will hardly notice the engine. You notice it when an extension exists for one browser only, when a script expects the Chrome DevTools Protocol, or when a page was tested only in Chrome. More about the protocols: [CDP vs WebDriver BiDi](/blog/cdp-vs-webdriver-bidi/).
 
@@ -54,6 +58,8 @@ An antidetect browser ships a modified build of one of the engines, and that bui
 3. Decide whether you need new profiles on that engine for years, and check that the vendor still creates them.
 4. Run a few profiles for a week before you move everything.
 
+Why a product may need both: [Firefox and Chromium cores in Mirage](/blog/antidetect-browser-firefox-and-chromium/).
+
 ## Does the engine have to match the fingerprint?
 
 Yes. A profile that claims to be Chrome while running on Firefox internals contradicts itself, and scripts can notice the difference in how the engine behaves. A Firefox-based core should present itself as Firefox, and a Chromium-based core as a Chromium browser.
@@ -68,17 +74,20 @@ Most use a Chromium-based core. A few offer a Firefox-based one too. Multilogin 
 
 ## What does Mirage use?
 
-The first core of Mirage is Firefox-based and built on the open-source Camoucat project. A Chromium-based core is in development and not yet offered: once it ships, you pick Firefox or Chrome when you create a profile. Until then, a workflow that depends on Chrome extensions or Puppeteer needs a Chromium-based product. See [browser cores](/features/browser-cores/).
+The first core of Mirage is Firefox-based and built on the open-source Camoucat project. A Chromium-based core is in development and not yet offered: once it ships, you pick Firefox or Chrome when you create a profile. Regular Firefox also works with Selenium and Puppeteer, but the Firefox-based core of Mirage takes Playwright only. Until the Chromium core ships, a workflow that depends on Chrome extensions, Puppeteer or Selenium needs a Chromium-based product. See [browser cores](/features/browser-cores/).
 
 ## Where do these facts come from?
 
 - [Firefox FAQ, Mozilla](https://www.firefox.com/en-US/more/faq/)
 - [Gecko, MDN Web Docs glossary](https://developer.mozilla.org/en-US/docs/Glossary/Gecko)
 - [Blink, MDN Web Docs glossary](https://developer.mozilla.org/en-US/docs/Glossary/Blink)
-- [Firefox for iOS, Firefox source docs](https://source.firefox.dev/docs/overview/ios.html)
+- [What are Chromium and Chrome, Chrome for Developers](https://developer.chrome.com/docs/web-platform/chrome-chromium)
+- [Browser engines on iOS, Mozilla blog](https://blog.mozilla.org/en/mozilla/internet-policy/apple-ios-browser-engine-rules/)
 - [About Tor Browser, Tor Project](https://support.torproject.org/tor-browser/getting-started/about-tor-browser/)
 - [Browser market share worldwide, StatCounter](https://gs.statcounter.com/browser-market-share)
 - [WebDriver BiDi support, Puppeteer docs](https://pptr.dev/webdriver-bidi)
+- [Browsers, Playwright docs](https://playwright.dev/docs/browsers)
+- [Firefox, Selenium docs](https://www.selenium.dev/documentation/webdriver/browsers/firefox/)
 - [Firefox's new release cadence, Mozilla blog](https://blog.mozilla.org/sumo/2026/08/19/firefox-new-release-cadence-and-what-to-expect/)
 - [Chrome's two-week release cycle, Chrome for Developers](https://developer.chrome.com/blog/chrome-two-week-start)
 - [Camoucat project](https://camoubrowser.com/)
