@@ -16,6 +16,7 @@ on:
       - "migrations/**"
       - "src/lib/waitlist/**"
       - "src/lib/roadmap/**"
+      - "src/lib/purge.ts"
       - "wrangler.toml"
       - ".github/workflows/api-deploy.yml"
   workflow_dispatch:
