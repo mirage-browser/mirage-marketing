@@ -8,9 +8,9 @@
   },
   "dpa": {
     "en": {
-      "version": "0.1.2",
-      "updated": "2026-12-22",
-      "sha256": "518bc9b03d5417f0f417e647ed429e826db22df8e985f884ff381371a84b958c"
+      "version": "0.3.0",
+      "updated": "2026-12-24",
+      "sha256": "4211e46581d252c68a3628708cb2dea29e8d16050dec2842b950722916fec45d"
     }
   },
   "open-source": {
@@ -22,9 +22,9 @@
   },
   "privacy": {
     "en": {
-      "version": "0.9.3",
-      "updated": "2026-12-22",
-      "sha256": "ac023e8761606af101ccbd92bc3f50d77bcd784388444d785355480d3d677f59"
+      "version": "0.10.0",
+      "updated": "2026-12-24",
+      "sha256": "e4935103a3bcec24a24f056c1171e6540b53a0f2da33c0cb7a06dcae47cbedee"
     }
   },
   "refunds": {
