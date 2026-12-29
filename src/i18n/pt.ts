@@ -319,6 +319,9 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
   hero: {
     badge: "Em desenvolvimento · alfa fechado em breve",
     title: "Navegador antidetect para centenas de perfis. Chaves só com você.",
+    agentQa:
+      "Seu agente de IA ajuda a testar seu próprio produto. Você decide quais sites ele pode visitar e o que pode fazer, e confere o resultado em uma captura de tela.",
+    agentGuide: "Como supervisionar um agente no navegador",
     lead: `O Mirage Browser é um navegador antidetect para equipes e automação: perfis isolados em um núcleo baseado no Firefox, sincronização na nuvem com criptografia de ponta a ponta, um plano gratuito com ${count("pt", FREE_PROFILES, { one: "perfil", other: "perfis" })}, e API e servidor MCP para agentes de IA desde o primeiro dia.`,
     primary: "Entrar na lista de espera",
     secondary: "Ver preços",
