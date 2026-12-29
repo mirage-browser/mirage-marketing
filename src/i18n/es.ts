@@ -321,6 +321,9 @@ export const ES_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
   hero: {
     badge: "En desarrollo · alfa cerrada pronto",
     title: "Navegador antidetect para cientos de perfiles. Las claves solo las tienes tú.",
+    agentQa:
+      "Tu agente de IA te ayuda a probar tu propio producto. Tú decides qué sitios puede visitar y qué puede hacer, y compruebas el resultado en una captura de pantalla.",
+    agentGuide: "Cómo supervisar a un agente en el navegador",
     lead: `Mirage Browser es un navegador antidetect para equipos y automatización: perfiles aislados sobre un núcleo basado en Firefox, sincronización en la nube con cifrado de extremo a extremo, un plan gratuito con ${count("es", FREE_PROFILES, { one: "perfil", other: "perfiles" })}, y API y servidor MCP para agentes de IA desde el primer día.`,
     primary: "Unirse a la lista de espera",
     secondary: "Ver precios",

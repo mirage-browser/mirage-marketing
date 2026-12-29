@@ -14,12 +14,7 @@ import {
   localesOf,
   staleCompetitorFacts,
 } from "../src/lib/content/load.js";
-import {
-  CONTENT_LOCALES,
-  DOC_COLLECTIONS,
-  type ContentLocale,
-  type DocCollection,
-} from "../src/lib/content/schema.js";
+import { CONTENT_LOCALES, DOC_COLLECTIONS, type ContentLocale } from "../src/lib/content/schema.js";
 
 const root = fileURLToPath(new URL("../content/", import.meta.url));
 /** Languages every content page must exist in today; pt and es join later. */
@@ -153,11 +148,17 @@ describe("Markdown pages", () => {
 
   it("use standard Markdown without HTML, and absolute internal links without a language prefix", () => {
     const compareSlugs = new Set([...comparePages(), ...docs("compare")].map((p) => p.slug));
+    const landing = readFileSync(new URL("../src/components/Landing.astro", import.meta.url), "utf8");
     for (const d of allDocs) {
       const where = `${d.collection}/${d.slug}.${d.locale}`;
       expect(d.markdown.replace(/`[^`\n]*`/g, ""), where).not.toMatch(/<[a-z/!]/i);
       for (const [, href = ""] of d.markdown.matchAll(/\]\(([^)]+)\)/g)) {
         if (href.startsWith("https://")) continue;
+        const homeSection = /^\/#([a-z0-9-]+)$/.exec(href);
+        if (homeSection) {
+          expect(landing, where).toContain(`id="${homeSection[1]}"`);
+          continue;
+        }
         expect(href, where).toMatch(/^\/(?!ru\/|uk\/|pt\/|es\/)[a-z0-9/-]*\/$/);
         const compare = /^\/compare\/([a-z0-9-]+)\/$/.exec(href);
         if (compare) expect(compareSlugs.has(compare[1] ?? ""), `${where} links to ${href}`).toBe(true);
@@ -165,7 +166,7 @@ describe("Markdown pages", () => {
         if (page) {
           const [, collection = "", slug = ""] = page;
           expect(
-            docs(collection as DocCollection).some((p) => p.slug === slug),
+            allDocs.some((p) => p.collection === collection && p.slug === slug),
             `${where} links to ${href}`,
           ).toBe(true);
         }

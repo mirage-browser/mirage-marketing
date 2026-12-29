@@ -45,6 +45,9 @@ const en = {
   hero: {
     badge: "In development · closed alpha soon",
     title: "Antidetect browser for hundreds of profiles. Keys only you hold.",
+    agentQa:
+      "Your AI agent can help you test your own product. You choose which sites and actions to allow, then check the result in a screenshot.",
+    agentGuide: "How a human-in-the-loop browser agent works",
     lead: `Mirage Browser is an antidetect browser for teams and automation: isolated profiles on a Firefox-based core, end-to-end encrypted cloud sync, a free plan with ${count("en", FREE_PROFILES, { one: "profile", other: "profiles" })}, and an API and MCP server for AI agents from day one.`,
     primary: "Join the waitlist",
     secondary: "See pricing",
@@ -657,6 +660,9 @@ const ru: Strings = {
   hero: {
     badge: "В разработке · скоро закрытая альфа",
     title: "Антидетект-браузер для сотен профилей. Ключи только у вас.",
+    agentQa:
+      "ИИ-агент помогает тестировать ваш продукт. Вы решаете, какие сайты и действия ему разрешить, а результат проверяете по снимку экрана.",
+    agentGuide: "Как контролировать действия агента в браузере",
     lead: `Mirage Browser — антидетект-браузер для команд и автоматизации: изолированные профили на ядре на базе Firefox, облачная синхронизация со сквозным шифрованием, бесплатный тариф на ${count("ru", FREE_PROFILES, { one: "профиль", few: "профиля", many: "профилей", other: "профиля" })}, API и MCP-сервер для ИИ-агентов с первого дня.`,
     primary: "Записаться в лист ожидания",
     secondary: "Посмотреть тарифы",
