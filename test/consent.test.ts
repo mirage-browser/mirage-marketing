@@ -6,7 +6,7 @@ const source = readFileSync(new URL("../public/consent.js", import.meta.url), "u
 type Button = { dataset: { consent: string }; click: () => void; focus: () => void };
 
 /** Runs public/consent.js against a minimal page: a banner with two buttons and a settings link. */
-function page(opts: { stored?: string | null; gpc?: boolean } = {}) {
+function page(opts: { stored?: string | null; gpc?: boolean; phone?: boolean } = {}) {
   const store = new Map<string, string>(opts.stored ? [["mirage-consent", opts.stored]] : []);
   const appended: string[] = [];
   const handlers = new Map<object, () => void>();
@@ -32,6 +32,7 @@ function page(opts: { stored?: string | null; gpc?: boolean } = {}) {
   const document = {
     getElementById: () => box,
     querySelectorAll: () => [],
+    documentElement: { scrollHeight: 5000 },
     createElement: () => ({ async: false, src: "" }),
     head: { appendChild: (s: { src: string }) => appended.push(s.src) },
     get cookie() {
@@ -41,7 +42,19 @@ function page(opts: { stored?: string | null; gpc?: boolean } = {}) {
       cookies.push(v);
     },
   };
-  const window: { dataLayer?: unknown[] } = {};
+  const scrollListeners = new Set<() => void>();
+  const window = {
+    dataLayer: undefined as unknown[] | undefined,
+    innerHeight: 600,
+    scrollY: 0,
+    matchMedia: () => ({ matches: opts.phone ?? false }),
+    addEventListener: (_: string, fn: () => void) => scrollListeners.add(fn),
+    removeEventListener: (_: string, fn: () => void) => scrollListeners.delete(fn),
+  };
+  const scrollTo = (y: number) => {
+    window.scrollY = y;
+    for (const fn of [...scrollListeners]) fn();
+  };
   const localStorage = {
     getItem: (k: string) => store.get(k) ?? null,
     setItem: (k: string, v: string) => store.set(k, v),
@@ -55,7 +68,7 @@ function page(opts: { stored?: string | null; gpc?: boolean } = {}) {
     localStorage,
     location,
   );
-  return { box, allow, deny, appended, store, window, cookies };
+  return { box, allow, deny, appended, store, window, cookies, scrollTo };
 }
 
 describe("consent.js", () => {
@@ -64,6 +77,19 @@ describe("consent.js", () => {
     expect(p.box.hidden).toBe(false);
     expect(p.appended).toEqual([]);
     expect(p.window.dataLayer).toBeUndefined();
+  });
+
+  it("on a phone waits for half a screen of scrolling, and loads nothing meanwhile", () => {
+    const p = page({ phone: true });
+    expect(p.box.hidden).toBe(true);
+    p.scrollTo(200);
+    expect(p.box.hidden).toBe(true);
+    p.scrollTo(300);
+    expect(p.box.hidden).toBe(false);
+    expect(p.appended).toEqual([]);
+    p.deny.click();
+    p.scrollTo(900);
+    expect(p.box.hidden).toBe(true);
   });
 
   it("loads the tag with advertising denied after Allow and remembers it", () => {

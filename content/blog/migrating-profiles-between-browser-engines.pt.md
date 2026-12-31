@@ -65,4 +65,4 @@ Para comparar os dois motores antes da troca, veja [Núcleo Firefox ou Chromium 
 - [Gecko, glossário do MDN Web Docs](https://developer.mozilla.org/en-US/docs/Glossary/Gecko)
 - [Browser Extensions (WebExtensions), documentação do MDN Web Docs](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions)
 - [Browsers, documentação do Playwright](https://playwright.dev/docs/browsers)
-- [Projeto Camoufox](https://camoufox.com/)
+- [Projeto Camoucat (antes Camoufox)](https://camoubrowser.com/)

@@ -4,7 +4,7 @@ title: "¿Cómo depurar automatizaciones con HAR y grabaciones?"
 description: "Los logs de consola ocultan límites 429, redirecciones y caídas de proxy. Combina trazas HAR 1.2 con grabaciones cifradas de la caja negra y limpia secretos."
 answer: "Los logs de consola rara vez muestran redirecciones fallidas, límites HTTP 429, cortes de proxy o cambios silenciosos de DOM. Combina una traza de red HAR 1.2 con una grabación cifrada de la caja negra que alinea clics, capturas y códigos de estado, y limpia cookies y tokens antes de compartir."
 published: "2026-12-08"
-updated: "2026-12-08"
+updated: "2026-12-26"
 tags: ["automation", "debugging", "recordings"]
 author: "Mirage Browser"
 ---
@@ -59,7 +59,7 @@ Como cada grabación se cifra con la clave de tu dispositivo, nunca sale de tu o
 
 ## ¿Cómo limpias los secretos de un HAR antes de compartirlo?
 
-Las exportaciones HAR en bruto de las DevTools incluyen cabeceras `Cookie`, `Set-Cookie` y `Authorization`, además de tokens de sesión en cadenas de consulta y cuerpos JSON. Subir un HAR sin limpiar a un gestor de incidencias o chat entrega sesiones activas.
+Una exportación HAR completa incluye las cabeceras `Cookie`, `Set-Cookie` y `Authorization`, además de tokens de sesión en cadenas de consulta y cuerpos JSON. Chrome y Edge omiten estas tres cabeceras de forma predeterminada, pero pueden quedar tokens en otras partes del archivo. Subir un HAR sin limpiar a un gestor de incidencias o chat entrega sesiones activas.
 
 Antes de enviar un archivo HAR a otro desarrollador:
 
@@ -74,3 +74,4 @@ En el reproductor de Mirage, **Guardar HAR** omite cookies y tokens por defecto 
 - [HTTP Archive (HAR) format, borrador W3C](https://w3c.github.io/web-performance/specs/HAR/Overview.html)
 - [429 Too Many Requests, MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/429)
 - [Trace Viewer, documentación de Playwright](https://playwright.dev/docs/trace-viewer)
+- [Referencia del panel Network, Chrome DevTools](https://developer.chrome.com/docs/devtools/network/reference)

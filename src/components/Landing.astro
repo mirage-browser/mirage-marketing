@@ -79,6 +79,7 @@ const tileHref = (i: number) => (TILE_PAGES[i] ? pageHref(locale, `/features/${T
           </script>
         )
       }
+      <p class="muted">{t.hero.agentQa} <a href={pageHref(locale, "/blog/human-in-the-loop-browser-agents/")}>{t.hero.agentGuide}</a></p>
     </div>
     <div class="offer">
       <p class="lead">{t.hero.lead}</p>
@@ -109,6 +110,7 @@ const tileHref = (i: number) => (TILE_PAGES[i] ? pageHref(locale, `/features/${T
     <div class="answer-main" data-reveal>
       <h2 class="kicker" id="answer-title">{l.answer.kicker}</h2>
       <p>{l.answer.text}</p>
+      <p class="more"><a href={pageHref(locale, "/blog/what-is-an-antidetect-browser/")}>{l.answer.more}</a></p>
     </div>
     <dl class="facts">
       {l.answer.facts.map((f) => (
@@ -165,7 +167,9 @@ const tileHref = (i: number) => (TILE_PAGES[i] ? pageHref(locale, `/features/${T
     <span class="kicker">{l.features.tryKicker}</span>
     <div class="try-grid">
       <FingerprintDemo locale={locale} />
-      <PolicyDemo locale={locale} />
+      <div id="agent-policy">
+        <PolicyDemo locale={locale} />
+      </div>
     </div>
   </div>
 </section>
@@ -402,6 +406,12 @@ const tileHref = (i: number) => (TILE_PAGES[i] ? pageHref(locale, `/features/${T
     margin: 0;
     font-size: 1.0625rem;
   }
+  .headline p {
+    margin: 16px 0 0;
+  }
+  .headline a {
+    display: inline-block;
+  }
   .hero h1 {
     font-size: clamp(2.15rem, 4.2vw, 3.4rem);
     line-height: 1.04;
@@ -557,6 +567,10 @@ const tileHref = (i: number) => (TILE_PAGES[i] ? pageHref(locale, `/features/${T
     font-size: 1.08rem;
     line-height: 1.55;
   }
+  .answer-main .more {
+    margin-top: 14px;
+    font-size: 1rem;
+  }
   .facts {
     margin: 0;
     display: grid;
@@ -616,6 +630,10 @@ const tileHref = (i: number) => (TILE_PAGES[i] ? pageHref(locale, `/features/${T
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr));
     gap: 20px;
     align-items: start;
+  }
+  #agent-policy :global([data-outcome]) {
+    flex-shrink: 1;
+    text-align: end;
   }
   .bento {
     margin-top: clamp(28px, 4vw, 48px);

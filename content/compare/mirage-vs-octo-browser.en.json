@@ -1,7 +1,7 @@
 {
   "kind": "vs",
   "competitor": "octo-browser",
-  "updated": "2026-12-05",
+  "updated": "2026-12-26",
   "title": "Mirage vs Octo Browser",
   "seoTitle": "Mirage vs Octo Browser (2026): prices, engine, free plan",
   "description": "Mirage Browser and Octo Browser compared: engine, free plan, API access and prices read from the public pricing page on a stated date.",
@@ -12,10 +12,10 @@
     "You want to move without rebuilding. Mirage has no Octo Browser importer yet."
   ],
   "chooseMirage": [
-    "You want to start for free. Mirage Free has {free.profiles}. The Octo Browser pricing page lists paid plans only.",
+    "You want to start for free. Mirage Free has {free.profiles}. Octo Browser has paid plans only, with a trial through a promo code emailed after sign-up.",
     "You need the API on a small plan. Mirage includes the Local API on every plan. The Octo Browser page lists the API from the Base plan at €79 a month.",
-    "You want cloud profiles that the vendor cannot read. Mirage encrypts them on your device and its servers hold no keys.",
-    "You connect AI agents. Mirage has an MCP server with a policy per profile: allowed sites, actions that need your approval, no access to passwords."
+    "You want every cloud profile encrypted end to end. In Octo Browser this is an option you switch on with a password per profile. Mirage encrypts all cloud profiles on your device and its servers hold no keys.",
+    "You connect AI agents. Mirage has a built-in MCP server on every plan, with a policy per profile: allowed sites, actions that need your approval, saved passwords hidden from the agent."
   ],
   "migration": "Not with an importer yet. Mirage has importers for Dolphin Anty and AdsPower only. From Octo Browser you can recreate profiles in bulk from a CSV, TXT or XLSX list with names, proxies and notes, and import cookies exported as JSON or Netscape files. Each profile gets a new device fingerprint, so sites may ask you to sign in again."
 }

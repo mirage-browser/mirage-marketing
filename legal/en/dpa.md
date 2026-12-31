@@ -1,7 +1,7 @@
 ---
 title: Data Processing Addendum
-version: 0.1.2
-updated: 2026-12-22
+version: 0.3.0
+updated: 2026-12-24
 status: draft
 ---
 
@@ -62,7 +62,7 @@ We answer the customer's reasonable questions about our processing within 30 day
 
 ## 7. End of service
 
-When a workspace is deleted or its plan ends, the rules of the Terms of Service apply: data above the free limit stays available for download for 60 days, then it is deleted from our live systems, and from encrypted backups when they expire within 35 days. The customer can export or delete the data at any time before. We keep only what the law requires us to keep, and only for that purpose.
+When a workspace is deleted, its owner can restore it for 7 days; after that its data is deleted from our live systems. When its plan ends, the rules of the Terms of Service apply: data above the free limit stays available for download for 60 days, then it is hidden and kept for 30 more days so that it can come back, then it is deleted from our live systems. In both cases the data is deleted from encrypted backups when they expire within 35 days. The customer can export or delete the data at any time before. We keep only what the law requires us to keep, and only for that purpose.
 
 ## 8. Liability and order of precedence
 

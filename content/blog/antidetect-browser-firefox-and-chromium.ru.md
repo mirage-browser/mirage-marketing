@@ -11,7 +11,7 @@ author: "Mirage Browser"
 
 ## Почему не один движок?
 
-Каждый движок закрывает какие-то двери. Браузер на Chromium запускает расширения Chrome и понимает Chrome DevTools Protocol, поэтому с ним работают Puppeteer, Selenium и большинство готовых скриптов. Браузер на Firefox можно глубоко изменить по открытым исходникам, и он выделяется из толпы браузеров на Chromium. Продукт с одним движком просит пользователя отказаться от чего-то одного. Сравнительная таблица есть в статье [Ядро Firefox или Chromium в антидетект-браузере](/blog/firefox-vs-chromium-core/).
+Каждый движок закрывает какие-то двери. Браузер на Chromium запускает расширения Chrome и понимает Chrome DevTools Protocol, поэтому с ним работают Puppeteer, Selenium и большинство готовых скриптов. Браузер на Firefox можно глубоко изменить по открытым исходникам, и он выделяется из толпы браузеров на Chromium. Продукт с одним движком просит пользователя отказаться от чего-то одного. Сравнительная таблица есть в статье [Ядро Firefox или Chromium в антидетект-браузере](/blog/firefox-vs-chromium-core/). Какие продукты сегодня предлагают Firefox, читайте в статье [об антидетект-браузерах на Firefox](/blog/firefox-based-antidetect-browsers/).
 
 ## Что одинаково на обоих ядрах в Mirage?
 
@@ -30,7 +30,7 @@ author: "Mirage Browser"
 | Представляется как | Firefox | Браузер на Chromium |
 | Расширения | Дополнения Firefox | Расширения Chrome |
 | Автоматизация | Playwright | Playwright, Puppeteer, Selenium, CDP |
-| Состояние в Mirage | Доступно, по умолчанию для каждого профиля | В разработке, пока не предлагается |
+| Состояние в Mirage | Готово, по умолчанию для каждого профиля | В разработке, пока не предлагается |
 
 Движок выбирается при создании профиля и потом не меняется. Отпечаток принадлежит своему движку: профиль, который называет себя Chrome, а внутри работает на Firefox, сам себе противоречит.
 
@@ -53,7 +53,7 @@ author: "Mirage Browser"
 
 ## Откуда эти факты?
 
-- [Проект Camoufox](https://camoufox.com/)
+- [Проект Camoucat (ранее Camoufox)](https://camoubrowser.com/)
 - [The Chromium Projects](https://www.chromium.org/Home/)
 - [Chrome DevTools Protocol](https://chromedevtools.github.io/devtools-protocol/)
 - [Gecko, глоссарий MDN Web Docs](https://developer.mozilla.org/en-US/docs/Glossary/Gecko)

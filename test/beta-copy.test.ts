@@ -7,6 +7,18 @@ const CLOSED_ALPHA =
   /\balpha\b|(?<![а-яё])альф|\balfas?\b|by invitation|invitation links|рассылаются по приглашени|доступ по приглашени|за запрошеннями|por convite|por invitación/iu;
 const UNTIL_BETA =
   /(?:until|before|with) the public beta|(?:до|с) публичной бет|(?:до|з|із) публічно[їю] бет|(?:até a|antes do|com [ao]) beta p[úu]blic|(?:hasta|antes de|con) la beta pública/iu;
+const UNRELEASED = new RegExp(
+  [
+    "not out yet|(?:cannot|can't) be downloaded|no public download|(?:nothing|not) to download",
+    "скачать (?:его нельзя|пока нечего|публично)|публично скачать|ещё не вышел",
+    "завантажити його не можна|завантажувати поки нічого|ще не вийшов",
+    "não pode ser baixado|sem download|(?:não tem|não há) download público|nada para baixar|ainda não (?:foi )?lançado",
+    "no se puede descargar|(?:no tiene|no hay) descarga pública|nada que descargar|aún no ha salido",
+    // The browser cores may still be in development, the product may not.
+    String.raw`Mirage(?: Browser)?(?: is| está| sigue)?(?: still| ainda está| ещё| пока| ще| поки що)? (?:in development|в разработке|[ву] розробці|em desenvolvimento|en desarrollo)`,
+  ].join("|"),
+  "iu",
+);
 
 /** The December page tells how builds were sent at that time. */
 const HISTORY = /^content\/changelog\/2026-12\./u;
@@ -34,6 +46,7 @@ describe("copy of the public beta", () => {
   it.each([
     ["the closed alpha", CLOSED_ALPHA],
     ["something that waits for the public beta", UNTIL_BETA],
+    ["a product nobody can download", UNRELEASED],
   ])("does not mention %s", (_, pattern) => {
     const found = sources.flatMap((file) =>
       readFileSync(new URL(file, ROOT), "utf8")

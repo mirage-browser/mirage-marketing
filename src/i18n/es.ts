@@ -320,6 +320,9 @@ export const ES_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
   hero: {
     badge: "Beta pública · macOS y Linux",
     title: "Navegador antidetect para cientos de perfiles. Las claves solo las tienes tú.",
+    agentQa:
+      "Tu agente de IA te ayuda a probar tu propio producto. Tú decides qué sitios puede visitar y qué puede hacer, y compruebas el resultado en una captura de pantalla.",
+    agentGuide: "Cómo supervisar a un agente en el navegador",
     lead: `Mirage Browser es un navegador antidetect para equipos y automatización: perfiles aislados sobre un núcleo basado en Firefox, sincronización en la nube con cifrado de extremo a extremo, un plan gratuito con ${count("es", FREE_PROFILES, { one: "perfil", other: "perfiles" })}, y API y servidor MCP para agentes de IA desde el primer día.`,
     primary: "Unirse a la lista de espera",
     secondary: "Ver precios",
@@ -531,7 +534,7 @@ export const ES_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
       },
       {
         q: "¿Qué motor de navegador usa Mirage?",
-        a: "El núcleo principal está basado en Firefox, construido sobre el proyecto de código abierto Camoufox, que cambia los valores de la huella dentro del motor y no con scripts en la página. Un núcleo Chromium construido igual está en desarrollo.",
+        a: "El núcleo principal está basado en Firefox, construido sobre el proyecto de código abierto Camoucat (antes Camoufox), que cambia los valores de la huella dentro del motor y no con scripts en la página. Un núcleo Chromium construido igual está en desarrollo.",
       },
       {
         q: "¿Podéis ver lo que hago en los perfiles?",
@@ -595,6 +598,12 @@ export const ES_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
     errors: {
       invalid: "Esa dirección de email no parece correcta.",
       bot: "La comprobación anti-bots ha fallado. Recarga la página e inténtalo de nuevo.",
+      check_again:
+        "La comprobación anti-bots ha fallado. Repítela encima del botón y envía de nuevo el formulario.",
+      check_first:
+        "Falta un paso: completa la comprobación anti-bots encima del botón. Después el formulario se envía solo.",
+      check_blocked:
+        "La comprobación anti-bots no ha terminado. Si no se repite sola, desactiva el bloqueador en esta página y recárgala, o escribe a {contact}.",
       mail_failed: "No hemos podido enviar el email. Inténtalo de nuevo en unos minutos.",
       not_configured: "La lista de espera abre muy pronto. Vuelve en uno o dos días.",
       network: "Error de red. Inténtalo de nuevo.",
@@ -634,14 +643,17 @@ export const ES_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
     title: "Hoja de ruta",
     metaDescription:
       "Qué estamos construyendo en Mirage Browser y qué viene después. Vota las funciones que necesitas primero.",
-    lead: "Lo que construimos ahora, lo que llega con la beta y la 1.0, y lo que estamos valorando. Vota lo que necesitas primero: cambia nuestro orden de trabajo.",
+    lead: "Lo que ya está hecho, en lo que trabajamos ahora y lo que estamos valorando. La etiqueta de cada tarjeta indica para qué versión está prevista la función. Vota lo que necesitas primero: cambia nuestro orden de trabajo.",
     statuses: {
+      built: "Listo",
       in_progress: "En curso",
       planned: "Planificado",
       considering: "En estudio",
       shipped: "Lanzado",
     },
     stages: { beta: "Beta", v1: "1.0", later: "Más adelante" },
+    builtNote:
+      "El trabajo está terminado, pero aún no está en las descargas. Cada función estará disponible, como muy tarde, con la versión de su etiqueta.",
     shippedEmpty: "Aún no hay nada aquí.",
     vote: "Votar",
     voted: "Votado",
@@ -844,11 +856,12 @@ export const ES_LANDING_MAIN: Omit<LandingStrings, "nav" | "tour"> = {
   answer: {
     kicker: "Respuesta corta",
     text: "Mirage Browser es un navegador antidetect para quienes gestionan muchos clientes, tiendas y proyectos desde un solo equipo. Cada perfil es un navegador separado con sus propias cookies, huella y proxy; las copias en la nube se cifran en tu dispositivo, y una API permite que scripts y agentes de IA trabajen en los perfiles con tus reglas.",
+    more: "Qué es un navegador antidetect y cómo funciona",
     facts: [
       { name: "Categoría", value: "Navegador antidetect, automatización del navegador" },
       {
         name: "Plataformas",
-        value: "Ahora macOS 12+, Ubuntu 22.04+ y otros Linux x64; Windows 10 y 11 después",
+        value: "Primero macOS 12+, Ubuntu 22.04+ y otros Linux x64; Windows 10 y 11 después",
       },
       {
         name: "Planes",

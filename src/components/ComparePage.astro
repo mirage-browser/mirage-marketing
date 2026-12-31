@@ -1,6 +1,8 @@
 ---
-import { pageHref } from "../lib/seo.js";
+import { articleLd, faqPageLd, pageHref } from "../lib/seo.js";
+import { siteConfig } from "../lib/site.js";
 import Base from "../layouts/Base.astro";
+import CompetitorPlans from "./CompetitorPlans.astro";
 import ContentCta from "./ContentCta.astro";
 import { CONTENT_UI } from "../i18n/content.js";
 import { comparePage, comparePages, compareShared, competitor, competitors, doc, docs } from "../lib/content/load.js";
@@ -14,6 +16,7 @@ interface Props {
   slug: string;
 }
 const { locale, slug } = Astro.props;
+const GUIDES = ["free-antidetect-browsers", "firefox-based-antidetect-browsers", "antidetect-browsers-with-mcp"];
 const page = comparePage(slug, locale);
 const shared = compareShared(locale);
 const path = slug === "index" ? "/compare/" : `/compare/${slug}/`;
@@ -57,9 +60,52 @@ const related =
         ...(page.kind === "vs" ? vsPages : altPages)
           .filter((o) => o.slug !== slug)
           .map((o) => ({ href: href(o.slug), text: o.page.title })),
+        // Articles that answer the next question of someone who compares products.
+        ...(page.kind === "alternatives" ? GUIDES : []).map((guide) => ({
+          href: pageHref(locale, `/blog/${guide}/`),
+          text: doc("blog", guide, locale).meta.title,
+        })),
+      ];
+
+// The questions the page answers in its visible text, for search and assistants.
+const sentences = (items: readonly string[]): string => items.map((item) => item.replace(/[.;]?$/, ".")).join(" ");
+const plans = them
+  ? sentences(them.plans.map((p) => `${p.name}: ${p.price[locale]} (${label("profiles")}: ${p.profiles[locale]})`))
+  : "";
+const faq =
+  page.kind === "hub"
+    ? []
+    : [
+        { question: label("theirPrice", { product }), answer: plans },
+        ...(page.kind === "vs"
+          ? [
+              { question: label("chooseThem", { product }), answer: sentences(page.chooseThem) },
+              { question: label("chooseMirage"), answer: sentences(page.chooseMirage) },
+              { question: label("migration", { product }), answer: page.migration },
+            ]
+          : [
+              { question: label("reasons", { product }), answer: sentences(page.reasons) },
+              { question: label("stay", { product }), answer: sentences(page.stay) },
+            ]),
+      ];
+const { siteUrl } = siteConfig();
+const jsonLd =
+  page.kind === "hub"
+    ? []
+    : [
+        articleLd({
+          type: "Article",
+          url: new URL(pageHref(locale, path), siteUrl).href,
+          siteUrl,
+          locale,
+          title: page.title,
+          description: page.description,
+          updated: page.updated,
+        }),
+        faqPageLd(faq),
       ];
 ---
-<Base locale={locale} title={page.seoTitle ?? page.title} description={page.description} path={path} trail={trail}>
+<Base locale={locale} title={page.seoTitle ?? page.title} description={page.description} path={path} jsonLd={jsonLd} trail={trail}>
   <section>
     <article class="wrap compare-page">
       {page.kind !== "hub" && <p class="crumb"><a href={pageHref(locale, "/compare/")}>{label("hub")}</a></p>}
@@ -92,38 +138,7 @@ const related =
               </table>
             </div>
 
-            <h2>{label("theirPrice", { product })}</h2>
-            <div class="table-wrap" tabindex="0" role="region" aria-label={label("theirPrice", { product })}>
-              <table>
-                <thead>
-                  <tr>
-                    <th scope="col">{label("plan")}</th>
-                    <th scope="col">{label("price")}</th>
-                    <th scope="col">{label("profiles")}</th>
-                    <th scope="col">{label("notes")}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {them.plans.map((plan) => (
-                    <tr>
-                      <th scope="row">{plan.name}</th>
-                      <td>{plan.price[locale]}</td>
-                      <td>{plan.profiles[locale]}</td>
-                      <td>{plan.notes[locale]}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <p class="muted small">
-              {sourceNote(them)} {label("source")}:{" "}
-              <a href={them.source} rel="noopener nofollow">{new URL(them.source).hostname}</a>
-              {them.moreSources.map((s) => (
-                <>
-                  , <a href={s.url} rel="noopener nofollow">{s.label[locale]}</a>
-                </>
-              ))}
-            </p>
+            <CompetitorPlans locale={locale} competitor={them} />
 
             <h2>{label("ourPrice")}</h2>
             <div class="table-wrap" tabindex="0" role="region" aria-label={label("ourPrice")}>
@@ -177,12 +192,14 @@ const related =
 
             <h2>{label("options")}</h2>
             <div class="table-wrap" tabindex="0" role="region" aria-label={label("options")}>
-              <table>
+              <table class="options">
                 <thead>
                   <tr>
                     <th scope="col">{label("option")}</th>
-                    <th scope="col">{label("fits")}</th>
+                    <th scope="col">{label("rows.engine")}</th>
+                    <th scope="col">{label("rows.free")}</th>
                     <th scope="col">{label("rows.entry")}</th>
+                    <th scope="col">{label("fits")}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -190,14 +207,18 @@ const related =
                     option.product === "mirage" ? (
                       <tr>
                         <th scope="row">{label("mirage")}</th>
-                        <td>{shared.mirage.fits}</td>
+                        <td>{shared.mirage.engine}</td>
+                        <td>{shared.mirage.free}</td>
                         <td>{shared.mirage.entry}</td>
+                        <td>{shared.mirage.fits}</td>
                       </tr>
                     ) : (
                       <tr>
                         <th scope="row">{competitor(option.product).product}</th>
-                        <td>{option.fits}</td>
+                        <td>{competitor(option.product).engine[locale]}</td>
+                        <td>{competitor(option.product).free[locale]}</td>
                         <td>{competitor(option.product).entry[locale]}</td>
+                        <td>{option.fits}</td>
                       </tr>
                     ),
                   )}
@@ -216,6 +237,8 @@ const related =
                 );
               })}
             </ul>
+
+            <CompetitorPlans locale={locale} competitor={them} />
 
             <h2>{label("criteria")}</h2>
             <ul>{shared.criteria.map((item) => <li>{item}</li>)}</ul>
@@ -313,6 +336,9 @@ const related =
   }
   .compare-page table {
     min-width: 640px;
+  }
+  .compare-page .options {
+    min-width: 860px;
   }
   .compare-page td {
     vertical-align: top;

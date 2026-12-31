@@ -36,7 +36,7 @@ Senhas e números de cartão são mascarados, e cada gravação é criptografada
 
 ## O que é o mapa da API?
 
-As requisições são agrupadas em endpoints por método, host e caminho, com ids trocados por `{id}`, `{uuid}` e `{token}`. Cada endpoint lista suas chamadas, status, parâmetros e campos JSON. Credenciais aparecem por nome e tipo, nunca pelo valor. **Comparar com a gravação** mostra quais endpoints surgiram, sumiram ou mudaram. **Salvar HAR** grava HAR 1.2 para o DevTools, com cookies e tokens ocultos, a menos que você os marque. **Salvar Markdown** grava o mapa como texto, por exemplo para um agente de IA.
+As requisições são agrupadas em endpoints por método, host e caminho, com ids trocados por `{id}`, `{uuid}` e `{token}`. Cada endpoint lista suas chamadas, status, parâmetros e campos JSON. Credenciais aparecem por nome e tipo, nunca pelo valor. **Comparar com a gravação** mostra quais endpoints surgiram, sumiram ou mudaram. **Salvar HAR** grava [HAR 1.2](/blog/what-is-a-har-file/) para o DevTools, com cookies e tokens ocultos, a menos que você os marque. **Salvar Markdown** grava o mapa como texto, por exemplo para um agente de IA.
 
 ## Posso seguir uma lista de verificação durante a gravação?
 

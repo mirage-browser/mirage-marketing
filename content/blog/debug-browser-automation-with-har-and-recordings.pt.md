@@ -4,7 +4,7 @@ title: "Como depurar automações instáveis com HAR e gravações?"
 description: "Logs de console perdem limites 429, redirecionamentos e quedas de proxy. Combine rastros HAR 1.2 com gravações criptografadas da caixa-preta e limpe segredos."
 answer: "Logs de console raramente mostram redirecionamentos falhos, limites HTTP 429, quedas de proxy ou mudanças silenciosas de DOM. Combine um log de rede HAR 1.2 com uma gravação criptografada da caixa-preta que alinha cliques, capturas e códigos de status, e remova cookies e tokens antes de compartilhar."
 published: "2026-12-08"
-updated: "2026-12-08"
+updated: "2026-12-26"
 tags: ["automation", "debugging", "recordings"]
 author: "Mirage Browser"
 ---
@@ -59,7 +59,7 @@ Como cada gravação é criptografada com a chave do seu dispositivo, ela nunca 
 
 ## Como higienizar segredos de um HAR antes de compartilhar?
 
-Exportações HAR brutas das DevTools incluem cabeçalhos `Cookie`, `Set-Cookie` e `Authorization`, além de tokens de sessão em query strings e corpos JSON. Enviar um HAR bruto para um rastreador de bugs ou chat entrega sessões ativas.
+Uma exportação HAR completa inclui os cabeçalhos `Cookie`, `Set-Cookie` e `Authorization`, além de tokens de sessão em query strings e corpos JSON. O Chrome e o Edge omitem esses três cabeçalhos por padrão, mas tokens em outras partes do arquivo podem permanecer. Enviar um HAR bruto para um rastreador de bugs ou chat entrega sessões ativas.
 
 Antes de mandar um arquivo HAR para outro desenvolvedor:
 
@@ -74,3 +74,4 @@ No player do Mirage, **Salvar HAR** omite cookies e tokens por padrão a menos q
 - [HTTP Archive (HAR) format, rascunho W3C](https://w3c.github.io/web-performance/specs/HAR/Overview.html)
 - [429 Too Many Requests, MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/429)
 - [Trace Viewer, documentação do Playwright](https://playwright.dev/docs/trace-viewer)
+- [Referência do painel Network, Chrome DevTools](https://developer.chrome.com/docs/devtools/network/reference)

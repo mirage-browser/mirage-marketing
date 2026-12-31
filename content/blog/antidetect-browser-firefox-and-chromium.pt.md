@@ -12,7 +12,7 @@ author: "Mirage Browser"
 
 ## Por que não um só motor?
 
-Cada motor fecha algumas portas. Um navegador baseado em Chromium roda extensões do Chrome e fala o Chrome DevTools Protocol, então Puppeteer, Selenium e a maioria dos scripts existentes funcionam com ele. Um navegador baseado em Firefox pode ser modificado a fundo a partir do código aberto e se destaca da multidão de navegadores Chromium. Um produto com um só motor pede que você abra mão de uma dessas coisas. Uma tabela comparativa está em [Núcleo Firefox ou Chromium num navegador antidetect?](/blog/firefox-vs-chromium-core/).
+Cada motor fecha algumas portas. Um navegador baseado em Chromium roda extensões do Chrome e fala o Chrome DevTools Protocol, então Puppeteer, Selenium e a maioria dos scripts existentes funcionam com ele. Um navegador baseado em Firefox pode ser modificado a fundo a partir do código aberto e se destaca da multidão de navegadores Chromium. Um produto com um só motor pede que você abra mão de uma dessas coisas. Uma tabela comparativa está em [Núcleo Firefox ou Chromium num navegador antidetect?](/blog/firefox-vs-chromium-core/). Veja quais produtos oferecem Firefox hoje em [navegadores antidetect baseados no Firefox](/blog/firefox-based-antidetect-browsers/).
 
 ## O que é igual nos dois núcleos do Mirage?
 
@@ -31,7 +31,7 @@ O modelo de perfil não depende do motor:
 | Se apresenta como | Firefox | Um navegador Chromium |
 | Extensões | Complementos do Firefox | Extensões do Chrome |
 | Automação | Playwright | Playwright, Puppeteer, Selenium, CDP |
-| Estado no Mirage | Disponível, padrão em todo perfil | Em desenvolvimento, ainda não oferecido |
+| Estado no Mirage | Pronto, padrão em todo perfil | Em desenvolvimento, ainda não oferecido |
 
 O motor é escolhido quando o perfil é criado e não pode ser trocado depois. Uma impressão digital pertence ao seu motor: um perfil que diz ser Chrome enquanto roda por dentro com Firefox se contradiz.
 
@@ -54,7 +54,7 @@ Não. A mudança trocaria toda a impressão digital de uma vez, e os sites veria
 
 ## De onde vêm esses fatos?
 
-- [Projeto Camoufox](https://camoufox.com/)
+- [Projeto Camoucat (antes Camoufox)](https://camoubrowser.com/)
 - [The Chromium Projects](https://www.chromium.org/Home/)
 - [Chrome DevTools Protocol](https://chromedevtools.github.io/devtools-protocol/)
 - [Gecko, glossário do MDN Web Docs](https://developer.mozilla.org/en-US/docs/Glossary/Gecko)

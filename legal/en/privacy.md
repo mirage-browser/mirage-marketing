@@ -1,7 +1,7 @@
 ---
 title: Privacy Policy
-version: 0.9.3
-updated: 2026-12-22
+version: 0.10.0
+updated: 2026-12-24
 status: draft
 ---
 
@@ -84,7 +84,7 @@ The anonymous installation id is a random number created at install time. It is 
 | Device list: device name, OS, last activity time, device public key | Approve new devices and protect the account | Performance of contract | Until the device is removed |
 | Encrypted profile and workspace data | Sync between devices and with your team | Performance of contract | While you keep it; data above the plan limit is download-only for 60 days, then hidden and kept 30 more days so it can come back, then deleted |
 | Unencrypted service metadata: identifiers, sizes, revision numbers, change times | Sync, quotas, conflict resolution | Performance of contract | Together with the data |
-| Team activity log: event type, time, identifiers, IP truncated to /24 (IPv6 /48); event details are encrypted with the workspace key | Security and audit for team administrators | Performance of contract; legitimate interest | Log period of the plan (7 days to 2 years) |
+| Team activity log: event type, time, identifiers, IP truncated to /24 (IPv6 /48); event details are encrypted with the workspace key | Security and audit for team administrators | Performance of contract; legitimate interest | Log period of the plan (7 days to 1 year) |
 | Sign-in sessions: IP address and browser (user agent) at sign-in | Show your active sessions and spot a stolen sign-in | Performance of contract; legitimate interest | Until the session ends or is signed out |
 | Server logs: IP truncated to /24 (IPv6 /48), time, requested address, status code, no request bodies | Security and diagnostics | Legitimate interest | 14 days |
 | Abuse signals: sign-ups per IP, chargebacks, complaints | Protection against fraud and spam | Legitimate interest | Up to 12 months after the case is closed |
@@ -164,7 +164,7 @@ You can: get a copy of your data, correct it, delete your account and data, rest
 
 **Right to object.** You may object at any time, on grounds relating to your situation, to processing based on legitimate interest, such as website statistics. We then stop unless we have compelling legitimate grounds or need the data to establish or defend legal claims. Crash reports and product analytics are sent only with your consent: turning them off in the app withdraws it at once.
 
-Most of this is available in the app: export and delete profiles, delete the account, turn off crash reports and analytics. For anything else write to {{privacy_email}}; we reply within one month. If a request is complex we may take two more months and tell you why within the first month. Deletion is carried out 7 days after you ask, so you can cancel it. Then account data is removed from the live database, and from backups when they expire (30 days). Payment records, pseudonymous team log entries and public keys that your teammates' workspaces refer to stay as long as the law or those workspaces need them.
+Most of this is available in the app: export and delete profiles, delete the account, turn off crash reports and analytics. For anything else write to {{privacy_email}}; we reply within one month. If a request is complex we may take two more months and tell you why within the first month. Deletion is carried out 7 days after you ask, so you can cancel it. Then account data is removed from the live database, and from backups when they expire within 35 days. Payment records, pseudonymous team log entries and public keys that your teammates' workspaces refer to stay as long as the law or those workspaces need them.
 
 ## 9. Age
 

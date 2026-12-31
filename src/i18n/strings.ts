@@ -46,6 +46,9 @@ const en = {
   hero: {
     badge: "Public beta · macOS and Linux",
     title: "Antidetect browser for hundreds of profiles. Keys only you hold.",
+    agentQa:
+      "Your AI agent can help you test your own product. You choose which sites and actions to allow, then check the result in a screenshot.",
+    agentGuide: "How a human-in-the-loop browser agent works",
     lead: `Mirage Browser is an antidetect browser for teams and automation: isolated profiles on a Firefox-based core, end-to-end encrypted cloud sync, a free plan with ${count("en", FREE_PROFILES, { one: "profile", other: "profiles" })}, and an API and MCP server for AI agents from day one.`,
     primary: "Join the waitlist",
     secondary: "See pricing",
@@ -258,7 +261,7 @@ const en = {
       },
       {
         q: "Which browser engine does Mirage use?",
-        a: "The main core is Firefox-based, built on the open-source Camoufox project, which changes fingerprint values inside the engine rather than with page scripts. A Chromium core built the same way is in development.",
+        a: "The main core is Firefox-based, built on the open-source Camoucat (formerly Camoufox) project, which changes fingerprint values inside the engine rather than with page scripts. A Chromium core built the same way is in development.",
       },
       {
         q: "Can you see what I do in profiles?",
@@ -322,6 +325,12 @@ const en = {
     errors: {
       invalid: "That email address doesn't look right.",
       bot: "The anti-bot check failed. Reload the page and try again.",
+      /** Shown by the form's script instead of `bot`, whose text is for the error page. */
+      check_again: "The anti-bot check failed. Complete it again above the button and resend the form.",
+      check_first:
+        "One more step: complete the anti-bot check above the button. The form will then send itself.",
+      check_blocked:
+        "The anti-bot check could not finish. If it does not repeat by itself, turn off your blocker for this page and reload it, or write to {contact}.",
       mail_failed: "We couldn't send the email. Please try again in a few minutes.",
       not_configured: "The waitlist opens very soon. Please come back in a day or two.",
       network: "Network error. Please try again.",
@@ -361,14 +370,17 @@ const en = {
     title: "Roadmap",
     metaDescription:
       "What we are building in Mirage Browser and what comes next. Vote for the features you need first.",
-    lead: "What we are building now, what comes with the beta and 1.0, and what we are considering. Vote for what you need first: it changes our order of work.",
+    lead: "What is already built, what we are working on now and what we are considering. The label on each card shows the release it is planned for. Vote for what you need first: it changes our order of work.",
     statuses: {
+      built: "Built",
       in_progress: "In progress",
       planned: "Planned",
       considering: "Considering",
       shipped: "Shipped",
     } satisfies Record<RoadmapStatus, string>,
     stages: { beta: "Beta", v1: "1.0", later: "Later" } satisfies Record<RoadmapStage, string>,
+    builtNote:
+      "The work is finished, but it is not in the downloads yet. Each feature opens no later than the release on its label.",
     shippedEmpty: "Nothing here yet.",
     vote: "Vote",
     voted: "Voted",
@@ -654,6 +666,9 @@ const ru: Strings = {
   hero: {
     badge: "Открытая бета · macOS и Linux",
     title: "Антидетект-браузер для сотен профилей. Ключи только у вас.",
+    agentQa:
+      "ИИ-агент помогает тестировать ваш продукт. Вы решаете, какие сайты и действия ему разрешить, а результат проверяете по снимку экрана.",
+    agentGuide: "Как контролировать действия агента в браузере",
     lead: `Mirage Browser — антидетект-браузер для команд и автоматизации: изолированные профили на ядре на базе Firefox, облачная синхронизация со сквозным шифрованием, бесплатный тариф на ${count("ru", FREE_PROFILES, { one: "профиль", few: "профиля", many: "профилей", other: "профиля" })}, API и MCP-сервер для ИИ-агентов с первого дня.`,
     primary: "Записаться в лист ожидания",
     secondary: "Посмотреть тарифы",
@@ -864,7 +879,7 @@ const ru: Strings = {
       },
       {
         q: "На каком движке работает Mirage?",
-        a: "На ядре на базе Firefox из открытого проекта Camoufox. Значения отпечатка меняются внутри движка, а не скриптами на странице. Ядро на Chromium, сделанное так же, в разработке.",
+        a: "На ядре на базе Firefox из открытого проекта Camoucat (ранее Camoufox). Значения отпечатка меняются внутри движка, а не скриптами на странице. Ядро на Chromium, сделанное так же, в разработке.",
       },
       {
         q: "Вы видите, что я делаю в профилях?",
@@ -928,6 +943,11 @@ const ru: Strings = {
     errors: {
       invalid: "Похоже, в адресе почты ошибка.",
       bot: "Проверка на бота не прошла. Обновите страницу и попробуйте снова.",
+      check_again: "Проверка на бота не прошла. Пройдите её ещё раз над кнопкой и отправьте форму снова.",
+      check_first:
+        "Остался один шаг: пройдите проверку на бота над кнопкой. После этого форма отправится сама.",
+      check_blocked:
+        "Проверка на бота не завершилась. Если она не повторится сама, отключите блокировщик на этой странице и обновите её или напишите нам: {contact}.",
       mail_failed: "Не получилось отправить письмо. Попробуйте через несколько минут.",
       not_configured: "Лист ожидания откроется совсем скоро. Загляните через день-два.",
       network: "Ошибка сети. Попробуйте ещё раз.",
@@ -967,14 +987,17 @@ const ru: Strings = {
     title: "Роадмап",
     metaDescription:
       "Что мы делаем в Mirage Browser и что будет дальше. Голосуйте за функции, которые нужны вам в первую очередь.",
-    lead: "Что делаем сейчас, что выйдет к бете и 1.0 и что рассматриваем. Голосуйте за то, что нужно вам раньше: от голосов зависит порядок работы.",
+    lead: "Что уже сделано, над чем работаем сейчас и что рассматриваем. Метка на карточке показывает, к какому выпуску функция запланирована. Голосуйте за то, что нужно вам раньше: от голосов зависит порядок работы.",
     statuses: {
+      built: "Готово",
       in_progress: "В работе",
       planned: "Запланировано",
       considering: "Рассматриваем",
       shipped: "Вышло",
     },
     stages: { beta: "Бета", v1: "1.0", later: "Позже" },
+    builtNote:
+      "Работа закончена, но в загрузках её пока нет. Каждая функция откроется не позже выпуска, указанного на метке.",
     shippedEmpty: "Пока пусто.",
     vote: "Голосовать",
     voted: "Ваш голос",

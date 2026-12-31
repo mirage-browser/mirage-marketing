@@ -40,7 +40,7 @@
     "cta": "Join the waitlist"
   },
   "mirage": {
-    "engine": "Firefox-based core built on the open-source Camoufox project. A Chrome-based core is in development",
+    "engine": "Firefox-based core built on the open-source Camoucat (formerly Camoufox) project. A Chrome-based core is in development",
     "availability": "Public beta for macOS and Linux",
     "free": "{free.profiles}, {free.cloudProfiles#} of them in the cloud, {free.members}, API and MCP included",
     "entry": "Pro: $15 a month or $10 a month billed yearly, unlimited local profiles, 50 cloud profiles, {pro.members}",
@@ -80,6 +80,6 @@
     "How seats are priced. A low plan price can double once every teammate is a paid add-on.",
     "Where the API starts. Some vendors include it on the free plan, others only on a mid-tier plan.",
     "The cost of moving. Check what an importer carries over and what you set up again.",
-    "Track record. An established product is a safer choice than one in beta, including ours."
+    "Track record. An established product is a safer choice than one still in beta, including ours."
   ]
 }

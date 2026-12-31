@@ -16,6 +16,8 @@ As páginas iniciais destacam a menor mensalidade para uma pessoa com poucos per
 
 Dividir os preços em cinco eixos concretos permite estimar o gasto mensal real antes de prender perfis em um fornecedor.
 
+Se o tema é novo para você, comece por [O que é um navegador antidetect?](/blog/what-is-an-antidetect-browser/).
+
 ## Como diferem os limites de perfis locais e na nuvem?
 
 Os fornecedores dividem as cotas de perfis de duas formas:
@@ -45,7 +47,7 @@ A automação costuma ficar atrás de planos intermediários ou corporativos. An
 2. Quantos perfis de navegador um script pode rodar ao mesmo tempo e quantas janelas o sincronizador controla simultaneamente.
 3. Se existem limites por minuto ou por dia para criar perfis, sincronizar na nuvem ou rodar o executor headless.
 
-Se a equipe pretende rodar checagens noturnas com Playwright ou conectar um agente de IA via MCP, um plano barato só com interface visual força um upgrade na segunda semana.
+Se a equipe pretende rodar checagens noturnas com Playwright ou conectar um agente de IA via MCP, um plano barato só com interface visual força um upgrade na segunda semana. A [comparação de planos gratuitos](/blog/free-antidetect-browsers/) mostra quais incluem a API.
 
 ## Quais limites valem para armazenamento, tamanho de perfil e envios?
 

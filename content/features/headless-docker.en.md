@@ -12,7 +12,7 @@ demo: "docker"
 
 It keeps local profiles in its own data volume, starts them on the Firefox-based core in the image and answers the same API as the desktop app. The SDK, the `mirage` command and the Local API work the same way against it.
 
-| Today | Not yet |
+| In the first release | Later |
 |---|---|
 | Local profiles in the data volume, cloud profiles after you sign in to a Mirage account | Chrome profiles |
 | Playwright, SDK, command line | Selenium from another machine |

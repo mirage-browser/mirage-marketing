@@ -1,0 +1,67 @@
+---
+// What a competitor charges, from content/competitors.json, with the source and the day it was read.
+import { compareShared } from "../lib/content/load.js";
+import { fill, formatDay } from "../lib/content/render.js";
+import type { Competitor } from "../lib/content/schema.js";
+import type { Locale } from "../lib/legal.js";
+
+interface Props {
+  locale: Locale;
+  competitor: Competitor;
+}
+const { locale, competitor } = Astro.props;
+const { labels } = compareShared(locale);
+const product = competitor.product;
+function label(key: string, values: Record<string, string> = {}): string {
+  const value = labels[key];
+  if (typeof value !== "string") throw new Error(`content/compare/_shared.${locale}.json: no label "${key}"`);
+  return fill(value, values);
+}
+const sourceNote = label("sourceNote", { product, date: formatDay(competitor.checkedOn, locale) });
+---
+<h2>{label("theirPrice", { product })}</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label={label("theirPrice", { product })}>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">{label("plan")}</th>
+        <th scope="col">{label("price")}</th>
+        <th scope="col">{label("profiles")}</th>
+        <th scope="col">{label("notes")}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {competitor.plans.map((plan) => (
+        <tr>
+          <th scope="row">{plan.name}</th>
+          <td>{plan.price[locale]}</td>
+          <td>{plan.profiles[locale]}</td>
+          <td>{plan.notes[locale]}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<p class="muted small">
+  {sourceNote} {label("source")}:{" "}
+  <a href={competitor.source} rel="noopener nofollow">{new URL(competitor.source).hostname}</a>
+  {competitor.moreSources.map((s) => (
+    <>
+      , <a href={s.url} rel="noopener nofollow">{s.label[locale]}</a>
+    </>
+  ))}
+</p>
+
+<style>
+  /* The same look as the other sections of ComparePage, whose styles do not reach a child component. */
+  h2 {
+    font-size: 1.5rem;
+    margin-top: 48px;
+  }
+  table {
+    min-width: 640px;
+  }
+  td {
+    vertical-align: top;
+  }
+</style>

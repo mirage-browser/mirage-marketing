@@ -3,12 +3,14 @@ slug: "human-in-the-loop-browser-agents"
 title: "How do you design human-in-the-loop controls for browser agents?"
 seoTitle: "Human-in-the-loop controls for browser AI agents"
 description: "How to build real human-in-the-loop gates for a browser AI agent: domain allowlists, action classes, protected mode, 1-second holds and Telegram."
-answer: "Effective human-in-the-loop controls sit in the browser, not the model prompt. Combine domain allowlists, per-action rules for spend, credentials and messaging, and protected mode for page-originated requests. Keep prompts rare, require a deliberate one-second hold for high-stakes steps, and expire unanswered requests after 15 minutes."
+answer: "A human-in-the-loop browser agent can help you test your own product. In Mirage Browser, you set the sites your agent can visit and the actions that need your approval. Ask the agent for a screenshot, then compare what the page shows with the result you expected."
 updated: "2026-12-22"
 published: "2026-12-07"
 tags: ["ai-agents", "mcp", "security"]
 author: "Mirage Browser"
 ---
+
+Change the rules in the [Mirage Browser policy demo](/#agent-policy) to see which simulated steps go through, wait for approval or stop.
 
 ## Why must human-in-the-loop gates sit outside the model?
 
@@ -60,7 +62,7 @@ Approval fatigue happens when every minor step pops up a dialog: humans switch t
 
 You do not have to stare at the desktop window while an agent works. Connect a [Telegram bot](/features/telegram-bot/) to receive waiting-step alerts on your phone: every alert includes a **Decline** button, and turning on **Allow agent steps from Telegram** adds **Allow once** (requiring site and profile names in messages so you can verify what you approve). Payments, credential changes and access grants can never be approved from Telegram—for those, you must open Mirage itself.
 
-Every decision—whether allowed by policy, held in **Agents › Approvals**, declined from Telegram with your Telegram name or stopped by a limit—is logged in **Agents › Journal**. Pairing the journal with [session recordings](/features/session-recordings/) gives you the exact screen and network trace if you ever need to review a run. Setup reference: [AI agents and MCP](/features/ai-agents-mcp/).
+**Agents › Journal** lists the tools your agent used and the decision on each call, including blocked steps. To review what appeared on screen, turn on [session recording](/features/session-recordings/) for the test profile before you start. See [AI agents and MCP](/features/ai-agents-mcp/) for setup instructions.
 
 ## Where do these facts come from?
 

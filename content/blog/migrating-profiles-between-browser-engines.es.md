@@ -65,4 +65,4 @@ Para ver las diferencias entre motores antes de cambiar, consulta [¿Núcleo Fir
 - [Gecko, glosario de MDN Web Docs](https://developer.mozilla.org/en-US/docs/Glossary/Gecko)
 - [Browser Extensions (WebExtensions), documentación de MDN Web Docs](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions)
 - [Browsers, documentación de Playwright](https://playwright.dev/docs/browsers)
-- [Proyecto Camoufox](https://camoufox.com/)
+- [Proyecto Camoucat (antes Camoufox)](https://camoubrowser.com/)

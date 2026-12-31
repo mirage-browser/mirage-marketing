@@ -11,7 +11,7 @@ author: "Mirage Browser"
 
 ## Чому не один рушій?
 
-Кожен рушій зачиняє якісь двері. Браузер на Chromium запускає розширення Chrome і розуміє Chrome DevTools Protocol, тому з ним працюють Puppeteer, Selenium і більшість готових скриптів. Браузер на Firefox можна глибоко змінити за відкритим вихідним кодом, і він вирізняється з натовпу браузерів на Chromium. Продукт з одним рушієм просить користувача відмовитися від чогось одного. Порівняльна таблиця є в статті [Ядро Firefox чи Chromium в антидетект-браузері](/blog/firefox-vs-chromium-core/).
+Кожен рушій зачиняє якісь двері. Браузер на Chromium запускає розширення Chrome і розуміє Chrome DevTools Protocol, тому з ним працюють Puppeteer, Selenium і більшість готових скриптів. Браузер на Firefox можна глибоко змінити за відкритим вихідним кодом, і він вирізняється з натовпу браузерів на Chromium. Продукт з одним рушієм просить користувача відмовитися від чогось одного. Порівняльна таблиця є в статті [Ядро Firefox чи Chromium в антидетект-браузері](/blog/firefox-vs-chromium-core/). Які продукти сьогодні пропонують Firefox, читайте у статті [про антидетект-браузери на Firefox](/blog/firefox-based-antidetect-browsers/).
 
 ## Що однакове на обох ядрах у Mirage?
 
@@ -30,7 +30,7 @@ author: "Mirage Browser"
 | Представляється як | Firefox | Браузер на Chromium |
 | Розширення | Доповнення Firefox | Розширення Chrome |
 | Автоматизація | Playwright | Playwright, Puppeteer, Selenium, CDP |
-| Стан у Mirage | Доступне, за замовчуванням для кожного профілю | У розробці, поки не пропонується |
+| Стан у Mirage | Готове, за замовчуванням для кожного профілю | У розробці, поки не пропонується |
 
 Рушій обирається під час створення профілю й потім не змінюється. Відбиток належить своєму рушію: профіль, який називає себе Chrome, а всередині працює на Firefox, сам собі суперечить.
 
@@ -53,7 +53,7 @@ author: "Mirage Browser"
 
 ## Звідки ці факти?
 
-- [Проєкт Camoufox](https://camoufox.com/)
+- [Проєкт Camoucat (раніше Camoufox)](https://camoubrowser.com/)
 - [The Chromium Projects](https://www.chromium.org/Home/)
 - [Chrome DevTools Protocol](https://chromedevtools.github.io/devtools-protocol/)
 - [Gecko, глосарій MDN Web Docs](https://developer.mozilla.org/en-US/docs/Glossary/Gecko)

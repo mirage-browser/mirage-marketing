@@ -3,6 +3,7 @@ import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { PLAN_PRICES } from "../src/lib/billing.js";
 import { describe, expect, it } from "vitest";
+import { competitors } from "../src/lib/content/load.js";
 import { LEGAL_DOCS } from "../src/lib/legal.js";
 import { LOCALES } from "../src/lib/locales.js";
 import {
@@ -13,6 +14,7 @@ import {
   pageLocales,
   homeJsonLd,
   jsonLdScript,
+  lastModified,
   ogImagePath,
   robotsTxt,
   sitemapXml,
@@ -101,6 +103,32 @@ describe("sitemap and robots", () => {
     expect(xml).toContain("<loc>https://example.com/ru/download/</loc>");
     expect(xml).toContain('hreflang="ru" href="https://example.com/ru/download/"');
     expect(xml).toContain('hreflang="x-default" href="https://example.com/download/"');
+  });
+
+  it("dates the pages that show a date, and no others", () => {
+    const xml = sitemapXml("https://example.com", ["/pricing/", "/compare/", "/blog/what-is-a-har-file/"]);
+    expect(xml.match(/<url>/g)).toHaveLength(15);
+    expect(xml.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g)).toHaveLength(10);
+    expect(xml.indexOf("<lastmod>")).toBeGreaterThan(xml.indexOf("/compare/</loc>"));
+    // A day of slack: the author may already be in tomorrow by UTC.
+    const latest = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+    for (const path of INDEXED_PATHS) {
+      for (const locale of pageLocales(path)) {
+        const date = lastModified(path, locale);
+        // Every page below a content section has one, and none is in the future.
+        if (/^\/(?:compare|features|use-cases|blog|changelog)\/./.test(path)) {
+          expect(date, `${locale} ${path}`).toBeDefined();
+        }
+        if (date) expect(date <= latest, `${locale} ${path}`).toBe(true);
+      }
+    }
+  });
+
+  it("dates a comparison by its newest fact, not only by its text", () => {
+    for (const c of competitors()) {
+      const date = lastModified(`/compare/mirage-vs-${c.slug}/`, "en") ?? "";
+      expect(date >= c.checkedOn, c.slug).toBe(true);
+    }
   });
 
   it("points crawlers at the site and docs sitemaps, and keeps previews out", () => {
@@ -196,7 +224,16 @@ describe("structured data of content pages", () => {
     expect(article["@type"]).toBe("BlogPosting");
     expect(article.datePublished).toBe("2026-12-05");
     expect(article.image).toBe("https://example.com/og/blog/a/index.png");
-    expect(article.publisher).toMatchObject({ name: "Mirage Browser" });
+    // The same organization as on the home page, not a second one with the same name.
+    const [home] = homeJsonLd({
+      locale: "en",
+      siteUrl: "https://example.com/",
+      pageUrl: "https://example.com/",
+      description: "d",
+      faq: [],
+    }) as [Record<string, unknown>];
+    expect(article.publisher).toMatchObject({ name: "Mirage Browser", "@id": home["@id"] });
+    expect(article.author).toEqual(article.publisher);
 
     const crumbs = breadcrumbLd([
       { name: "Home", url: "https://example.com/" },

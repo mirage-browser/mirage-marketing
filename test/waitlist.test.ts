@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { beforeEach, describe, expect, it } from "vitest";
 import {
   confirm,
@@ -237,5 +239,18 @@ describe("headline test", () => {
     const alternatives = HEADLINE_VARIANTS.filter((v) => v !== "a");
     for (const copy of Object.values(HEADLINES)) expect(Object.keys(copy).sort()).toEqual(alternatives);
     expect(Object.keys(HEADLINES).sort()).toEqual(["en", "ru"]);
+  });
+});
+
+describe("sign-up form", () => {
+  const form = readFileSync(
+    fileURLToPath(new URL("../src/components/WaitlistForm.astro", import.meta.url)),
+    "utf8",
+  );
+
+  it("shows the anti-bot check before the button, because a form sent without it is refused", () => {
+    const check = form.indexOf('class="cf-turnstile"');
+    expect(check).toBeGreaterThan(0);
+    expect(form.indexOf('type="submit"')).toBeGreaterThan(check);
   });
 });

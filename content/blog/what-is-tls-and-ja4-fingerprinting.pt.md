@@ -56,7 +56,7 @@ Se um script em Python `requests`, Go `net/http` ou `curl` envia um cabeçalho d
 
 Um motor real de navegador compila sua própria pilha TLS no binário, fazendo o `ClientHello` combinar naturalmente com o motor declarado sem emulação frágil na camada de rede.
 
-Nos [núcleos de navegador do Mirage](/features/browser-cores/), um perfil Firefox roda sobre um núcleo compilado baseado no Firefox (Camoufox) com NSS, e o futuro núcleo Chromium usa a própria pilha de rede do Chromium. Como os patches de motor mantêm JavaScript e camadas inferiores alinhados é explicado em [Como um navegador antidetect muda a impressão digital: com scripts ou com patches do motor?](/blog/engine-level-fingerprint-spoofing/).
+Nos [núcleos de navegador do Mirage](/features/browser-cores/), um perfil Firefox roda sobre um núcleo compilado baseado no Firefox (Camoucat, antes Camoufox) com NSS, e o futuro núcleo Chromium usa a própria pilha de rede do Chromium. Como os patches de motor mantêm JavaScript e camadas inferiores alinhados é explicado em [Como um navegador antidetect muda a impressão digital: com scripts ou com patches do motor?](/blog/engine-level-fingerprint-spoofing/).
 
 ## De onde vêm esses fatos?
 

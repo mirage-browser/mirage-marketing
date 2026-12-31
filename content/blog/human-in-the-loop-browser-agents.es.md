@@ -3,12 +3,14 @@ slug: "human-in-the-loop-browser-agents"
 title: "¿Cómo diseñar controles human-in-the-loop para agentes de navegador?"
 seoTitle: "Controles human-in-the-loop para agentes de navegador"
 description: "Cómo crear controles human-in-the-loop para un agente de navegador: dominios permitidos, clases de acción, modo protegido, pausa de 1 s y Telegram."
-answer: "Un control human-in-the-loop eficaz vive en el navegador, no en el prompt. Combina listas de dominios permitidos, reglas por acción para pagos, credenciales y mensajes, y modo protegido para peticiones de página. Pide mantener un segundo los pasos críticos y caduca sin respuesta a los 15 minutos."
+answer: "Un agente de IA en el navegador te ayuda a probar tu propio producto. En Mirage Browser decides qué sitios puede visitar el agente y qué acciones requieren tu aprobación. Pídele una captura de pantalla y compara lo que aparece en la página con el resultado esperado."
 updated: "2026-12-22"
 published: "2026-12-07"
 tags: ["ai-agents", "mcp", "security"]
 author: "Mirage Browser"
 ---
+
+Cambia las reglas en la [demostración de políticas de Mirage Browser](/#agent-policy) para ver qué pasos simulados se permiten, cuáles esperan tu aprobación y cuáles se bloquean.
 
 ## ¿Por qué los controles human-in-the-loop deben estar fuera del modelo?
 
@@ -60,7 +62,7 @@ La fatiga de aprobaciones aparece cuando cada paso menor abre un diálogo: la pe
 
 No tienes que vigilar la ventana de escritorio mientras trabaja un agente. Conecta un [bot de Telegram](/features/telegram-bot/) para recibir avisos de pasos en espera en el móvil: cada alerta incluye el botón **Rechazar**, y activar **Permitir pasos de agentes desde Telegram** añade **Allow once** (exigiendo nombres de sitio y perfil en los mensajes para verificar qué apruebas). Pagos, cambios de credenciales y concesiones de acceso nunca se aprueban desde Telegram; para eso debes abrir Mirage.
 
-Cada decisión —permitida por política, retenida en **Agentes › Aprobaciones**, rechazada desde Telegram con tu nombre de Telegram o frenada por un límite— queda registrada en **Agentes › Registro**. Combinar el diario con [grabaciones de sesión](/features/session-recordings/) te da el rastro exacto de pantalla y red si necesitas revisar una ejecución. Guía de ajuste: [agentes de IA y MCP](/features/ai-agents-mcp/).
+En **Agentes › Registro** puedes ver qué herramientas usó el agente y la decisión sobre cada llamada, incluidas las que se bloquearon. Para revisar qué apareció en pantalla, activa la [grabación de la sesión](/features/session-recordings/) en el perfil de prueba antes de empezar. Consulta cómo configurar la conexión en [agentes de IA y MCP](/features/ai-agents-mcp/).
 
 ## ¿De dónde salen estos datos?
 

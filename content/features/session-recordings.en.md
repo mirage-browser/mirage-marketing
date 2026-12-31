@@ -36,7 +36,7 @@ Passwords and card numbers are masked, and every recording is encrypted with thi
 
 ## What is the API map?
 
-Requests are grouped into endpoints by method, host and path, with ids replaced by `{id}`, `{uuid}` and `{token}`. Each endpoint lists its calls, statuses, parameters and JSON fields. Credentials appear by name and kind, never by value. **Compare with recording** shows which endpoints appeared, disappeared or changed. **Save HAR** writes HAR 1.2 for DevTools, with cookies and tokens hidden unless you tick them in. **Save Markdown** writes the map as text, for example for an AI agent.
+Requests are grouped into endpoints by method, host and path, with ids replaced by `{id}`, `{uuid}` and `{token}`. Each endpoint lists its calls, statuses, parameters and JSON fields. Credentials appear by name and kind, never by value. **Compare with recording** shows which endpoints appeared, disappeared or changed. **Save HAR** writes [HAR 1.2](/blog/what-is-a-har-file/) for DevTools, with cookies and tokens hidden unless you tick them in. **Save Markdown** writes the map as text, for example for an AI agent.
 
 ## Can I follow a checklist during a recording?
 

@@ -40,6 +40,12 @@ describe("roadmap items", () => {
       }
     }
   });
+
+  it("names a release for finished work", () => {
+    const built = ROADMAP_ITEMS.filter((i) => i.status === "built");
+    expect(built.length).toBeGreaterThan(0);
+    expect(built.filter((i) => i.stage === "later").map((i) => i.id)).toEqual([]);
+  });
 });
 
 describe("roadmap voting", () => {
