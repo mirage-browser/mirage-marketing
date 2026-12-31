@@ -135,7 +135,7 @@ const tileHref = (i: number) => (TILE_PAGES[i] ? pageHref(locale, `/features/${T
             <h3>{l.tour.rows[i]!.title}</h3>
             <p>{l.tour.rows[i]!.text}</p>
           </div>
-          <AppShot locale={locale} name={name} crop alt={l.tour.alt[name]} sizes="(min-width: 1020px) 760px, calc(100vw - 2 * var(--gutter))" />
+          <AppShot locale={locale} name={name} crop alt={l.tour.alt[name]} sizes="(min-width: 1020px) 760px, calc(100vw - 32px)" />
         </li>
       ))}
     </ol>
@@ -345,6 +345,11 @@ const tileHref = (i: number) => (TILE_PAGES[i] ? pageHref(locale, `/features/${T
   section {
     padding-block: clamp(64px, 9vw, 120px);
   }
+  /* Skip layout and paint for off-screen sections until they approach the viewport. */
+  section:not(.hero) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 700px;
+  }
 
   /* ---------- hero ---------- */
   .hero {
@@ -387,6 +392,7 @@ const tileHref = (i: number) => (TILE_PAGES[i] ? pageHref(locale, `/features/${T
   @media (prefers-reduced-motion: no-preference) {
     .backdrop::after {
       animation: drift 18s ease-in-out infinite alternate;
+      will-change: transform;
     }
   }
   @keyframes drift {
@@ -420,21 +426,31 @@ const tileHref = (i: number) => (TILE_PAGES[i] ? pageHref(locale, `/features/${T
     text-wrap: balance;
   }
   .live {
+    position: relative;
     width: 7px;
     height: 7px;
     border-radius: 50%;
     background: var(--accent);
-    box-shadow: 0 0 0 0 rgb(44 197 189 / 0.6);
   }
   @media (prefers-reduced-motion: no-preference) {
-    .live {
+    .live::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: rgb(44 197 189 / 0.6);
       animation: ping 2.4s ease-out infinite;
     }
   }
   @keyframes ping {
+    0% {
+      transform: scale(1);
+      opacity: 1;
+    }
     70%,
     100% {
-      box-shadow: 0 0 0 8px rgb(44 197 189 / 0);
+      transform: scale(3.3);
+      opacity: 0;
     }
   }
   .actions {
