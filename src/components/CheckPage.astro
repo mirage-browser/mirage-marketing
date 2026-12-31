@@ -43,7 +43,7 @@ const jsonLd = [faqPageLd([{ question: meta.title, answer: meta.answer }])];
               <strong class="state">{t.reading}</strong>
             </li>
           </ul>
-          <button class="btn btn-ghost" type="button" data-again hidden>{t.runAgain}</button>
+          <button class="btn btn-ghost" type="button" data-again disabled>{t.runAgain}</button>
         </div>
 
         <div class="signals">
@@ -128,24 +128,15 @@ const jsonLd = [faqPageLd([{ question: meta.title, answer: meta.answer }])];
       text.textContent = state === "pending" ? label("reading") : label(state);
     };
 
+    const again = root.querySelector<HTMLButtonElement>("[data-again]");
+    if (again) again.disabled = true;
+
     verdict("timezone", "pending");
     verdict("webrtc", "pending");
 
-    const zone = timeZone();
-    show("user-agent", userAgent());
-    show("languages", languages());
-    show("timezone", [zone.label]);
-    show("screen", screenInfo());
-    const found = fonts();
-    show("fonts", [found.length ? fillIn(label("fontsFound"), { n: found.length }) : null, found.join(", ")]);
-    const hw = hardware();
-    show("hardware", [
-      hw.cores ? fillIn(label("cores"), { n: hw.cores }) : null,
-      hw.memoryGb ? fillIn(label("memory"), { n: hw.memoryGb }) : null,
-    ]);
-    void canvasHash().then((hash) => show("canvas", [hash && `${label("hash")} ${hash}`]));
-    void webgl().then((gl) => show("webgl", gl ? [gl.renderer, `${label("hash")} ${gl.hash}`] : []));
+    const yieldMain = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
 
+    // Start network probes first so they overlap with the local browser checks.
     const ipRequest: Promise<IpAnswer | null> = fetch("/api/ip", { cache: "no-store" })
       .then((res) => (res.ok ? (res.json() as Promise<IpAnswer>) : null))
       .then((answer) => (answer && typeof answer.ip === "string" ? answer : null))
@@ -156,6 +147,25 @@ const jsonLd = [faqPageLd([{ question: meta.title, answer: meta.answer }])];
       void dnsResolvers(dnsZone).then((found) =>
         show("dns", found === null ? [] : found.length ? found : [label("dnsNone")]),
       );
+
+    const zone = timeZone();
+    show("user-agent", userAgent());
+    show("languages", languages());
+    show("timezone", [zone.label]);
+    show("screen", screenInfo());
+    const hw = hardware();
+    show("hardware", [
+      hw.cores ? fillIn(label("cores"), { n: hw.cores }) : null,
+      hw.memoryGb ? fillIn(label("memory"), { n: hw.memoryGb }) : null,
+    ]);
+    // Yield between the heavier canvas/WebGL probes so the main thread stays responsive during load.
+    await yieldMain();
+    const found = fonts();
+    show("fonts", [found.length ? fillIn(label("fontsFound"), { n: found.length }) : null, found.join(", ")]);
+    await yieldMain();
+    void canvasHash().then((hash) => show("canvas", [hash && `${label("hash")} ${hash}`]));
+    await yieldMain();
+    void webgl().then((gl) => show("webgl", gl ? [gl.renderer, `${label("hash")} ${gl.hash}`] : []));
 
     const ip = await ipRequest;
     if (ip?.ip) {
@@ -190,8 +200,7 @@ const jsonLd = [faqPageLd([{ question: meta.title, answer: meta.answer }])];
     const rtcCard = root.querySelector<HTMLElement>('[data-signal="webrtc"]');
     if (rtcCard && rtcVerdict === "mismatch") rtcCard.dataset.state = "warn";
 
-    const again = root.querySelector<HTMLButtonElement>("[data-again]");
-    if (again) again.hidden = false;
+    if (again) again.disabled = false;
   }
 
   for (const root of document.querySelectorAll<HTMLElement>("[data-check]")) {

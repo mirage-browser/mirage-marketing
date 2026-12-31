@@ -24,7 +24,7 @@ const shots = FEATURE_SHOTS[slug] ?? [];
   shots.length > 0 && (
     <figure class="shots" aria-label={ui.inApp}>
       {shots.map((name) => (
-        <AppShot locale={locale} name={name} crop alt={alt[name]} sizes="(min-width: 1120px) 1040px, calc(100vw - 2 * var(--gutter))" />
+        <AppShot locale={locale} name={name} crop alt={alt[name]} sizes="(min-width: 1120px) 1040px, calc(100vw - 32px)" />
       ))}
       <figcaption class="muted small">{ui.inAppNote}</figcaption>
     </figure>
