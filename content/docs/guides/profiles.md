@@ -29,13 +29,13 @@ Once the Chrome core is offered for this computer, **Android** is in the OS list
 - In a window smaller than the phone the picture is scaled down so the whole page shows; the page keeps the phone's size.
 - The phone stays upright: an Android profile does not turn.
 
-Not reproduced yet: Android's own fonts and gestures beyond a tap, such as pinch and swipe. The self-check names them. The page is drawn by this computer, so a site that checks graphics closely can see a desktop behind the phone. Use an Android profile where a site expects a phone, and check important flows on a real phone.
+Not reproduced yet: gestures beyond a tap, such as pinch and swipe, and on macOS and Windows Android's own fonts, which Linux has. The self-check names what is missing. WebGPU is off in a phone profile, so sites see a phone without it. The page is drawn by this computer, so a site that checks graphics closely can see a desktop behind the phone. Use an Android profile where a site expects a phone, and check important flows on a real phone.
 
 ## Templates
 
 A template stores the browser, OS, proxy rule, settings, extensions, folder and tags for new profiles. Make one on the **Templates** page, or use **Save as template** on an existing profile. Cookies and history stay with that profile. **Create profiles…** in a template's menu makes profiles from it.
 
-The proxy rule can be one proxy, no proxy, or **Proxies by tag**. With a tag, each new profile gets the least used proxy that has the tag. Every profile made from a template gets its own device fingerprint.
+The proxy rule can be one proxy, no proxy, or **Proxies by tag**. With a tag, each new profile gets the least used proxy that has the tag. If the template's proxy was deleted, or no proxy has the tag, Mirage makes no profile and says so. Every profile made from a template gets its own device fingerprint.
 
 ### Bring profiles up to date with a template
 
@@ -120,7 +120,7 @@ Filter by **Type**, **Source**, **Member** (team profiles) and period. A row lin
 - Filter by **Running**, **Favorites**, **Without proxy**, folders, tags and statuses.
 - **Columns** chooses and orders the columns. **Save view** remembers the search, sort and columns.
 - Select several profiles to act on them together. You can launch or stop them, open links in them, or change their folder, tags, status, color or proxy. You can also give them new devices or move them to the trash. Long actions show progress and the profiles that failed.
-- **Action history** lists the bulk changes of the last 7 days. **Undo** puts the previous values back.
+- **Action history** lists the bulk changes of the last 7 days. **Undo** puts the previous values back and leaves alone what you changed again since. Undoing a bulk creation moves cloud profiles and those you have already opened to the trash and deletes the rest.
 
 ## Tasks
 

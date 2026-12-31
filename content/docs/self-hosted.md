@@ -48,7 +48,29 @@ Keep a copy of `.env` and `secrets/` in your password manager or vault, apart fr
 
 - `acme`: Let's Encrypt, renewed automatically. Needs `ACME_EMAIL` and ports 80 and 443 reachable from the internet.
 - `files`: your own certificate, `cert.pem` (with the chain) and `key.pem` in `secrets/tls`, or in the folder `TLS_DIR` names. It must cover both domains. Caddy runs without privileges, so the files must be readable by everyone: `init` makes them so in `secrets/tls`, which is closed to other users of the machine; in your own `TLS_DIR`, close the folder and open the files yourself.
-- `internal`: a certificate authority of the server itself, for tests and closed networks. Apps and runners must trust its root certificate.
+- `internal`: a certificate authority of the server itself, for tests and closed networks. Its root certificate is `/data/caddy/pki/authorities/local/root.crt` in the `caddy` container; see [Certificates of your own authority](#certificates-of-your-own-authority). A server restored on a new machine makes a new one.
+
+#### Certificates of your own authority
+
+With `internal`, or with `files` and a certificate that a private authority issued, clients must trust that authority. A headless runner does with `NODE_EXTRA_CA_CERTS`, which names the root certificate (PEM) inside its container.
+
+The desktop app takes the root certificate from the store of the computer it runs on, and only for the addresses in your organisation's policy. Everywhere else, Mirage's own sites included, it accepts public authorities only. On each computer:
+
+1. Install the root certificate where the whole computer trusts it, by MDM or group policy:
+   - Windows: "Trusted Root Certification Authorities" of the local machine.
+   - macOS: the System keychain, with "Always Trust" for SSL.
+   - Debian and Ubuntu: copy it as a `.crt` file to `/usr/local/share/ca-certificates` and run `update-ca-certificates`.
+2. Name both addresses in the policy, each as `https://name` without a path. `storageUrl` is the address of the object store: `https://` and your `S3_DOMAIN`, or your `S3_ENDPOINT`. Leave it out if the store has a public certificate.
+   - Linux `/etc/mirage/policy.json` and macOS `/Library/Application Support/Mirage/policy.json`, a file that belongs to root and that no one else can write:
+
+     ```json
+     { "apiUrl": "https://mirage.corp.example", "storageUrl": "https://s3.corp.example" }
+     ```
+
+   - Windows: the string values `ApiUrl` and `StorageUrl` in `HKLM\SOFTWARE\Policies\Mirage`.
+3. Restart the app. It reads the policy and the store when it starts.
+
+If sign-in works but cloud profiles do not save, check `storageUrl` and the certificate of the store. Update the app before you add `storageUrl`: an app that does not know the field rejects the whole policy and works without a server.
 
 ### Object store
 
@@ -86,12 +108,17 @@ A document that is the same or older than the one the server has is skipped with
 
 ## Connect runners
 
+:::note
+The image of the headless runner is not published yet: see [Headless runner](/docs/automation/headless/).
+:::
+
 Start the [headless runner](/docs/automation/headless/) with your server's address and keys:
 
 ```sh
 MIRAGE_API_URL=https://mirage.example.com
 MIRAGE_ENTITLEMENT_KEYS=ent-202612:…   # the line init printed
 MIRAGE_REMOTE_CONFIG_KEYS=…            # Mirage's key, the same as REMOTE_CONFIG_KEYS
+NODE_EXTRA_CA_CERTS=/run/ca.pem        # only for a server certificate of your own authority; mount the file
 ```
 
 ## Accounts
@@ -112,7 +139,9 @@ Without a licence every account on your server is on Free. With one, every accou
 2. Save the licence you receive next to `.env`, for example as `licence.token`, and add `LICENCE_FILE=./licence.token` to `.env`.
 3. Run `./mirage-selfhost.sh init` again (it keeps your secrets and data and restarts the server with the licence), then `./mirage-selfhost.sh check`: it reports `licence accepted`.
 
-The server refuses to start with a licence for another address or another key, and says why in `docker compose logs api`. A licence keeps working for 30 days after it expires; after that accounts drop to Free and keep their data. One seat is one account on the server: when all are taken, new accounts are refused. A server image without the Mirage licence key refuses `LICENCE_FILE`: update to a release that has it.
+The server refuses to start with a licence for another address or another key, and says why in `docker compose logs api`. A licence keeps working for 30 days after it expires; after that accounts drop to Free and keep their data. The server that is running goes on, but it does not start again with the expired licence: put the new file in place, or remove `LICENCE_FILE` to go on without one. One seat is one account on the server: when all are taken, new accounts are refused. A server image without the Mirage licence key refuses `LICENCE_FILE`: update to a release that has it.
+
+To renew, replace the file with the new licence and run `docker compose up -d --force-recreate api worker`. Accounts, profiles and keys stay as they are. The app and the runners show the new dates and limits after their next start, or within a few hours: the app on the Account page, a runner in `mirage-headless status`.
 
 ## Backups
 

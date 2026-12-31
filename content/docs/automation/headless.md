@@ -6,7 +6,7 @@ description: Run Mirage profiles on a Linux server without the desktop app, in a
 The headless runner is Mirage without a window: the same engine that starts profiles in the desktop app, with the same [Local API](/docs/automation/), on a Linux server. A script creates profiles, starts them and connects with Playwright exactly as it does on your computer.
 
 :::note
-The image is not published yet. Until it is, ask Mirage support for it.
+The image is not published yet. Until it is, ask Mirage support for it. The SDKs and the command line are not published on npm and PyPI yet either: see [SDK](/docs/automation/sdk/).
 :::
 
 ## What the runner does and does not do yet
@@ -125,6 +125,10 @@ The `mirage` command is also inside the container, already signed in: `docker co
 
 Everything in the [SDK](/docs/automation/sdk/), the [command line](/docs/automation/cli/) and the [Local API reference](/docs/reference/local-api/) works the same way.
 
+The runner also runs [scenarios](/docs/automation/scenarios/#from-a-script-or-a-server) and their schedules: save them over the API or the SDK. A schedule goes on after a restart; a time missed while the runner was down is skipped. Times such as 09:00 are in the container's time zone, normally UTC.
+
+Ready-made scenarios come from [Mirage's catalog](/docs/automation/scenarios/#install-from-the-catalog) the same way, without a Mirage account. The runner asks Mirage's server for the list of withdrawn versions when it starts, once a day and before each install and update, as soon as one scenario from the catalog is installed. What is installed works without that server.
+
 ### With a window or without
 
 A profile starts with a window unless you ask otherwise. The container has a virtual display, so the window exists but nobody sees it. To a website this looks like a browser on a desktop. Starting with `headless: true` (`mirage profiles start --headless`) skips the window; some sites can tell.
@@ -170,16 +174,18 @@ Starting a profile through this address returns an endpoint like `wss://runner.e
 
 ## API keys
 
-On its first start the runner makes one key with every permission and saves it where the `mirage` command inside the container finds it (`mirage-headless key` prints it). Give scripts on other machines keys of their own, with only what they need, and take the first one away once you do not need it:
+On its first start the runner makes one key and saves it where the `mirage` command inside the container finds it (`mirage-headless key` prints it). It has every permission except `cookies:count`, `recordings:read` and `recordings:write`, which only a key you make yourself can have. Give scripts on other machines keys of their own, with only what they need, and take the first one away once you do not need it:
 
 ```sh
-# Prints the new key once. Scopes: profiles:read, profiles:write, profiles:launch, proxies:read, proxies:write, mcp
+# Prints the new key once. Scopes: profiles:read, profiles:write, profiles:launch, proxies:read, proxies:write,
+# scenarios:read, scenarios:write, scenarios:run, templates:read, templates:write, cookies:count,
+# recordings:read, recordings:write, mcp
 docker compose exec mirage mirage-headless keys create --name "scraper" --scope profiles:read --scope profiles:launch
 docker compose exec mirage mirage-headless keys list
 docker compose exec mirage mirage-headless keys revoke <id>
 ```
 
-`--profile <id>` (repeat it) limits a key to those profiles. A revoked key stops working with the next request; the runner keeps running. Revoking the saved first key also removes its file, and the runner does not make a new all-powerful key on the next start.
+`--profile <id>` (repeat it) limits a key to those profiles. `--supervised` makes a key whose scenarios run only [under an open permit](/docs/automation/scenarios/#a-key-under-supervision); it does not go with `profiles:launch` or `mcp`. A revoked key stops working with the next request; the runner keeps running. Revoking the saved first key also removes its file, and the runner does not make a new all-powerful key on the next start.
 
 ### AI agents
 

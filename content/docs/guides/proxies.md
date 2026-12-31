@@ -62,7 +62,7 @@ Accounts behind one IP can be linked. Self-check warns when a proxy is shared by
 
 If a proxy has a change-IP link, **Change IP** in its menu on the **Proxies** page opens the link. Mirage then shows the new exit IP.
 
-A proxy that does not answer when a profile starts gets one more chance before the browser opens. With a change-IP link, Mirage opens the link and checks the new exit, as a mobile proxy is often only stuck on a bad IP. Without one, Mirage checks the proxy again after a short pause.
+A proxy that does not answer when a profile starts gets one more chance before the browser opens. With a change-IP link, Mirage opens the link and checks the new exit, as a mobile proxy is often only stuck on a bad IP. Without one, or when another profile is working behind the same proxy, Mirage leaves the IP alone and checks the proxy again after a short pause.
 
 ## Where a profile went out
 

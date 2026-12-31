@@ -53,7 +53,7 @@ Contas atrás de um mesmo IP podem ser ligadas entre si. A autoverificação avi
 
 Se um proxy tem um link de troca de IP, **Trocar IP** no menu dele na página **Proxies** abre o link. Depois o Mirage mostra o novo IP de saída.
 
-Um proxy que não responde quando um perfil inicia ganha mais uma chance antes de o navegador abrir. Com um link de troca de IP, o Mirage abre o link e verifica a nova saída, pois um proxy móvel muitas vezes só ficou preso em um IP ruim. Sem o link, o Mirage verifica o proxy de novo após uma breve pausa.
+Um proxy que não responde quando um perfil inicia ganha mais uma chance antes de o navegador abrir. Com um link de troca de IP, o Mirage abre o link e verifica a nova saída, pois um proxy móvel muitas vezes só ficou preso em um IP ruim. Sem o link, ou quando outro perfil já trabalha atrás do mesmo proxy, o Mirage não troca o IP e verifica o proxy de novo após uma breve pausa.
 
 ## De onde o perfil saiu
 

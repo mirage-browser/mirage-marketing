@@ -53,7 +53,7 @@ Las cuentas detrás de una misma IP pueden quedar vinculadas. La autocomprobaci�
 
 Si un proxy tiene un enlace para cambiar la IP, **Cambiar IP** en su menú de la página **Proxies** abre ese enlace. Después Mirage muestra la nueva IP de salida.
 
-Un proxy que no responde al iniciar un perfil tiene una oportunidad más antes de que se abra el navegador. Con un enlace de cambio de IP, Mirage abre el enlace y comprueba la nueva salida, porque a menudo un proxy móvil solo se ha quedado atascado en una mala IP. Sin enlace, Mirage vuelve a comprobar el proxy tras una breve pausa.
+Un proxy que no responde al iniciar un perfil tiene una oportunidad más antes de que se abra el navegador. Con un enlace de cambio de IP, Mirage abre el enlace y comprueba la nueva salida, porque a menudo un proxy móvil solo se ha quedado atascado en una mala IP. Sin enlace, o cuando otro perfil ya trabaja detrás del mismo proxy, Mirage no cambia la IP y vuelve a comprobar el proxy tras una breve pausa.
 
 ## Por dónde salió un perfil
 

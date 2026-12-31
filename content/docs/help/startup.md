@@ -5,7 +5,7 @@ description: First-launch security warnings, AppImage without FUSE, the browser 
 
 ## Windows or macOS blocks the first launch
 
-Early builds are not signed yet, so Windows SmartScreen and macOS Gatekeeper warn on the first launch. The steps to allow the app are in [Install Mirage Browser](/docs/install/).
+Do not turn the system's check off on macOS: download the app again and compare the checksum. What to do on each system is in [Install Mirage Browser](/docs/install/).
 
 ## The AppImage stops with "Cannot mount AppImage"
 

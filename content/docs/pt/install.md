@@ -1,19 +1,21 @@
 ---
 title: Instalar o Mirage Browser
-description: Requisitos do sistema, instalação no Windows, macOS e Linux e os avisos de segurança das primeiras versões.
+description: Requisitos do sistema, instalação no macOS e no Linux e o que fazer se o sistema avisar sobre o aplicativo.
 ---
 
 ## Requisitos
 
-- Windows 10 ou 11, 64 bits.
 - macOS em Apple silicon ou Intel.
 - Linux x64 com ambiente gráfico.
+- Windows 10 ou 11, 64 bits, quando o instalador sair.
 - Cerca de 1 GB de espaço livre em disco para o aplicativo e o núcleo do navegador, mais espaço para os seus perfis.
 - Conexão com a internet no primeiro início: o aplicativo baixa o núcleo Firefox uma vez. O núcleo Chrome, quando for oferecido para o seu computador, é baixado junto com o primeiro perfil Chrome.
 
 Você não precisa de uma conta para usar o aplicativo. Os perfis ficam no seu computador até você ativar a sincronização na nuvem.
 
 ## Windows
+
+O beta público começa no macOS e no Linux. O instalador para Windows vem logo depois. Quando ele sair:
 
 1. Baixe o instalador (`.exe`) na [página de download](/pt/download/).
 2. Execute-o e, se quiser, escolha outra pasta de instalação.
@@ -29,19 +31,9 @@ Se o seu antivírus colocar o aplicativo ou o núcleo do navegador em quarentena
 1. Baixe a imagem de disco (`.dmg`) para o seu Mac na [página de download](/pt/download/).
 2. Abra-a e arraste o Mirage Browser para Aplicativos.
 
-### “Não é possível abrir o Mirage Browser”
+### O macOS não abre o aplicativo
 
-Enquanto as versões não forem notarizadas pela Apple, o macOS bloqueia o primeiro início.
-
-1. Tente abrir o Mirage Browser uma vez e feche o aviso.
-2. Abra Ajustes do Sistema → Privacidade e Segurança, role até a mensagem sobre o Mirage Browser e selecione Abrir Mesmo Assim.
-3. Confirme com a sua senha. Isso é necessário só uma vez por versão.
-
-Se o macOS disser que o aplicativo “está danificado”, o download está em quarentena. Execute isto no Terminal e abra o aplicativo de novo:
-
-```sh
-xattr -dr com.apple.quarantine "/Applications/Mirage Browser.app"
-```
+O Mirage Browser é assinado com Developer ID e notarizado pela Apple, então abre como qualquer outro aplicativo. Se o macOS disser que não consegue verificar o aplicativo ou que ele está danificado, o download está danificado ou o arquivo não é o que publicamos. Não o abra nem desative a verificação: apague o arquivo, baixe-o de novo na [página de download](/pt/download/) e compare a soma SHA-256 com a que aparece lá. Se o aviso voltar, escreva para o suporte.
 
 ## Linux
 
@@ -67,6 +59,8 @@ chmod +x "Mirage Browser-"*.AppImage
 ```
 
 Um arquivo `.tar.gz` também está disponível. Ele não se atualiza sozinho; baixe um novo arquivo a cada versão.
+
+**O vídeo nos perfis do Firefox.** Precisa da biblioteca FFmpeg do sistema, `libavcodec`. Os pacotes acima já a instalam. Com o AppImage ou o arquivo, instale-a você mesmo (`libavcodec60` no Ubuntu 24.04, `libavcodec-free` no Fedora): sem ela muitos vídeos não tocam e os sites veem um navegador sem H.264.
 
 ## Desinstalar
 

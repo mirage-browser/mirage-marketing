@@ -26,6 +26,8 @@ An invitation cannot give more rights than you have yourself; the owner is not l
 
 Open the link you received, or choose **Join by link** on the **Team** page, paste the **Invitation link** and **Check**. Mirage shows who invites you (their name, if they set one) and with which role; **Join** accepts. The team appears once an admin's app gives you access. For an email invitation, Mirage then shows a safety number for each owner or admin who can let you in: read the one under the name of whoever calls you to compare.
 
+If you remove one of your devices before you are let in, your keys change and the invitation has to be accepted once more. The **Team** page then shows **Accept the invitation again**: press **Accept again** for an email invitation, or open the link again. If the invitation no longer works, ask for a new one. The admin sees in **Open invitations** that you need to accept it again.
+
 If you are not signed in or cloud sync is off, Mirage asks you to turn it on and then opens the join window by itself.
 
 ## Roles
@@ -46,7 +48,7 @@ To change a member's role, pick it next to their name on the members tab.
 
 On the **Profiles** page, select the profiles, then **More › Share with team** and the team. The team's members see them according to their roles. A profile that was in the cloud before cannot move to another team: save a copy and share the copy.
 
-Depending on their role, a member may see a team profile without its saved passwords, or be allowed to launch it only by hand, not from scripts and agents. Mirage says so when such a limit applies.
+Depending on their role, a member may see a team profile without its saved passwords, or be allowed to launch it only by hand, not from scripts and agents. Mirage says so when such a limit applies. If the limit comes while a script or an agent is driving the profile on that member's computer, it is disconnected and the browser stays open.
 
 A cloud profile is open on one device at a time, for team profiles too: if a colleague has it open, Mirage asks to close it there first.
 
@@ -56,7 +58,7 @@ To see what you may do with a profile and why, select it and choose **More › W
 
 The owner or an admin with the Settings right sets the team's rules on the **Policies** tab. They bind members who cannot change them; the owner and admins are not bound. Mirage keeps the last rules it received on each device, so they hold without the network, and checks them every time, from the app, the Local API, scripts and the assistant alike:
 
-- **Block export**: no profile archive, cookie or password export, no saved copy, and a team profile cannot leave the team.
+- **Block export**: no profile archive, cookie or password export, no recording saved with its cookies and tokens, no saved copy, and a team profile cannot leave the team. Scripts work in such a profile but do not get its cookies.
 - **Hide proxies**: members do not see the address, login and password of the team's proxies; profiles still run through them.
 - **Lock extensions**: no installing, removing or updating extensions in the team's profiles.
 - **Block developer tools**: developer tools stay closed in the team's profiles; a core that cannot keep them closed does not start.
@@ -87,13 +89,15 @@ To deal with many profiles at once, mark the rows with personal access. **Take a
 
 ## Remove a member
 
-Choose **Remove** next to the member. They lose access at once, and the team key changes, so they cannot read anything new. Whatever they already downloaded stays on their devices. Links they made to give a team profile to another account stop working too.
+Choose **Remove** next to the member. They lose access at once, and the team key changes, so they cannot read anything new. Whatever they already exported stays on their devices, and the team's profiles go to the trash there. Links they made to give a team profile to another account stop working too.
 
 If you manage profiles, **Hand their access to** gives another member every profile and folder the person had access of their own to. After **Remove** Mirage shows what each step did: how many access entries were handed on (or that there was nothing to hand), and whether the person is still in this team, read afresh from the team's signed member list with the time of the check. If an answer was lost on the way, Mirage says it does not know and sends nothing again: **Check again** only reads. A suspended member is still a member. The report is about this team only; it cannot vouch for copies made earlier, the person's own devices or their sign-ins to other services. If you may read the team's activity log, **Open the activity log** leads there.
 
 ## Leave or delete a team
 
 A member leaves with **Leave team** at the bottom of the team page. The owner sees **Delete team** there instead: the team goes away for every member at once. Members' copies of its profiles move to the trash on their computers.
+
+If the team blocks export, a profile taken off a member stays closed in their trash: it cannot be restored, opened or exported. This happens when the member leaves or is removed, loses access to the profile, or the profile is deleted from the team. Once the team gives the access back, the profile works again; otherwise the trash deletes it at the usual time. The owner and admins are not bound by this, and in a team without this rule a member can restore the profile from the trash as their own.
 
 For 7 days the owner can bring the team back: **Deleted teams** on the same page lists it with **Restore**. Members, profiles and their cloud data return as they were, and profiles still in a member's trash come back from it. The owner and the team's admins also get an e-mail with the date until which the team can be restored. After 7 days the team's cloud data is deleted for good.
 

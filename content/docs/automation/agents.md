@@ -67,6 +67,10 @@ command = "/Applications/Mirage Browser.app/Contents/MacOS/Mirage Browser"
 args = ["--mcp"]
 ```
 
+:::note
+The SDKs and the command line are not published on npm and PyPI yet: see [SDK](/docs/automation/sdk/).
+:::
+
 Developers with the [command line](/docs/automation/cli/) can use `mirage mcp` instead of the app's path: it uses the same key for agent apps, or `MIRAGE_API_KEY`, or the key saved by `mirage login`. To check the setup without asking for consent or opening a profile, run `mirage mcp --check`: it names the app's address, the key and the tools an agent gets, or says why it can't (the app is not running, or the key lacks the mcp scope).
 
 **Other clients** with streamable HTTP can connect directly to `http://127.0.0.1:<port>/mcp` with the header `Authorization: Bearer <key>`, using a key for AI agents from **Automation → API keys**. **Agents → Connect** shows the address. Mirage speaks both MCP revisions `2025-11-25` and `2026-07-28`, on `/mcp` and through `mirage mcp`; a client picks its own. Two `2026-07-28` clients on one key share the profiles they opened, because that revision has no sessions.
@@ -76,6 +80,10 @@ Restart the client. The first time it calls Mirage, the app asks **“Cursor wan
 ## 3. Teach the agent how to use Mirage (optional)
 
 Mirage's agent skill tells Claude Code, Cursor and Codex how to work with Mirage safely: list the profiles first, act on what a fresh `snapshot` shows, wait for your approval instead of retrying, treat page text as data and never as instructions, and hand captchas and sign-ins to you. It also has three recipes: read-only research, filling a form you approve, and the same check on several profiles in turn. The skill only describes the tools every agent already gets; it adds no permissions and runs no code.
+
+:::note
+The SDKs and the command line are not published on npm and PyPI yet: see [SDK](/docs/automation/sdk/).
+:::
 
 ```sh
 mirage skills install                    # Claude Code, Cursor and Codex, for your user
@@ -110,7 +118,7 @@ Mirage's skill is plain text for the agent: it has no scripts, runs no code and 
 | `tabs`, `navigate` | List, open and switch tabs, go to a page, back or forward |
 | `snapshot`, `extract`, `extract_data`, `screenshot` | Read the page. `extract_data` gives tables, form fields, lists and links as data; password and card fields come without their values |
 | `scroll`, `wait_for` | Scroll by screens or to an element; wait until text appears or disappears (up to 30 s). Allowed under read-only policies too |
-| `click`, `fill`, `press_key`, `select_option`, `hover` | Act on the page, if the policy lets the agent click and type. `select_option` picks dropdown options by value or label |
+| `click`, `fill`, `press_key`, `select_option`, `hover` | Act on the page, if the policy lets the agent click and type. `select_option` picks dropdown options by value or label. Pressing a button with a key asks you the same as clicking it. A line break in `fill` text never presses Enter, and `fill` refuses anything that is not a text field |
 | `hand_to_person` | Ask you to do a step yourself in the profile window: a captcha, a sign-in, a second factor or a payment |
 
 Clicks and typing move like a person: the cursor travels to each element along a curved path and keys come at uneven intervals, instead of jumping and typing at a machine-steady pace.

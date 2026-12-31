@@ -13,6 +13,8 @@ The synchronizer repeats what you do in one window in the other windows: clicks,
 4. Under **Repeating**, set the pause range. Before each repeated action, every window waits a random pause in this range, so the windows do not act at the same moment. A click delay and a typing delay can be added on top: clicks and list choices then wait a little longer, and so do typing and keys.
 5. Press **Start synchronizing** and work in the leading window.
 
+What you type in the leading window is typed in the others, letter by letter. A long text you paste is pasted there too.
+
 A small panel shows the leading window, the number of actions and the windows that wait. **Pause all windows**, **Show windows** and **Stop** are there too.
 
 When you go back to an earlier tab in the leading window, each other window brings its own copy of that tab to the front at your next action there. A minimized Chrome window comes back for the action. When the leading window is Chrome, the keyboard comes back to its page after each repeated click, so you can keep typing there. It does not come back to the address bar: wait until the other windows have caught up before you type an address. When it is Firefox, the keyboard comes back to its window too. This needs the Firefox core 159.0-mirage.4 or newer and a single open window in the leading profile. With an older core or two windows, the keyboard stays in the Chrome window that repeated the click: lead with a Chrome profile, or type from the Synchronizer screen.
@@ -86,10 +88,10 @@ The pace is set under **Settings** → **Profiles and launch** → **Typing pace
 
 **What was checked.** The table lists what was actually run; anything not in it was not checked.
 
-| What | Camoucat, formerly Camoufox (Linux) | Chromium (Linux) | macOS, Windows |
+| What | Camoufox (Linux) | Chromium (Linux) | macOS, Windows |
 | --- | --- | --- | --- |
 | Typing into `input` and `textarea`, a field in a same-site frame | checked | checked | not checked |
-| `contenteditable` (rich text editors) | not checked | not checked | not checked |
+| `contenteditable` (rich text editors) | checked | checked | not checked |
 | English, Russian and Ukrainian letters, Shift, an emoji with a skin tone, a line break | checked | checked | not checked |
 | Keyboard layouts other than US English on the computer | not checked | not checked | not checked |
 | Stop when the page moves the focus, the window's buffer, a password field's text not copied | checked | checked | not checked |
@@ -97,4 +99,4 @@ The pace is set under **Settings** → **Profiles and launch** → **Typing pace
 | A screen reader speaking (Orca, NVDA, VoiceOver) | not checked: roles, names and live regions are checked instead | not checked | not checked |
 | The shortcut and **Type as a person** in the field's menu inside the browser window, the question in Mirage, a second press stopping | checked (with a window manager) | not available | not checked |
 
-What it does not do yet: it refuses a text with line breaks for a one-line field, a disabled or read-only field, and a window that a script or an agent drives. In a synchronizer session the leading window's typing is not repeated, and a following window stops repeating the leading window until the typing ends, then catches up in order. A window's buffer is emptied when the session ends or the window leaves it. Letters of the US keyboard layout go in as key presses; other letters, emoji and tabs go in the way an input method enters them.
+What it does not do yet: it refuses a text with line breaks for a one-line field, a disabled or read-only field, and a window that a script or an agent drives. In a synchronizer session the leading window's typing is not repeated, and a following window stops repeating the leading window until the typing ends, then catches up in order. A window's buffer is emptied when the session ends or the window leaves it. English, Russian and Ukrainian letters go in as presses of their own keys; other letters, emoji and tabs go in the way an input method enters them. The page sees no paste.
