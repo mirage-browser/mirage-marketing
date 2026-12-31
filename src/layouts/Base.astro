@@ -1,5 +1,7 @@
 ---
 import "../styles/site.css";
+import interLatinUrl from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
+import interCyrillicUrl from "@fontsource-variable/inter/files/inter-cyrillic-wght-normal.woff2?url";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { CONTENT_UI } from "../i18n/content.js";
@@ -58,6 +60,10 @@ const crumbs =
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" as="font" type="font/woff2" href={interLatinUrl} crossorigin />
+    {(locale === "ru" || locale === "uk") && (
+      <link rel="preload" as="font" type="font/woff2" href={interCyrillicUrl} crossorigin />
+    )}
     <title>{fullTitle}</title>
     <meta name="description" content={metaDescription} />
     <link rel="canonical" href={canonical} />

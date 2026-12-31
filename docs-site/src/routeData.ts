@@ -5,6 +5,8 @@
 // the English page (lib/locales.ts), so search engines do not see the same text as three pages.
 import { defineRouteMiddleware } from "@astrojs/starlight/route-data";
 import { getCollection } from "astro:content";
+import interLatinUrl from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
+import interCyrillicUrl from "@fontsource-variable/inter/files/inter-cyrillic-wght-normal.woff2?url";
 import { honestHead, splitLocale, translatedPages } from "./lib/locales.js";
 
 export const onRequest = defineRouteMiddleware(async (context) => {
@@ -19,6 +21,16 @@ export const onRequest = defineRouteMiddleware(async (context) => {
     languages: languages(page),
     copyOf: route.isFallback ? url : null,
   });
+  route.head.unshift({
+    tag: "link",
+    attrs: { rel: "preload", as: "font", type: "font/woff2", href: interLatinUrl, crossorigin: "" },
+  });
+  if (locale === "ru") {
+    route.head.unshift({
+      tag: "link",
+      attrs: { rel: "preload", as: "font", type: "font/woff2", href: interCyrillicUrl, crossorigin: "" },
+    });
+  }
   const { title, description } = route.entry.data;
   const objects = [
     {
