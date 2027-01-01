@@ -5,7 +5,7 @@ description: Get a Telegram message when a profile crashes, a proxy fails, a sce
 
 Mirage can write to you in Telegram when something happens on this computer: a profile started or crashed, its proxy failed, a scenario finished, an AI agent waits for your decision. You can decline the agent's step from the chat and, if you turn it on, allow it.
 
-The bot is yours. You create it in Telegram, and Mirage on your computer talks to Telegram directly. Mirage's server takes no part and does not see these messages. The bot works while Mirage is open.
+This page is about a bot of your own. You create it in Telegram, and Mirage on your computer talks to Telegram directly. Mirage's server takes no part and does not see these messages. The bot works while Mirage is open.
 
 ## Connect a bot
 
@@ -32,7 +32,7 @@ Choose which events to send under **Events**. **Send messages** pauses everythin
 
 A message about a waiting step always has a **Decline** button.
 
-**Allow agent steps from Telegram** adds an “Allow once” button. It needs **Show names in messages**: you allow a step by what you see. Three kinds of steps are never allowed from Telegram, whatever the settings: payments, changes of passwords and other credentials, and access grants. For those, open Mirage, where the screenshot is.
+**Allow agent steps from Telegram** adds an “Allow once” button. It needs **Show names in messages**: you allow a step by what you see. Steps that Mirage [confirms one by one](/docs/automation/agents/#confirmations) are never allowed from Telegram, whatever the settings: payments, credentials, access grants, app authorizations, session exports, changes to your Mirage data, hand-overs to you and anything the profile's policy sets to **Ask each time**. For those, open Mirage, where the screenshot is.
 
 When the step is decided, in the chat or in Mirage, the message loses its buttons and says how it ended and who decided. Every decision from a chat is written to the agent journal with the person's Telegram name.
 
@@ -47,6 +47,12 @@ With **Take requests to the assistant** on, the [assistant](/docs/automation/ass
 3. When it ends, the bot sends the assistant's answer, how many steps were done or refused, and the tokens used.
 
 `/cancel` stops a request started from that chat. In a group the bot does not take requests: anyone in it could spend your credit. Steps that need your decision wait in **Agents → Approvals**, or behind the chat's buttons if you allowed that. The journal records who asked and the length of the request, not its text.
+
+## Mirage’s own bot
+
+**Automation → Integrations** also has **Mirage’s Telegram bot**. It needs no bot or token of yours, only a sign-in to your Mirage account, and it works once the Mirage server offers it: until then the block says that the bot is not available yet. **Add chat** gives a link for one chat, good for 15 minutes.
+
+It sends the same events and can take the answers to an agent's steps, but not requests to the assistant. Its messages go through the Mirage server, so Mirage and Telegram both see what they say. With **Show names in messages** off, they only say what happened. Use a bot of your own if messages must not pass through Mirage.
 
 ## Stop
 

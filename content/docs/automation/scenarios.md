@@ -36,7 +36,7 @@ A new profile has no history and no cookies, and sites treat it with more suspic
 
 In **Warm up profiles**, pick a **Set of sites** by niche (news, shopping, tech, Europe, Ukraine and others) or type **My list**, one site per line; editing the list makes it your own. Set how long to stay on a site (a random time between the two numbers), **Links per site** and **Accept cookie banners**. The dialog shows how long one run takes on a profile. **Create and choose profiles** saves the scenario and opens the **Run** dialog: tick the profiles, how many at a time, and a schedule if the warm-up should repeat, say, every day.
 
-Links that sign out, unsubscribe or delete something, open a new tab or download a file are never followed. A site that fails to open is skipped, and the run goes on with the next one. The scenario is an ordinary one: open it with the pencil to change sites or timing. Its main step is `browse`, which works in any scenario too.
+Links that sign out, unsubscribe or delete something, open a new tab or download a file are never followed. A site that fails to open is skipped, and the run goes on with the next one. When none of the sites opened, the run ends as failed: check the profile's proxy and connection. The scenario is an ordinary one: open it with the pencil to change sites or timing. Its main step is `browse`, which works in any scenario too.
 
 ## The file
 
@@ -102,7 +102,7 @@ take the first match, and every run logs a warning. Make their targets unique, t
 | `waitUrl` `contains` | Waits until the address contains this text. Right after a `click` or `press` that sends a form, it waits for the new page, even when the old address already contained the text (a second search) |
 | `extract` `target` `into` `attribute?` `all?` | Puts an element's text (or attribute, or every match as a list) into a variable |
 | `set` `name` `value` | Sets a variable |
-| `http` `method` `url` `headers?` `body?` `into?` `direct?` | Sends a request from the app, not the page, through the profile's proxy. A JSON reply becomes an object or list. `direct: true` sends it from this device's real IP instead |
+| `http` `method?` `url` `headers?` `body?` `into?` `direct?` | Sends a request from the app, not the page, through the profile's proxy. A JSON reply becomes an object or list. `direct: true` sends it from this device's real IP instead |
 | `log` `message` | Writes a line to the log |
 | `stop` `failed?` `message?` | Ends the run here |
 | `if` `when` `then` `else?` | Runs steps if a condition holds |
@@ -217,7 +217,7 @@ A difference shows where the runs parted, not why. Comparing reads the history o
 Before a run starts, Mirage reads the robots.txt of every site the scenario opens, through the profile's own route, and keeps it on your computer for up to 24 hours. Nothing about the sites you visit goes to the Mirage server. We show the site's machine-readable rules; this is not a legal assessment.
 
 - A run you start from the app with **Run** stops first if a site's rules warn about it: the **Site rules for this run** window lists each rule with its step and robots.txt line, and **Run anyway** goes on.
-- A schedule or a run on several profiles has nobody to ask, so a site's rules stop it; the reason is in the run's log and in the agent journal.
+- A schedule or a run on several profiles has nobody to ask, so a site's rules stop it; the reason is in the run's log and in the agent journal. Under **Runs on several profiles** each refused profile shows its reason, and **Site rules for this run** next to it lets you mark a site as yours. The permission starts nothing by itself: run the scenario again.
 - An address the scenario only learns as it runs, such as a link read from a page or from an API reply, is checked right before the step opens or calls it. A schedule or a run on several profiles fails at that step without opening the site. A run you started yourself goes on, with a warning in its log, because it can't stop to ask you; if your team blocks such sites, the step fails there too. An `http` step to a local address found this way fails in every run. If a site doesn't serve its robots.txt right now, that counts as such a warning too. If the check itself breaks, the step fails in every run.
 - Acting on ticket sellers' pages is never automated, and on banks' and payment pages a person takes the actions. Mirage checks the page right before each click, text or choice, so this holds for a page a click led to as well: a step on a ticket seller's page fails in every run. On a bank's page it fails in a schedule or a run on several profiles, and a run you started goes on with a warning in its log.
 - More than 100 addresses of one site in a run counts as collecting data in bulk. A run you start warns you about it. A schedule or a run on several profiles stops at the 101st address, also when the scenario learns the addresses as it runs. Pages it extracts data from count the same way, on their own, so a list read page by page behind a **Next** button stops at the 101st page. If the site is yours, add a permission for it.
@@ -228,7 +228,7 @@ If the site is yours, or its owner agreed, choose **This is my site…** in that
 
 Your own program can do the same over the [Local API](/docs/reference/local-api/): save scenarios, run them on one profile or many, keep schedules and read the results. A [server runner](/docs/automation/headless/) has no window, so this is the way to use scenarios there; it runs its schedules by itself, also after a restart. The [SDKs](/docs/automation/sdk/#scenarios) have methods for all of it.
 
-Give the key the permissions it needs under **Scenarios** (**Automation → API keys**, kind *Scripts and SDK*). Keys made before this keep the permissions they had.
+Give the key the permissions it needs under **Scenarios** (**Automation → API and keys**, kind *Scripts and SDK*). Keys made before this keep the permissions they had.
 
 - *See scenarios, schedules and runs* (`scenarios:read`): results and logs, scenarios with their steps and tables.
 - *Create, edit and delete scenarios and schedules* (`scenarios:write`). Saving a schedule needs `scenarios:run` too, and so does replacing a scenario that an enabled schedule uses.

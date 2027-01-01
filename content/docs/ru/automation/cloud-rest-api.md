@@ -26,9 +26,13 @@ description: Zapier, Make, n8n или curl видят список облачн�
 
 Раннер с `MIRAGE_RELAY=e2e` прячет от сервера саму сессию: TLS заканчивается на раннере, а в адресе есть поле `tls` с отпечатком сертификата раннера. Открывайте такой адрес через Node SDK — он проверяет отпечаток до отправки данных:
 
+:::note
+SDK и командная строка ещё не опубликованы в npm и PyPI, поэтому этот импорт пакет не найдёт. Когда они появятся, об этом скажет раздел «Что нового» на сайте.
+:::
+
 ```ts
-import { relayTunnel } from "@mirage/sdk";
-import { firefox } from "playwright";
+import { relayTunnel } from "@mirage-browser/sdk";
+import { firefox } from "playwright-core";
 
 // Задайте отпечаток, который печатает `mirage-headless relay-tls` на раннере, а не тот, что в адресе.
 const tunnel = await relayTunnel(command.endpoint, { expectedFingerprints: ["sha256/…"] });
@@ -71,7 +75,7 @@ curl -H "Authorization: Bearer $KEY" https://api.mirage-browser.app/v1/integrati
 | `PUT /integration/profiles/{id}/label` | метки | Ставит `{"label": "…"}`; `null` убирает |
 | `GET /integration/devices` | запуск и остановка | Устройства из разрешения ключа |
 | `POST /integration/commands` | запуск и остановка | Ставит в очередь `profile.start`, `profile.stop` или `profile.session`; для последней нужно право изменять профиль |
-| `GET /integration/commands/{id}` | запуск и остановка | `status`: `queued`, `delivered`, `done`, `failed`, `refused` или `expired`, и `detail` |
+| `GET /integration/commands/{id}` | запуск и остановка | `status`: `queued`, `delivered`, `done`, `failed`, `refused` или `expired`, и `detail`; у выполненной `profile.session` ещё `endpoint` — адрес для подключения |
 
 Команда истекает через пять минут, если её не взяло ни одно устройство. Не больше 60 команд в минуту на аккаунт, общих с [удалёнными командами](/docs/ru/automation/remote-commands/). Полная схема — в OpenAPI-файле сервера.
 

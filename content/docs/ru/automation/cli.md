@@ -90,8 +90,9 @@ mirage proxies create ssh://deploy@ssh.example:22 --key-file ~/.ssh/id_ed25519 -
 mirage proxies create --tunnel office.conf --name "Office VPN"         # WireGuard, vless:// или Xray JSON
 mirage proxies get "Mobile DE"
 mirage proxies update "Mobile DE" - < new-proxy.txt                     # URL заменяет адрес и логин
-mirage proxies update "Mobile DE" --rotate-on-launch on --change-ip-url none
+printf "%s" "$CHANGE_IP_URL" | mirage proxies update "Mobile DE" --change-ip-url - --rotate-on-launch on
 mirage proxies change-ip "Mobile DE"                                    # вызвать ссылку и проверить
+mirage proxies update "Mobile DE" --change-ip-url none                  # забыть ссылку
 ```
 
 Прокси указывается по id или точному имени. URL прокси с паролем в командной строке видят другие пользователи компьютера в списке процессов: передайте `-` и дайте URL в stdin. То же со ссылкой смены IP, в которой обычно ключ провайдера: `--change-ip-url -` читает её из stdin (в одной команде из stdin берётся только одно значение), а ссылка в командной строке работает, но с предупреждением. Фраза к ключу SSH берётся из `MIRAGE_SSH_PASSPHRASE`. Mirage никогда не печатает сохранённый пароль, ключ или ссылку смены IP: `get` показывает только, сохранены ли они. Для `create`, `update` и `change-ip` нужен ключ с правом *Менять прокси*, не ограниченный отдельными профилями.

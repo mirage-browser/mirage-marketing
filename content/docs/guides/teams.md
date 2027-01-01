@@ -64,6 +64,10 @@ The owner or an admin with the Settings right sets the team's rules on the **Pol
 - **Block developer tools**: developer tools stay closed in the team's profiles; a core that cannot keep them closed does not start.
 - **Block real camera and microphone**: the team's profiles never get this computer's camera and microphone.
 - **Profiles running at once per member**: the next launch over the limit is refused.
+- **Block site permissions**: marking a site as your own does not lift what the site rules forbid in the automation of the team's profiles.
+- **Stop manual runs at robots.txt**: a scenario a person starts does not run on pages the site's robots.txt closes, as a scheduled one does not.
+- **Minutes an agent's step waits for a person**: after this time, from 1 to 60 minutes, the step is declined. This one applies to everyone in the team, the owner too.
+- **Session recording**: each member decides, or the team's profiles are always or never recorded.
 
 An action a rule closes says **Team rule** in the menu and the command palette before you choose it. Choosing it explains which rule closed it and who can change it, instead of starting the action. Until a device has received the team's rules at least once, export of the team's profiles stays closed, and the menu says it waits for them: connect to the internet. A rule does not take back copies made before it: what was already exported stays where it is.
 

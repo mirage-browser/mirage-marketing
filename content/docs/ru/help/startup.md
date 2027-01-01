@@ -11,7 +11,7 @@ description: Предупреждения при первом запуске, Ap
 
 AppImage подключает себя через FUSE. В контейнерах, WSL и некоторых минимальных системах его нет, и AppImage пишет «Cannot mount AppImage, please check your FUSE setup» и закрывается. Поможет любое из этого:
 
-- Установите пакет `.deb` или `.rpm`: ему FUSE не нужен, и он обновляется сам. См. [Установку Mirage Browser](/docs/ru/install/).
+- Установите пакет `.deb` или `.rpm`: ему FUSE не нужен. См. [Установку Mirage Browser](/docs/ru/install/).
 - Установите FUSE: `sudo apt install fuse3` в Ubuntu и Debian, `sudo dnf install fuse3` в Fedora.
 - Запустите AppImage без подключения. Он распаковывается во временную папку при каждом запуске, поэтому стартует медленнее:
 

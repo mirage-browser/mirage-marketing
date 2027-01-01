@@ -8,7 +8,7 @@ A profile is a separate browser with its own fingerprint, cookies, storage, exte
 ## Create a profile
 
 - **Quick profile** makes a profile in one click. It uses this computer's OS and no proxy.
-- **New profile** opens the full form. In it you choose the name, OS, proxy, folder and tags.
+- **Create profile** opens the form. In it you choose the name, browser, OS and proxy. The folder, tags and the rest are set afterwards, in the profile list and in the profile editor.
 - **One-time profile** opens at once. When you close it, the profile and all its data are deleted. Use it for a quick look at a site.
 - **Create several…** makes up to 1000 profiles at once. You can name them by pattern: `Shop-{n:3}` gives `Shop-001`, `Shop-002` and so on. You can also make one profile per row of a CSV, TXT or XLSX file, with columns for name, proxy, cookies, tags and notes.
 
@@ -53,7 +53,7 @@ If the browser core is missing or was damaged by antivirus software, a **Reinsta
 
 ### How many more fit in memory
 
-Before launching many profiles at once, select them and choose **More** › **Estimate memory…** (or search for it with Ctrl+K). Estimating launches nothing. The window shows how many profiles are selected, how many are already open and how many can be estimated, then the free memory, your threshold from **Settings** › **Launching profiles** and the room above it.
+Before launching many profiles at once, select them and choose **More** › **Estimate memory…** (or search for it with Ctrl+K). Estimating launches nothing. The window shows how many profiles are selected, how many are already open and how many can be estimated, then the free memory, your threshold from **Settings** › **Profiles and launch** › **Launching profiles** and the room above it.
 
 The number of profiles that fit is a range. It comes from the recent launches of each browser core on this computer that had the computer to themselves. A core needs three such launches before Mirage gives a number. Until then the window offers to launch one named profile, which adds a measurement. With the free memory check turned off, or when memory cannot be read, there is no estimate, and launching works as usual.
 

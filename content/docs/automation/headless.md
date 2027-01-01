@@ -213,7 +213,7 @@ docker compose exec mirage mirage-headless agents steps allow <step id>         
 docker compose exec mirage mirage-headless agents steps decline <step id> --reason "wrong shop"
 ```
 
-`steps` shows what the app's card shows, without the picture: the agent, the action, the site, why it waits, and what the agent says about it. The last is the agent's word, not a fact. Steps marked `one by one` (paying, passwords, giving access) cannot be allowed for 10 minutes. After several refusals the agent is paused; `steps` lists it, and `agents steps resume --key <key id> --profile <profile id>` lets it go on. The lists take `--json`.
+`steps` shows what the app's card shows, without the picture: the agent, the action, the site, why it waits, and what the agent says about it. The last is the agent's word, not a fact. Steps marked `one by one` (paying, passwords, giving access and others [confirmed one by one](/docs/automation/agents/#confirmations)) cannot be allowed for 10 minutes. After several refusals the agent is paused; `steps` lists it, and `agents steps resume --key <key id> --profile <profile id>` lets it go on. The lists take `--json`.
 
 These commands work only on the server itself, for the user the runner works under. No API key can answer an agent. So do not run the agent there as that user or give it access to Docker: with a shell on the runner it could answer its own questions.
 

@@ -90,8 +90,9 @@ mirage proxies create ssh://deploy@ssh.example:22 --key-file ~/.ssh/id_ed25519 -
 mirage proxies create --tunnel office.conf --name "Office VPN"         # WireGuard, vless:// or Xray JSON
 mirage proxies get "Mobile DE"
 mirage proxies update "Mobile DE" - < new-proxy.txt                     # a URL replaces address and login
-mirage proxies update "Mobile DE" --rotate-on-launch on --change-ip-url none
+printf "%s" "$CHANGE_IP_URL" | mirage proxies update "Mobile DE" --change-ip-url - --rotate-on-launch on
 mirage proxies change-ip "Mobile DE"                                    # call the link, then check
+mirage proxies update "Mobile DE" --change-ip-url none                  # forget the link
 ```
 
 A proxy is named by its id or its exact name. A proxy URL with a password on the command line is visible to other users of the computer in the process list: pass `-` and give it on stdin. The same goes for a change-IP link, which usually holds the provider's key: `--change-ip-url -` reads it from stdin (only one of the two can come from stdin in one command), and one written out works with a warning. The SSH key's passphrase comes from `MIRAGE_SSH_PASSPHRASE`. Mirage never prints a stored password, key or change-IP link: `get` shows only whether one is stored. `create`, `update` and `change-ip` need a key with *Change proxies* that is not limited to some profiles.

@@ -88,6 +88,7 @@ event = verify_webhook(os.environ["MIRAGE_WEBHOOK_SECRET"], request.body, reques
 | `member.joined` | Участник вошёл в команду | `userId`, `role`, `invitationId` |
 | `member.removed` | Участника удалили или он вышел сам | `userId`, `left` |
 | `member.role_changed` | Роль участника изменилась | `userId`, `role`, `customRoleId` |
+| `member.sso_revoked` | Участник потерял доступ: его [вход через компанию](/docs/ru/guides/teams/#вход-через-компанию) прекращён | `userId`, `cause` |
 | `lease.acquired`, `lease.released` | Профиль заняли на устройстве или освободили | `profileId`, `epoch` |
 | `lease.expired`, `lease.broken` | Срок занятия истёк или занятие сняли | `profileId`, `epoch` |
 

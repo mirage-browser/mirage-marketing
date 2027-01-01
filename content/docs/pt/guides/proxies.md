@@ -37,6 +37,15 @@ Se mais tarde o servidor mostrar outra chave, os perfis atrás dele param de se 
 
 Cada perfil atrás de uma VPN recebe um túnel próprio, sem direitos de administrador e sem mudar a rede do computador. Se o túnel fechar, as conexões do perfil ficam bloqueadas até reiniciá-lo; nunca saem diretas. Arquivos OpenVPN e arquivos que enviam só parte do tráfego pela VPN são recusados com o motivo. As chaves da VPN são guardadas como as senhas dos proxies.
 
+## Escolher um provedor
+
+O Mirage funciona com qualquer proxy que você tenha. De onde vem o proxy é você quem decide, e isso importa:
+
+- IPs residenciais e móveis costumam ser aparelhos domésticos e celulares de outras pessoas. Bons provedores obtêm o consentimento dos donos, pagam a eles e não deixam tráfego entrar na rede doméstica. Outros usam aplicativos gratuitos que transformam celulares em proxies sem avisar, ou TV boxes e roteadores infectados.
+- Os sites veem o tráfego do proxy como seu. Se um IP faz parte de uma botnet, suas contas compartilham a reputação dele.
+- Pergunte ao provedor de onde vêm os IPs e como os donos concordam, se ele verifica os clientes, como trata denúncias de abuso e onde está registrado. Evite provedores que não saibam responder.
+- Proxies de datacenter e de ISP vêm de empresas de hospedagem e operadoras, não de aparelhos de pessoas.
+
 ## Verificar proxies
 
 **Verificar** e **Verificar todos** medem a latência e descobrem o IP de saída, seu país e cidade e seu tipo: residencial, móvel ou de data center. A coluna de estado mostra **Funcionando**, **Lento**, **Não funciona** ou **IP alterado**.

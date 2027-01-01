@@ -88,6 +88,7 @@ The server calls `https://` addresses on the internet only: it refuses private n
 | `member.joined` | A member joined the team | `userId`, `role`, `invitationId` |
 | `member.removed` | A member was removed or left | `userId`, `left` |
 | `member.role_changed` | A member's role changed | `userId`, `role`, `customRoleId` |
+| `member.sso_revoked` | A member lost access because their [company sign-in](/docs/guides/teams/#company-sign-in) ended | `userId`, `cause` |
 | `lease.acquired`, `lease.released` | A profile was taken on a device or released | `profileId`, `epoch` |
 | `lease.expired`, `lease.broken` | A hold on a profile expired or was broken | `profileId`, `epoch` |
 

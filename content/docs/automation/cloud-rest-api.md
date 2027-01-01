@@ -26,9 +26,13 @@ The key is shown once. Mirage keeps only its hash. A workspace has at most 20 li
 
 A runner started with `MIRAGE_RELAY=e2e` keeps the session itself out of the server's sight: TLS ends on the runner, and the address carries a `tls` field with the runner's certificate fingerprint. Open such an address with the Node SDK, which checks the fingerprint before anything is sent:
 
+:::note
+The SDKs and the command line are not published on npm and PyPI yet, so this import does not find the package. *What's new* on the site will say when they are.
+:::
+
 ```ts
-import { relayTunnel } from "@mirage/sdk";
-import { firefox } from "playwright";
+import { relayTunnel } from "@mirage-browser/sdk";
+import { firefox } from "playwright-core";
 
 // Pin what `mirage-headless relay-tls` prints on the runner, not what the address says.
 const tunnel = await relayTunnel(command.endpoint, { expectedFingerprints: ["sha256/…"] });
@@ -71,7 +75,7 @@ curl -H "Authorization: Bearer $KEY" https://api.mirage-browser.app/v1/integrati
 | `PUT /integration/profiles/{id}/label` | set labels | Sets `{"label": "…"}`; `null` removes it |
 | `GET /integration/devices` | start and stop | The devices the key's grant names |
 | `POST /integration/commands` | start and stop | Queues `profile.start`, `profile.stop` or `profile.session`; the last one needs the right to edit the profile |
-| `GET /integration/commands/{id}` | start and stop | `status`: `queued`, `delivered`, `done`, `failed`, `refused` or `expired`, with `detail` |
+| `GET /integration/commands/{id}` | start and stop | `status`: `queued`, `delivered`, `done`, `failed`, `refused` or `expired`, with `detail`; for a finished `profile.session` also `endpoint`, the address to open |
 
 A command expires five minutes after it is queued if no device took it. Up to 60 commands a minute per account, shared with [remote commands](/docs/automation/remote-commands/). The full schema is in the OpenAPI file of the server.
 

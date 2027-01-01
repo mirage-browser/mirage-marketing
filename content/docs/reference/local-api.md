@@ -9,7 +9,7 @@ REST API of the Mirage desktop app on 127.0.0.1. Authenticate with `Authorizatio
 
 - Version: `1`
 - Base URL: `http://127.0.0.1:{port}`
-- Or the app's Unix socket, when **Automation → Local API → Connection** is *Unix socket* (macOS, Linux): `unix:<dataDir>/automation/local-api.sock`, owner-only, no TCP port; send `Host: localhost`. When that path is too long for a socket, the app opens one in the temp folder; `socketPath` in `<dataDir>/automation/local-api.json` always names the current one. The SDKs and the CLI take it as `unix:/path/to/local-api.sock`.
+- Or the app's Unix socket, when **Automation → API and keys → Connection** is *Unix socket* (macOS, Linux): `unix:<dataDir>/automation/local-api.sock`, owner-only, no TCP port; send `Host: localhost`. When that path is too long for a socket, the app opens one in the temp folder; `socketPath` in `<dataDir>/automation/local-api.json` always names the current one. The SDKs and the CLI take it as `unix:/path/to/local-api.sock`.
 - Authentication: `Authorization: Bearer <key>` on every request.
 
 ## `GET /v1/`

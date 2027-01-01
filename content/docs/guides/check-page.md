@@ -9,7 +9,7 @@ A check like this measures *what is observable*. It does not prove a profile is 
 
 ## Read the self-check
 
-**Self-check** in a profile's menu gives a score from 0 to 100 and a list of findings in groups: **Network**, **Consistency**, **Fingerprint**, **Depends on the Mirage core**, **Protection of this computer**.
+**Self-check** in a profile's menu gives a score from 0 to 100 and a list of findings in groups: **Network**, **Consistency**, **Phone** (phone profiles only), **Fingerprint**, **Depends on the Mirage core**, **Protection of this computer**.
 
 - A problem is a contradiction a site can see, for example WebRTC showing this computer's IP. Each one takes 35 points.
 - A warning is a risk, not a contradiction, for example no proxy or a profile OS that differs from this computer's. Each one takes 12 points.

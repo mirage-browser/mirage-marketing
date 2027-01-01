@@ -20,7 +20,7 @@ Mirage has an MCP server: an AI agent can open a profile, read pages, click and 
 ## 1. Prepare Mirage
 
 1. **Agents → Connect**: choose **Connect agent apps**. Mirage creates a key for AI agents on this computer and keeps it in its own data folder, readable by your user only. The key never goes into an agent's settings. **Disconnect** revokes it at once.
-2. **Agents → Policies**: assign a policy to every profile the agent may use. **A profile without a policy is closed to agents.** That includes starting and stopping it: an agent's key gets `403` from the Local API (`/profiles/{id}/start`, `/stop`) and a refusal from `close_profile` with `stop` until the profile has a policy. Keys *for scripts* are not affected.
+2. **Agents → Policies**: assign a policy to every profile the agent may use. **A profile without a policy is closed to agents.** That includes starting and stopping it: an agent's key gets `403` from the Local API (`/profiles/{id}/start`, `/stop`) and a refusal from `close_profile` with `stop` until the profile has a policy. Keys *for scripts* are not affected. A profile with a policy is closed to scripts: a connected one is disconnected, and the API does not change that profile's proxy or extensions; you do that in Mirage.
 
 Nothing else to install: Mirage itself is the MCP server.
 
@@ -73,7 +73,9 @@ The SDKs and the command line are not published on npm and PyPI yet: see [SDK](/
 
 Developers with the [command line](/docs/automation/cli/) can use `mirage mcp` instead of the app's path: it uses the same key for agent apps, or `MIRAGE_API_KEY`, or the key saved by `mirage login`. To check the setup without asking for consent or opening a profile, run `mirage mcp --check`: it names the app's address, the key and the tools an agent gets, or says why it can't (the app is not running, or the key lacks the mcp scope).
 
-**Other clients** with streamable HTTP can connect directly to `http://127.0.0.1:<port>/mcp` with the header `Authorization: Bearer <key>`, using a key for AI agents from **Automation → API keys**. **Agents → Connect** shows the address. Mirage speaks both MCP revisions `2025-11-25` and `2026-07-28`, on `/mcp` and through `mirage mcp`; a client picks its own. Two `2026-07-28` clients on one key share the profiles they opened, because that revision has no sessions.
+You can restart or update Mirage while the client runs: the next call finds it again. The agent opens its profiles again after that. If Mirage closes in the middle of a call, the agent is told that the step may have been carried out and should be checked first; Mirage never repeats such a step by itself.
+
+**Other clients** with streamable HTTP can connect directly to `http://127.0.0.1:<port>/mcp` with the header `Authorization: Bearer <key>`, using a key for AI agents from **Automation → API and keys**. **Agents → Connect** shows the address. Mirage speaks both MCP revisions `2025-11-25` and `2026-07-28`, on `/mcp` and through `mirage mcp`; a client picks its own. Two `2026-07-28` clients on one key share the profiles they opened, because that revision has no sessions.
 
 Restart the client. The first time it calls Mirage, the app asks **“Cursor wants to connect to Mirage”**: choose **Allow** or **Block**. The name is what the client says about itself. Until you answer, the agent waits up to 5 minutes and cannot use any tools. You can change your answer later in **Agents → Connect**. On a [headless runner](/docs/automation/headless/#ai-agents) you answer on the command line instead. The list there shows each client, how it connects (through the Mirage app or over HTTP), its key and its last call.
 
@@ -116,7 +118,7 @@ Mirage's skill is plain text for the agent: it has no scripts, runs no code and 
 | `list_profiles` | Profiles the key and policies allow |
 | `open_profile`, `close_profile` | Open or close a profile |
 | `tabs`, `navigate` | List, open and switch tabs, go to a page, back or forward |
-| `snapshot`, `extract`, `extract_data`, `screenshot` | Read the page. `extract_data` gives tables, form fields, lists and links as data; password and card fields come without their values |
+| `snapshot`, `extract`, `extract_data`, `screenshot` | Read the page. `extract_data` gives tables, form fields, lists and links as data. Password, card and one-time code fields come without their values in `snapshot` and `extract_data`: the agent sees `•••` or just the field |
 | `scroll`, `wait_for` | Scroll by screens or to an element; wait until text appears or disappears (up to 30 s). Allowed under read-only policies too |
 | `click`, `fill`, `press_key`, `select_option`, `hover` | Act on the page, if the policy lets the agent click and type. `select_option` picks dropdown options by value or label. Pressing a button with a key asks you the same as clicking it. A line break in `fill` text never presses Enter, and `fill` refuses anything that is not a text field |
 | `hand_to_person` | Ask you to do a step yourself in the profile window: a captcha, a sign-in, a second factor or a payment |
