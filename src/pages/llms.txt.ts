@@ -1,4 +1,5 @@
 // llms.txt: a plain map of the site for language models, built from the same content the pages use.
+import { ABOUT } from "../i18n/about.js";
 import { STRINGS } from "../i18n/strings.js";
 import { CONTENT_UI } from "../i18n/content.js";
 import { BLOG_CLUSTER_IDS, blogCluster } from "../lib/blog.js";
@@ -38,15 +39,17 @@ export function GET(): Response {
     `Full text of these pages in one file: ${new URL("/llms-full.txt", siteUrl).href}`,
     `Blog RSS feed: ${new URL("/blog/rss.xml", siteUrl).href}`,
     `What's new RSS feed: ${new URL("/changelog/rss.xml", siteUrl).href}`,
-    `Documentation: ${new URL("/docs/", siteUrl).href} (map at ${new URL("/docs/llms.txt", siteUrl).href})`,
+    `Documentation: ${new URL("/docs/", siteUrl).href} (map at ${new URL("/docs/llms.txt", siteUrl).href}, full text at ${new URL("/docs/llms-full.txt", siteUrl).href})`,
     "",
     "## Product",
-    link(t.nav.pricing, "/pricing/"),
-    link(t.nav.security, "/security/"),
-    link(t.nav.download, "/download/"),
-    link(t.nav.roadmap, "/roadmap/"),
+    link(t.nav.pricing, "/pricing/", t.pricing.metaDescription),
+    link(t.nav.security, "/security/", t.security.metaDescription),
+    link(t.nav.download, "/download/", t.download.metaDescription),
+    link(t.nav.roadmap, "/roadmap/", t.roadmap.metaDescription),
     link(ui.changelogNav, "/changelog/", ui.changelogDescription),
-    link(t.footer.about, "/about/"),
+    link(t.footer.about, "/about/", ABOUT.en.metaDescription),
+    link(t.support.title, "/support/", t.support.metaDescription),
+    link(t.telemetry.title, "/telemetry/", t.telemetry.metaDescription),
     link(ui.checkNav, "/check/", doc("check", "index", "en").meta.description),
     "",
     `## ${ui.featuresNav}`,

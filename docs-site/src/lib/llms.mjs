@@ -1,16 +1,19 @@
-// llms.txt and llms-full.txt for the documentation. Coding agents such as Claude Code
-// read them to learn an API; search crawlers do not, so the marketing site has none.
+// llms.txt and llms-full.txt for the documentation. Coding agents read them to learn the API;
+// the marketing site publishes its own at /llms.txt and /llms-full.txt.
 // Format: https://llmstxt.org — an H1, a one-line summary in a quote, then sections of links.
 
 import { splitLocale } from "./locales.ts";
 
-/** Sidebar groups by the first path segment of a page id; other pages are "Start". */
+/** Sidebar groups in docs-site/astro.config.ts, matched by first path segment or page id. */
 const SECTIONS = [
   ["", "Start"],
   ["automation", "Automation"],
+  ["self-hosted", "Self-hosted server"],
   ["reference", "Reference"],
   ["guides", "Guides"],
   ["help", "Help"],
+  ["privacy", "Privacy and data"],
+  ["licenses", "Privacy and data"],
 ];
 
 /**
@@ -41,7 +44,7 @@ export function llmsTxt(siteUrl, pages) {
   const en = englishPages(pages).sort((a, b) => order(a.id).localeCompare(order(b.id)));
   const groups = new Map();
   for (const p of en) groups.set(section(p.id), [...(groups.get(section(p.id)) ?? []), p]);
-  const names = SECTIONS.map(([, n]) => n).filter((n) => groups.has(n));
+  const names = [...new Set(SECTIONS.map(([, n]) => n))].filter((n) => groups.has(n));
   const lines = [
     "# Mirage Browser",
     "",
@@ -57,11 +60,17 @@ export function llmsTxt(siteUrl, pages) {
   return `${lines.join("\n")}\n`;
 }
 
+/** Makes relative site links inside documentation Markdown absolute so they work outside the site. */
+function absLinks(siteUrl, markdown) {
+  return markdown.replace(/\]\((\/[^)\s]*)\)/g, (_, p) => `](${new URL(p, siteUrl).href})`);
+}
+
 /** llms-full.txt: every English page in full, in the same order, each under its title and URL. */
 export function llmsFullTxt(siteUrl, pages) {
   const en = englishPages(pages).sort((a, b) => order(a.id).localeCompare(order(b.id)));
   const parts = en.map(
-    (p) => `# ${p.title}\n\nSource: ${pageUrl(siteUrl, p.id)}\n\n${(p.body ?? "").trim()}\n`,
+    (p) =>
+      `# ${p.title}\n\nSource: ${pageUrl(siteUrl, p.id)}\n\n${absLinks(siteUrl, (p.body ?? "").trim())}\n`,
   );
   return `${parts.join("\n---\n\n")}`;
 }

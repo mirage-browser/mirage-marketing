@@ -219,7 +219,11 @@ export function robotsTxt(siteUrl: string, publish: boolean, docs = true): strin
   const rules = [
     "Allow: /",
     ...new Set(
-      FULL_LOCALES.flatMap((locale) => NOINDEX_PREFIXES.map((p) => `Disallow: ${localized(locale, p)}`)),
+      NOINDEX_PREFIXES.flatMap((p) =>
+        [...new Set([...FULL_LOCALES, ...pageLocales(p)])].map(
+          (locale) => `Disallow: ${localized(locale, p)}`,
+        ),
+      ),
     ),
   ];
   const lines = [
@@ -256,19 +260,20 @@ export interface HomeLdInput {
 /** schema.org data for the home page: who we are, what the app is and costs, and the FAQ. */
 export function homeJsonLd(input: HomeLdInput): object[] {
   const { locale, siteUrl, pageUrl, description, faq } = input;
+  const root = new URL("/", siteUrl).href;
   return [
     {
       "@context": "https://schema.org",
       ...organization(siteUrl),
-      logo: new URL("/apple-touch-icon.png", siteUrl).href,
+      logo: new URL("/apple-touch-icon.png", root).href,
       sameAs: SAME_AS,
     },
     {
       "@context": "https://schema.org",
       "@type": "WebSite",
-      "@id": `${siteUrl}#website`,
+      "@id": `${root}#website`,
       name: "Mirage Browser",
-      url: siteUrl,
+      url: root,
       inLanguage: [...LOCALES],
       publisher: { "@id": organization(siteUrl)["@id"] },
     },
@@ -316,7 +321,7 @@ export function softwareLd(input: SoftwareLdInput): object {
     applicationCategory: "BrowserApplication",
     // Windows follows once its build is signed: the site promises macOS and Linux first.
     operatingSystem: "macOS, Linux",
-    publisher: { "@id": organization(siteUrl)["@id"] },
+    publisher: organization(siteUrl),
     offers: [offer("free", 0), ...paid.map(([plan, prices]) => offer(plan, prices.month))],
   };
 }
@@ -372,10 +377,11 @@ export function articleLd(input: ArticleLdInput): object {
 }
 
 /** schema.org FAQPage for questions a page answers in its visible text. */
-export function faqPageLd(items: readonly { question: string; answer: string }[]): object {
+export function faqPageLd(items: readonly { question: string; answer: string }[], locale?: string): object {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    ...(locale ? { inLanguage: locale } : {}),
     mainEntity: items.map((item) => ({
       "@type": "Question",
       name: item.question,

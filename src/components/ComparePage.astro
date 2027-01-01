@@ -102,7 +102,7 @@ const jsonLd =
           description: page.description,
           updated: page.updated,
         }),
-        faqPageLd(faq),
+        faqPageLd(faq, locale),
       ];
 ---
 <Base locale={locale} title={page.seoTitle ?? page.title} description={page.description} path={path} jsonLd={jsonLd} trail={trail}>
