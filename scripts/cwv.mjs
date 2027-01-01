@@ -1,7 +1,7 @@
 /* global window -- these lines run inside the page under test. */
 // Core Web Vitals budget of the built site. Each page template loads in Chromium with
 // the Lighthouse mobile profile (412x823, 4x CPU slowdown, 150 ms RTT, 1.6 Mbit/s down) three times; the
-// median must stay within LCP < 2500 ms, TBT < 200 ms (lab stand-in for INP) and CLS < 0.1. Run after
+// median must stay within LCP < 1800 ms, TBT < 60 ms (lab stand-in for INP) and CLS < 0.01. Run after
 // `pnpm build`:
 //   pnpm cwv
 // Needs a Chromium for Playwright (`pnpm exec playwright install chromium` once).
@@ -10,9 +10,9 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { distRoot, serveDist } from "./static-server.mjs";
 
-const BUDGET = { lcp: 2500, tbt: 200, cls: 0.1 };
+const BUDGET = { lcp: 1800, tbt: 60, cls: 0.01 };
 const RUNS = 3;
-/** One page per template; a missing page is reported and skipped. */
+/** One page per template; a missing page fails the run. */
 const TEMPLATES = [
   { name: "home", path: "/" },
   { name: "home ru", path: "/ru/" },
@@ -59,7 +59,7 @@ const rows = [];
 for (const template of TEMPLATES) {
   const file = join(distRoot, template.path, "index.html");
   if (!existsSync(file)) {
-    rows.push(`${template.name.padEnd(14)} ${template.path.padEnd(14)} skipped: no such page yet`);
+    failures.push(`${template.path}: no such page in dist, so its speed is not known`);
     continue;
   }
   const runs = [];
@@ -112,4 +112,6 @@ if (failures.length > 0) {
   console.error(failures.join("\n"));
   process.exit(1);
 }
-console.log("Core Web Vitals within budget");
+console.log(
+  `Core Web Vitals within budget (LCP < ${BUDGET.lcp} ms, TBT < ${BUDGET.tbt} ms, CLS < ${BUDGET.cls})`,
+);
