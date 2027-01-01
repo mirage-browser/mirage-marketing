@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 // The product is in public beta: no page may send a visitor back to the closed alpha or its invitations.
 const ROOT = new URL("../", import.meta.url);
 const CLOSED_ALPHA =
-  /\balpha\b|(?<![а-яё])альф|\balfas?\b|by invitation|invitation links|рассылаются по приглашени|доступ по приглашени|за запрошеннями|por convite|por invitación/iu;
+  /\balpha\b|(?<![а-яё])альф|\balfas?\b|by invitation|(?:verified|through|from|via|with) invitation links|рассылаются по приглашени|доступ по приглашени|за запрошеннями|por convite|por invitación/iu;
 const UNTIL_BETA =
   /(?:until|before|with) the public beta|(?:до|с) публичной бет|(?:до|з|із) публічно[їю] бет|(?:até a|antes do|com [ao]) beta p[úu]blic|(?:hasta|antes de|con) la beta pública/iu;
 const UNRELEASED = new RegExp(

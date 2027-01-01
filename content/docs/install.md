@@ -51,7 +51,7 @@ sudo apt install ./mirage-browser_*_amd64.deb
 sudo dnf install ./mirage-browser-*.x86_64.rpm
 ```
 
-**Other distributions:** the AppImage needs no installation. To update it, download the new AppImage from the site.
+**Other distributions:** the AppImage needs no installation. To update it, download the new AppImage from the site. The system does not open invitation links in it: copy the link and choose **Join by link** on the **Team** page.
 
 ```sh
 chmod +x "Mirage Browser-"*.AppImage

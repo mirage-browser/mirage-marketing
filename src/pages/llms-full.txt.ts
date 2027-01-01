@@ -7,7 +7,7 @@ import { STRINGS } from "../i18n/strings.js";
 import { comparePage, comparePages, doc, docs } from "../lib/content/load.js";
 import { siteConfig } from "../lib/site.js";
 
-type Collection = "features" | "use-cases" | "compare" | "blog";
+type Collection = "features" | "use-cases" | "compare" | "blog" | "changelog";
 
 export function GET(): Response {
   const { siteUrl } = siteConfig();
@@ -40,6 +40,8 @@ export function GET(): Response {
       ];
     }),
   ];
+
+  const checkDoc = doc("check", "index", "en");
 
   const lines = [
     "# Mirage Browser",
@@ -78,6 +80,17 @@ export function GET(): Response {
     }),
     ...section("compare", `${ui.compareNav}: guides`),
     ...section("blog", ui.blogNav),
+    ...section("changelog", ui.changelogNav),
+    `# ${ui.checkNav}`,
+    "",
+    `## ${checkDoc.meta.title}`,
+    "",
+    `URL: ${abs("/check/")}`,
+    "",
+    checkDoc.meta.answer,
+    "",
+    absLinks(checkDoc.markdown.trim()),
+    "",
   ];
   return new Response(lines.join("\n"), { headers: { "Content-Type": "text/plain; charset=utf-8" } });
 }

@@ -7,6 +7,7 @@ import {
   relatedBlogPosts,
 } from "../src/lib/blog.js";
 import { doc, docs } from "../src/lib/content/load.js";
+import { GET as getLlmsFullTxt } from "../src/pages/llms-full.txt.js";
 import { GET as getLlmsTxt } from "../src/pages/llms.txt.js";
 
 describe("blog clustering", () => {
@@ -100,11 +101,23 @@ describe("blogRssXml", () => {
 });
 
 describe("llms.txt", () => {
-  it("lists the blog RSS feed and groups blog articles by cluster", async () => {
+  it("lists the blog RSS feed, product pages with descriptions, and groups blog articles by cluster", async () => {
     const res = getLlmsTxt();
     const text = await res.text();
     expect(text).toContain("Blog RSS feed: https://mirage-browser.app/blog/rss.xml");
+    expect(text).toContain("full text at https://mirage-browser.app/docs/llms-full.txt");
+    expect(text).toContain("[Pricing](https://mirage-browser.app/pricing/): ");
+    expect(text).toContain("[Support](https://mirage-browser.app/support/): ");
+    expect(text).toContain("[What the app reports](https://mirage-browser.app/telemetry/): ");
     expect(text).toContain("### Browser fingerprints and signals");
     expect(text).toContain("### AI agents and MCP");
+  });
+
+  it("includes changelog and browser check in llms-full.txt with absolute links", async () => {
+    const res = getLlmsFullTxt();
+    const text = await res.text();
+    expect(text).toContain("URL: https://mirage-browser.app/check/");
+    expect(text).toContain("# What's new");
+    expect(text).not.toMatch(/\]\(\//);
   });
 });

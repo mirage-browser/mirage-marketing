@@ -51,7 +51,7 @@ Fedora 40+, RHEL 9+:
 sudo dnf install ./mirage-browser-*.x86_64.rpm
 ```
 
-Outras distribuições: o AppImage não precisa de instalação. Para atualizá-lo, baixe o novo AppImage no site.
+Outras distribuições: o AppImage não precisa de instalação. Para atualizá-lo, baixe o novo AppImage no site. O sistema não abre links de convite nele: copie o link e escolha **Entrar por link** na página **Equipe**.
 
 ```sh
 chmod +x "Mirage Browser-"*.AppImage
