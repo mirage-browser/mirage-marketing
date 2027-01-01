@@ -168,6 +168,10 @@ describe("sitemap and robots", () => {
       expect(rulesOf(star)).toContain(`Disallow: ${prefix}`);
       expect(rulesOf(star)).toContain(`Disallow: /ru${prefix}`);
     }
+    for (const locale of ["uk", "pt", "es"]) {
+      expect(rulesOf(star)).toContain(`Disallow: /${locale}/waitlist/`);
+      expect(rulesOf(named)).toContain(`Disallow: /${locale}/waitlist/`);
+    }
     expect(robots).not.toMatch(/Disallow: \/\n/);
   });
 });
@@ -184,6 +188,7 @@ describe("structured data", () => {
   it("offers every priced plan at its monthly price from the plan contract", () => {
     const app = ld.find((o) => (o as { "@type": string })["@type"] === "SoftwareApplication") as {
       operatingSystem: string;
+      publisher: { "@type": string; "@id": string; name: string };
       offers: { price: string; priceCurrency: string; url: string }[];
     };
     const monthly = Object.values(PLAN_PRICES).map((p) => (p.month / 100).toFixed(2));
@@ -191,6 +196,11 @@ describe("structured data", () => {
     expect(new Set(app.offers.map((o) => o.priceCurrency))).toEqual(new Set(["USD"]));
     expect(app.offers[0]?.url).toBe("https://example.com/pricing/");
     expect(app.operatingSystem).not.toMatch(/windows/i);
+    expect(app.publisher).toMatchObject({
+      "@type": "Organization",
+      "@id": "https://example.com/#org",
+      name: "Mirage Browser",
+    });
   });
 
   it("gives each page its own preview image and pages without one the site-wide image", () => {
@@ -241,7 +251,11 @@ describe("structured data of content pages", () => {
     ]) as { itemListElement: { position: number }[] };
     expect(crumbs.itemListElement.map((i) => i.position)).toEqual([1, 2]);
 
-    const faq = faqPageLd([{ question: "Q?", answer: "A." }]) as { mainEntity: unknown[] };
+    const faq = faqPageLd([{ question: "Q?", answer: "A." }], "en") as {
+      inLanguage: string;
+      mainEntity: unknown[];
+    };
+    expect(faq.inLanguage).toBe("en");
     expect(faq.mainEntity).toHaveLength(1);
   });
 });

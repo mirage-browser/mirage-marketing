@@ -32,6 +32,9 @@ export const onRequest = defineRouteMiddleware(async (context) => {
     });
   }
   const { title, description } = route.entry.data;
+  const siteRoot = new URL("/", site).href;
+  const siteHome = new URL(locale ? `/${locale}/` : "/", site).href;
+  const org = { "@type": "Organization", "@id": `${siteRoot}#org`, name: "Mirage Browser", url: siteRoot };
   const objects = [
     {
       "@context": "https://schema.org",
@@ -40,15 +43,17 @@ export const onRequest = defineRouteMiddleware(async (context) => {
       ...(description ? { description } : {}),
       inLanguage: route.isFallback ? "en" : route.lang,
       url,
+      mainEntityOfPage: url,
       isPartOf: { "@type": "WebSite", name: "Mirage Browser documentation", url: docsHome },
-      publisher: { "@type": "Organization", name: "Mirage Browser", url: new URL("/", site).href },
+      publisher: org,
     },
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Docs", item: docsHome },
-        ...(url === docsHome ? [] : [{ "@type": "ListItem", position: 2, name: title, item: url }]),
+        { "@type": "ListItem", position: 1, name: "Mirage Browser", item: siteHome },
+        { "@type": "ListItem", position: 2, name: "Docs", item: docsHome },
+        ...(url === docsHome ? [] : [{ "@type": "ListItem", position: 3, name: title, item: url }]),
       ],
     },
   ];

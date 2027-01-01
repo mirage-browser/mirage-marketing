@@ -55,7 +55,7 @@ const jsonLd = [
     updated: meta.updated,
     author: meta.author,
   }),
-  ...(faqItems.length > 0 ? [faqPageLd(faqItems)] : []),
+  ...(faqItems.length > 0 ? [faqPageLd(faqItems, locale)] : []),
 ];
 ---
 <Base locale={locale} title={meta.seoTitle ?? meta.title} description={meta.description} path={`/${collection}/${slug}/`} jsonLd={jsonLd} trail={trail}>
