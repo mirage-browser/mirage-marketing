@@ -60,7 +60,7 @@ La fatiga de aprobaciones aparece cuando cada paso menor abre un diálogo: la pe
 
 ## ¿Cómo cierran el ciclo las alertas de Telegram y el diario?
 
-No tienes que vigilar la ventana de escritorio mientras trabaja un agente. Conecta un [bot de Telegram](/features/telegram-bot/) para recibir avisos de pasos en espera en el móvil: cada alerta incluye el botón **Rechazar**, y activar **Permitir pasos de agentes desde Telegram** añade **Allow once** (exigiendo nombres de sitio y perfil en los mensajes para verificar qué apruebas). Pagos, cambios de credenciales y concesiones de acceso nunca se aprueban desde Telegram; para eso debes abrir Mirage.
+No tienes que vigilar la ventana de escritorio mientras trabaja un agente. Conecta un [bot de Telegram](/features/telegram-bot/) para recibir avisos de pasos en espera en el móvil: cada alerta incluye el botón **Rechazar**, y activar **Permitir pasos de agentes desde Telegram** añade **Allow once** (exigiendo nombres de sitio y perfil en los mensajes para verificar qué apruebas). Pagos, cambios de credenciales, concesiones de acceso y otros pasos que se confirman uno por uno nunca se aprueban desde Telegram; para eso debes abrir Mirage.
 
 En **Agentes › Registro** puedes ver qué herramientas usó el agente y la decisión sobre cada llamada, incluidas las que se bloquearon. Para revisar qué apareció en pantalla, activa la [grabación de la sesión](/features/session-recordings/) en el perfil de prueba antes de empezar. Consulta cómo configurar la conexión en [agentes de IA y MCP](/features/ai-agents-mcp/).
 

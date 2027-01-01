@@ -62,7 +62,7 @@ Some clients or custom agent runners cannot spawn a local `--mcp` process, or pr
 | `--mcp` stdio | Client spawns Mirage (`args: ["--mcp"]`) | Key stays in Mirage's data folder | Client launches Mirage if closed |
 | Streamable HTTP | Client posts JSON-RPC to `http://127.0.0.1:<port>/mcp` | `Authorization: Bearer <key>` header | You start Mirage and enable the Local API |
 
-For streamable HTTP, create a key scoped *for AI agent (MCP)* under **Automation › API keys**, and copy the exact localhost address shown in **Agents › Connect**.
+For streamable HTTP, create a key scoped *for AI agent (MCP)* under **Automation › API and keys**, and copy the exact localhost address shown in **Agents › Connect**.
 
 ## What happens on the first connection?
 
@@ -86,7 +86,7 @@ Clicks and typing move at a human pace, and page text is returned to the model m
 |---|---|---|
 | `list_profiles` returns nothing | No profile has a policy assigned | Assign a policy in **Agents › Policies** |
 | Client hangs or is refused | First-run connection prompt was missed or blocked | Allow the client in **Agents › Approvals** or **Agents › Connect** |
-| HTTP client gets unauthorized | Key lacks the `mcp` scope | Create a key *for AI agent (MCP)* in **Automation › API keys** |
+| HTTP client gets unauthorized | Key lacks the `mcp` scope | Create a key *for AI agent (MCP)* in **Automation › API and keys** |
 | HTTP connection refused | App or Local API is not running | Start Mirage and turn on the Local API |
 
 Full reference and troubleshooting: [AI agents and MCP](/features/ai-agents-mcp/) and the [AI agents (MCP) guide](/docs/automation/agents/).

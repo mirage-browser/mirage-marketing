@@ -62,7 +62,7 @@ Algunos clientes o ejecutores de agentes propios no pueden lanzar un proceso loc
 | `--mcp` stdio | El cliente lanza Mirage (`args: ["--mcp"]`) | La clave se queda en la carpeta de datos de Mirage | El cliente abre Mirage si está cerrado |
 | Streamable HTTP | El cliente envía JSON-RPC por POST a `http://127.0.0.1:<port>/mcp` | Cabecera `Authorization: Bearer <key>` | Tú inicias Mirage y activas la Local API |
 
-Para streamable HTTP, crea una clave con alcance para *Agente de IA (MCP)* en **Automatización › Claves de API**, y copia la dirección localhost exacta que aparece en **Agentes › Conexión**.
+Para streamable HTTP, crea una clave con alcance para *Agente de IA (MCP)* en **Automatización › API y claves**, y copia la dirección localhost exacta que aparece en **Agentes › Conexión**.
 
 ## ¿Qué ocurre en la primera conexión?
 
@@ -86,7 +86,7 @@ Los clics y la escritura avanzan a ritmo humano, y el texto de la página vuelve
 |---|---|---|
 | `list_profiles` no devuelve nada | Ningún perfil tiene una política asignada | Asigna una política en **Agentes › Políticas** |
 | El cliente se queda colgado o es rechazado | Se pasó por alto o se bloqueó la primera solicitud de conexión | Permite el cliente en **Agentes › Aprobaciones** o **Agentes › Conexión** |
-| El cliente HTTP recibe error de autorización | La clave carece del alcance `mcp` | Crea una clave para *Agente de IA (MCP)* en **Automatización › Claves de API** |
+| El cliente HTTP recibe error de autorización | La clave carece del alcance `mcp` | Crea una clave para *Agente de IA (MCP)* en **Automatización › API y claves** |
 | Conexión HTTP rechazada | La aplicación o la Local API no están en marcha | Inicia Mirage y activa la Local API |
 
 Referencia completa y solución de problemas: [agentes de IA y MCP](/features/ai-agents-mcp/) y la [guía de agentes de IA (MCP)](/docs/automation/agents/).

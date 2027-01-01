@@ -26,7 +26,7 @@ Os fluxos no Linux se dividem entre estações desktop interativas e servidores 
 | Ambiente | Formato preferido | Comportamento principal |
 |---|---|---|
 | Desktop Ubuntu 22.04+, Debian 12+ | Pacote `.deb` | Mantém o sandbox do navegador ativo, inclusive no Ubuntu 24.04+ |
-| Desktop Fedora 40+, RHEL 9+ | Pacote `.rpm` | Integra-se à assinatura de pacotes e atualizações do sistema |
+| Desktop Fedora 40+, RHEL 9+ | Pacote `.rpm` | Instala-se pelo gerenciador de pacotes do sistema; para atualizar, instale o pacote novo por cima do antigo |
 | Desktop Linux portátil | `AppImage` ou `.tar.gz` | Dispensa instalação; AppImage requer FUSE ou `--appimage-extract-and-run` |
 | Servidor `x64` ou CI headless | Runner headless em Docker | Expõe a API local sem ambiente gráfico |
 

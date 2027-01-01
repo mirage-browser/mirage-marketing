@@ -26,7 +26,7 @@ Linux workflows split between interactive desktop workstations and headless serv
 | Target environment | Preferred format | Key behavior |
 |---|---|---|
 | Ubuntu 22.04+, Debian 12+ desktop | `.deb` package | Keeps the browser sandbox active, including on Ubuntu 24.04+ |
-| Fedora 40+, RHEL 9+ desktop | `.rpm` package | Integrates with system package signing and updates |
+| Fedora 40+, RHEL 9+ desktop | `.rpm` package | Installs through the system package manager; to update, install the new package over the old one |
 | Portable Linux desktop | `AppImage` or `.tar.gz` | Needs no install; AppImage requires FUSE or `--appimage-extract-and-run` |
 | Headless `x64` server or CI | Headless Docker runner | Exposes the Local API without a desktop environment |
 

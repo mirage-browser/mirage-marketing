@@ -23,7 +23,7 @@ Webhooks de equipe, enviados pelo servidor do Mirage mesmo com todos os apps fec
 
 ## Como adiciono um?
 
-1. Abra **Automação › Webhooks** e escolha **Adicionar webhook**.
+1. Abra **Automação › Integrações**, encontre **Webhooks** e escolha **Adicionar webhook**.
 2. Cole o endereço: um nó Webhook no n8n, um Custom webhook no Make, Catch Hook no Zapier, ou o seu servidor. `http://localhost:5678/webhook/…` para um n8n na mesma máquina também funciona.
 3. Escolha os eventos e copie o segredo. Ele é mostrado uma vez.
 4. Pressione **Enviar um teste** e veja **Entregas recentes**.

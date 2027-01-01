@@ -26,7 +26,7 @@ Los flujos en Linux se dividen entre estaciones de escritorio interactivas y ser
 | Entorno de destino | Formato preferido | Comportamiento clave |
 |---|---|---|
 | Escritorio Ubuntu 22.04+, Debian 12+ | Paquete `.deb` | Mantiene activo el sandbox del navegador, incluso en Ubuntu 24.04+ |
-| Escritorio Fedora 40+, RHEL 9+ | Paquete `.rpm` | Se integra con la firma de paquetes y las actualizaciones del sistema |
+| Escritorio Fedora 40+, RHEL 9+ | Paquete `.rpm` | Se instala con el gestor de paquetes del sistema; para actualizar, instala el paquete nuevo sobre el anterior |
 | Escritorio Linux portátil | `AppImage` o `.tar.gz` | Sin instalación; AppImage requiere FUSE o `--appimage-extract-and-run` |
 | Servidor `x64` o CI sin pantalla | Ejecutor Docker headless | Expone la API local sin entorno gráfico |
 

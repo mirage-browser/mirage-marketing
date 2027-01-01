@@ -11,7 +11,7 @@ demo: "telegram"
 ## ¿Cómo conecto un bot?
 
 1. En Telegram abre @BotFather, envía `/newbot`, ponle un nombre y copia el token.
-2. En Mirage abre **Automatización › Bot de Telegram**, pega el token y pulsa **Conectar el bot**.
+2. En Mirage abre **Automatización › Integraciones**, busca **Bot de Telegram**, pega el token y pulsa **Conectar el bot**.
 3. Abre el enlace que muestra Mirage y pulsa **Start**. El chat aparece en **Chats que reciben mensajes**.
 
 Se pueden vincular hasta cinco chats, grupos incluidos. Usa un bot distinto para cada equipo: Telegram entrega los mensajes de un bot a un solo programa.
@@ -22,7 +22,7 @@ Por defecto solo lo que pasó: "A profile started.", "An agent waits for your de
 
 ## ¿Puedo aprobar el paso de un agente de IA desde el chat?
 
-Cada mensaje sobre un paso en espera tiene un botón **Rechazar**. **Permitir pasos de agentes desde Telegram** añade **Allow once**, y exige nombres en los mensajes, para que decidas por lo que ves. Los pagos, cambios de credenciales y concesiones de acceso nunca se permiten desde Telegram: para eso, abre Mirage. Cada decisión queda en el [diario del agente](/features/ai-agents-mcp/) con el nombre de Telegram de la persona.
+Cada mensaje sobre un paso en espera tiene un botón **Rechazar**. **Permitir pasos de agentes desde Telegram** añade **Allow once**, y exige nombres en los mensajes, para que decidas por lo que ves. Los pagos, los cambios de credenciales, las concesiones de acceso y otros pasos que Mirage confirma uno por uno nunca se permiten desde Telegram: para eso, abre Mirage. Cada decisión queda en el [diario del agente](/features/ai-agents-mcp/) con el nombre de Telegram de la persona.
 
 ## ¿Qué eventos puedo elegir?
 

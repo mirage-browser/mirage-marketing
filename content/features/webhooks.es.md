@@ -23,7 +23,7 @@ Los webhooks de equipo, enviados por el servidor de Mirage aunque todas las apli
 
 ## ¿Cómo añado uno?
 
-1. Abre **Automatización › Webhooks** y elige **Añadir webhook**.
+1. Abre **Automatización › Integraciones**, busca **Webhooks** y elige **Añadir webhook**.
 2. Pega la dirección: un nodo Webhook en n8n, un Custom webhook en Make, Catch Hook en Zapier o tu servidor. `http://localhost:5678/webhook/…` para n8n en la misma máquina también funciona.
 3. Elige los eventos y copia el secreto. Se muestra una sola vez.
 4. Pulsa **Enviar una prueba** y mira **Entregas recientes**.
