@@ -49,7 +49,7 @@ Un [escenario](/features/no-code-scenarios/) normal construido sobre el paso `br
 
 ## ¿Un calentamiento hace que un perfil sea de confianza?
 
-No, y nadie puede prometerlo. Da a un perfil nuevo historial y cookies normales, para que parezca menos un navegador que apareció hace un minuto. Los sitios también valoran el dispositivo, la dirección, el comportamiento y la propia cuenta. Una [huella digital](/features/browser-fingerprints/) coherente y un [proxy](/features/proxy-manager/) adecuado importan al menos lo mismo.
+No, y nadie puede prometerlo. Da a un perfil nuevo historial y cookies normales, para que parezca menos un navegador que apareció hace un minuto. Los sitios también valoran el dispositivo, la dirección, el comportamiento y la propia cuenta. Una [huella digital](/features/browser-fingerprints/) coherente y un [proxy](/features/proxy-manager/) adecuado importan al menos lo mismo. Lo vemos con detalle en [qué hace de verdad el calentamiento de un perfil](/blog/what-does-profile-warm-up-do/).
 
 ## ¿Puedo calentar perfiles desde un script?
 

@@ -52,7 +52,7 @@ Whoever reaches it controls every profile. Bind it to `127.0.0.1`, as above, and
 
 ## Headless or a window on a virtual display?
 
-Headless mode is lighter, but some sites can tell it apart from a normal browser. A window on a virtual display looks like a desktop browser and costs more memory. Start with windows and switch to headless only where you have checked it works.
+Headless mode is lighter, but some sites can tell it apart from a normal browser. A window on a virtual display looks like a desktop browser and costs more memory. Start with windows and switch to headless only where you have checked it works. If a person works at the machine, you may not need a container at all: compare [the desktop packages for macOS and Linux](/blog/isolated-browser-profiles-macos-linux/).
 
 ## How do I check it works?
 

@@ -31,7 +31,7 @@ El enlace de cambio de IP de un proxy móvil va entre corchetes al final de la l
 
 ## ¿Cómo sé que el proxy funciona de verdad?
 
-Mira el estado tras la comprobación: **Funciona**, **Lento**, **No funciona** o **IP cambiada**. Después inicia el perfil y abre una página que muestre tu IP, por ejemplo nuestra comprobación gratuita en [/check/](/check/). La dirección y el país deben ser los del proxy, no los tuyos.
+Mira el estado tras la comprobación: **Funciona**, **Lento**, **No funciona** o **IP cambiada**. Después inicia el perfil y abre una página que muestre tu IP, por ejemplo nuestra comprobación gratuita en [/check/](/check/). La dirección y el país deben ser los del proxy, no los tuyos. Un proxy que funciona aún puede ser malo: [cómo probar la calidad del proxy](/blog/how-to-test-proxy-quality/) trata la velocidad, el cambio de dirección y el tipo de red.
 
 ## ¿Qué son las fugas de WebRTC y DNS?
 

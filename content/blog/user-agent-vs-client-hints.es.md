@@ -121,7 +121,7 @@ Las demás diferencias aparecen cuando se cambia una capa y se olvidan las otras
 3. La versión principal de la cadena no coincide con la de `Sec-CH-UA`.
 4. `navigator.platform` dice `MacIntel` y las cabeceras dicen Windows.
 
-Las cabeceras, los valores de JavaScript y el comportamiento del motor deben contar la misma historia. Por eso [los valores coherentes son mejores que los aleatorios](/blog/fingerprint-consistency-vs-randomization/).
+Las cabeceras, los valores de JavaScript y el comportamiento del motor deben contar la misma historia. Por eso [los valores coherentes son mejores que los aleatorios](/blog/fingerprint-consistency-vs-randomization/). La conexión también forma parte de ella: el [handshake TLS](/blog/what-is-tls-and-ja4-fingerprinting/) y los [ajustes de HTTP/2](/blog/http2-and-http3-fingerprinting/) difieren entre motores, y ninguna cabecera los cambia.
 
 ## ¿Cómo veo qué hints envía mi navegador?
 

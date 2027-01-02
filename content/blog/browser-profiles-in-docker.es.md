@@ -52,7 +52,7 @@ Quien llega a él controla todos los perfiles. Vincúlalo a `127.0.0.1`, como ar
 
 ## ¿Headless o una ventana en una pantalla virtual?
 
-El modo headless es más ligero, pero algunos sitios pueden distinguirlo de un navegador normal. Una ventana en una pantalla virtual parece un navegador de escritorio y gasta más memoria. Empieza con ventanas y pasa a headless solo donde hayas comprobado que funciona.
+El modo headless es más ligero, pero algunos sitios pueden distinguirlo de un navegador normal. Una ventana en una pantalla virtual parece un navegador de escritorio y gasta más memoria. Empieza con ventanas y pasa a headless solo donde hayas comprobado que funciona. Si una persona trabaja en ese equipo, quizá no necesites un contenedor: compara [los paquetes para macOS y Linux](/blog/isolated-browser-profiles-macos-linux/).
 
 ## ¿Cómo compruebo que funciona?
 

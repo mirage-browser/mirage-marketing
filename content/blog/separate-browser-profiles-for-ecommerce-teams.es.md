@@ -31,7 +31,7 @@ En Mirage, las carpetas, etiquetas, estados y notas mantienen legibles decenas d
 
 ## ¿Por qué importan los proxies dedicados y las cookies limpias en tiendas regionales?
 
-Las tiendas regionales cambian precios, impuestos, métodos de envío y moneda según la geolocalización de la IP, `Accept-Language` y las cookies de sesión. Asignar un proxy estático dedicado a cada perfil garantiza conectar siempre desde el mercado esperado, y alinear zona horaria e idioma evita saltos en la vista de caja.
+Las tiendas regionales cambian precios, impuestos, métodos de envío y moneda según la geolocalización de la IP, `Accept-Language` y las cookies de sesión. Asignar un [proxy estático](/blog/static-vs-rotating-proxies/) dedicado a cada perfil garantiza conectar siempre desde el mercado esperado, y alinear zona horaria e idioma evita saltos en la vista de caja.
 
 En pruebas QA de compra y carrito, aislar los perfiles de prueba frente a sesiones de administración y personales evita que cookies antiguas, descuentos de empleado o variantes cacheadas de tests A/B distorsionen los resultados.
 

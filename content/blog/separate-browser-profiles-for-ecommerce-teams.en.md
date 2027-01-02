@@ -31,7 +31,7 @@ In Mirage, folders, tags, statuses and notes keep dozens of storefronts readable
 
 ## Why do dedicated proxies and clean cookies matter for regional stores?
 
-Regional e-commerce storefronts behave differently depending on IP geolocation, `Accept-Language` and session cookies. Assigning a dedicated static proxy to each storefront profile ensures the profile always connects from the expected market, while automatic time zone and language alignment keep checkout previews and currency selectors consistent.
+Regional e-commerce storefronts behave differently depending on IP geolocation, `Accept-Language` and session cookies. Assigning a dedicated [static proxy](/blog/static-vs-rotating-proxies/) to each storefront profile ensures the profile always connects from the expected market, while automatic time zone and language alignment keep checkout previews and currency selectors consistent.
 
 For QA checkout testing, keeping test profiles isolated from admin and personal sessions avoids cached cart tokens, staff discount cookies or stale A/B test buckets skewing results.
 

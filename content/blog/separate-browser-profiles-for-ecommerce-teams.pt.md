@@ -31,7 +31,7 @@ No Mirage, pastas, tags, status e notas mantêm dezenas de lojas legíveis para 
 
 ## Por que proxies dedicados e cookies limpos importam para lojas regionais?
 
-Lojas regionais mudam preços, impostos, opções de entrega e moeda conforme a geolocalização do IP, `Accept-Language` e os cookies de sessão. Atribuir um proxy estático dedicado a cada perfil garante conexão sempre pelo mercado esperado, enquanto o alinhamento automático de fuso horário e idioma evita saltos na prévia do checkout.
+Lojas regionais mudam preços, impostos, opções de entrega e moeda conforme a geolocalização do IP, `Accept-Language` e os cookies de sessão. Atribuir um [proxy estático](/blog/static-vs-rotating-proxies/) dedicado a cada perfil garante conexão sempre pelo mercado esperado, enquanto o alinhamento automático de fuso horário e idioma evita saltos na prévia do checkout.
 
 Em testes de QA no checkout, manter perfis de teste separados de sessões administrativas e pessoais impede que tokens de carrinho antigos, cookies de desconto interno ou variantes em cache de testes A/B distorçam o resultado.
 

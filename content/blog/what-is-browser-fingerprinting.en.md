@@ -22,7 +22,7 @@ author: "Mirage Browser"
 | Hardware | Number of CPU cores, amount of memory |
 | Network | IP address, and local addresses if WebRTC reveals them |
 
-None of these identifies a browser alone. Together they often do, because few people share exactly the same set.
+None of these identifies a browser alone. Together they often do, because few people share exactly the same set. The connection adds traces of its own before any script runs: how the browser opens [TLS](/blog/what-is-tls-and-ja4-fingerprinting/) and which [HTTP/2 and HTTP/3 settings](/blog/http2-and-http3-fingerprinting/) it sends.
 
 ## Who uses fingerprinting?
 
@@ -34,7 +34,7 @@ No. A cookie is stored on your device, and you can see and delete it. A fingerpr
 
 ## How can I see my own fingerprint?
 
-Open a test page that shows what your browser reveals. Cover Your Tracks by the Electronic Frontier Foundation is a well-known one. Our own free check at [/check/](/check/) shows the same signals with an explanation of each, and it does not store the result.
+Open a test page that shows what your browser reveals. Cover Your Tracks by the Electronic Frontier Foundation is a well-known one. Our own free check at [/check/](/check/) shows the same signals with an explanation of each, and it does not store the result. To tell a real contradiction from a harmless rarity, see [how to read a fingerprint check](/blog/how-to-read-browser-fingerprint-check/).
 
 ## How do browsers defend against it?
 

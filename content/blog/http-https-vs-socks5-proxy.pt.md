@@ -13,7 +13,7 @@ author: "Mirage Browser"
 
 Um proxy HTTP foi criado originalmente para encaminhar requisições HTTP simples (`GET`, `POST`) até um servidor de destino e devolver a resposta. Como os sites atuais usam HTTPS, o proxy não consegue ler o tráfego TLS criptografado dentro da conexão. Em vez disso, o navegador envia uma requisição `CONNECT` pedindo ao proxy para abrir um túnel TCP bruto até o host e a porta de destino.
 
-Assim que o proxy responde `200 Connection Established`, ele para de interpretar HTTP e repassa os bytes sem inspecioná-los nos dois sentidos. O navegador então executa o handshake TLS diretamente com o site de destino por dentro desse túnel. Requisições HTTP comuns sem `CONNECT` ainda expõem cabeçalhos e URLs ao proxy, enquanto `CONNECT` revela apenas o domínio e a porta de destino.
+Assim que o proxy responde `200 Connection Established`, ele para de interpretar HTTP e repassa os bytes sem inspecioná-los nos dois sentidos. O navegador então executa o [handshake TLS](/blog/what-is-tls-and-ja4-fingerprinting/) diretamente com o site de destino por dentro desse túnel. Requisições HTTP comuns sem `CONNECT` ainda expõem cabeçalhos e URLs ao proxy, enquanto `CONNECT` revela apenas o domínio e a porta de destino.
 
 ## O que muda quando o próprio proxy usa HTTPS?
 

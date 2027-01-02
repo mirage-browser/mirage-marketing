@@ -49,7 +49,7 @@ O `browse` funciona em qualquer cenário, então uma tarefa sua também pode inc
 
 ## Um aquecimento torna o perfil confiável?
 
-Não, e ninguém pode prometer isso. Ele dá a um perfil novo histórico e cookies comuns, para que pareça menos um navegador que surgiu há um minuto. Os sites também pesam o dispositivo, o endereço, o comportamento e a própria conta. Uma [impressão digital](/features/browser-fingerprints/) coerente e um [proxy](/features/proxy-manager/) adequado importam no mínimo tanto quanto.
+Não, e ninguém pode prometer isso. Ele dá a um perfil novo histórico e cookies comuns, para que pareça menos um navegador que surgiu há um minuto. Os sites também pesam o dispositivo, o endereço, o comportamento e a própria conta. Uma [impressão digital](/features/browser-fingerprints/) coerente e um [proxy](/features/proxy-manager/) adequado importam no mínimo tanto quanto. Tratamos disso em detalhe em [o que o aquecimento de perfil faz de verdade](/blog/what-does-profile-warm-up-do/).
 
 ## Posso aquecer perfis a partir de um script?
 

@@ -40,10 +40,12 @@ A mobile address is shared by many subscribers at once, so sites are careful abo
 ## What should I ask a proxy provider?
 
 - Where do the addresses come from, and did the people whose connections are used agree to it? Residential networks built without consent are a legal and ethical problem for you too.
-- Is the address static, or does it rotate, and on what schedule?
+- Is the address [static, or does it rotate](/blog/static-vs-rotating-proxies/), and on what schedule?
 - Is the address dedicated to you or shared?
 - Which protocols and which authentication are supported?
 - What do the terms forbid?
+
+Then check the answers yourself. [Five tests of proxy quality](/blog/how-to-test-proxy-quality/) show the delay, the stability of the address and the type of network it really belongs to.
 
 ## Does the proxy alone decide how a site sees me?
 

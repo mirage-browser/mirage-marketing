@@ -121,7 +121,7 @@ if (navigator.userAgentData) {
 3. Основная версия в строке не совпадает с версией в `Sec-CH-UA`.
 4. В `navigator.platform` стоит `MacIntel`, а заголовки сообщают Windows.
 
-Заголовки, значения в JavaScript и поведение движка должны рассказывать одно и то же. Поэтому [согласованные значения лучше случайных](/blog/fingerprint-consistency-vs-randomization/).
+Заголовки, значения в JavaScript и поведение движка должны рассказывать одно и то же. Поэтому [согласованные значения лучше случайных](/blog/fingerprint-consistency-vs-randomization/). Соединение тоже участвует: [TLS-рукопожатие](/blog/what-is-tls-and-ja4-fingerprinting/) и [параметры HTTP/2](/blog/http2-and-http3-fingerprinting/) у движков разные, и никакой заголовок их не меняет.
 
 ## Как посмотреть, какие подсказки отправляет мой браузер?
 

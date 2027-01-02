@@ -74,6 +74,8 @@ Muitas vezes dá para conectar um genérico. O Playwright MCP e o chrome-devtool
 
 Há dois limites. Funciona com perfis do Chromium, não do Firefox. E um servidor genérico não sabe nada das suas contas, então não tem regras por perfil: o agente alcança tudo o que está com a sessão aberta. A comparação está em [navegador com perfis por MCP ou Playwright MCP](/blog/profile-browser-mcp-vs-playwright-mcp/).
 
+Para um navegador Firefox sem gerenciador de perfis, o projeto de código aberto Camoucat (antes Camoufox) tem [um servidor MCP próprio](/blog/camoufox-alternatives/).
+
 ## Como o Mirage responde a essas perguntas?
 
 - **No seu computador.** O servidor é o próprio aplicativo.

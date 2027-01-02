@@ -75,7 +75,7 @@ Firefox рисует страницы движком Gecko, а их скрипт
 
 ## Что использует Mirage?
 
-Первое ядро Mirage сделано на базе Firefox из открытого проекта Camoucat. Ядро на базе Chromium в разработке и пока не предлагается: когда оно выйдет, при создании профиля можно будет выбрать Firefox или Chrome. Обычный Firefox работает и с Selenium, и с Puppeteer, но ядро Mirage на базе Firefox поддерживает только Playwright. Пока ядро на Chromium не вышло, для работы с расширениями Chrome, Puppeteer или Selenium нужен продукт на базе Chromium. Смотрите [ядра браузера](/features/browser-cores/).
+Первое ядро Mirage сделано на базе Firefox из открытого проекта [Camoucat, ранее Camoufox](/blog/camoufox-alternatives/). Ядро на базе Chromium в разработке и пока не предлагается: когда оно выйдет, при создании профиля можно будет выбрать Firefox или Chrome. Обычный Firefox работает и с Selenium, и с Puppeteer, но ядро Mirage на базе Firefox поддерживает только Playwright. Пока ядро на Chromium не вышло, для работы с расширениями Chrome, Puppeteer или Selenium нужен продукт на базе Chromium. Смотрите [ядра браузера](/features/browser-cores/).
 
 ## Откуда эти факты?
 

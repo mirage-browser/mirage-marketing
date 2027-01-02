@@ -58,6 +58,6 @@ Commands that would change the profile's fingerprint or proxy, such as overridin
 
 ## How are cores updated?
 
-The core updates separately from the app, in the background. A profile last opened with a newer core asks you to update before it opens, so its data is never read by an older browser.
+The core updates separately from the app, in the background. A profile last opened with a newer core asks you to update before it opens, so its data is never read by an older browser. System requirements and what the first launch downloads are in the [installation guide](/docs/install/).
 
 More background: [Firefox or Chromium core in an antidetect browser](/blog/firefox-vs-chromium-core/).

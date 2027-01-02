@@ -37,7 +37,7 @@ Si alguien del equipo escribe scripts, o piensas conectar agentes de IA, sí. Co
 
 ## ¿Cómo migro?
 
-Cientos de perfiles existentes son el coste real del cambio. Pregunta qué traslada el importador: nombres, proxies, cookies, etiquetas. Una huella normalmente no pasa de un motor a otro distinto, así que los sitios pueden pedirte que inicies sesión de nuevo. Migra primero unos pocos perfiles.
+Cientos de perfiles existentes son el coste real del cambio. Pregunta qué traslada el importador: nombres, proxies, cookies, etiquetas. Una huella normalmente no pasa de un motor a otro distinto, así que los sitios pueden pedirte que inicies sesión de nuevo. Migra primero unos pocos perfiles. Qué sobrevive a ese cambio y qué no está en [migrar perfiles entre motores de navegador](/blog/migrating-profiles-between-browser-engines/).
 
 ## ¿Cuánto tiempo lleva existiendo el producto?
 

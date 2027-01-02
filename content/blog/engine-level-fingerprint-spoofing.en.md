@@ -38,13 +38,13 @@ The cost is on the vendor's side: the browser has to be built from source, and t
 
 ## How does Mirage do it?
 
-- **Firefox core.** Built on Camoucat (formerly Camoufox), an open-source Firefox fork that changes fingerprint values in C++. The profile's values are handed to the browser when it starts. Mirage does not inject scripts into pages to change the fingerprint.
+- **Firefox core.** Built on Camoucat (formerly Camoufox), an open-source Firefox fork that changes fingerprint values in C++. The profile's values are handed to the browser when it starts. Mirage does not inject scripts into pages to change the fingerprint. Developers can also use that project directly, as a library: see [Camoufox and its alternatives](/blog/camoufox-alternatives/).
 - **Chromium core.** Built the same way, on an open-source Chromium fork that changes values in C++ and takes them at startup. It is in development and not yet offered in the app. See [browser cores](/features/browser-cores/) for its status.
 - **The same rules for both.** Each profile gets a whole device recorded from a real computer, by default with the same operating system as your computer. Time zone, language and location follow the proxy. How these rules work is on [browser fingerprints](/features/browser-fingerprints/).
 
 ## Does an engine-level change make a profile invisible?
 
-No. It removes one class of contradictions, nothing more. Some values are produced by your own hardware: graphics are drawn by your graphics card, and a site can measure how fast your computer is. A profile that claims a very different machine still contradicts what the hardware shows, which is why Mirage defaults to your computer's operating system. Behaviour, IP reputation and account history are outside the browser entirely.
+No. It removes one class of contradictions, nothing more. Some values are produced by your own hardware: graphics are drawn by your graphics card, and a site can measure how fast your computer is. A profile that claims a very different machine still contradicts what the hardware shows, which is why Mirage defaults to your computer's operating system. Behaviour, IP reputation and account history are outside the browser entirely. What this means on a Mac or a Linux machine is in [isolated profiles on macOS and Linux](/blog/isolated-browser-profiles-macos-linux/).
 
 ## How can I see what a site sees?
 

@@ -58,6 +58,6 @@ Comandos que mudariam a impressão digital ou o proxy do perfil, como trocar o u
 
 ## Como os núcleos são atualizados?
 
-O núcleo é atualizado separadamente do app, em segundo plano. Um perfil aberto pela última vez com um núcleo mais novo pede que você atualize antes de abrir, para que seus dados nunca sejam lidos por um navegador mais antigo.
+O núcleo é atualizado separadamente do app, em segundo plano. Um perfil aberto pela última vez com um núcleo mais novo pede que você atualize antes de abrir, para que seus dados nunca sejam lidos por um navegador mais antigo. Os requisitos do sistema e o que a primeira execução baixa estão no [guia de instalação](/docs/pt/install/).
 
 Mais contexto: [Núcleo Firefox ou Chromium num navegador antidetect](/blog/firefox-vs-chromium-core/).

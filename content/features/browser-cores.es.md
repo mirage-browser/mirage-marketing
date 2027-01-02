@@ -58,6 +58,6 @@ Los comandos que cambiarían la huella o el proxy del perfil, como sustituir el 
 
 ## ¿Cómo se actualizan los núcleos?
 
-El núcleo se actualiza aparte de la aplicación, en segundo plano. Un perfil abierto por última vez con un núcleo más nuevo pide actualizar antes de abrirse, para que sus datos nunca los lea un navegador más antiguo.
+El núcleo se actualiza aparte de la aplicación, en segundo plano. Un perfil abierto por última vez con un núcleo más nuevo pide actualizar antes de abrirse, para que sus datos nunca los lea un navegador más antiguo. Los requisitos del sistema y lo que se descarga en el primer arranque están en la [guía de instalación](/docs/es/install/).
 
 Más contexto: [Núcleo Firefox o Chromium en un navegador antidetect](/blog/firefox-vs-chromium-core/).

@@ -46,7 +46,7 @@ Some exporters write `expirationDate` instead of `expires`, some use millisecond
 | Cookie ignored | `SameSite=None` without `Secure`, which browsers reject |
 | Only some cookies work | Session cookies without an expiry were dropped by the exporter |
 
-A good importer recognizes the format by itself, normalizes the fields and reports skipped records instead of failing silently.
+A good importer recognizes the format by itself, normalizes the fields and reports skipped records instead of failing silently. If every cookie arrived and the site still asks to sign in, part of the session was probably not in cookies at all: see [where a browser stores a session](/blog/where-browser-stores-session-cookies-indexeddb/).
 
 ## How do I move cookies into many profiles?
 

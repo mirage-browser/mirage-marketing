@@ -55,6 +55,8 @@ mirage profiles update "$PROFILE_ID" --proxy "$BACKUP_PROXY_ID"
 
 Якщо n8n працює поруч із Mirage на тому самому комп'ютері чи раннері, вузол **Execute Command** може викликати команди CLI `mirage`, а вузол **HTTP Request** — звертатися до Local API на `127.0.0.1` з обмеженим API-ключем, щоб збій проксі або завершення сценарію автоматично запускали наступну дію.
 
+Що сьогодні працює в n8n, Make і Zapier, покроково описано в [посібнику з конекторів](/docs/automation/connectors/).
+
 ## Звідки ці факти?
 
 - [Документація вузла Webhook, n8n](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook/)

@@ -121,7 +121,7 @@ Other mismatches come from changing one layer and forgetting the rest:
 3. The major version in the string differs from the one in `Sec-CH-UA`.
 4. `navigator.platform` says `MacIntel` while the headers say Windows.
 
-Headers, JavaScript values and the behaviour of the engine have to tell one story. That is why [consistent values beat random ones](/blog/fingerprint-consistency-vs-randomization/).
+Headers, JavaScript values and the behaviour of the engine have to tell one story. That is why [consistent values beat random ones](/blog/fingerprint-consistency-vs-randomization/). The connection is part of that story too: the [TLS handshake](/blog/what-is-tls-and-ja4-fingerprinting/) and the [HTTP/2 settings](/blog/http2-and-http3-fingerprinting/) differ between engines, and no header changes them.
 
 ## How do I see which hints my browser sends?
 

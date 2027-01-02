@@ -55,7 +55,7 @@ O Mirage define por padrão o sistema operacional do computador nos novos perfis
 
 No desktop, os perfis usam a pilha gráfica local e o chaveiro do sistema, e você inspeciona páginas diretamente ou pelo sincronizador. Em um servidor Linux sem monitor, o runner headless do Mirage sobe perfis Firefox por padrão em um display virtual (`linux/amd64`) para que os sites vejam um navegador com janela em vez de sinais puramente headless.
 
-Vincule a porta de controle a `127.0.0.1` ou coloque um proxy reverso com TLS à frente, e guarde uma cópia da chave do dispositivo fora do servidor — as instruções completas estão no [guia de instalação](/docs/install/).
+Vincule a porta de controle a `127.0.0.1` ou coloque um proxy reverso com TLS à frente, e guarde uma cópia da chave do dispositivo fora do servidor — as instruções completas estão no [guia de instalação](/docs/pt/install/).
 
 ## De onde vêm esses fatos?
 

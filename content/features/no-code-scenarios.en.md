@@ -64,4 +64,4 @@ In the **Run** dialog, tick several profiles and set **At a time**. **Repeat** t
 MIRAGE_API_KEY=mrg_... npx tsx check-order.ts "Client A"
 ```
 
-The full step reference is in the [scenarios guide](/docs/automation/scenarios/). For new profiles, see [profile warm-up](/features/profile-warm-up/).
+The full step reference is in the [scenarios guide](/docs/automation/scenarios/). For new profiles, see [profile warm-up](/features/profile-warm-up/). Before you run it on many profiles, read [what a warm-up changes and what it does not](/blog/what-does-profile-warm-up-do/).

@@ -13,7 +13,7 @@ author: "Mirage Browser"
 
 An HTTP proxy was originally built to forward plain HTTP requests (`GET`, `POST`) to a destination server and return the response. Because modern websites use HTTPS, the proxy cannot read encrypted TLS traffic inside the connection. Instead, the browser sends an HTTP `CONNECT` request asking the proxy to open a raw TCP tunnel to the destination host and port.
 
-Once the proxy replies with `200 Connection Established`, it stops parsing HTTP and forwards bytes blindly in both directions. Your browser then runs the TLS handshake directly with the target website through that tunnel. Plain HTTP requests without `CONNECT` still expose headers and URLs to the proxy, while `CONNECT` reveals only the target hostname and port.
+Once the proxy replies with `200 Connection Established`, it stops parsing HTTP and forwards bytes blindly in both directions. Your browser then runs the [TLS handshake](/blog/what-is-tls-and-ja4-fingerprinting/) directly with the target website through that tunnel. Plain HTTP requests without `CONNECT` still expose headers and URLs to the proxy, while `CONNECT` reveals only the target hostname and port.
 
 ## What changes when the proxy itself uses HTTPS?
 

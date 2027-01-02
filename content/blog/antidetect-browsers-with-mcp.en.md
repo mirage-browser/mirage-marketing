@@ -74,6 +74,8 @@ You can often attach a general one. Playwright MCP and chrome-devtools-mcp conne
 
 Two limits. This works for Chromium profiles, not for Firefox ones. And the general server knows nothing about your accounts, so it has no rules per profile: whatever is signed in is open to the agent. The comparison is in [profile-based MCP or Playwright MCP](/blog/profile-browser-mcp-vs-playwright-mcp/).
 
+For a Firefox browser without a profile manager, the open-source Camoucat project has [its own MCP server](/blog/camoufox-alternatives/).
+
 ## How does Mirage answer the same questions?
 
 - **Local.** The server is the app on your computer.

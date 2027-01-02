@@ -64,4 +64,4 @@ No diálogo **Executar**, marque vários perfis e defina **Ao mesmo tempo**. **R
 MIRAGE_API_KEY=mrg_... npx tsx check-order.ts "Client A"
 ```
 
-A referência completa dos passos está no [guia de cenários](/docs/automation/scenarios/). Para perfis novos, veja [aquecimento de perfis](/features/profile-warm-up/).
+A referência completa dos passos está no [guia de cenários](/docs/automation/scenarios/). Para perfis novos, veja [aquecimento de perfis](/features/profile-warm-up/). Antes de rodar em muitos perfis, leia [o que o aquecimento muda e o que não muda](/blog/what-does-profile-warm-up-do/).

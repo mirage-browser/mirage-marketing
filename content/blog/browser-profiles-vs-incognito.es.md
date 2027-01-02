@@ -17,7 +17,7 @@ No te oculta de la red. Lo dicen los propios fabricantes de navegadores: los sit
 
 ## ¿Qué hace un perfil de navegador?
 
-Un perfil es una copia separada de los datos del navegador: cookies, historial, marcadores, contraseñas guardadas, extensiones y ajustes. Se queda hasta que lo borras. Puedes tener sesión iniciada en el mismo sitio con cuentas distintas en dos perfiles a la vez.
+Un perfil es una copia separada de los datos del navegador: cookies, historial, marcadores, contraseñas guardadas, extensiones y ajustes. Se queda hasta que lo borras. Puedes tener sesión iniciada en el mismo sitio con cuentas distintas en dos perfiles a la vez. El inicio de sesión se guarda en más sitios que las cookies, por ejemplo en IndexedDB: [dónde guarda el navegador la sesión](/blog/where-browser-stores-session-cookies-indexeddb/) los enumera.
 
 ## ¿Cómo se comparan?
 

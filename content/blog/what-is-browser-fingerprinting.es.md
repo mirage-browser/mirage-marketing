@@ -22,7 +22,7 @@ author: "Mirage Browser"
 | Hardware | Número de núcleos de CPU, cantidad de memoria |
 | Red | Dirección IP, y direcciones locales si WebRTC las revela |
 
-Ninguna de estas señales identifica un navegador por sí sola. Juntas a menudo sí, porque pocas personas comparten exactamente el mismo conjunto.
+Ninguna de estas señales identifica un navegador por sí sola. Juntas a menudo sí, porque pocas personas comparten exactamente el mismo conjunto. La conexión deja sus propios rastros antes de que se ejecute ningún script: cómo abre el navegador [TLS](/blog/what-is-tls-and-ja4-fingerprinting/) y qué [ajustes de HTTP/2 y HTTP/3](/blog/http2-and-http3-fingerprinting/) envía.
 
 ## ¿Quién usa las huellas digitales?
 
@@ -34,7 +34,7 @@ No. Una cookie se guarda en tu dispositivo, y puedes verla y borrarla. Una huell
 
 ## ¿Cómo veo mi propia huella digital?
 
-Abre una página de prueba que muestre lo que revela tu navegador. Cover Your Tracks, de la Electronic Frontier Foundation, es una conocida. Nuestra comprobación gratuita en [/check/](/check/) muestra las mismas señales con una explicación de cada una y no guarda el resultado.
+Abre una página de prueba que muestre lo que revela tu navegador. Cover Your Tracks, de la Electronic Frontier Foundation, es una conocida. Nuestra comprobación gratuita en [/check/](/check/) muestra las mismas señales con una explicación de cada una y no guarda el resultado. Para distinguir una contradicción real de una rareza inofensiva, mira [cómo leer una comprobación de huella](/blog/how-to-read-browser-fingerprint-check/).
 
 ## ¿Cómo se defienden los navegadores?
 

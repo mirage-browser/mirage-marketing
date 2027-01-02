@@ -55,7 +55,7 @@ Mirage asigna por defecto el sistema operativo del equipo a los perfiles nuevos 
 
 En escritorio, los perfiles usan la pila gráfica local y el llavero del sistema, y puedes inspeccionar páginas directamente o con el sincronizador. En un servidor Linux sin monitor, el ejecutor headless de Mirage inicia por defecto los perfiles Firefox sobre una pantalla virtual (`linux/amd64`) para que las páginas vean un navegador con ventana en lugar de señales headless puras.
 
-Vincula el puerto de control a `127.0.0.1` o coloca delante un proxy inverso con TLS, y guarda una copia de la clave del dispositivo fuera del servidor; los pasos completos están en la [guía de instalación](/docs/install/).
+Vincula el puerto de control a `127.0.0.1` o coloca delante un proxy inverso con TLS, y guarda una copia de la clave del dispositivo fuera del servidor; los pasos completos están en la [guía de instalación](/docs/es/install/).
 
 ## ¿De dónde salen estos datos?
 
