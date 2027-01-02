@@ -133,8 +133,12 @@ try {
   );
   assert.deepEqual(violations, []);
   await page.setViewportSize({ width: 320, height: 800 });
+  await rows.first().locator("button").click();
+  await rows.first().locator("button").click();
   const width = await page.evaluate(() => document.documentElement.scrollWidth);
   assert(width <= 320, `the page is ${width} px wide on a 320 px screen`);
+  const address = await rows.first().locator("button").boundingBox();
+  assert(address && address.width >= 90, `an address has ${address?.width} px on a 320 px screen`);
   await page.setViewportSize({ width: 1280, height: 800 });
 
   // Search and filters.

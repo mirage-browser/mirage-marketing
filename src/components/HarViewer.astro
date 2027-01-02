@@ -237,7 +237,8 @@ const statuses = ["all", "2", "3", "4", "5", "0"] as const;
         ],
         "details",
       );
-      cell.colSpan = 6;
+      // A phone hides two columns, and spanning those too would take their width from the address.
+      cell.colSpan = [...root.querySelectorAll<HTMLElement>("thead th")].filter((th) => th.offsetWidth > 0).length;
       return node("tr", [cell]);
     }
 
@@ -646,14 +647,23 @@ const statuses = ["all", "2", "3", "4", "5", "0"] as const;
     .viewer :global(:is(th, td):is(.type, .size)) {
       display: none;
     }
-    .method {
-      width: 62px;
+    th,
+    .viewer :global(td:not(.details)) {
+      padding: 8px 4px;
     }
+    .method,
     .status {
-      width: 62px;
+      width: 58px;
     }
     .time {
-      width: 74px;
+      width: 66px;
+    }
+    .viewer :global(.address) {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 3;
+      white-space: normal;
+      overflow-wrap: anywhere;
     }
     .viewer :global(.details dl div) {
       grid-template-columns: minmax(0, 1fr);
