@@ -21,7 +21,7 @@ demo: "none"
 
 ## Como escolho o núcleo de um perfil?
 
-1. Abra **Novo perfil**, um modelo ou **Criar vários…**.
+1. Abra **Criar perfil**, um modelo ou **Criar vários…**.
 2. Escolha Firefox ou Chrome no campo **Navegador**. Sem escolha, o perfil é Firefox ou segue o modelo.
 3. O primeiro perfil Chrome baixa o núcleo Chrome em segundo plano. O rodapé e **Configurações › Atualizações e núcleo** mostram o progresso.
 

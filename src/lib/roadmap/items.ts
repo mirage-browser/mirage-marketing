@@ -2,10 +2,10 @@
 // Keep it in step with ROADMAP.md, in words a user understands, without dates we cannot keep.
 import type { Locale } from "../locales.js";
 
-// "built" is finished work with no public download yet; it becomes "shipped" once its release opens.
+// "built" is finished work that is not in the downloads yet; it becomes "shipped" once its release opens.
 export const ROADMAP_STATUSES = ["built", "in_progress", "planned", "considering", "shipped"] as const;
 export type RoadmapStatus = (typeof ROADMAP_STATUSES)[number];
-export const ROADMAP_STAGES = ["alpha", "beta", "v1", "later"] as const;
+export const ROADMAP_STAGES = ["beta", "v1", "later"] as const;
 export type RoadmapStage = (typeof ROADMAP_STAGES)[number];
 
 export interface RoadmapItem {
@@ -19,8 +19,8 @@ export interface RoadmapItem {
 export const ROADMAP_ITEMS: readonly RoadmapItem[] = [
   {
     id: "local-profiles",
-    status: "built",
-    stage: "alpha",
+    status: "shipped",
+    stage: "beta",
     title: {
       en: "Local profiles and fingerprints",
       ru: "Локальные профили и отпечатки",
@@ -38,8 +38,8 @@ export const ROADMAP_ITEMS: readonly RoadmapItem[] = [
   },
   {
     id: "proxy-manager",
-    status: "built",
-    stage: "alpha",
+    status: "shipped",
+    stage: "beta",
     title: {
       en: "Proxy manager",
       ru: "Менеджер прокси",
@@ -57,8 +57,8 @@ export const ROADMAP_ITEMS: readonly RoadmapItem[] = [
   },
   {
     id: "local-api",
-    status: "built",
-    stage: "alpha",
+    status: "in_progress",
+    stage: "beta",
     title: {
       en: "Local API and Playwright",
       ru: "Local API и Playwright",
@@ -76,8 +76,8 @@ export const ROADMAP_ITEMS: readonly RoadmapItem[] = [
   },
   {
     id: "cloud-sync",
-    status: "built",
-    stage: "alpha",
+    status: "shipped",
+    stage: "beta",
     title: {
       en: "End-to-end encrypted cloud sync",
       ru: "Облачная синхронизация со сквозным шифрованием",
@@ -95,8 +95,8 @@ export const ROADMAP_ITEMS: readonly RoadmapItem[] = [
   },
   {
     id: "teams",
-    status: "built",
-    stage: "alpha",
+    status: "shipped",
+    stage: "beta",
     title: {
       en: "Teams, roles and profile sharing",
       ru: "Команды, роли и передача профилей",
@@ -114,7 +114,7 @@ export const ROADMAP_ITEMS: readonly RoadmapItem[] = [
   },
   {
     id: "mcp-agents",
-    status: "built",
+    status: "shipped",
     stage: "beta",
     title: {
       en: "MCP server for AI agents",
@@ -133,7 +133,7 @@ export const ROADMAP_ITEMS: readonly RoadmapItem[] = [
   },
   {
     id: "synchronizer",
-    status: "built",
+    status: "shipped",
     stage: "beta",
     title: {
       en: "Window synchronizer",
@@ -152,7 +152,7 @@ export const ROADMAP_ITEMS: readonly RoadmapItem[] = [
   },
   {
     id: "blackbox",
-    status: "built",
+    status: "shipped",
     stage: "beta",
     title: {
       en: "Black Box session recorder",
@@ -171,7 +171,7 @@ export const ROADMAP_ITEMS: readonly RoadmapItem[] = [
   },
   {
     id: "migration-dolphin",
-    status: "built",
+    status: "shipped",
     stage: "beta",
     title: {
       en: "Move from Dolphin Anty and AdsPower",
@@ -247,7 +247,7 @@ export const ROADMAP_ITEMS: readonly RoadmapItem[] = [
   },
   {
     id: "no-code-scenarios",
-    status: "built",
+    status: "shipped",
     stage: "beta",
     title: {
       en: "No-code scenarios",
@@ -266,7 +266,7 @@ export const ROADMAP_ITEMS: readonly RoadmapItem[] = [
   },
   {
     id: "warmup",
-    status: "built",
+    status: "shipped",
     stage: "beta",
     title: {
       en: "Profile warm-up and cookie robot",
@@ -285,7 +285,7 @@ export const ROADMAP_ITEMS: readonly RoadmapItem[] = [
   },
   {
     id: "integrations",
-    status: "built",
+    status: "shipped",
     stage: "beta",
     title: {
       en: "Webhooks, n8n, Make and Zapier",
@@ -305,7 +305,7 @@ export const ROADMAP_ITEMS: readonly RoadmapItem[] = [
   {
     id: "cloud-runner",
     status: "built",
-    stage: "beta",
+    stage: "v1",
     title: {
       en: "Cloud API and headless runner",
       ru: "Облачный API и headless-раннер",
@@ -362,7 +362,7 @@ export const ROADMAP_ITEMS: readonly RoadmapItem[] = [
   {
     id: "chromium-core",
     status: "in_progress",
-    stage: "alpha",
+    stage: "beta",
     title: {
       en: "Chromium-based core",
       ru: "Ядро на Chromium",

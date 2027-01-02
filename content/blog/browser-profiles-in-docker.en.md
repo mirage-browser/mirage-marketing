@@ -44,7 +44,7 @@ secrets:
     file: ./device.key
 ```
 
-In the Mirage headless runner, which comes with the public beta, the device key seals proxy passwords and recordings in the volume. Lose the key and that data cannot be opened, so keep a copy off the server. Replace `vX.Y.Z` with the release you want to run: there is no `latest` tag. `MIRAGE_ACCEPT_AUP` names the version of the [Acceptable Use Policy](/legal/aup/) you have read; profiles do not start without it.
+In the Mirage headless runner the device key seals proxy passwords and recordings in the volume. Lose the key and that data cannot be opened, so keep a copy off the server. Replace `vX.Y.Z` with the release you want to run: there is no `latest` tag. `MIRAGE_ACCEPT_AUP` names the version of the [Acceptable Use Policy](/legal/aup/) you have read; profiles do not start without it.
 
 ## Who can reach the control port?
 

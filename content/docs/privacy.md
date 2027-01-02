@@ -26,6 +26,8 @@ Change your answer in the app settings at any time.
 
 To find updates, the app requests the update feed with its version, operating system and architecture. These requests are logged for up to 14 days.
 
+If you installed a scenario from Mirage's catalog, the app also asks Mirage's server which versions were withdrawn: when it starts and once a day. The request does not say which scenarios you have.
+
 ## Services a feature contacts
 
 Some features talk to other services directly from your computer. Mirage receives nothing from these requests.

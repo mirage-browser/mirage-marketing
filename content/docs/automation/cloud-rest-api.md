@@ -26,9 +26,13 @@ The key is shown once. Mirage keeps only its hash. A workspace has at most 20 li
 
 A runner started with `MIRAGE_RELAY=e2e` keeps the session itself out of the server's sight: TLS ends on the runner, and the address carries a `tls` field with the runner's certificate fingerprint. Open such an address with the Node SDK, which checks the fingerprint before anything is sent:
 
+:::note
+The SDKs and the command line are not published on npm and PyPI yet, so this import does not find the package. *What's new* on the site will say when they are.
+:::
+
 ```ts
-import { relayTunnel } from "@mirage/sdk";
-import { firefox } from "playwright";
+import { relayTunnel } from "@mirage-browser/sdk";
+import { firefox } from "playwright-core";
 
 // Pin what `mirage-headless relay-tls` prints on the runner, not what the address says.
 const tunnel = await relayTunnel(command.endpoint, { expectedFingerprints: ["sha256/…"] });
@@ -46,7 +50,7 @@ The server cannot read profile names, so integrations find profiles by labels. S
 A key starts and stops profiles only on devices that take integration commands. This is off everywhere until you turn it on:
 
 - In the app: **Settings › Account › Run start and stop from integration keys**.
-- On a [headless runner](/docs/automation/headless/): `MIRAGE_INTEGRATION_COMMANDS=1`. A runner can also make keys itself: `mirage-headless integration-keys create`.
+- On a [headless runner](/docs/automation/headless/): `MIRAGE_INTEGRATION_COMMANDS=1`. A runner can also make keys itself: `mirage-headless integration-keys create`. Its image is not published yet.
 
 The device checks every command against the grant the app signed when you made the key: the device must be in the grant, the command kind allowed, the grant not expired and the profile a cloud profile of the key's workspace. The server cannot widen any of that.
 
@@ -70,11 +74,11 @@ curl -H "Authorization: Bearer $KEY" https://api.mirage-browser.app/v1/integrati
 | `GET /integration/profiles/{id}` | read | One profile |
 | `PUT /integration/profiles/{id}/label` | set labels | Sets `{"label": "…"}`; `null` removes it |
 | `GET /integration/devices` | start and stop | The devices the key's grant names |
-| `POST /integration/commands` | start and stop | Queues `profile.start`, `profile.stop` or `profile.session` |
-| `GET /integration/commands/{id}` | start and stop | `status`: `queued`, `delivered`, `done`, `failed`, `refused` or `expired`, with `detail` |
+| `POST /integration/commands` | start and stop | Queues `profile.start`, `profile.stop` or `profile.session`; the last one needs the right to edit the profile |
+| `GET /integration/commands/{id}` | start and stop | `status`: `queued`, `delivered`, `done`, `failed`, `refused` or `expired`, with `detail`; for a finished `profile.session` also `endpoint`, the address to open |
 
 A command expires five minutes after it is queued if no device took it. Up to 60 commands a minute per account, shared with [remote commands](/docs/automation/remote-commands/). The full schema is in the OpenAPI file of the server.
 
 ## Revoke
 
-**Automation › Integrations › Integration keys**, then the bin next to the key. It stops at once and its queued commands expire. To stop commands on one device without touching the key, turn integration commands off there.
+**Automation › Integrations › Integration keys**, then the bin next to the key. It stops at once, its queued commands expire, and the browser sessions it opened end; the profile stays running. A device that is offline ends them once it is back online, or when the key expires. To stop commands and sessions on one device without touching the key, turn integration commands off there.

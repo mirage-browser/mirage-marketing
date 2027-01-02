@@ -7,7 +7,7 @@ import { ROADMAP_ITEMS } from "../src/lib/roadmap/items.js";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 
-/** Emphasised words that stay English in Spanish and Portuguese text. A label of the app is never here. */
+/** Emphasised words that stay English in Spanish and Portuguese text. A label of the app is here only if the app keeps it in English too. */
 const NOT_TRANSLATED = new Set([
   // Names of products, languages, keys and web standards.
   ..."API,Local API,Chrome,Firefox,Codex,Cursor,Claude Code,Claude Desktop,AdsPower,Dolphin Anty".split(","),
@@ -22,6 +22,8 @@ const NOT_TRANSLATED = new Set([
   ..."Develop > Show Web Inspector,Preserve Log,Export,Import".split(","),
   // The Telegram bot answers in English, Russian and Ukrainian only.
   ..."Start,Allow once".split(","),
+  // The app itself calls this block "Webhooks" in Spanish and Portuguese.
+  "Webhooks",
   // An example of a profile's name, and a word that Portuguese shares with English.
   ..."Client A,site".split(","),
 ]);

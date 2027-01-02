@@ -5,7 +5,7 @@ import DocsLinks from "./DocsLinks.astro";
 import { CONTENT_UI } from "../i18n/content.js";
 import { STRINGS } from "../i18n/strings.js";
 import type { Locale } from "../lib/legal.js";
-import { siteReleases } from "../lib/release.js";
+import { installerKind, siteReleases } from "../lib/release.js";
 import { siteConfig } from "../lib/site.js";
 
 interface Props {
@@ -15,6 +15,10 @@ const { locale } = Astro.props;
 const t = STRINGS[locale];
 const releases = await siteReleases();
 const lead = siteConfig().stage === "stable" ? t.download.stableLead : t.download.betaLead;
+const installerName = (file: string) => {
+  const kind = installerKind(file);
+  return kind ? t.download.installers[kind] : file;
+};
 ---
 <Base locale={locale} title={t.download.title} description={t.download.metaDescription} path="/download/">
   <section>
@@ -24,8 +28,6 @@ const lead = siteConfig().stage === "stable" ? t.download.stableLead : t.downloa
         <>
           <p class="lead">{t.download.lead}</p>
           <p><a class="btn btn-primary" href={`${pageHref(locale, "/")}#waitlist`} data-umami-event="cta" data-umami-event-place="download">{t.nav.join}</a></p>
-          <h2>{t.download.systems}</h2>
-          <ul>{t.download.systemsList.map((s) => <li>{s}</li>)}</ul>
         </>
       ) : (
         <>
@@ -38,8 +40,8 @@ const lead = siteConfig().stage === "stable" ? t.download.stableLead : t.downloa
                 <ul>
                   {r.installers.map((file) => (
                     <li>
-                      <a href={file.url} data-umami-event="download" data-umami-event-platform={r.platform}>{file.name}</a>
-                      <code class="sha small">SHA-256 {file.sha256}</code>
+                      <a class="btn get" href={file.url} data-umami-event="download" data-umami-event-platform={r.platform}>{installerName(file.name)}</a>
+                      <code class="sha small">{file.name}<br />SHA-256 {file.sha256}</code>
                     </li>
                   ))}
                 </ul>
@@ -49,6 +51,8 @@ const lead = siteConfig().stage === "stable" ? t.download.stableLead : t.downloa
           </div>
         </>
       )}
+      <h2>{t.download.systems}</h2>
+      <ul>{t.download.systemsList.map((s) => <li>{s}</li>)}</ul>
       <h2>{t.download.warningsTitle}</h2>
       {t.download.warnings.map((w) => (
         <>
@@ -88,9 +92,22 @@ const lead = siteConfig().stage === "stable" ? t.download.stableLead : t.downloa
   .platform ul {
     list-style: none;
     padding: 0;
+    display: grid;
+    gap: 20px;
+  }
+  .get {
+    width: 100%;
+    justify-content: center;
+    border-color: var(--border);
+  }
+  .mine .get {
+    background: var(--accent);
+    color: var(--accent-fg);
+    border-color: transparent;
   }
   .sha {
     display: block;
+    margin-top: 8px;
     overflow-wrap: anywhere;
     color: var(--text-faint);
   }

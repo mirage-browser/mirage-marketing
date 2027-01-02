@@ -26,9 +26,13 @@ description: Zapier, Make, n8n или curl видят список облачн�
 
 Раннер с `MIRAGE_RELAY=e2e` прячет от сервера саму сессию: TLS заканчивается на раннере, а в адресе есть поле `tls` с отпечатком сертификата раннера. Открывайте такой адрес через Node SDK — он проверяет отпечаток до отправки данных:
 
+:::note
+SDK и командная строка ещё не опубликованы в npm и PyPI, поэтому этот импорт пакет не найдёт. Когда они появятся, об этом скажет раздел «Что нового» на сайте.
+:::
+
 ```ts
-import { relayTunnel } from "@mirage/sdk";
-import { firefox } from "playwright";
+import { relayTunnel } from "@mirage-browser/sdk";
+import { firefox } from "playwright-core";
 
 // Задайте отпечаток, который печатает `mirage-headless relay-tls` на раннере, а не тот, что в адресе.
 const tunnel = await relayTunnel(command.endpoint, { expectedFingerprints: ["sha256/…"] });
@@ -46,7 +50,7 @@ const browser = await firefox.connect(tunnel.wsEndpoint);
 Ключ запускает и останавливает профили только на устройствах, которые принимают команды интеграций. Везде это выключено, пока вы не включите:
 
 - В приложении: **Настройки › Аккаунт › Выполнять запуск и остановку по ключам интеграций**.
-- На [headless-раннере](/docs/ru/automation/headless/): `MIRAGE_INTEGRATION_COMMANDS=1`. Раннер может и сам делать ключи: `mirage-headless integration-keys create`.
+- На [headless-раннере](/docs/ru/automation/headless/): `MIRAGE_INTEGRATION_COMMANDS=1`. Раннер может и сам делать ключи: `mirage-headless integration-keys create`. Его образ ещё не опубликован.
 
 Устройство сверяет каждую команду с разрешением, которое приложение подписало при создании ключа: устройство должно быть в разрешении, вид команды разрешён, срок не истёк, профиль — облачный профиль пространства ключа. Сервер ничего из этого расширить не может.
 
@@ -70,11 +74,11 @@ curl -H "Authorization: Bearer $KEY" https://api.mirage-browser.app/v1/integrati
 | `GET /integration/profiles/{id}` | чтение | Один профиль |
 | `PUT /integration/profiles/{id}/label` | метки | Ставит `{"label": "…"}`; `null` убирает |
 | `GET /integration/devices` | запуск и остановка | Устройства из разрешения ключа |
-| `POST /integration/commands` | запуск и остановка | Ставит в очередь `profile.start`, `profile.stop` или `profile.session` |
-| `GET /integration/commands/{id}` | запуск и остановка | `status`: `queued`, `delivered`, `done`, `failed`, `refused` или `expired`, и `detail` |
+| `POST /integration/commands` | запуск и остановка | Ставит в очередь `profile.start`, `profile.stop` или `profile.session`; для последней нужно право изменять профиль |
+| `GET /integration/commands/{id}` | запуск и остановка | `status`: `queued`, `delivered`, `done`, `failed`, `refused` или `expired`, и `detail`; у выполненной `profile.session` ещё `endpoint` — адрес для подключения |
 
 Команда истекает через пять минут, если её не взяло ни одно устройство. Не больше 60 команд в минуту на аккаунт, общих с [удалёнными командами](/docs/ru/automation/remote-commands/). Полная схема — в OpenAPI-файле сервера.
 
 ## Отозвать
 
-**Автоматизация › Интеграции › Ключи интеграций**, затем корзина рядом с ключом. Ключ сразу перестаёт работать, его команды в очереди истекают. Чтобы остановить команды на одном устройстве, не трогая ключ, выключите там команды интеграций.
+**Автоматизация › Интеграции › Ключи интеграций**, затем корзина рядом с ключом. Ключ сразу перестаёт работать, его команды в очереди истекают, а открытые им сессии браузера закрываются; профиль остаётся запущенным. Устройство без сети закроет их, когда сеть вернётся, или когда выйдет срок ключа. Чтобы остановить команды и сессии на одном устройстве, не трогая ключ, выключите там команды интеграций.

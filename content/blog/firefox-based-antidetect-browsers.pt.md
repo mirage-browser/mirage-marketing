@@ -3,7 +3,7 @@ slug: "firefox-based-antidetect-browsers"
 title: "Quais navegadores antidetect são baseados no Firefox?"
 seoTitle: "Navegadores antidetect com Firefox: versões, planos e API"
 description: "Cinco produtos em que dá para criar perfis Firefox hoje, por versão, plano gratuito e API, e dois que abandonaram o Firefox. Conferido em dezembro de 2026."
-answer: "Em 26 de dezembro de 2026, AdsPower, AliasMode, BitBrowser, Kameleo e MoreLogin permitem criar perfis baseados no Firefox. AliasMode, BitBrowser, Kameleo e MoreLogin listam Firefox e API no plano gratuito. Multilogin e Donut Browser já não oferecem Firefox para perfis novos. O Mirage é construído sobre o Firefox, mas ainda não foi lançado."
+answer: "Em 26 de dezembro de 2026, AdsPower, AliasMode, BitBrowser, Kameleo e MoreLogin permitem criar perfis baseados no Firefox. AliasMode, BitBrowser, Kameleo e MoreLogin listam Firefox e API no plano gratuito. Multilogin e Donut Browser já não oferecem Firefox para perfis novos. O Mirage é construído sobre o Firefox e está em beta público para macOS e Linux."
 updated: "2026-12-26"
 published: "2026-12-26"
 tags: ["choosing", "engine"]
@@ -12,7 +12,7 @@ author: "Mirage Browser"
 
 ## Em quais produtos dá para criar um perfil Firefox hoje?
 
-Nós fazemos o Mirage, então leia isto como a lista de um fabricante e confira as páginas indicadas. Tudo sobre os outros vem das páginas deles, lidas em 26 de dezembro de 2026. Não instalamos os produtos. A ordem é alfabética, e o nosso vem por último porque ainda não foi lançado.
+Nós fazemos o Mirage, então leia isto como a lista de um fabricante e confira as páginas indicadas. Tudo sobre os outros vem das páginas deles, lidas em 26 de dezembro de 2026. Não instalamos os produtos. A ordem é alfabética, e o nosso vem por último.
 
 | Navegador | Versão do Firefox que informa | Firefox no plano gratuito | API no plano gratuito | Funciona em |
 |---|---|---|---|---|
@@ -21,7 +21,7 @@ Nós fazemos o Mirage, então leia isto como a lista de um fabricante e confira 
 | BitBrowser | Não informada | Sim, 10 | Sim | Windows, macOS |
 | Kameleo | 162 | Sim, 2 navegadores ao mesmo tempo, 300 minutos por mês | Sim | Windows, macOS, Docker |
 | MoreLogin | Não informada | Sim, 2 perfis | Sim | Windows, macOS, Linux |
-| Mirage | Ainda não lançado | Previsto | Prevista | Primeiro macOS e Linux |
+| Mirage | Veja [núcleos do navegador](/features/browser-cores/) | Sim, {free.profiles#} | Sim | macOS, Linux |
 
 A lista não é completa. Produtos menores também oferecem Firefox, e alguns só o citam em um plano pago.
 
@@ -71,11 +71,11 @@ A diferença entre os protocolos está em [CDP ou WebDriver BiDi](/blog/cdp-vs-w
 
 Se uma só pessoa escreve o código e ninguém abre os perfis à mão, uma biblioteca pode bastar. Nós as comparamos em [Camoufox e alternativas](/blog/camoufox-alternatives/).
 
-## O que o Mirage vai oferecer com Firefox?
+## O que o Mirage oferece com Firefox?
 
-O Mirage roda todos os perfis em um núcleo baseado no Firefox, construído sobre o projeto aberto Camoucat, antes chamado Camoufox. Scripts se conectam com Playwright pelo [SDK](/features/automation-sdk/), agentes de IA pelo [servidor MCP](/features/ai-agents-mcp/) embutido, e os perfis na nuvem são [criptografados de ponta a ponta](/features/cloud-sync/). O plano gratuito previsto tem {free.profiles}, com a API incluída.
+O Mirage roda todos os perfis em um núcleo baseado no Firefox, construído sobre o projeto aberto Camoucat, antes chamado Camoufox. Scripts se conectam com Playwright pelo [SDK](/features/automation-sdk/), agentes de IA pelo [servidor MCP](/features/ai-agents-mcp/) embutido, e os perfis na nuvem são [criptografados de ponta a ponta](/features/cloud-sync/). O plano gratuito tem {free.profiles}, com a API incluída.
 
-Os limites: o Mirage está em desenvolvimento e não pode ser baixado, a alfa fechada não começou e o núcleo Chromium não está pronto. Se você precisa de perfis Firefox nesta semana, escolha um da tabela. Se pode esperar, entre na lista de espera na [página de download](/download/).
+Os limites: o Mirage está em beta público, ainda não há versão para Windows e o núcleo Chromium não está pronto. Se você trabalha no Windows, escolha um da tabela. Os instaladores para macOS e Linux estão na [página de download](/download/).
 
 ## De onde vêm esses fatos?
 

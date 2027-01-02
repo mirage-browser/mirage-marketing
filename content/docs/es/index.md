@@ -7,14 +7,15 @@ Mirage Browser mantiene separados muchos perfiles de navegador: cada uno tiene s
 
 ## Por dónde empezar
 
-- [Instalar Mirage Browser](/docs/es/install/) en Windows, macOS o Linux, incluidas las advertencias que muestran las primeras compilaciones.
+- [Instalar Mirage Browser](/docs/es/install/) en macOS o Linux. La versión para Windows llega justo después de que empiece la beta pública.
 - [Actualizaciones y canales](/docs/updates/): cómo se actualiza la aplicación y cómo volver de la beta a la versión estable.
 
 ## Trabajar en la aplicación
 
 - [Perfiles](/docs/guides/profiles/): crear, abrir, editar y comprobar perfiles, plantillas, papelera, mover perfiles a otro ordenador y reabrirlos tras un fallo.
+- [Comprobar un perfil en tu propia página](/docs/guides/check-page/): repetir la autocomprobación en una página tuya, entender sus niveles y ver hasta dónde llegan esas comprobaciones.
 - [Proxies](/docs/es/guides/proxies/): añadir una lista, comprobar, asignar a perfiles y cambiar la IP de los proxies móviles.
-- [Pasar desde Dolphin Anty o AdsPower](/docs/guides/migration/): perfiles con proxies, cookies, carpetas y etiquetas, y una lista sincera de lo que cambia.
+- [Pasar desde otro navegador antidetect](/docs/guides/migration/): perfiles de Dolphin Anty, AdsPower, Multilogin, GoLogin y Octo Browser con proxies, cookies, carpetas y etiquetas, y una lista sincera de lo que cambia.
 - [Extensiones y cookies](/docs/guides/extensions-cookies/): una biblioteca de extensiones para todos los perfiles, importación y exportación de cookies.
 - [Sincronización en la nube](/docs/guides/cloud/): iniciar sesión, sincronización con cifrado de extremo a extremo, clave de recuperación y aprobación de dispositivos nuevos.
 - [Sincronizador](/docs/guides/synchronizer/): repetir las acciones de una ventana en muchas.
@@ -29,6 +30,10 @@ Mirage Browser mantiene separados muchos perfiles de navegador: cada uno tiene s
 - [Pasar un script desde Dolphin Anty](/docs/automation/dolphin/).
 - [Escenarios sin código](/docs/automation/scenarios/), incluido el calentamiento de perfiles, los [webhooks](/docs/automation/webhooks/), el [bot de Telegram](/docs/automation/telegram/), el [acceso a la nube para scripts](/docs/automation/cloud/) y el [ejecutor headless y Docker](/docs/automation/headless/).
 - [Referencia de la Local API](/docs/reference/local-api/): endpoints REST de la aplicación de escritorio para scripts y agentes de IA, generados a partir del documento OpenAPI. La referencia está en inglés.
+
+## Servidor propio
+
+- [Servidor propio (self-hosted)](/docs/self-hosted/): ejecuta el servidor de Mirage en tu máquina con una licencia de Mirage, haz copias de seguridad y actualízalo.
 
 ## Ayuda
 

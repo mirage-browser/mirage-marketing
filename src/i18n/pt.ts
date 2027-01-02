@@ -52,7 +52,7 @@ export const PT_STRINGS: Pick<Strings, "meta" | "nav" | "footer" | "legal"> = {
     draft: "Rascunho",
     version: "Versão",
     updated: "Atualizado",
-    draftNote: "Este documento é um rascunho e pode mudar antes do beta público.",
+    draftNote: "Este documento é um rascunho e pode mudar.",
     consentText:
       "Este site conta as visitas sem cookies. Podemos usar também o Google Analytics, que instala cookies, para ver como o site é usado?",
     consentAllow: "Permitir",
@@ -193,7 +193,7 @@ export const PT_CONTENT: Partial<ContentUi> = {
   changelogTitle: "Novidades do Mirage Browser",
   changelogDescription:
     "Um resumo mensal do que mudou no Mirage Browser: novos recursos, correções e o estado dos núcleos do navegador.",
-  changelogLead: "Um resumo por mês do que mudou no app. Os números de versão começam com o beta público.",
+  changelogLead: "Um resumo por mês do que mudou no app.",
   coreStatus: {
     title: "Núcleo do navegador",
     core: "Núcleo baseado no Firefox",
@@ -257,7 +257,7 @@ export const PT_CONTENT: Partial<ContentUi> = {
   inAppNote: "Telas da versão atual com dados de demonstração, não um mock-up.",
   updated: "Atualizado em {date}",
   cta: "Entrar na lista de espera",
-  ctaNote: "O Mirage Browser está em desenvolvimento. O alfa fechado abre primeiro para a lista de espera.",
+  ctaNote: "O Mirage Browser está em beta público para macOS e Linux.",
   packagesNote:
     "O SDK, a linha de comando e a imagem Docker do Mirage ainda não foram publicados: não estão no npm, no PyPI nem no registro de imagens. O código desta página mostra como vão funcionar.",
   checkNav: "Teste do navegador",
@@ -317,7 +317,7 @@ export const PT_DEMOS: DemoStrings = {
 /** The main pages, the roadmap and the telemetry list in Portuguese. */
 export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages"> = {
   hero: {
-    badge: "Em desenvolvimento · alfa fechado em breve",
+    badge: "Beta público · macOS e Linux",
     title: "Navegador antidetect para centenas de perfis. Chaves só com você.",
     agentQa:
       "Seu agente de IA ajuda a testar seu próprio produto. Você decide quais sites ele pode visitar e o que pode fazer, e confere o resultado em uma captura de tela.",
@@ -325,7 +325,7 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
     lead: `O Mirage Browser é um navegador antidetect para equipes e automação: perfis isolados em um núcleo baseado no Firefox, sincronização na nuvem com criptografia de ponta a ponta, um plano gratuito com ${count("pt", FREE_PROFILES, { one: "perfil", other: "perfis" })}, e API e servidor MCP para agentes de IA desde o primeiro dia.`,
     primary: "Entrar na lista de espera",
     secondary: "Ver preços",
-    note: "Primeiro macOS e Linux, Windows depois. Basta um email para se inscrever.",
+    note: "Plano gratuito sem cartão e sem prazo de teste. O Windows vem depois.",
   },
   features: {
     title: "Feito para equipes que cuidam de muitos clientes, lojas e projetos",
@@ -412,7 +412,7 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
   pricing: {
     title: "Preços",
     metaDescription: `Planos e limites do Mirage Browser: plano gratuito com ${count("pt", FREE_PROFILES, { one: "perfil", other: "perfis" })}, Pro com perfis ilimitados, Team e Agency, lugares, complementos, pagamento em cripto.`,
-    lead: `O Free cobre ${count("pt", FREE_PROFILES, { one: "perfil", other: "perfis" })} e tudo o que você precisa para trabalhar por conta própria. Você paga pela escala: mais perfis, nuvem, pessoas e navegadores em paralelo. Preços preliminares; serão fixados antes do beta público.`,
+    lead: `O Free cobre ${count("pt", FREE_PROFILES, { one: "perfil", other: "perfis" })} e tudo o que você precisa para trabalhar por conta própria. Você paga pela escala: mais perfis, nuvem, pessoas e navegadores em paralelo.`,
     perMonth: "/ mês",
     yearly: "cobrança anual",
     onRequest: "Sob consulta",
@@ -522,7 +522,7 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
       refundsText:
         "O primeiro pagamento é reembolsado em até 14 dias: no cartão de onde veio, ou em USDT menos a taxa da rede. Detalhes na",
     },
-    payStatus: "Os pagamentos abrem com o beta público. Até lá nada é cobrado.",
+    payStatus: "Por enquanto, os planos pagos são pagos em cripto. O pagamento com cartão abre depois.",
     refunds: "Política de Reembolso",
     refundsText:
       "O primeiro pagamento é reembolsado em até 14 dias, em USDT menos a taxa da rede. Detalhes na",
@@ -551,14 +551,14 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
         a: "Sim. O Mirage traz perfis do Dolphin Anty e do AdsPower com proxies, cookies, pastas e tags, e mostra antes o que muda quando o motor é diferente.",
       },
       {
-        q: "Quando posso experimentar?",
-        a: "O alfa fechado abre primeiro para quem está na lista de espera. Inscreva-se e enviaremos um convite por email.",
+        q: "Como posso experimentar?",
+        a: "Baixe o beta público para macOS ou Linux e comece com o plano gratuito. O Windows vem depois, quando a versão estiver assinada: deixe seu email e avisaremos quando estiver pronta.",
       },
     ],
   },
   waitlist: {
-    title: "Entrar na lista de espera",
-    lead: "Os convites para o alfa vão primeiro para a lista de espera. Um email de confirmação e depois só novidades do lançamento. Cancele quando quiser.",
+    title: "Esperando o Windows?",
+    lead: "Deixe seu email e avisaremos quando a versão para Windows estiver pronta. macOS e Linux já estão na página de download. Um email de confirmação e depois só novidades do lançamento. Cancele quando quiser.",
     email: "Email",
     emailPlaceholder: "voce@exemplo.com",
     useCase: "Para que você vai usar o Mirage? (opcional)",
@@ -583,12 +583,12 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
       macos: {
         name: "macOS",
         requirement: "12 ou mais recente, Apple silicon e Intel",
-        note: "Versão alfa para macOS como DMG. O link e o checksum SHA-256 vêm com o convite.",
+        note: "A versão para macOS está na página de download, como DMG com o checksum SHA-256. Deixe seu email se quiser novidades do lançamento.",
       },
       linux: {
         name: "Linux",
         requirement: "Ubuntu 22.04 ou mais recente, x64",
-        note: "Versão alfa para Linux como AppImage ou DEB. O link e o checksum SHA-256 vêm com o convite.",
+        note: "A versão para Linux está na página de download, como AppImage e DEB com checksums SHA-256. Deixe seu email se quiser novidades do lançamento.",
       },
       windows: {
         name: "Windows",
@@ -652,10 +652,10 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
       considering: "Em avaliação",
       shipped: "Lançado",
     },
-    stages: { alpha: "Alfa", beta: "Beta", v1: "1.0", later: "Depois" },
+    stages: { beta: "Beta", v1: "1.0", later: "Depois" },
     builtNote:
-      "O trabalho está concluído, mas ainda não há download público. Cada recurso estará disponível até a versão indicada na etiqueta.",
-    shippedEmpty: "Nada aqui ainda: os primeiros recursos chegam com o alfa fechado.",
+      "O trabalho está concluído, mas ainda não está nos downloads. Cada recurso estará disponível até a versão indicada na etiqueta.",
+    shippedEmpty: "Nada aqui ainda.",
     vote: "Votar",
     voted: "Votado",
     votesLabel: "votos",
@@ -680,28 +680,36 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
   },
   download: {
     betaLead:
-      "O Mirage Browser está em beta aberto. Baixe grátis para o seu sistema e confira o checksum SHA-256 antes de instalar.",
+      "O Mirage Browser está em beta público. Baixe grátis para o seu sistema e confira o checksum SHA-256 antes de instalar.",
     stableLead:
       "Baixe o Mirage Browser grátis para o seu sistema e confira o checksum SHA-256 antes de instalar.",
     version: "Versão",
     checksums: "Checksums SHA-256 de todos os arquivos",
     yours: "Seu sistema",
     platforms: { windows: "Windows", macos: "macOS", linux: "Linux (x64)", "linux-arm64": "Linux (ARM64)" },
+    installers: {
+      macArm: "Apple silicon (M1 ou mais novo)",
+      macIntel: "Mac com Intel",
+      appimage: "AppImage para qualquer Linux",
+      deb: "DEB para Ubuntu e Debian",
+      rpm: "RPM para Fedora e openSUSE",
+      exe: "Instalador",
+    },
     title: "Baixar",
     metaDescription:
-      "Mirage Browser para macOS e Linux, Windows depois: quando será possível baixar, sistemas suportados e como verificar uma versão.",
-    lead: "Ainda não há download público. O Mirage Browser está em desenvolvimento. O alfa fechado ainda não começou: ele abre para macOS e Linux, e quem está na lista de espera recebe os convites primeiro. O Windows vem quando a versão estiver assinada. Os downloads públicos abrem com o beta.",
+      "Mirage Browser para macOS e Linux, Windows depois: o que dá para obter agora, sistemas suportados e como verificar uma versão.",
+    lead: "Os instaladores não estão disponíveis agora. O Mirage Browser está em beta público para macOS e Linux; o Windows vem quando a versão estiver assinada.",
     systems: "Sistemas suportados",
     systemsList: [
-      "macOS 12 ou mais recente (Apple silicon e Intel): com o alfa fechado",
-      "Ubuntu 22.04 ou mais recente e outros Linux modernos (x64): com o alfa fechado",
+      "macOS 12 ou mais recente (Apple silicon e Intel)",
+      "Ubuntu 22.04 ou mais recente e outros Linux modernos (x64)",
       "Windows 10 e 11 (x64): depois",
     ],
     warningsTitle: "Por que seu sistema pode avisar",
     warnings: [
       {
         title: "macOS",
-        text: "As versões de lançamento serão assinadas com Developer ID e notarizadas pela Apple, então abrem normalmente. Versões alfa iniciais podem não ser assinadas: na primeira vez, clique com o botão direito no app e escolha Abrir.",
+        text: "As versões são assinadas com Developer ID e notarizadas pela Apple, então abrem normalmente. Se o macOS disser que não consegue verificar o app, não o abra: baixe de novo nesta página e confira o checksum SHA-256.",
       },
       {
         title: "Alertas de antivírus",
@@ -864,10 +872,7 @@ export const PT_LANDING_MAIN: Omit<LandingStrings, "nav" | "tour"> = {
         name: "Planos",
         value: `Free, Pro, Team, Agency. Team grátis por ${trialDays("pt")}: o teste é ativado no app`,
       },
-      {
-        name: "Status",
-        value: "Em desenvolvimento, o alfa fechado ainda não começou. Downloads públicos abrem com o beta",
-      },
+      { name: "Status", value: "Beta público para macOS e Linux" },
     ],
   },
   features: {
@@ -973,7 +978,7 @@ export const PT_LANDING_MAIN: Omit<LandingStrings, "nav" | "tour"> = {
       enterprise: "Mais do que cabe no Agency: escreva para nós",
     },
   },
-  cta: { kicker: "Alfa fechado em breve", waiting: "Já na lista de espera: {count}." },
+  cta: { kicker: "Beta público", waiting: "Já na lista de espera: {count}." },
   news: {
     title: "Novidades",
     building: "Em desenvolvimento agora",
@@ -993,7 +998,8 @@ export const PT_PAGES: WaitlistPages = {
     title: "Confirme seu e-mail",
     text: "Clique no botão para confirmar seu lugar na lista de espera.",
     button: "Confirmar",
-    confirmed: "Pronto! Você está na lista de espera. Avisaremos por e-mail quando o alfa abrir.",
+    confirmed:
+      "Pronto! Você está na lista de espera. Avisaremos por e-mail quando a versão para Windows estiver pronta.",
     already: "Este endereço já foi confirmado.",
     expired: "Este link expirou. Inscreva-se de novo para receber outro.",
     invalid: "Este link é inválido. Inscreva-se de novo para receber outro.",

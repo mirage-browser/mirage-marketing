@@ -7,7 +7,7 @@ Mirage Browser keeps many browser profiles apart: each one has its own fingerpri
 
 ## Start here
 
-- [Install Mirage Browser](/docs/install/) on Windows, macOS or Linux, including the warnings early builds show.
+- [Install Mirage Browser](/docs/install/) on macOS or Linux. Windows follows right after the public beta starts.
 - [Updates and channels](/docs/updates/): how the app updates itself and how to go back from beta to stable.
 
 ## Work in the app

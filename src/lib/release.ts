@@ -17,6 +17,8 @@ export const PLATFORMS = [
 ] as const;
 export type PlatformId = (typeof PLATFORMS)[number]["id"];
 
+export type InstallerKind = "macArm" | "macIntel" | "appimage" | "deb" | "rpm" | "exe";
+
 export interface Installer {
   name: string;
   url: string;
@@ -37,6 +39,18 @@ const INSTALLER = /\.(exe|dmg|AppImage|deb|rpm|tar\.gz)$/;
 export function feedVersion(yml: string): string | null {
   const m = /^version:\s*["']?([0-9A-Za-z.+-]+)["']?\s*$/m.exec(yml);
   return m?.[1] ?? null;
+}
+
+/**
+ * What a person picks by: the processor of the Mac or the package format. Null for a file this list does
+ * not know, which the page then shows by its name alone.
+ */
+export function installerKind(name: string): InstallerKind | null {
+  const mac = /[-_](arm64|x64|universal)\.dmg$/.exec(name)?.[1];
+  if (mac === "arm64") return "macArm";
+  if (mac === "x64") return "macIntel";
+  const ext = /\.(AppImage|deb|rpm|exe)$/.exec(name)?.[1];
+  return ext ? (ext.toLowerCase() as InstallerKind) : null;
 }
 
 /** Installers listed in a SHA256SUMS file, with their absolute URLs next to it. */

@@ -5,6 +5,10 @@ description: "Several headless runners on your own servers: one runner per node,
 
 This page is for running more than one [headless runner](/docs/automation/headless/): a farm of Linux servers that start Mirage profiles for your scripts. The steps here are checked by a script in the Mirage repository (the farm runbook test): two nodes on clean containers behind Caddy with TLS, scoped keys and refusals, Playwright through TLS, a backup restored into a new volume and an update node by node.
 
+:::note
+The image of the headless runner is not published yet: see [Headless runner](/docs/automation/headless/).
+:::
+
 ## How a farm is built
 
 - **One runner per node.** A node is a server or a VM with Docker. It runs one runner container, with one data volume and one device key of its own.
@@ -92,7 +96,7 @@ From a script's machine the node now answers on `https://node1.example.com` with
 ## Watch the nodes
 
 - Docker checks the runner every 15 seconds (`HEALTHCHECK`); `docker compose ps` shows `healthy` or `unhealthy`, and a monitoring agent that reads Docker health (Uptime Kuma, Netdata, Prometheus with cAdvisor) can alert on it.
-- `docker compose exec -T mirage mirage-headless status --json` gives the state for monitoring: alert when `localApi.port` is `null`, `vault` is not `ready` on a signed-in runner, `sync.error` is not `null`, or `launches.failed` and `launches.crashed` grow. `profiles.runningCloud` is the number of cloud leases the node holds. It never contains profile names, pages, proxies or keys, so it is safe to ship to a monitoring service.
+- `docker compose exec -T mirage mirage-headless status --json` gives the state for monitoring: alert when `localApi.port` is `null`, `vault` is not `ready` on a signed-in runner, `sync.error` is not `null`, or `launches.failed` and `launches.crashed` grow. `profiles.runningCloud` is the number of cloud leases the node holds. With a [self-hosted server](/docs/self-hosted/), `licence` holds the state and the dates of its licence. The status never contains profile names, pages, proxies or keys, so it is safe to ship to a monitoring service.
 - `docker stats` shows memory and processes against the limits. A container that ran out of memory shows `OOMKilled` in `docker inspect`; raise its limit.
 - `df` on the Docker disk: the data volume grows with the profiles' browser data.
 

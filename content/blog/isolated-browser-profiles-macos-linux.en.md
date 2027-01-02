@@ -26,7 +26,7 @@ Linux workflows split between interactive desktop workstations and headless serv
 | Target environment | Preferred format | Key behavior |
 |---|---|---|
 | Ubuntu 22.04+, Debian 12+ desktop | `.deb` package | Keeps the browser sandbox active, including on Ubuntu 24.04+ |
-| Fedora 40+, RHEL 9+ desktop | `.rpm` package | Integrates with system package signing and updates |
+| Fedora 40+, RHEL 9+ desktop | `.rpm` package | Installs through the system package manager; to update, install the new package over the old one |
 | Portable Linux desktop | `AppImage` or `.tar.gz` | Needs no install; AppImage requires FUSE or `--appimage-extract-and-run` |
 | Headless `x64` server or CI | Headless Docker runner | Exposes the Local API without a desktop environment |
 
@@ -34,16 +34,16 @@ AppImage builds mount themselves via FUSE at startup. Inside containers or minim
 
 ## How should you verify downloads and handle Gatekeeper or antivirus alerts?
 
-Antidetect browsers modify how the browser reports itself, which can trigger heuristic warnings in endpoint scanners, while early alpha builds may not yet carry full platform signing. Before opening any installer or disk image:
+Antidetect browsers modify how the browser reports itself, which can trigger heuristic warnings in endpoint scanners, so check the file before you trust the warning or dismiss it. Before opening any installer or disk image:
 
-1. Download builds only from the official [download page](/download/) or verified invitation links.
+1. Download builds only from the official [download page](/download/).
 2. Check the SHA-256 hash against the checksum published with that release:
 
 ```sh
 shasum -a 256 mirage-browser-build.dmg
 ```
 
-On macOS, signed and notarized release builds pass Gatekeeper checks automatically. For early unsigned alpha builds, macOS pauses on first launch: open **System Settings → Privacy & Security** and choose **Open Anyway**, or inspect the quarantine attribute only after confirming the SHA-256 checksum matches.
+On macOS, signed and notarized release builds pass Gatekeeper checks automatically. If macOS stops the first launch, do not override it: download the file again and compare its SHA-256 checksum.
 
 ## Should profile OS fingerprints match your macOS or Linux host?
 

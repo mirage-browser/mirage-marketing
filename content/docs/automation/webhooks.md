@@ -5,7 +5,7 @@ description: Send profile, agent and scenario events from Mirage to n8n, Make, Z
 
 A webhook is an address Mirage calls when something happens: a profile started, its proxy failed, an agent waits for your approval, a scenario finished. Point it at n8n, Make, Zapier or your own server to post to a chat, update a table or start the next step.
 
-The webhooks on the **This computer** tab are sent by the app on your computer. They carry what you see in Mirage: profile names, folders and tags. They go out while the app is open. On a [headless runner](/docs/automation/headless/#webhooks) the `mirage-headless webhooks` command sets up the same webhooks. Team webhooks are sent by the Mirage server, even when every app is closed; see [Team webhooks](#team-webhooks).
+The webhooks on the **This computer** tab are sent by the app on your computer. They carry what you see in Mirage: profile names, folders and tags. They go out while the app is open. On a [headless runner](/docs/automation/headless/#webhooks) the `mirage-headless webhooks` command sets up the same webhooks; its image is not published yet. Team webhooks are sent by the Mirage server, even when every app is closed; see [Team webhooks](#team-webhooks).
 
 ## Add a webhook
 
@@ -88,7 +88,8 @@ The server calls `https://` addresses on the internet only: it refuses private n
 | `member.joined` | A member joined the team | `userId`, `role`, `invitationId` |
 | `member.removed` | A member was removed or left | `userId`, `left` |
 | `member.role_changed` | A member's role changed | `userId`, `role`, `customRoleId` |
+| `member.sso_revoked` | A member lost access because their [company sign-in](/docs/guides/teams/#company-sign-in) ended | `userId`, `cause` |
 | `lease.acquired`, `lease.released` | A profile was taken on a device or released | `profileId`, `epoch` |
 | `lease.expired`, `lease.broken` | A hold on a profile expired or was broken | `profileId`, `epoch` |
 
-`actor` is `{ "userId", "deviceId" }` of whoever made the change, or nulls when the server did. Team events have `"source": "server"` and an `id` like `ev_<number>`. The signature and headers are the same as for this computer's webhooks. When the receiver does not answer with 2xx, the server tries again after 30 seconds, 2 minutes, 10 minutes and so on; the last retry comes about 24 hours after the first attempt.
+`actor` is `{ "userId", "deviceId" }` of whoever made the change, or nulls when the server did. Team events have `"source": "server"` and an `id` like `ev_<number>`. The signature and headers are the same as for this computer's webhooks. When the receiver does not answer with 2xx, the server tries again after 30 seconds, 2 minutes, 10 minutes and so on; the last retry comes about 24 hours after the first attempt. The server keeps finished deliveries for 30 days.

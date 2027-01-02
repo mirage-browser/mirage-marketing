@@ -22,7 +22,7 @@ Team webhooks, sent by the Mirage server even when every app is closed, add memb
 
 ## How do I add one?
 
-1. Open **Automation › Webhooks** and choose **Add webhook**.
+1. Open **Automation › Integrations**, find **Webhooks** and choose **Add webhook**.
 2. Paste the address: a Webhook node in n8n, a Custom webhook in Make, Catch Hook in Zapier, or your server. `http://localhost:5678/webhook/…` for n8n on the same machine works too.
 3. Choose the events and copy the secret. It is shown once.
 4. Press **Send a test** and look at **Recent deliveries**.

@@ -3,7 +3,7 @@ slug: "free-antidetect-browsers"
 title: "Which antidetect browsers have a free plan?"
 seoTitle: "Free antidetect browsers: what each free plan includes"
 description: "Nine free plans compared: profiles, API access and the limit you meet first. Read on the vendors' own pages on 26 December 2026, with a link to each."
-answer: "On 26 December 2026, AdsPower, Dolphin Anty, Donut Browser, GoLogin, Incogniton, Kameleo, MoreLogin, Multilogin and Nstbrowser offer a free plan. Six of these nine settle at two to five profiles. Mirage plans one but is not out yet. The profile count is rarely the limit you meet first: check the API, monthly creations, usage time and deletion rules."
+answer: "On 26 December 2026, AdsPower, Dolphin Anty, Donut Browser, GoLogin, Incogniton, Kameleo, MoreLogin, Multilogin and Nstbrowser offer a free plan. Six of these nine settle at two to five profiles. Mirage, in public beta, has one too. The profile count is rarely the limit you meet first: check the API, monthly creations, usage time and deletion rules."
 updated: "2026-12-26"
 published: "2026-12-26"
 tags: ["choosing", "basics"]
@@ -12,7 +12,7 @@ author: "Mirage Browser"
 
 ## Which antidetect browsers have a free plan?
 
-We make Mirage, so read this as a vendor's list and check the linked pages. Everything about the others comes from their own pricing or help pages, read on 26 December 2026. The order is alphabetical. Ours stands last and is only planned: Mirage is not out yet.
+We make Mirage, so read this as a vendor's list and check the linked pages. Everything about the others comes from their own pricing or help pages, read on 26 December 2026. The order is alphabetical. Ours stands last: Mirage is in public beta.
 
 | Browser | Free profiles | API on the free plan | What to know first |
 |---|---|---|---|
@@ -25,7 +25,7 @@ We make Mirage, so read this as a vendor's list and check the linked pages. Ever
 | MoreLogin | 2 | Yes | 2 users |
 | Multilogin | 5, all in the cloud | No | Profiles are deleted after 7 days in a row without a launch |
 | Nstbrowser | 500 | Yes | 30 launches a day, each one after that is billed |
-| Mirage | {free.profiles#}, {free.cloudProfiles#} of them in the cloud | Planned, with an MCP server | Not out yet: in development, the closed alpha has not started |
+| Mirage | {free.profiles#}, {free.cloudProfiles#} of them in the cloud | Yes, with an MCP server | Public beta for macOS and Linux, no Windows build yet |
 
 Octo Browser lists no free plan on its pricing page.
 
@@ -62,11 +62,11 @@ One shared login is a poor way around that. You cannot tell who did what, and re
 
 Start with two profiles you can afford to lose, and move the rest after a couple of weeks.
 
-## What will the free plan of Mirage include?
+## What does the free plan of Mirage include?
 
-The free plan will have {free.profiles}, {free.cloudProfiles#} of them in the cloud, and {free.members}, with the local API and the MCP server. Cloud profiles are [end-to-end encrypted](/features/cloud-sync/), so we cannot read them. The core is based on Firefox.
+The free plan has {free.profiles}, {free.cloudProfiles#} of them in the cloud, and {free.members}, with the local API and the MCP server. Cloud profiles are [end-to-end encrypted](/features/cloud-sync/), so we cannot read them. The core is based on Firefox.
 
-Now the limits. Mirage is still in development: the closed alpha has not started yet, and there is nothing to download. New profiles will be capped each month here too, and the API will run up to {free.apiBrowsers} at once. If you need a browser today, choose another one from the table. If you can wait, join the waitlist from the [download page](/download/). All plans are on the [pricing page](/pricing/).
+Now the limits. Mirage is in public beta for macOS and Linux, and there is no Windows build yet. New profiles are capped each month here too, and the API runs up to {free.apiBrowsers} at once. If you work on Windows, choose another one from the table. For macOS and Linux, the installers are on the [download page](/download/). All plans are on the [pricing page](/pricing/).
 
 ## Is free enough, or should I pay?
 

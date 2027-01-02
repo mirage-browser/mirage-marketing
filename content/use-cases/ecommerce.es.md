@@ -37,4 +37,4 @@ Depende de dónde vendas. Gestionar tus propias tiendas en tus propios dominios 
 
 ## ¿Cómo empiezo?
 
-El plan gratuito tiene {free.profiles}, {free.cloudProfiles#} de ellos en la nube, suficiente para unas pocas tiendas. Mirage sigue en desarrollo: la alfa cerrada aún no ha empezado. Consulta los [precios](/pricing/).
+El plan gratuito tiene {free.profiles}, {free.cloudProfiles#} de ellos en la nube, suficiente para unas pocas tiendas. Mirage está en beta pública para macOS y Linux. Consulta los [precios](/pricing/).

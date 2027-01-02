@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { feedVersion, loadReleases, parseSums } from "../src/lib/release.js";
+import { feedVersion, installerKind, loadReleases, parseSums } from "../src/lib/release.js";
 
 const A = "a".repeat(64);
 const B = "b".repeat(64);
@@ -73,6 +73,20 @@ describe("release feed", () => {
     );
     const down = () => Promise.resolve({ ok: false, status: 503, text: () => Promise.resolve("") });
     await expect(loadReleases(BASE, "beta", down)).rejects.toThrow("503");
+  });
+});
+
+describe("installerKind", () => {
+  it.each([
+    ["Mirage Browser-0.1.0-beta.3-mac-arm64.dmg", "macArm"],
+    ["Mirage Browser-0.1.0-beta.3-mac-x64.dmg", "macIntel"],
+    ["Mirage Browser-0.1.0-beta.3-linux-x86_64.AppImage", "appimage"],
+    ["mirage-browser_0.1.0-beta.3_amd64.deb", "deb"],
+    ["mirage-browser-0.1.0-beta.3.x86_64.rpm", "rpm"],
+    ["Mirage Browser-0.1.0-beta.3-win-x64.exe", "exe"],
+    ["Mirage Browser-0.1.0-beta.3-linux-x64.tar.gz", null],
+  ])("names %s by what a person picks", (file, kind) => {
+    expect(installerKind(file)).toBe(kind);
   });
 });
 

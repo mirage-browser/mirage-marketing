@@ -53,6 +53,11 @@ At an OpenAI-compatible service, type another name in **Model** and press **Use 
 
 **Limit per request** sets how many tokens one request may use, input and output together: 300,000 by default. The request stops when it has used them and says so; whatever it did up to then stays done. Page pictures cost the most, so a long task on many pages needs a higher limit. The window shows the tokens a request took under its steps.
 
+Two more limits stop a request the same way:
+
+- **Money per request**: $5 by default, estimated at Anthropic's prices. A service whose price Mirage does not know is not counted, so there only the other limits hold.
+- **Time per request**: 30 minutes by default. The time you take to answer the assistant does not count.
+
 **Show pages to the assistant as pictures** is off at first. Off, the assistant reads pages by their structure and data: it is cheaper, and no picture of a page leaves your computer. Tick it when a task needs to see the page, for example a chart or a picture without text.
 
 ## Give the assistant a profile
@@ -99,4 +104,5 @@ Requests follow one another as one conversation: a next request can say "now clo
 | A step is marked "Refused" with a text about the policy | Assign the profile a policy, or allow the site and the action in it |
 | The request took too many steps | Split the task and ask for the first part |
 | The request used the token limit set for one request | Raise **Limit per request** or ask for a smaller part of the task |
+| The request reached its spending limit, or its time limit | Raise **Money per request** or **Time per request**, or ask for a smaller part of the task |
 | The model declined this request | Rephrase the request. The model does not do what it considers harmful |

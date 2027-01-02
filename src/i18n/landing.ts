@@ -116,10 +116,7 @@ const en = {
         name: "Plans",
         value: `Free, Pro, Team, Agency. Team free for ${trialDays("en")}: you turn it on in the app`,
       },
-      {
-        name: "Status",
-        value: "In development, the closed alpha has not started yet. Public downloads open with the beta",
-      },
+      { name: "Status", value: "Public beta for macOS and Linux" },
     ],
   },
   features: {
@@ -226,7 +223,7 @@ const en = {
     },
   },
   cta: {
-    kicker: "Closed alpha soon",
+    kicker: "Public beta",
     waiting: "Already on the waitlist: {count}.",
   },
   news: {
@@ -348,10 +345,7 @@ const ru: LandingStrings = {
         name: "Тарифы",
         value: `Free, Pro, Team, Agency. Team бесплатно на ${trialDays("ru")}: проба включается в приложении`,
       },
-      {
-        name: "Статус",
-        value: "В разработке, закрытая альфа ещё не началась. Публичные загрузки откроются с бетой",
-      },
+      { name: "Статус", value: "Открытая бета для macOS и Linux" },
     ],
   },
   features: {
@@ -452,7 +446,7 @@ const ru: LandingStrings = {
     },
   },
   cta: {
-    kicker: "Скоро закрытая альфа",
+    kicker: "Открытая бета",
     waiting: "Уже в листе ожидания: {count}.",
   },
   news: {

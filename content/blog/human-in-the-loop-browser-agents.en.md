@@ -60,7 +60,7 @@ Approval fatigue happens when every minor step pops up a dialog: humans switch t
 
 ## How do Telegram alerts and the journal close the loop?
 
-You do not have to stare at the desktop window while an agent works. Connect a [Telegram bot](/features/telegram-bot/) to receive waiting-step alerts on your phone: every alert includes a **Decline** button, and turning on **Allow agent steps from Telegram** adds **Allow once** (requiring site and profile names in messages so you can verify what you approve). Payments, credential changes and access grants can never be approved from Telegram—for those, you must open Mirage itself.
+You do not have to stare at the desktop window while an agent works. Connect a [Telegram bot](/features/telegram-bot/) to receive waiting-step alerts on your phone: every alert includes a **Decline** button, and turning on **Allow agent steps from Telegram** adds **Allow once** (requiring site and profile names in messages so you can verify what you approve). Payments, credential changes, access grants and other steps confirmed one by one can never be approved from Telegram—for those, you must open Mirage itself.
 
 **Agents › Journal** lists the tools your agent used and the decision on each call, including blocked steps. To review what appeared on screen, turn on [session recording](/features/session-recordings/) for the test profile before you start. See [AI agents and MCP](/features/ai-agents-mcp/) for setup instructions.
 

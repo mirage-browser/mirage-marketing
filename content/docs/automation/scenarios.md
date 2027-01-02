@@ -36,7 +36,7 @@ A new profile has no history and no cookies, and sites treat it with more suspic
 
 In **Warm up profiles**, pick a **Set of sites** by niche (news, shopping, tech, Europe, Ukraine and others) or type **My list**, one site per line; editing the list makes it your own. Set how long to stay on a site (a random time between the two numbers), **Links per site** and **Accept cookie banners**. The dialog shows how long one run takes on a profile. **Create and choose profiles** saves the scenario and opens the **Run** dialog: tick the profiles, how many at a time, and a schedule if the warm-up should repeat, say, every day.
 
-Links that sign out, unsubscribe or delete something, open a new tab or download a file are never followed. A site that fails to open is skipped, and the run goes on with the next one. The scenario is an ordinary one: open it with the pencil to change sites or timing. Its main step is `browse`, which works in any scenario too.
+Links that sign out, unsubscribe or delete something, open a new tab or download a file are never followed. A site that fails to open is skipped, and the run goes on with the next one. When none of the sites opened, the run ends as failed: check the profile's proxy and connection. The scenario is an ordinary one: open it with the pencil to change sites or timing. Its main step is `browse`, which works in any scenario too.
 
 ## The file
 
@@ -102,7 +102,7 @@ take the first match, and every run logs a warning. Make their targets unique, t
 | `waitUrl` `contains` | Waits until the address contains this text. Right after a `click` or `press` that sends a form, it waits for the new page, even when the old address already contained the text (a second search) |
 | `extract` `target` `into` `attribute?` `all?` | Puts an element's text (or attribute, or every match as a list) into a variable |
 | `set` `name` `value` | Sets a variable |
-| `http` `method` `url` `headers?` `body?` `into?` `direct?` | Sends a request from the app, not the page, through the profile's proxy. A JSON reply becomes an object or list. `direct: true` sends it from this device's real IP instead |
+| `http` `method?` `url` `headers?` `body?` `into?` `direct?` | Sends a request from the app, not the page, through the profile's proxy. A JSON reply becomes an object or list. `direct: true` sends it from this device's real IP instead |
 | `log` `message` | Writes a line to the log |
 | `stop` `failed?` `message?` | Ends the run here |
 | `if` `when` `then` `else?` | Runs steps if a condition holds |
@@ -217,15 +217,68 @@ A difference shows where the runs parted, not why. Comparing reads the history o
 Before a run starts, Mirage reads the robots.txt of every site the scenario opens, through the profile's own route, and keeps it on your computer for up to 24 hours. Nothing about the sites you visit goes to the Mirage server. We show the site's machine-readable rules; this is not a legal assessment.
 
 - A run you start from the app with **Run** stops first if a site's rules warn about it: the **Site rules for this run** window lists each rule with its step and robots.txt line, and **Run anyway** goes on.
-- A schedule or a run on several profiles has nobody to ask, so a site's rules stop it; the reason is in the run's log and in the agent journal.
-- Acting on ticket sellers' pages is never automated, and on banks' and payment pages a person takes the actions.
+- A schedule or a run on several profiles has nobody to ask, so a site's rules stop it; the reason is in the run's log and in the agent journal. Under **Runs on several profiles** each refused profile shows its reason, and **Site rules for this run** next to it lets you mark a site as yours. The permission starts nothing by itself: run the scenario again.
+- An address the scenario only learns as it runs, such as a link read from a page or from an API reply, is checked right before the step opens or calls it. A schedule or a run on several profiles fails at that step without opening the site. A run you started yourself goes on, with a warning in its log, because it can't stop to ask you; if your team blocks such sites, the step fails there too. An `http` step to a local address found this way fails in every run. If a site doesn't serve its robots.txt right now, that counts as such a warning too. If the check itself breaks, the step fails in every run.
+- Acting on ticket sellers' pages is never automated, and on banks' and payment pages a person takes the actions. Mirage checks the page right before each click, text or choice, so this holds for a page a click led to as well: a step on a ticket seller's page fails in every run. On a bank's page it fails in a schedule or a run on several profiles, and a run you started goes on with a warning in its log.
+- More than 100 addresses of one site in a run counts as collecting data in bulk. A run you start warns you about it. A schedule or a run on several profiles stops at the 101st address, also when the scenario learns the addresses as it runs. Pages it extracts data from count the same way, on their own, so a list read page by page behind a **Next** button stops at the 101st page. If the site is yours, add a permission for it.
 
 If the site is yours, or its owner agreed, choose **This is my site…** in that window, or **Add permission** under **Site permissions** on the **Scenarios** tab. Name the site, tick **Include subdomains** if they are yours too, and say why you may automate it. A permission lasts 90 days: **Extend for 90 days** renews it. Every permission you add, extend or remove goes to the agent journal.
+
+## From a script or a server
+
+Your own program can do the same over the [Local API](/docs/reference/local-api/): save scenarios, run them on one profile or many, keep schedules and read the results. A [server runner](/docs/automation/headless/) has no window, so this is the way to use scenarios there; it runs its schedules by itself, also after a restart. The [SDKs](/docs/automation/sdk/#scenarios) have methods for all of it.
+
+Give the key the permissions it needs under **Scenarios** (**Automation → API and keys**, kind *Scripts and SDK*). Keys made before this keep the permissions they had.
+
+- *See scenarios, schedules and runs* (`scenarios:read`): results and logs, scenarios with their steps and tables.
+- *Create, edit and delete scenarios and schedules* (`scenarios:write`). Saving a schedule needs `scenarios:run` too, and so does replacing a scenario that an enabled schedule uses.
+- *Run and stop scenarios* (`scenarios:run`).
+
+What differs from the app:
+
+- **Nobody is asked.** Where the app would show **Site rules for this run**, the API refuses the run. Calling run again and again counts as a schedule that often.
+- **No local network.** A scenario saved or started over the API never reaches private addresses, whatever the setting for files and packs says. A scenario of yours that a script replaces loses this access in the app too.
+- **Secrets stay in.** The API never returns the value of a variable marked secret, only its name in `secretsSet`. Saving a scenario back without the value keeps it; taking the mark off erases it. The table, the text of steps and `http` headers come back as they are, so do not keep passwords there. A key that may both change and run scenarios can send a secret out with a scenario of its own: give such a key only to a program you trust with the secret. A key that may only run them cannot do it by filling in a variable: when a variable decides which site the scenario opens and the scenario keeps secret values, giving it a value takes `scenarios:write` too.
+- **Agent profiles are closed.** A profile with an agent policy does not run scenarios over the API.
+- **Limited keys stay limited.** A key for some profiles runs scenarios on them only and sees only their runs. It cannot read the steps of a scenario or change scenarios and schedules. Of a run it gets the outcome, the place of the step that failed and what `extract` steps read on the pages, without the log and the other variables.
+- **A change can name the version you read.** Send the `revision` of a scenario or a schedule back as `expectedRevision`: when somebody changed it since, the answer is 409 with reason `revision_changed` and nothing changes. A scenario that runs now or belongs to an enabled schedule is not changed then either (`scenario_in_use`): stop the run or pause the schedule first. Without `expectedRevision` the change is made over whatever is there.
+- **A schedule outlives its key.** Revoking the key does not turn off the schedules it saved: delete them, or switch them off under **Schedules**. Those of a [supervised key](#a-key-under-supervision) turn off with it.
+- Keys of AI agents cannot use scenarios.
+
+### A key under supervision
+
+A program that decides what may run, and must be able to stop it, needs more than a key: between its decision and the first step stand a queue or a schedule, and the program itself may be gone by then. For this, tick **Under supervision** when you create the key. Mirage then checks every start itself:
+
+- **A permit is open.** The program opens it for 30 seconds to 15 minutes and extends it while it watches. It is kept in memory only: closing it, letting it run out, revoking the key, turning the Local API off or restarting Mirage ends it.
+- **Exactly what was approved.** Each run and schedule names the `revision` of the scenario and of every profile in `approved`. When one of them changed since, nothing starts. Any edit of a profile counts, a note too.
+- **Checked twice.** Before the browser opens, and again right before the first step.
+
+When the permit ends, a running scenario stops after its current step, and a run on several profiles goes no further, even if the permit opens again. A schedule without a permit skips its time, says why, and goes on with the next one; missed times are not made up for. When the scenario or a profile changed, or the key was revoked, the schedule turns off until the program saves it with a new approval.
+
+Such a key only reads pages. Its scenarios open addresses and tabs, scroll, wait, extract, log and branch. Clicks, typing, keys, choices, pointing at things and `http` steps are refused before a browser opens, and so is `browse` with links or cookie banners. The key cannot start a profile for Playwright and is not for AI agents. It cannot be turned into an ordinary key later.
+
+Opening an address is itself a request to the site: supervision does not stop a site that changes something from that alone. The [site rules](#site-rules) apply as always.
+
+An older Mirage does not know these keys and does not run their schedules. Look for `supervised-scenarios` in `features` of `GET /v1/`. The [SDKs](/docs/automation/sdk/#a-permit-for-a-supervised-key) have methods for the permit.
+
+### Install from the catalog
+
+A program can also install the signed packs of [Mirage's catalog](#scenario-packs). It needs `scenarios:write` and a key that is not limited to some profiles. An installed pack is an ordinary scenario: fill its variables in by saving it back, then run it.
+
+- **Only what Mirage signed.** The API installs from the catalog and nowhere else. A pack from a file or from your team is installed in the app; steps of your own go in as an ordinary scenario.
+- **An update is seen first.** A preview shows the steps, sites, actions and variables that change. It lasts 10 minutes and the update does exactly what it showed: when the pack, the scenario or your values changed in between, the update is refused and you ask for a new preview.
+- **Your values stay.** The variables you filled in carry over, and so does the table when its columns are the same. A variable that stops being secret loses its value, so it does not come out.
+- **One step back.** Mirage keeps the copy from before the update. Going back brings back its steps, with the values you have now. Edits to the steps are lost only when the request says so.
+- **Withdrawn versions stop.** Mirage asks its server for the list of withdrawn versions when it starts and once a day. A withdrawn version does not install, does not run and does not come back.
+- **No connection:** installing and updating are refused. What is installed goes on working.
+- **No local network.** A scenario installed or updated over the API does not reach private addresses, in the app too.
+
+Installs, updates and rollbacks over the API are in **Pack history** with the others.
 
 ## Limits
 
 - A run takes at most 100,000 steps, counting every pass of a loop.
-- `http` only goes to `http://` and `https://` addresses and reads at most 5 MB of a reply. It leaves the way the profile's browser does: through its proxy, and not at all while the proxy is down. It shares the profile's cookies for the address. A step with `direct: true` goes from this device's own IP and sends no cookies: use it only for your own services, such as a webhook on your network. No `http` step goes to this computer (`localhost`, `127.0.0.1`, `[::1]`) or to link-local addresses such as `169.254.169.254`, and every redirect is checked the same way: a page cannot use a scenario to reach the services on your computer. Your own scenarios may call addresses on your local network. A scenario from a file or a pack may not: its requests to private addresses (`192.168.x.x`, `10.x.x.x`, `172.16–31.x.x`, `fd00::/8`) and `.local` names fail, including after a redirect and when a name resolves to such an address only at connection time. To let them through, turn on **Scenarios from files and packs may reach the local network** under the scenario list.
+- `http` only goes to `http://` and `https://` addresses and reads at most 5 MB of a reply. It leaves the way the profile's browser does: through its proxy, and not at all while the proxy is down. It shares the profile's cookies for the address. A step with `direct: true` goes from this device's own IP and sends no cookies: use it only for your own services, such as a webhook on your network. No `http` step goes to this computer (`localhost`, `127.0.0.1`, `[::1]`) or to link-local addresses such as `169.254.169.254`, and every redirect is checked the same way: a page cannot use a scenario to reach the services on your computer. Your own scenarios may call addresses on your local network from a step with `direct: true`, if the scenario itself names the host, in the address, a variable, a table row or a repeat's number: a host read from a page, a reply or a redirect to another host is refused, also when its public name points to an address on your network. A scenario from a file or a pack may not: its requests to private addresses (`192.168.x.x`, `10.x.x.x`, `172.16–31.x.x`, `fd00::/8`) and `.local` names fail, including after a redirect and when a name resolves to such an address only at connection time. To let them through, turn on **Scenarios from files and packs may reach the local network** under the scenario list.
 - A scenario never solves captchas or clicks through anti-bot checks. When a step that clicks, types or scrolls meets a page that shows one (reCAPTCHA, hCaptcha, Cloudflare Turnstile and the like), the run waits and says so in the log: pass the check yourself in the profile window, and the scenario goes on. A checkbox widget inside a form holds only the step that sends the form (a click or a key press): the scenario types into the fields first, and goes on once the box is ticked. If nobody passes a check in 5 minutes, the step fails, and later steps of the run do not wait for that check again. Invisible widgets that ask nothing do not stop a run.
 - The log keeps the first 100 and the last 300 lines of a run; the app keeps the last 200 runs, encrypted on this device, for 30 days unless **Keep** above **Recent runs** says otherwise. **Clear history** deletes them together with their key.
 - A scenario has at most 1,000 steps at each level and the app keeps up to 500 scenarios.

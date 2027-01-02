@@ -44,7 +44,7 @@ secrets:
     file: ./device.key
 ```
 
-No executor headless do Mirage, que chega com o beta público, a chave do dispositivo protege as senhas de proxy e as gravações no volume. Se a chave se perder, esses dados não podem ser abertos, então guarde uma cópia fora do servidor. Troque `vX.Y.Z` pela versão que você quer executar: não existe a tag `latest`. `MIRAGE_ACCEPT_AUP` indica a versão da [Política de uso aceitável](/legal/aup/) que você leu; sem ela os perfis não iniciam.
+No executor headless do Mirage, a chave do dispositivo protege as senhas de proxy e as gravações no volume. Se a chave se perder, esses dados não podem ser abertos, então guarde uma cópia fora do servidor. Troque `vX.Y.Z` pela versão que você quer executar: não existe a tag `latest`. `MIRAGE_ACCEPT_AUP` indica a versão da [Política de uso aceitável](/legal/aup/) que você leu; sem ela os perfis não iniciam.
 
 ## Quem pode acessar a porta de controle?
 

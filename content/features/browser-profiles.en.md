@@ -23,7 +23,7 @@ Nothing is shared between two profiles unless you copy it yourself.
 ## How do I create profiles?
 
 - **Quick profile**: one click, this computer's OS, no proxy.
-- **New profile**: the full form with name, OS, proxy, folder and tags.
+- **Create profile**: a form with name, browser, OS and proxy. Folder, tags and the rest are set afterwards.
 - **One-time profile**: opens at once and is deleted with all its data when you close it. Good for a quick look at a site.
 - **Create several…**: many profiles at once. Name them by pattern, `Shop-{n:3}` gives `Shop-001`, `Shop-002` and so on, or make one profile per row of a CSV, TXT or XLSX file with columns for name, proxy, cookies, tags and notes.
 

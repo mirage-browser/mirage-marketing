@@ -12,7 +12,7 @@ import { distRoot, serveDist } from "./static-server.mjs";
 
 const BUDGET = { lcp: 1800, tbt: 60, cls: 0.01 };
 const RUNS = 3;
-/** One page per template; a missing page is reported and skipped. */
+/** One page per template; a missing page fails the run. */
 const TEMPLATES = [
   { name: "home", path: "/" },
   { name: "home ru", path: "/ru/" },
@@ -59,7 +59,7 @@ const rows = [];
 for (const template of TEMPLATES) {
   const file = join(distRoot, template.path, "index.html");
   if (!existsSync(file)) {
-    rows.push(`${template.name.padEnd(14)} ${template.path.padEnd(14)} skipped: no such page yet`);
+    failures.push(`${template.path}: no such page in dist, so its speed is not known`);
     continue;
   }
   const runs = [];

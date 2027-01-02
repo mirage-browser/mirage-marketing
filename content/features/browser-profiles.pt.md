@@ -23,7 +23,7 @@ Nada é compartilhado entre dois perfis, a menos que você mesmo copie.
 ## Como criar perfis?
 
 - **Perfil rápido**: um clique, o SO deste computador, sem proxy.
-- **Novo perfil**: o formulário completo com nome, SO, proxy, pasta e tags.
+- **Criar perfil**: um formulário com nome, navegador, SO e proxy. Pasta, tags e o resto são definidos depois.
 - **Perfil descartável**: abre na hora e é apagado com todos os dados quando você fecha. Bom para dar uma olhada rápida num site.
 - **Criar vários…**: muitos perfis de uma vez. Nomeie por padrão, `Shop-{n:3}` gera `Shop-001`, `Shop-002` e assim por diante, ou crie um perfil por linha de um arquivo CSV, TXT ou XLSX com colunas de nome, proxy, cookies, tags e notas.
 

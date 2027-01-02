@@ -21,7 +21,7 @@ demo: "none"
 
 ## How do I pick a core for a profile?
 
-1. Open **New profile**, a template or **Create several…**.
+1. Open **Create profile**, a template or **Create several…**.
 2. Choose Firefox or Chrome in the **Browser** field. Without a choice the profile is Firefox, or follows its template.
 3. The first Chrome profile downloads the Chrome core in the background. The footer and **Settings › Updates and core** show the progress.
 

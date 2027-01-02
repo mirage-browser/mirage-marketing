@@ -62,7 +62,7 @@ Alguns clientes ou executores próprios de agentes não conseguem iniciar um pro
 | `--mcp` stdio | O cliente inicia o Mirage (`args: ["--mcp"]`) | A chave fica na pasta de dados do Mirage | O cliente abre o Mirage se estiver fechado |
 | Streamable HTTP | O cliente envia JSON-RPC por POST para `http://127.0.0.1:<port>/mcp` | Cabeçalho `Authorization: Bearer <key>` | Você inicia o Mirage e liga a Local API |
 
-Para streamable HTTP, crie uma chave com escopo para *Agente de IA (MCP)* em **Automação › Chaves de API**, e copie o endereço localhost exato exibido em **Agentes › Conectar**.
+Para streamable HTTP, crie uma chave com escopo para *Agente de IA (MCP)* em **Automação › API e chaves**, e copie o endereço localhost exato exibido em **Agentes › Conectar**.
 
 ## O que acontece na primeira conexão?
 
@@ -86,7 +86,7 @@ Cliques e digitação acontecem em ritmo humano, e o texto da página retorna ao
 |---|---|---|
 | `list_profiles` não retorna nada | Nenhum perfil tem uma política atribuída | Atribua uma política em **Agentes › Políticas** |
 | Cliente trava ou é recusado | O pedido inicial de conexão foi perdido ou bloqueado | Permita o cliente em **Agentes › Aprovações** ou **Agentes › Conectar** |
-| Cliente HTTP recebe erro de autorização | A chave não tem o escopo `mcp` | Crie uma chave para *Agente de IA (MCP)* em **Automação › Chaves de API** |
+| Cliente HTTP recebe erro de autorização | A chave não tem o escopo `mcp` | Crie uma chave para *Agente de IA (MCP)* em **Automação › API e chaves** |
 | Conexão HTTP recusada | O app ou a Local API não está rodando | Inicie o Mirage e ligue a Local API |
 
 Referência completa e solução de problemas: [agentes de IA e MCP](/features/ai-agents-mcp/) e o [guia de agentes de IA (MCP)](/docs/automation/agents/).

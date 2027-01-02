@@ -23,7 +23,7 @@ Nada se comparte entre dos perfiles salvo que lo copies tú.
 ## ¿Cómo creo perfiles?
 
 - **Perfil rápido**: un clic, el SO de este equipo, sin proxy.
-- **Nuevo perfil**: el formulario completo con nombre, SO, proxy, carpeta y etiquetas.
+- **Crear perfil**: un formulario con nombre, navegador, SO y proxy. La carpeta, las etiquetas y el resto se ajustan después.
 - **Perfil temporal**: se abre al instante y se borra con todos sus datos al cerrarlo. Útil para echar un vistazo a un sitio.
 - **Crear varios…**: muchos perfiles a la vez. Nómbralos con un patrón, `Shop-{n:3}` da `Shop-001`, `Shop-002` y así sucesivamente, o crea un perfil por fila de un archivo CSV, TXT o XLSX con columnas de nombre, proxy, cookies, etiquetas y notas.
 

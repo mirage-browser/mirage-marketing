@@ -78,6 +78,8 @@ The apps pick up the changes on their next sync. A profile created by a script g
 
 An Android phone runs in Chrome only: `--os android --browser chrome` on the command line, `{ os: "android", coreKind: "chromium" }` from TypeScript, `os="android", core_kind="chromium"` from Python. Without Chrome the script gets an error and nothing is written. At the first sync the app gives the profile a phone that none of your other profiles on that computer has. There are 14 models: when all of them are taken, phones repeat.
 
+When someone leaves the team or loses a device, the workspace gets a new encryption key. The Mirage app of the person who connected the script passes that key on as soon as it is online. Until then the script reads the profiles written earlier and gets `key_not_ready` when it creates or changes one: open the app and try again in a minute.
+
 ## Revoke
 
 In **Cloud access for scripts**, click **Revoke access** next to the script. Its key stops at once. If you own or manage the workspace, its encryption key changes too, so the copy the script holds opens nothing new.

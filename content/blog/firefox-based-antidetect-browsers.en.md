@@ -3,7 +3,7 @@ slug: "firefox-based-antidetect-browsers"
 title: "Which antidetect browsers are based on Firefox?"
 seoTitle: "Firefox-based antidetect browsers: versions, free plans, API"
 description: "Five products that let you create Firefox profiles today, by Firefox version, free plan and API, and two that dropped Firefox. Checked in December 2026."
-answer: "On 26 December 2026, AdsPower, AliasMode, BitBrowser, Kameleo and MoreLogin let you create Firefox-based profiles. AliasMode, BitBrowser, Kameleo and MoreLogin list both Firefox and an API on their free plan. Multilogin and Donut Browser no longer offer Firefox for new profiles. Mirage is built on Firefox but is not out yet."
+answer: "On 26 December 2026, AdsPower, AliasMode, BitBrowser, Kameleo and MoreLogin let you create Firefox-based profiles. AliasMode, BitBrowser, Kameleo and MoreLogin list both Firefox and an API on their free plan. Multilogin and Donut Browser no longer offer Firefox for new profiles. Mirage is built on Firefox and is in public beta for macOS and Linux."
 updated: "2026-12-26"
 published: "2026-12-26"
 tags: ["choosing", "engine"]
@@ -12,7 +12,7 @@ author: "Mirage Browser"
 
 ## Which products let me create a Firefox profile today?
 
-We make Mirage, so read this as a vendor's list and check the linked pages. Everything about the others comes from their own pages, read on 26 December 2026. We did not install them. The order is alphabetical, and ours stands last because it is not out yet.
+We make Mirage, so read this as a vendor's list and check the linked pages. Everything about the others comes from their own pages, read on 26 December 2026. We did not install them. The order is alphabetical, and ours stands last.
 
 | Browser | Firefox version it names | Firefox on the free plan | API on the free plan | Runs on |
 |---|---|---|---|---|
@@ -21,7 +21,7 @@ We make Mirage, so read this as a vendor's list and check the linked pages. Ever
 | BitBrowser | Not stated | Yes, 10 | Yes | Windows, macOS |
 | Kameleo | 162 | Yes, 2 browsers at once, 300 minutes a month | Yes | Windows, macOS, Docker |
 | MoreLogin | Not stated | Yes, 2 profiles | Yes | Windows, macOS, Linux |
-| Mirage | Not out yet | Planned | Planned | macOS and Linux first |
+| Mirage | See [browser cores](/features/browser-cores/) | Yes, {free.profiles#} | Yes | macOS, Linux |
 
 The list is not complete. Smaller products offer Firefox too, and some name it only on a paid plan.
 
@@ -71,11 +71,11 @@ How the two protocols differ is in [CDP or WebDriver BiDi](/blog/cdp-vs-webdrive
 
 If one person writes code and nobody opens the profiles by hand, a library may be enough. We compare them in [Camoufox and its alternatives](/blog/camoufox-alternatives/).
 
-## What will Mirage offer on Firefox?
+## What does Mirage offer on Firefox?
 
-Mirage runs every profile on a Firefox-based core built on the open Camoucat project, formerly Camoufox. Scripts connect with Playwright through the [SDK](/features/automation-sdk/), AI agents through the built-in [MCP server](/features/ai-agents-mcp/), and cloud profiles are [encrypted end to end](/features/cloud-sync/). The planned free plan has {free.profiles} with the API included.
+Mirage runs every profile on a Firefox-based core built on the open Camoucat project, formerly Camoufox. Scripts connect with Playwright through the [SDK](/features/automation-sdk/), AI agents through the built-in [MCP server](/features/ai-agents-mcp/), and cloud profiles are [encrypted end to end](/features/cloud-sync/). The free plan has {free.profiles} with the API included.
 
-The limits: Mirage is in development and cannot be downloaded, its closed alpha has not started, and a Chromium core is not ready. If you need Firefox profiles this week, take one from the table. If you can wait, join the waitlist on the [download page](/download/).
+The limits: Mirage is in public beta, there is no Windows build yet, and a Chromium core is not ready. If you work on Windows, take one from the table. For macOS and Linux, the installers are on the [download page](/download/).
 
 ## Where do these facts come from?
 
