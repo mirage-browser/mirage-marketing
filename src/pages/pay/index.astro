@@ -21,33 +21,8 @@ const ru = STRINGS.ru.pages.pay;
 </MessagePage>
 
 <script>
-  import { checkoutPaymentUrl } from "../../lib/paddle-checkout.js";
-
-  interface PaddleWindow extends Window {
-    Paddle?: {
-      Environment: { set(environment: "sandbox"): void };
-      Initialize(options: { token: string }): void;
-    };
-  }
+  import { startCheckout } from "../../lib/paddle-checkout.js";
 
   const config = document.querySelector<HTMLElement>("[data-paddle-token]");
-  const token = config?.dataset.paddleToken;
-  const paymentUrl = checkoutPaymentUrl(location.href);
-  if (config && token && paymentUrl) {
-    history.replaceState(history.state, "", paymentUrl);
-    const script = document.createElement("script");
-    script.src = "https://cdn.paddle.com/paddle/v2/paddle.js";
-    script.addEventListener(
-      "load",
-      () => {
-        const paddle = (window as PaddleWindow).Paddle;
-        if (!paddle) return;
-        if (config.dataset.paddleEnvironment === "sandbox") paddle.Environment.set("sandbox");
-        // Paddle opens the payment link's transaction itself when initialized.
-        paddle.Initialize({ token });
-      },
-      { once: true },
-    );
-    document.head.append(script);
-  }
+  if (config) startCheckout(config.dataset, window);
 </script>
