@@ -2,19 +2,20 @@
 slug: "camoufox-alternatives"
 title: "Camoufox (now Camoucat) and its alternatives: library or profile manager?"
 seoTitle: "Camoufox (now Camoucat) and its alternatives"
-description: "Camoufox became Camoucat in December 2026. What it does, how it compares with Patchright, nodriver and CloakBrowser, and how to run it with MCP and Docker."
+description: "Camoufox is now Camoucat. How it compares with Playwright, Patchright, nodriver and CloakBrowser, and how to run it with MCP and Docker."
 answer: "Camoufox, renamed Camoucat in December 2026, is an open-source Firefox build you drive from Python or Node.js. Stay with it, or a Chromium library such as Patchright or nodriver, when one developer runs scripts. Choose a profile manager when people sign in by hand, share profiles, or need rules for what an AI agent may do."
-updated: "2026-12-24"
+updated: "2027-01-02"
 published: "2026-12-24"
 tags: ["automation", "playwright", "choosing"]
 author: "Mirage Browser"
 ---
 
-## What happened to Camoufox?
+## Camoucat vs Camoufox: what is the difference?
 
-It has a new name. On 8 December 2026 the project announced that Mozilla had objected to the name and the fox logo, and that Camoufox would become **Camoucat**. The browser, its author and its licence are the same. In practice:
+Only the name. On 8 December 2026 the project announced that Mozilla had objected to the name and the fox logo, and that Camoufox would become **Camoucat**. The browser, its author and its licence are the same. In practice:
 
 - `pip install camoufox` now installs `camoucat`, and `import camoufox` still works with a warning. New code should use `camoucat`.
+- On npm, `camoufox` is marked as deprecated and points to `camoucat`.
 - The documentation moved from camoufox.com to camoubrowser.com.
 - The same team shows a second browser, Camouwolf, built on Chromium and still in preview.
 
@@ -39,9 +40,25 @@ with Camoucat(headless=True) as browser:
 
 The project says plainly that the browser can still be detected. That is true of every tool on this page, ours included.
 
+## Camoufox vs Playwright: which one do I need?
+
+They are not rivals. Playwright is a library that drives a browser. Camoucat is a browser, and you drive it with Playwright. The real question is which browser your script should open. Versions below are as of 2 January 2027.
+
+| | Playwright with its own browsers | Camoucat |
+|---|---|---|
+| What you get | A library and test runner | A Firefox build and a launcher that returns a Playwright browser |
+| Engines | Chromium, Firefox, WebKit | Firefox |
+| Device values a page reads | Those of your computer, plus what you emulate | A new consistent set at each launch |
+| Languages | JavaScript, TypeScript, Python, Java, .NET | Python and Node.js |
+| Version | 1.66 | The launcher asks for Playwright older than 1.63; the browser is based on Firefox 159, while Firefox itself is at 162 |
+
+Take plain Playwright for tests of your own site: you get three engines and the newest version. Take Camoucat when the script has to see a page as a Firefox user on another device would see it. Moving over is small work, because pages, locators and clicks stay the same. Only the launch changes.
+
+Playwright does not open the Firefox you have installed either. Its documentation says it needs its own patched build. For Chromium, the closest counterpart of Camoucat is in the table below.
+
 ## Which open-source alternatives are there?
 
-All four below are libraries: you write code, and the code owns the browser. The facts are from each project's own page, read on 24 December 2026.
+All four below are libraries: you write code, and the code owns the browser. The facts are from each project's own page, read on 2 January 2027.
 
 | Project | Engine | How you drive it | Licence | Worth knowing |
 |---|---|---|---|---|
@@ -64,20 +81,22 @@ Benchmarks of such tools age within weeks, because both sides change. Run your o
 
 ## Can Claude use Camoufox through MCP?
 
-Yes, through community servers. We found no MCP server from the Camoucat project itself. Two that are published on npm:
+Yes. Since the end of December 2026 the npm package `camoucat` has a server of its own, and there are two from the community:
 
 | Server | How it works | Last release we saw |
 |---|---|---|
+| `camoucat mcp` | The project's own. Starts the browser itself, a new identity for each session, and can hand the window over to you | 30 December 2026 |
 | `camoufox-mcp-server` | Starts the browser itself, short isolated sessions | 19 December 2026 |
 | `camofox-mcp` | Talks to a separate `camofox-browser` server, keeps saved profiles | 6 November 2026 |
 
-For Claude Code the first one is a single command:
+It needs Node.js 20 or newer. Download the browser once, then add the server to Claude Code:
 
 ```sh
-claude mcp add camoufox -- npx -y camoufox-mcp-server@latest
+npx -y camoucat fetch
+claude mcp add camoucat -- npx -y camoucat mcp
 ```
 
-Both are written by third parties, so read the code or pin a version before you let one near an account you care about. If a server listens on a network port, set its API key and keep the port on localhost.
+The other two are written by third parties, so read the code or pin a version before you let one near an account you care about. If a server listens on a network port, set its API key and keep the port on localhost.
 
 ## How do I run Camoufox in Docker?
 
@@ -120,3 +139,7 @@ Mirage is one of these. It runs profiles on the Firefox-based core, gives script
 - [CloakBrowser, PyPI](https://pypi.org/project/cloakbrowser/)
 - [camoufox-mcp-server, npm](https://www.npmjs.com/package/camoufox-mcp-server)
 - [camofox-mcp, npm](https://www.npmjs.com/package/camofox-mcp)
+- [MCP server, Camoucat launcher documentation](https://github.com/CamouBrowser/camoucore/blob/main/typescript/core/docs/mcp.md)
+- [Browsers, Playwright documentation](https://playwright.dev/docs/browsers)
+- [Camoucore, launcher requirements, PyPI](https://pypi.org/project/camoucore/)
+- [Firefox release notes](https://www.firefox.com/en-US/firefox/notes/)
