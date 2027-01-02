@@ -118,8 +118,8 @@ const crumbs =
     <meta name="twitter:card" content="summary_large_image" />
     {(noindex || !config.publish) && <meta name="robots" content="noindex" />}
     {[...jsonLd, ...crumbs].map((data) => <script type="application/ld+json" set:html={jsonLdScript(data)} />)}
-    {config.umami && analytics && !consent && <script is:inline defer src="/visit-only.js"></script>}
-    {config.umami && analytics && <script is:inline defer src={config.umami.src} data-website-id={config.umami.websiteId} data-do-not-track="true" data-before-send={consent ? undefined : "mirageVisitOnly"}></script>}
+    {config.umami && analytics && !consent && <script is:inline defer src="/visit-only.js" data-counter={config.umami.src} data-website-id={config.umami.websiteId}></script>}
+    {config.umami && consent && <script is:inline defer src={config.umami.src} data-website-id={config.umami.websiteId} data-do-not-track="true"></script>}
   </head>
   <body>
     <a class="skip" href="#main">{t.nav.skip}</a>
