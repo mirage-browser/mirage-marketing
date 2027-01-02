@@ -40,7 +40,7 @@ This export leaves out the `Cookie`, `Set-Cookie` and `Authorization` headers. I
 
 - **In the browser.** Open the **Network** tab again. In Chrome and Edge click **Import HAR** or drag the file onto the list of requests. Firefox has **Import HAR** in the settings menu of the tab, and Safari has **Import**.
 - **In a text editor.** The file is JSON, so any editor shows it. Search for `status` and look for codes of 400 and above: those requests failed.
-- **In an online viewer**, such as Google's HAR Analyzer. Upload only a file that you would show to a stranger.
+- **In an online viewer.** Our free [HAR file viewer](/tools/har-viewer/) opens the file in your browser and uploads nothing. Google has its HAR Analyzer. Give a site that uploads files only what you would show to a stranger.
 
 ## What does the HAR format look like?
 
@@ -80,6 +80,8 @@ A full export records headers, and headers carry `Cookie` and `Authorization`. A
 1. Remove the `Cookie`, `Set-Cookie`, `Authorization` and `Proxy-Authorization` headers, keys such as `X-Api-Key`, and the `cookies` lists, which repeat the same values.
 2. Remove tokens and passwords from URLs, `queryString`, and request and response bodies.
 3. Keep only the entries the question is about.
+
+The [HAR file viewer](/tools/har-viewer/) does the first two steps for the names and keys it recognizes and saves a clean copy. Check the result yourself: a token in a field with an unusual name can stay.
 
 How to read a trace of a failed script: [debugging automation with HAR](/blog/debug-browser-automation-with-har-and-recordings/).
 

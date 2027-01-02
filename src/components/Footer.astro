@@ -5,6 +5,7 @@ import { docsHref } from "../lib/docs.js";
 import Logo from "./Logo.astro";
 import TelegramLink from "./TelegramLink.astro";
 import { CONTENT_UI } from "../i18n/content.js";
+import { HAR } from "../i18n/har.js";
 import { STRINGS } from "../i18n/strings.js";
 import { LEGAL_DOCS, type Locale } from "../lib/legal.js";
 import { siteConfig } from "../lib/site.js";
@@ -38,6 +39,7 @@ const ui = CONTENT_UI[locale];
         <li><a href={pageHref(locale, "/use-cases/")}>{ui.useCasesNav}</a></li>
         <li><a href={pageHref(locale, "/blog/")}>{ui.blogNav}</a></li>
         <li><a href={pageHref(locale, "/check/")}>{ui.checkNav}</a></li>
+        <li><a href={pageHref(locale, "/tools/har-viewer/")}>{HAR[fullLocale(locale)].nav}</a></li>
         {docs && <li><a href={docs} data-umami-event="docs" data-umami-event-place="footer">{t.nav.docs}</a></li>}
       </ul>
     </div>

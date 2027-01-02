@@ -26,6 +26,9 @@ it("the browser check counts the visit without what it shows", () => {
 
 it("the browser check never loads the counter past that file", () => {
   expect(read("src/components/CheckPage.astro")).toMatch(/<Base [^>]*path="\/check\/"[^>]* visitOnly>/u);
+  expect(read("src/components/HarViewer.astro")).toMatch(
+    /<Base .*path="\/tools\/har-viewer\/".* visitOnly>/u,
+  );
   const counters = read("src/layouts/Base.astro").match(/\{config\.umami && .*/gu) ?? [];
   expect(counters).toHaveLength(2);
   expect(counters.filter((line) => line.includes("src={config.umami.src}"))).toEqual([

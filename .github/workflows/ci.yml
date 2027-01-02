@@ -27,7 +27,8 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
 
-  # Accessibility (axe, reflow at 320 px) on one page of each template, and the Core Web Vitals budget.
+  # Accessibility (axe, reflow at 320 px) on one page of each template, the Core Web Vitals budget, and the
+  # HAR viewer in a browser: nothing from an opened file may leave the page.
   quality:
     name: accessibility · web vitals
     runs-on: ubuntu-24.04
@@ -44,3 +45,4 @@ jobs:
       - run: pnpm build
       - run: pnpm a11y
       - run: pnpm cwv
+      - run: pnpm har

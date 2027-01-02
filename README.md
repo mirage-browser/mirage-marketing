@@ -10,6 +10,7 @@ pnpm dev          # http://localhost:4321
 pnpm check        # format, lint, typecheck, tests, build
 pnpm a11y         # after build: axe and reflow at 320 px, one page per template (--all: every page); runs in CI
 pnpm cwv          # after build: LCP, TBT and CLS against the budget; runs in CI
+pnpm har          # after build: the HAR viewer keeps an opened file to itself; runs in CI
 ```
 
 Node 24 and pnpm 10 (`.nvmrc`, `packageManager`).

@@ -8,7 +8,7 @@ the schemas are in `src/lib/content/`, the tests in `test/content.test.ts`.
 | `competitors.json` | Facts about competitors, each with its source and check date |
 | `compare/_shared.<locale>.json` | Labels and the Mirage column of every comparison page |
 | `compare/<slug>.<locale>.json` | A comparison (`kind: vs`), an alternatives page or the hub (`index`) |
-| `<collection>/<slug>.<locale>.md` | A Markdown page with front matter: `compare`, `use-cases`, `blog`, `check`, `features` |
+| `<collection>/<slug>.<locale>.md` | A Markdown page with front matter: `compare`, `use-cases`, `blog`, `check`, `features`, `tools` |
 | `check/signals.<locale>.json` | Explanations for the values the browser check shows: `id`, `name`, `what`, `why`, `learnMore` |
 
 Rules:

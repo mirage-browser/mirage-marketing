@@ -7,7 +7,7 @@ import { STRINGS } from "../i18n/strings.js";
 import { comparePage, comparePages, doc, docs } from "../lib/content/load.js";
 import { siteConfig } from "../lib/site.js";
 
-type Collection = "features" | "use-cases" | "compare" | "blog" | "changelog";
+type Collection = "features" | "use-cases" | "compare" | "blog" | "changelog" | "tools";
 
 export function GET(): Response {
   const { siteUrl } = siteConfig();
@@ -81,6 +81,7 @@ export function GET(): Response {
     ...section("compare", `${ui.compareNav}: guides`),
     ...section("blog", ui.blogNav),
     ...section("changelog", ui.changelogNav),
+    ...section("tools", "Tools"),
     `# ${ui.checkNav}`,
     "",
     `## ${checkDoc.meta.title}`,
