@@ -22,7 +22,7 @@ author: "Mirage Browser"
 | Hardware | Número de núcleos da CPU, quantidade de memória |
 | Rede | Endereço IP, e endereços locais se o WebRTC os revelar |
 
-Nenhum desses sinais identifica um navegador sozinho. Juntos, muitas vezes identificam, porque poucas pessoas têm exatamente o mesmo conjunto.
+Nenhum desses sinais identifica um navegador sozinho. Juntos, muitas vezes identificam, porque poucas pessoas têm exatamente o mesmo conjunto. A conexão deixa seus próprios vestígios antes de qualquer script rodar: como o navegador abre o [TLS](/blog/what-is-tls-and-ja4-fingerprinting/) e quais [configurações de HTTP/2 e HTTP/3](/blog/http2-and-http3-fingerprinting/) envia.
 
 ## Quem usa impressões digitais?
 
@@ -34,7 +34,7 @@ Não. Um cookie fica guardado no seu dispositivo, e você pode vê-lo e apagá-l
 
 ## Como vejo minha própria impressão digital?
 
-Abra uma página de teste que mostre o que seu navegador revela. Cover Your Tracks, da Electronic Frontier Foundation, é uma das conhecidas. Nossa verificação gratuita em [/check/](/check/) mostra os mesmos sinais com uma explicação de cada um e não guarda o resultado.
+Abra uma página de teste que mostre o que seu navegador revela. Cover Your Tracks, da Electronic Frontier Foundation, é uma das conhecidas. Nossa verificação gratuita em [/check/](/check/) mostra os mesmos sinais com uma explicação de cada um e não guarda o resultado. Para separar uma contradição real de uma raridade inofensiva, veja [como ler uma verificação de impressão digital](/blog/how-to-read-browser-fingerprint-check/).
 
 ## Como os navegadores se defendem?
 

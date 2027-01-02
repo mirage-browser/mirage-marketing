@@ -40,10 +40,12 @@ Um endereço móvel é dividido por muitos assinantes ao mesmo tempo, por isso o
 ## O que perguntar a um provedor de proxy?
 
 - De onde vêm os endereços, e as pessoas cujas conexões são usadas concordaram com isso? Redes residenciais montadas sem consentimento são um problema legal e ético para você também.
-- O endereço é estático ou rotativo, e com que frequência?
+- O endereço é [estático ou rotativo](/blog/static-vs-rotating-proxies/), e com que frequência?
 - O endereço é dedicado a você ou compartilhado?
 - Quais protocolos e qual autenticação são suportados?
 - O que os termos proíbem?
+
+Depois confira as respostas você mesmo. [Cinco testes de qualidade do proxy](/blog/how-to-test-proxy-quality/) mostram a latência, a estabilidade do endereço e o tipo de rede a que ele pertence de fato.
 
 ## Só o proxy decide como o site me vê?
 

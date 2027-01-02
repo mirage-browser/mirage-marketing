@@ -1,7 +1,8 @@
 ---
 slug: "firefox-vs-chromium-core"
 title: "Firefox на Chromium или нет? Чем отличаются движки?"
-description: "Нет, Firefox работает не на Chromium, а на своём движке Gecko. Какие браузеры сделаны на Chromium, чем отличаются движки и какое ядро выбрать для антидетекта."
+seoTitle: "Firefox на Chromium или нет? Нет, у него свой движок Gecko"
+description: "Firefox сделан не на Chromium: у него свой движок Gecko от Mozilla. На Chromium работают Chrome, Edge, Opera и Brave, а Safari на WebKit. Таблица и отличия."
 answer: "Нет, Firefox не основан на Chromium. Он работает на Gecko, собственном движке Mozilla, а Chrome, Edge, Opera и Brave сделаны на Chromium с движком Blink. На практике отличаются расширения и инструменты автоматизации, а сайты чаще тестируют в Chrome. В антидетект-браузере выбирайте ядро по инструментам, без которых не можете работать."
 updated: "2026-12-26"
 published: "2026-12-05"
@@ -74,7 +75,7 @@ Firefox рисует страницы движком Gecko, а их скрипт
 
 ## Что использует Mirage?
 
-Первое ядро Mirage сделано на базе Firefox из открытого проекта Camoucat. Ядро на базе Chromium в разработке и пока не предлагается: когда оно выйдет, при создании профиля можно будет выбрать Firefox или Chrome. Обычный Firefox работает и с Selenium, и с Puppeteer, но ядро Mirage на базе Firefox поддерживает только Playwright. Пока ядро на Chromium не вышло, для работы с расширениями Chrome, Puppeteer или Selenium нужен продукт на базе Chromium. Смотрите [ядра браузера](/features/browser-cores/).
+Первое ядро Mirage сделано на базе Firefox из открытого проекта [Camoucat, ранее Camoufox](/blog/camoufox-alternatives/). Ядро на базе Chromium в разработке и пока не предлагается: когда оно выйдет, при создании профиля можно будет выбрать Firefox или Chrome. Обычный Firefox работает и с Selenium, и с Puppeteer, но ядро Mirage на базе Firefox поддерживает только Playwright. Пока ядро на Chromium не вышло, для работы с расширениями Chrome, Puppeteer или Selenium нужен продукт на базе Chromium. Смотрите [ядра браузера](/features/browser-cores/).
 
 ## Откуда эти факты?
 

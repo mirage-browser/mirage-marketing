@@ -75,7 +75,7 @@ Se uma só pessoa escreve o código e ninguém abre os perfis à mão, uma bibli
 
 O Mirage roda todos os perfis em um núcleo baseado no Firefox, construído sobre o projeto aberto Camoucat, antes chamado Camoufox. Scripts se conectam com Playwright pelo [SDK](/features/automation-sdk/), agentes de IA pelo [servidor MCP](/features/ai-agents-mcp/) embutido, e os perfis na nuvem são [criptografados de ponta a ponta](/features/cloud-sync/). O plano gratuito previsto tem {free.profiles}, com a API incluída.
 
-Os limites: o Mirage está em desenvolvimento e não pode ser baixado, a alfa fechada não começou e o núcleo Chromium não está pronto. Se você precisa de perfis Firefox nesta semana, escolha um da tabela. Se pode esperar, entre na lista de espera na [página de download](/download/).
+Os limites: o Mirage está em desenvolvimento e não pode ser baixado, a alfa fechada não começou e o núcleo Chromium não está pronto. Se você precisa de perfis Firefox nesta semana, escolha um da tabela. Se pode esperar, entre na lista de espera na [página de download](/download/). O que já está pronto aparece no [resumo de dezembro de 2026](/changelog/2026-12/).
 
 ## De onde vêm esses fatos?
 

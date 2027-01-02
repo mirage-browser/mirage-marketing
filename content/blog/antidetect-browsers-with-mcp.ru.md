@@ -74,6 +74,8 @@ claude mcp add mirage -- "/Applications/Mirage Browser.app/Contents/MacOS/Mirage
 
 Есть два ограничения. Это работает для профилей на Chromium, но не на Firefox. И универсальный сервер ничего не знает о ваших аккаунтах, поэтому правил на профиль у него нет: агенту открыто всё, где выполнен вход. Сравнение есть в статье [браузер с профилями и MCP или Playwright MCP](/blog/profile-browser-mcp-vs-playwright-mcp/).
 
+Для браузера на Firefox без менеджера профилей у открытого проекта Camoucat (ранее Camoufox) есть [собственный MCP-сервер](/blog/camoufox-alternatives/).
+
 ## Как на эти вопросы отвечает Mirage?
 
 - **Локально.** Сервером служит приложение на вашем компьютере.

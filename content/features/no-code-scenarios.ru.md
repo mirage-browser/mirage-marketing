@@ -64,4 +64,4 @@ demo: "scenario"
 MIRAGE_API_KEY=mrg_... npx tsx check-order.ts "Client A"
 ```
 
-Полный справочник шагов в [руководстве по сценариям](/docs/automation/scenarios/). Для новых профилей смотрите [прогрев профилей](/features/profile-warm-up/).
+Полный справочник шагов в [руководстве по сценариям](/docs/automation/scenarios/). Для новых профилей смотрите [прогрев профилей](/features/profile-warm-up/). Прежде чем запускать его на многих профилях, прочитайте, [что прогрев меняет, а что нет](/blog/what-does-profile-warm-up-do/).

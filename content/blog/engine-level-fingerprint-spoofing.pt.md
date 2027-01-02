@@ -38,13 +38,13 @@ O custo fica com o fornecedor: o navegador precisa ser compilado a partir do có
 
 ## Como o Mirage faz isso?
 
-- **Núcleo Firefox.** Construído sobre o Camoucat (antes Camoufox), um fork de código aberto do Firefox que altera os valores da impressão digital em C++. Os valores do perfil são entregues ao navegador na inicialização. O Mirage não injeta scripts nas páginas para mudar a impressão digital.
+- **Núcleo Firefox.** Construído sobre o Camoucat (antes Camoufox), um fork de código aberto do Firefox que altera os valores da impressão digital em C++. Os valores do perfil são entregues ao navegador na inicialização. O Mirage não injeta scripts nas páginas para mudar a impressão digital. Quem programa também pode usar esse projeto direto, como biblioteca: veja [o Camoufox e suas alternativas](/blog/camoufox-alternatives/).
 - **Núcleo Chromium.** Construído do mesmo jeito, sobre um fork de código aberto do Chromium que altera os valores em C++ e os recebe na inicialização. Está em desenvolvimento e ainda não é oferecido no aplicativo. O estado está em [núcleos do navegador](/features/browser-cores/).
 - **As mesmas regras para os dois.** Cada perfil recebe um dispositivo completo gravado de um computador real, por padrão com o mesmo sistema operacional do seu computador. Fuso horário, idioma e localização seguem o proxy. Como essas regras funcionam está em [impressões digitais do navegador](/features/browser-fingerprints/).
 
 ## Uma mudança no motor torna o perfil invisível?
 
-Não. Ela elimina um tipo de contradição, nada mais. Alguns valores vêm do seu próprio hardware: os gráficos são desenhados pela sua placa de vídeo, e um site pode medir o quão rápido é o seu computador. Um perfil que declara uma máquina muito diferente ainda contradiz o que o hardware mostra, por isso o Mirage usa por padrão o sistema operacional do seu computador. Comportamento, reputação do IP e histórico da conta ficam fora do navegador.
+Não. Ela elimina um tipo de contradição, nada mais. Alguns valores vêm do seu próprio hardware: os gráficos são desenhados pela sua placa de vídeo, e um site pode medir o quão rápido é o seu computador. Um perfil que declara uma máquina muito diferente ainda contradiz o que o hardware mostra, por isso o Mirage usa por padrão o sistema operacional do seu computador. Comportamento, reputação do IP e histórico da conta ficam fora do navegador. O que isso significa num Mac ou numa máquina Linux está em [perfis isolados no macOS e no Linux](/blog/isolated-browser-profiles-macos-linux/).
 
 ## Como vejo o que um site vê?
 

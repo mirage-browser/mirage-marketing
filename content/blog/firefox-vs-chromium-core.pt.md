@@ -74,7 +74,7 @@ A maioria usa um núcleo baseado no Chromium. Alguns também oferecem um baseado
 
 ## O que o Mirage usa?
 
-O primeiro núcleo do Mirage é baseado no Firefox e construído sobre o projeto de código aberto Camoucat. Um núcleo baseado no Chromium está em desenvolvimento e ainda não é oferecido: quando for lançado, você escolherá Firefox ou Chrome ao criar um perfil. O Firefox comum também funciona com Selenium e Puppeteer, mas o núcleo do Mirage baseado no Firefox aceita só o Playwright. Até o núcleo Chromium ser lançado, um fluxo que depende de extensões do Chrome, Puppeteer ou Selenium precisa de um produto baseado no Chromium. Veja [núcleos do navegador](/features/browser-cores/).
+O primeiro núcleo do Mirage é baseado no Firefox e construído sobre o projeto de código aberto [Camoucat, antes Camoufox](/blog/camoufox-alternatives/). Um núcleo baseado no Chromium está em desenvolvimento e ainda não é oferecido: quando for lançado, você escolherá Firefox ou Chrome ao criar um perfil. O Firefox comum também funciona com Selenium e Puppeteer, mas o núcleo do Mirage baseado no Firefox aceita só o Playwright. Até o núcleo Chromium ser lançado, um fluxo que depende de extensões do Chrome, Puppeteer ou Selenium precisa de um produto baseado no Chromium. Veja [núcleos do navegador](/features/browser-cores/).
 
 ## De onde vêm esses fatos?
 

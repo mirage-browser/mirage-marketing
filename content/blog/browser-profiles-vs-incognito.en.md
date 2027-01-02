@@ -17,7 +17,7 @@ It does not hide you from the network. Browser vendors say so themselves: the si
 
 ## What does a browser profile do?
 
-A profile is a separate copy of the browser's data: cookies, history, bookmarks, saved passwords, extensions and settings. It stays until you delete it. You can be signed in to the same site with different accounts in two profiles at once.
+A profile is a separate copy of the browser's data: cookies, history, bookmarks, saved passwords, extensions and settings. It stays until you delete it. You can be signed in to the same site with different accounts in two profiles at once. Sign-ins live in more places than cookies, for example in IndexedDB: [where a browser stores a session](/blog/where-browser-stores-session-cookies-indexeddb/) lists them.
 
 ## How do they compare?
 

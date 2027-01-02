@@ -75,7 +75,7 @@ If one person writes code and nobody opens the profiles by hand, a library may b
 
 Mirage runs every profile on a Firefox-based core built on the open Camoucat project, formerly Camoufox. Scripts connect with Playwright through the [SDK](/features/automation-sdk/), AI agents through the built-in [MCP server](/features/ai-agents-mcp/), and cloud profiles are [encrypted end to end](/features/cloud-sync/). The planned free plan has {free.profiles} with the API included.
 
-The limits: Mirage is in development and cannot be downloaded, its closed alpha has not started, and a Chromium core is not ready. If you need Firefox profiles this week, take one from the table. If you can wait, join the waitlist on the [download page](/download/).
+The limits: Mirage is in development and cannot be downloaded, its closed alpha has not started, and a Chromium core is not ready. If you need Firefox profiles this week, take one from the table. If you can wait, join the waitlist on the [download page](/download/). What is already built is in the [December 2026 summary](/changelog/2026-12/).
 
 ## Where do these facts come from?
 

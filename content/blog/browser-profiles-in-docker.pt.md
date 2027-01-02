@@ -52,7 +52,7 @@ Quem a alcança controla todos os perfis. Vincule-a a `127.0.0.1`, como acima, e
 
 ## Headless ou uma janela numa tela virtual?
 
-O modo headless é mais leve, mas alguns sites conseguem distingui-lo de um navegador normal. Uma janela numa tela virtual parece um navegador de desktop e gasta mais memória. Comece com janelas e passe para headless só onde você verificou que funciona.
+O modo headless é mais leve, mas alguns sites conseguem distingui-lo de um navegador normal. Uma janela numa tela virtual parece um navegador de desktop e gasta mais memória. Comece com janelas e passe para headless só onde você verificou que funciona. Se uma pessoa trabalha nessa máquina, talvez você nem precise de contêiner: compare [os pacotes para macOS e Linux](/blog/isolated-browser-profiles-macos-linux/).
 
 ## Como verifico que funciona?
 

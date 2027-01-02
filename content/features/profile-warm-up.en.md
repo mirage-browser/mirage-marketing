@@ -49,7 +49,7 @@ An ordinary [scenario](/features/no-code-scenarios/) built on the `browse` step.
 
 ## Does a warm-up make a profile trusted?
 
-No, and nobody can promise that. It gives a new profile ordinary history and cookies, so it looks less like a browser that appeared a minute ago. Sites also weigh the device, the address, behaviour and the account itself. A consistent [fingerprint](/features/browser-fingerprints/) and a suitable [proxy](/features/proxy-manager/) matter at least as much.
+No, and nobody can promise that. It gives a new profile ordinary history and cookies, so it looks less like a browser that appeared a minute ago. Sites also weigh the device, the address, behaviour and the account itself. A consistent [fingerprint](/features/browser-fingerprints/) and a suitable [proxy](/features/proxy-manager/) matter at least as much. We look at this closely in [what profile warm-up really does](/blog/what-does-profile-warm-up-do/).
 
 ## Can I warm up profiles from a script?
 

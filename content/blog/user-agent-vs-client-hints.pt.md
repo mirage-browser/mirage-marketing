@@ -121,7 +121,7 @@ As outras divergências surgem quando se muda uma camada e se esquecem as demais
 3. A versão principal no texto difere da que aparece em `Sec-CH-UA`.
 4. `navigator.platform` diz `MacIntel` e os cabeçalhos dizem Windows.
 
-Cabeçalhos, valores em JavaScript e o comportamento do motor precisam contar a mesma história. Por isso [valores coerentes são melhores que aleatórios](/blog/fingerprint-consistency-vs-randomization/).
+Cabeçalhos, valores em JavaScript e o comportamento do motor precisam contar a mesma história. Por isso [valores coerentes são melhores que aleatórios](/blog/fingerprint-consistency-vs-randomization/). A conexão também faz parte dela: o [handshake TLS](/blog/what-is-tls-and-ja4-fingerprinting/) e as [configurações de HTTP/2](/blog/http2-and-http3-fingerprinting/) diferem entre motores, e nenhum cabeçalho os altera.
 
 ## Como vejo quais hints o meu navegador envia?
 

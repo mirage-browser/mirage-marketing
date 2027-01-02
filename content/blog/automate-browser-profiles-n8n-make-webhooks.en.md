@@ -55,6 +55,8 @@ mirage profiles update "$PROFILE_ID" --proxy "$BACKUP_PROXY_ID"
 
 In n8n running alongside Mirage on the same desktop or runner, an **Execute Command** node can invoke `mirage` CLI commands, or an **HTTP Request** node can call the Local API on `127.0.0.1` using a scoped API key so a failed proxy or completed scenario triggers the next action automatically.
 
+What works in n8n, Make and Zapier today, step by step, is in the [connectors guide](/docs/automation/connectors/).
+
 ## Where do these facts come from?
 
 - [Webhook node documentation, n8n](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook/)

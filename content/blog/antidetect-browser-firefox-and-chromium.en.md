@@ -37,7 +37,7 @@ The engine is chosen when a profile is created and cannot be changed later. A fi
 
 ## Where does the Chromium core stand today?
 
-Honestly: it is not released. The app is ready for it: profiles, launching, proxies, recordings, the agent and Puppeteer connections are built for both engines. The core itself has to be built from source with our changes and pass testing on Linux, Windows and macOS. Until that happens, every Mirage profile runs on Firefox, and a workflow that cannot live without Chrome extensions or Puppeteer needs a Chromium-based product for now.
+Honestly: it is not released. The app is ready for it: profiles, launching, proxies, recordings, the agent and Puppeteer connections are built for both engines. The core itself has to be built from source with our changes and pass testing on Linux, Windows and macOS. Until that happens, every Mirage profile runs on Firefox, and a workflow that cannot live without Chrome extensions or Puppeteer needs a Chromium-based product for now. What is already built is in the [December 2026 summary](/changelog/2026-12/).
 
 When the core ships, the **Browser** field in **New profile** offers Chrome, and the first Chrome profile downloads the core in the background.
 
@@ -50,7 +50,7 @@ When the core ships, the **Browser** field in **New profile** offers Chrome, and
 
 ## Can I move a profile from one core to the other?
 
-No. Moving it would change the whole fingerprint at once, and sites would see a different browser on the same account. Create a new profile on the other engine and sign in there.
+No. Moving it would change the whole fingerprint at once, and sites would see a different browser on the same account. Create a new profile on the other engine and sign in there. What carries over when a profile changes engine, and what does not, is in [migrating profiles between browser engines](/blog/migrating-profiles-between-browser-engines/).
 
 ## Where do these facts come from?
 

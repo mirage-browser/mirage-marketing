@@ -37,7 +37,7 @@ Se alguém da equipe escreve scripts, ou se você pretende conectar agentes de I
 
 ## Como vou migrar?
 
-Centenas de perfis existentes são o custo real da troca. Pergunte o que o importador leva: nomes, proxies, cookies, tags. Uma impressão digital normalmente não passa de um motor para outro, então os sites podem pedir que você entre de novo. Migre alguns perfis primeiro.
+Centenas de perfis existentes são o custo real da troca. Pergunte o que o importador leva: nomes, proxies, cookies, tags. Uma impressão digital normalmente não passa de um motor para outro, então os sites podem pedir que você entre de novo. Migre alguns perfis primeiro. O que sobrevive a essa mudança e o que se perde está em [migrar perfis entre motores de navegador](/blog/migrating-profiles-between-browser-engines/).
 
 ## Há quanto tempo o produto existe?
 

@@ -40,10 +40,12 @@ Una dirección móvil la comparten muchos abonados a la vez, por eso los sitios 
 ## ¿Qué debo preguntar a un proveedor de proxies?
 
 - ¿De dónde salen las direcciones, y las personas cuyas conexiones se usan lo aceptaron? Las redes residenciales creadas sin consentimiento son un problema legal y ético también para ti.
-- ¿La dirección es estática o rota, y con qué frecuencia?
+- ¿La dirección es [estática o rota](/blog/static-vs-rotating-proxies/), y con qué frecuencia?
 - ¿La dirección es exclusiva para ti o compartida?
 - ¿Qué protocolos y qué autenticación admite?
 - ¿Qué prohíben los términos?
+
+Después comprueba las respuestas tú mismo. [Cinco pruebas de calidad del proxy](/blog/how-to-test-proxy-quality/) muestran la latencia, la estabilidad de la dirección y el tipo de red al que pertenece de verdad.
 
 ## ¿Solo el proxy decide cómo me ve un sitio?
 

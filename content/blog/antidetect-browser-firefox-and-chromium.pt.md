@@ -37,7 +37,7 @@ O motor é escolhido quando o perfil é criado e não pode ser trocado depois. U
 
 ## Em que ponto está hoje o núcleo Chromium?
 
-Com honestidade: ele não foi lançado. O aplicativo está pronto para ele: perfis, inicialização, proxies, gravações, o agente e as conexões do Puppeteer foram feitos para os dois motores. O núcleo em si precisa ser compilado a partir do código-fonte com nossas mudanças e passar nos testes em Linux, Windows e macOS. Até lá, todos os perfis do Mirage rodam no Firefox, e um fluxo que não vive sem extensões do Chrome ou Puppeteer ainda precisa de um produto baseado em Chromium.
+Com honestidade: ele não foi lançado. O aplicativo está pronto para ele: perfis, inicialização, proxies, gravações, o agente e as conexões do Puppeteer foram feitos para os dois motores. O núcleo em si precisa ser compilado a partir do código-fonte com nossas mudanças e passar nos testes em Linux, Windows e macOS. Até lá, todos os perfis do Mirage rodam no Firefox, e um fluxo que não vive sem extensões do Chrome ou Puppeteer ainda precisa de um produto baseado em Chromium. O que já está pronto aparece no [resumo de dezembro de 2026](/changelog/2026-12/).
 
 Quando o núcleo for lançado, o campo **Navegador** em **Novo perfil** oferecerá Chrome, e o primeiro perfil Chrome baixará o núcleo em segundo plano.
 
@@ -50,7 +50,7 @@ Quando o núcleo for lançado, o campo **Navegador** em **Novo perfil** oferecer
 
 ## Posso passar um perfil de um núcleo para outro?
 
-Não. A mudança trocaria toda a impressão digital de uma vez, e os sites veriam outro navegador na mesma conta. Crie um perfil novo no outro motor e entre na conta por lá.
+Não. A mudança trocaria toda a impressão digital de uma vez, e os sites veriam outro navegador na mesma conta. Crie um perfil novo no outro motor e entre na conta por lá. O que se mantém quando um perfil muda de motor, e o que se perde, está em [migrar perfis entre motores de navegador](/blog/migrating-profiles-between-browser-engines/).
 
 ## De onde vêm esses fatos?
 

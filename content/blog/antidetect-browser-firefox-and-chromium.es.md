@@ -37,7 +37,7 @@ El motor se elige al crear el perfil y no se puede cambiar después. Una huella 
 
 ## ¿En qué punto está hoy el núcleo Chromium?
 
-Con honestidad: no está publicado. La aplicación está lista para él: perfiles, arranque, proxies, grabaciones, el agente y las conexiones de Puppeteer están hechos para ambos motores. El núcleo en sí tiene que compilarse desde el código fuente con nuestros cambios y superar las pruebas en Linux, Windows y macOS. Hasta entonces, todos los perfiles de Mirage funcionan con Firefox, y un flujo que no puede prescindir de extensiones de Chrome o de Puppeteer necesita por ahora un producto basado en Chromium.
+Con honestidad: no está publicado. La aplicación está lista para él: perfiles, arranque, proxies, grabaciones, el agente y las conexiones de Puppeteer están hechos para ambos motores. El núcleo en sí tiene que compilarse desde el código fuente con nuestros cambios y superar las pruebas en Linux, Windows y macOS. Hasta entonces, todos los perfiles de Mirage funcionan con Firefox, y un flujo que no puede prescindir de extensiones de Chrome o de Puppeteer necesita por ahora un producto basado en Chromium. Lo que ya está hecho aparece en el [resumen de diciembre de 2026](/changelog/2026-12/).
 
 Cuando se publique, el campo **Navegador** de **Nuevo perfil** ofrecerá Chrome, y el primer perfil Chrome descargará el núcleo en segundo plano.
 
@@ -50,7 +50,7 @@ Cuando se publique, el campo **Navegador** de **Nuevo perfil** ofrecerá Chrome,
 
 ## ¿Puedo pasar un perfil de un núcleo a otro?
 
-No. Pasarlo cambiaría toda la huella de golpe, y los sitios verían otro navegador en la misma cuenta. Crea un perfil nuevo en el otro motor e inicia sesión allí.
+No. Pasarlo cambiaría toda la huella de golpe, y los sitios verían otro navegador en la misma cuenta. Crea un perfil nuevo en el otro motor e inicia sesión allí. Qué se conserva cuando un perfil cambia de motor, y qué no, está en [migrar perfiles entre motores de navegador](/blog/migrating-profiles-between-browser-engines/).
 
 ## ¿De dónde salen estos datos?
 

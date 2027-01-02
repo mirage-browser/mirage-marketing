@@ -46,7 +46,7 @@ Alguns exportadores escrevem `expirationDate` em vez de `expires`, alguns usam m
 | O cookie é ignorado | `SameSite=None` sem `Secure`, que os navegadores rejeitam |
 | Só alguns cookies funcionam | Cookies de sessão sem validade foram descartados pelo exportador |
 
-Um bom importador reconhece o formato sozinho, normaliza os campos e informa os registros ignorados em vez de falhar em silêncio.
+Um bom importador reconhece o formato sozinho, normaliza os campos e informa os registros ignorados em vez de falhar em silêncio. Se todos os cookies chegaram e o site ainda pede login, parte da sessão provavelmente nem estava nos cookies: veja [onde o navegador guarda a sessão](/blog/where-browser-stores-session-cookies-indexeddb/).
 
 ## Como levo cookies para muitos perfis?
 

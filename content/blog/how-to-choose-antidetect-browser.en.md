@@ -37,7 +37,7 @@ If anyone on the team writes scripts, or you plan to connect AI agents, yes. Che
 
 ## How will I move in?
 
-Hundreds of existing profiles are the real cost of switching. Ask what the importer carries over: names, proxies, cookies, tags. A fingerprint usually does not move between different engines, so sites may ask you to sign in again. Move a few profiles first.
+Hundreds of existing profiles are the real cost of switching. Ask what the importer carries over: names, proxies, cookies, tags. A fingerprint usually does not move between different engines, so sites may ask you to sign in again. Move a few profiles first. What survives such a move and what does not is in [migrating profiles between browser engines](/blog/migrating-profiles-between-browser-engines/).
 
 ## How long has the product existed?
 

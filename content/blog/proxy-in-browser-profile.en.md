@@ -31,7 +31,7 @@ A change-IP link of a mobile proxy goes in square brackets at the end of the lin
 
 ## How do I know the proxy really works?
 
-Look at the state after the check: Working, Slow, Dead or IP changed. Then start the profile and open a page that shows your IP, for example our free check at [/check/](/check/). The address and country must be those of the proxy, not yours.
+Look at the state after the check: Working, Slow, Dead or IP changed. Then start the profile and open a page that shows your IP, for example our free check at [/check/](/check/). The address and country must be those of the proxy, not yours. A working proxy can still be a poor one: [how to test proxy quality](/blog/how-to-test-proxy-quality/) covers speed, a changing address and the network type.
 
 ## What are WebRTC and DNS leaks?
 
