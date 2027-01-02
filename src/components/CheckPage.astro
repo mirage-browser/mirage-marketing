@@ -23,7 +23,7 @@ const signals = checkSignals(locale).filter((s) => s.id !== "dns" || dnsZone);
 const faqItems = extractFaqFromMarkdown(meta.title, meta.answer, markdown);
 const jsonLd = faqItems.length > 0 ? [faqPageLd(faqItems, locale)] : [];
 ---
-<Base locale={locale} title={meta.title} description={meta.description} path="/check/" jsonLd={jsonLd}>
+<Base locale={locale} title={meta.title} description={meta.description} path="/check/" jsonLd={jsonLd} visitOnly>
   <section class="check-top">
     <div class="wrap">
       <h1>{meta.title}</h1>
