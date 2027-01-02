@@ -57,7 +57,7 @@ export const HAR: Record<FullLocale, HarStrings> = {
     choose: "Choose a HAR file",
     drop: "or drop it here. Up to {max} MB.",
     privacy:
-      "The file stays in your browser. Before reading it, this page cuts off its own network access until you reload it.",
+      "The file stays in your browser. Before reading it, this page blocks its own network requests until you reload it.",
     reading: "Reading the file…",
     errors: {
       tooBig:
@@ -138,7 +138,7 @@ export const HAR: Record<FullLocale, HarStrings> = {
     choose: "Выбрать HAR-файл",
     drop: "или перетащите его сюда. До {max} МБ.",
     privacy:
-      "Файл остаётся в вашем браузере. Перед чтением страница сама отключает себе доступ к сети, пока вы её не обновите.",
+      "Файл остаётся в вашем браузере. Перед чтением страница сама запрещает себе сетевые запросы, пока вы её не обновите.",
     reading: "Читаю файл…",
     errors: {
       tooBig:

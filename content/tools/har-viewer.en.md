@@ -29,7 +29,7 @@ A status of 4xx means that the server refused the request, and 5xx that the serv
 
 ## What does "Remove secrets" take out?
 
-- The values of all cookies, in headers and in cookie lists. Their names stay.
+- All cookies: the whole `Cookie` and `Set-Cookie` headers, and the values in cookie lists, where the names stay.
 - `Authorization` and other headers whose name speaks of a token, key, session, password or signature.
 - Values with such names in addresses, forms, JSON, HTML and scripts.
 - Keys that can be told by their shape, such as JSON Web Tokens, private keys, and keys of AWS, Google, GitHub, GitLab and Slack.
@@ -45,7 +45,7 @@ If the person who asked for the file does not need the bodies, tick the option t
 
 ## Is the file uploaded anywhere?
 
-No. The page opens it in your browser, and there is no upload in its code. To make this more than a promise, the page sets a browser rule (a Content Security Policy) that forbids it any network request, and does so before it reads the file. The rule holds until you reload or leave the page. You can watch this yourself in the **Network** tab of the developer tools.
+No. The page opens it in your browser, and there is no upload in its code. To make this more than a promise, the page sets a browser rule (a Content Security Policy) that forbids it to load or send anything: no background requests, images, scripts or forms. It does so before it reads the file, and the rule holds until you reload or leave the page. Links still open when you click them. You can watch this yourself in the **Network** tab of the developer tools.
 
 The file is not stored either: close the tab and it is gone. Our statistics may count that the page was opened, before you choose a file. They never get the file, its name or what is in it.
 

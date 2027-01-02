@@ -122,16 +122,14 @@ class Cleaner {
   /** A response body. Browsers store some text as base64, where a search for names would find nothing. */
   #content(content: JsonObject, depth: number): JsonObject {
     const mime = typeof content.mimeType === "string" ? content.mimeType : "";
-    if (
-      content.encoding !== "base64" ||
-      typeof content.text !== "string" ||
-      !/^text\/|json|xml|javascript|urlencoded/i.test(mime)
-    )
+    if (content.encoding !== "base64" || typeof content.text !== "string")
       return this.#object(content, depth);
+    // A picture or a font: a search for names in its base64 takes long and finds nothing.
+    if (!/^text\/|json|xml|javascript|urlencoded/i.test(mime))
+      return { ...this.#object(omit(content, "text"), depth), text: content.text };
     const plain = fromBase64(content.text);
     if (plain === null) return { ...content, text: this.#take("unreadable body", content.text) };
-    const rest = Object.fromEntries(Object.entries(content).filter(([key]) => key !== "encoding"));
-    return this.#object({ ...rest, text: plain }, depth);
+    return this.#object({ ...omit(content, "encoding"), text: plain }, depth);
   }
 
   text(source: string, depth: number): string {
