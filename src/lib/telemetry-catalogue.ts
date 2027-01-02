@@ -14,6 +14,7 @@ export const TELEMETRY_EVENT_NAMES = [
   "automation.used",
   "app.recovered",
   "onboarding.source",
+  "onboarding.step",
   "update.installed",
 ] as const;
 export type TelemetryEventName = (typeof TELEMETRY_EVENT_NAMES)[number];

@@ -91,6 +91,13 @@
     ]
   },
   {
+    "name": "onboarding.step",
+    "props": [
+      { "name": "step", "values": ["aup", "cloud", "source", "profile", "done"] },
+      { "name": "choice", "values": ["later", "enabled", "migrate", "launched", "created", "skipped"] }
+    ]
+  },
+  {
     "name": "update.installed",
     "props": [
       {
