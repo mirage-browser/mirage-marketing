@@ -1,4 +1,4 @@
-/* global window, document, localStorage, sessionStorage, indexedDB, fetch -- these lines run inside the page under test. */
+/* global window, document, localStorage, sessionStorage, indexedDB, fetch, File, DataTransfer, DragEvent -- these lines run inside the page under test. */
 // Checks the HAR viewer of the built site in Chromium, under the site's own Content-Security-Policy: an opened file
 // makes no request and leaves nothing in storage, its text never becomes HTML, a saved clean copy has no secrets,
 // and bad files get a message. Run after `pnpm build`: pnpm har
@@ -180,32 +180,33 @@ try {
   assert(blocked, "the page has cut off its own network");
   assert.deepEqual(errors, []);
 
-  // How long a large file keeps the tab busy: shown for information.
-  const big = {
-    log: {
-      version: "1.2",
-      entries: Array.from({ length: 4000 }, (_, i) => ({
-        request: { method: "GET", url: `https://api.example/${i}?token=t${i}`, headers: [] },
-        response: {
-          status: 200,
-          content: {
-            mimeType: "application/json",
-            text: JSON.stringify({ id: i, text: "lorem ipsum ".repeat(900) }),
-          },
+  // How long a large file keeps the tab busy: shown for information. The file is made in the page, because handing
+  // it over from here takes longer than the cleaning.
+  const megabytes = await page.evaluate(() => {
+    const entries = Array.from({ length: 4000 }, (_, i) => ({
+      request: { method: "GET", url: `https://api.example/${i}?token=t${i}`, headers: [] },
+      response: {
+        status: 200,
+        content: {
+          mimeType: "application/json",
+          text: JSON.stringify({ id: i, text: "lorem ipsum ".repeat(900) }),
         },
-      })),
-    },
-  };
-  const body = JSON.stringify(big);
-  await input.setInputFiles(asFile("big.har", body));
+      },
+    }));
+    const file = new File([JSON.stringify({ log: { version: "1.2", entries } })], "big.har");
+    const dataTransfer = new DataTransfer();
+    dataTransfer.items.add(file);
+    document
+      .querySelector("[data-drop]")
+      .dispatchEvent(new DragEvent("drop", { dataTransfer, bubbles: true }));
+    return Math.round(file.size / 1e6);
+  });
   await page.locator("[data-summary]").filter({ hasText: "4,000 requests" }).waitFor();
   await page.locator("[data-bodies]").uncheck();
   const started = Date.now();
   await page.locator("[data-clean]").click();
   await page.locator("[data-save]").waitFor({ timeout: 60_000 });
-  console.warn(
-    `HAR viewer: all checks passed; cleaning ${Math.round(body.length / 1e6)} MB took ${Date.now() - started} ms`,
-  );
+  console.warn(`HAR viewer: all checks passed; cleaning ${megabytes} MB took ${Date.now() - started} ms`);
 } finally {
   await browser.close();
   close();
