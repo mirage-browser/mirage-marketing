@@ -50,7 +50,7 @@ Quando o núcleo for lançado, o campo **Navegador** em **Novo perfil** oferecer
 
 ## Posso passar um perfil de um núcleo para outro?
 
-Não. A mudança trocaria toda a impressão digital de uma vez, e os sites veriam outro navegador na mesma conta. Crie um perfil novo no outro motor e entre na conta por lá. Cookies, proxy e notas ainda podem ir junto: veja [o que passa de um motor para outro](/blog/migrating-profiles-between-browser-engines/).
+Não. A mudança trocaria toda a impressão digital de uma vez, e os sites veriam outro navegador na mesma conta. Crie um perfil novo no outro motor e entre na conta por lá. O que se mantém quando um perfil muda de motor, e o que se perde, está em [migrar perfis entre motores de navegador](/blog/migrating-profiles-between-browser-engines/).
 
 ## De onde vêm esses fatos?
 

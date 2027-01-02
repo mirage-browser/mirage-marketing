@@ -50,7 +50,7 @@ Cuando se publique, el campo **Navegador** de **Nuevo perfil** ofrecerá Chrome,
 
 ## ¿Puedo pasar un perfil de un núcleo a otro?
 
-No. Pasarlo cambiaría toda la huella de golpe, y los sitios verían otro navegador en la misma cuenta. Crea un perfil nuevo en el otro motor e inicia sesión allí. Las cookies, el proxy y las notas sí pueden ir contigo: mira [qué pasa de un motor a otro](/blog/migrating-profiles-between-browser-engines/).
+No. Pasarlo cambiaría toda la huella de golpe, y los sitios verían otro navegador en la misma cuenta. Crea un perfil nuevo en el otro motor e inicia sesión allí. Qué se conserva cuando un perfil cambia de motor, y qué no, está en [migrar perfiles entre motores de navegador](/blog/migrating-profiles-between-browser-engines/).
 
 ## ¿De dónde salen estos datos?
 

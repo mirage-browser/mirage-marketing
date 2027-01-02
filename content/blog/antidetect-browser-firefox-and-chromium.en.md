@@ -50,7 +50,7 @@ When the core ships, the **Browser** field in **New profile** offers Chrome, and
 
 ## Can I move a profile from one core to the other?
 
-No. Moving it would change the whole fingerprint at once, and sites would see a different browser on the same account. Create a new profile on the other engine and sign in there. Cookies, the proxy and notes can still come along: see [what moves between engines](/blog/migrating-profiles-between-browser-engines/).
+No. Moving it would change the whole fingerprint at once, and sites would see a different browser on the same account. Create a new profile on the other engine and sign in there. What carries over when a profile changes engine, and what does not, is in [migrating profiles between browser engines](/blog/migrating-profiles-between-browser-engines/).
 
 ## Where do these facts come from?
 

@@ -124,7 +124,7 @@ Quando o que você preserva é o perfil, e não o script:
 | Abrir o perfil à mão e também por script | Você programa | Já vem pronto |
 | Um proxy e uma impressão digital por perfil durante meses | Você guarda e combina | Ficam guardados com o perfil |
 | Passar a um colega um perfil com a sessão aberta | Você copia uma pasta | Compartilhamento com papéis |
-| Limitar o que um agente de IA faz | Depende do cliente MCP | Política por perfil, conforme o produto |
+| Limitar o que um agente de IA faz | Depende do servidor e do cliente MCP | Política por perfil, conforme o produto |
 | Ver o que aconteceu na semana passada | Seus próprios registros | Registro ou gravações, conforme o produto |
 
 O Mirage é um desses. Ele abre perfis em um núcleo baseado no Firefox, dá aos scripts uma conexão Playwright pelo [SDK](/features/automation-sdk/) e aos agentes acesso pelo próprio [servidor MCP](/features/ai-agents-mcp/). Hoje ainda está em desenvolvimento, sem download, então, para uma tarefa desta semana, escolha uma biblioteca ou um [produto com histórico](/compare/). O que já está pronto aparece no [resumo de dezembro de 2026](/changelog/2026-12/).
