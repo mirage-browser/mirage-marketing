@@ -17,13 +17,19 @@ When an action goes over a limit of your plan, the message names the limit and t
 
 ## Try Team for free
 
-The button to try Team for 14 days turns on the Team plan without a card. An email address gets one trial. During the trial, cloud storage is capped at the Pro amount. When the trial ends without a payment, the account returns to Free; see [Over the limit](#over-the-limit) for what happens to cloud data then.
+The trial does not start at sign-up. On Free, the button to try Team for 14 days under **Plan and billing** turns on the Team plan from the moment you press it, without a card. The account needs a confirmed email, because each address gets one trial. During the trial, cloud storage is capped at the Pro amount. Nothing is charged: when the trial ends without a payment, the account returns to Free; see [Over the limit](#over-the-limit) for what happens to cloud data then.
 
 ## Pay
 
 **Choose a plan** opens the plan dialog. Pick the plan and the **Billing period** (yearly is cheaper), then tick the agreement to the Terms of Service and the Refund Policy. Both texts open right in the dialog.
 
-Plans are paid in crypto. Card payments are not available yet; when they are added, the dialog also shows the **Payment method**.
+Plans are paid in crypto for now. Card payments open later; until then the dialog has no **Payment method**.
+
+Once cards are available, **Payment method** offers **Card** next to crypto:
+
+- **Pay by card** opens the payment page in your browser. Paddle sells the plan as our merchant of record: it adds the sales tax or VAT of your country, shows the final total before you pay and emails the receipt.
+- A card pays for a month or a year and renews by itself at the end of each period. **Turn off renewal** stops it: the plan stays until the paid period ends, then the account moves to Free.
+- **Invoices and card** opens the Paddle customer portal: change the card, download invoices. If a payment fails, the plan stays for 7 more days: press **Update the card** in that time.
 
 **Pay with crypto** opens an invoice in your browser (USDT, BTC and other coins, through NOWPayments). Crypto pays for one period and does **not** renew by itself: Mirage reminds you 7, 3 and 1 days before the period ends. If an invoice was paid only in part, it shows how much arrived and **Pay the rest**.
 
@@ -43,21 +49,31 @@ Moving up starts now, and the unused part of the current period is taken off the
 
 To stop a plan, do not pay the next period: it simply ends when the paid period does.
 
+## Pay as you go
+
+On a paid plan, **Pay as you go** lets sync go on past the plan's cloud storage and monthly upload limits instead of stopping there. The **Mirage balance** pays for what is past the plan: storage per GB a month, counted day by day, and uploads per GB. The card shows both prices.
+
+Set the **Monthly cap, $** (whole dollars), tick the agreement and press **Turn on**. Charges in a month never go past the cap or what the balance holds. The card shows what this month has cost so far, for storage and for uploads. **Save cap** changes the cap and **Turn off** stops it; both take effect at once.
+
+When the cap or the balance runs out, charges stop and sync stops at the plan's limit again, as it does without pay as you go. Top up the balance or raise the cap to go on. If an upload does not finish, its charge goes back to the balance by itself. Pay-as-you-go charges are not refunded otherwise; the [Refund Policy](/legal/refunds/) has the details. Pay as you go is not available on Free or during a trial.
+
 ## Over the limit
 
-If the account has more in the cloud than the plan allows (after a downgrade, a trial or an unpaid period), the extra cloud data stays readable and can be downloaded for 60 days. After that its cloud copy is removed. Local copies on your computers are not touched, and Mirage reminds you before the date.
+If the account has more in the cloud than the plan allows (after a downgrade, a trial or an unpaid period), the extra cloud data stays readable and can be downloaded for 60 days. After that its cloud copy is removed from view and kept for 30 more days: paying for a plan it fits into brings it back as it was, and after those 30 days it is erased. Local copies on your computers are not touched, and Mirage reminds you before the date.
 
 When you have more cloud profiles than the plan keeps, **Profiles that stay in the cloud** lets you tick which ones stay writable; **Save choice** keeps them. Until you choose, the most recently changed profiles stay.
 
 ## Promo codes and invitations
 
 - **Promo code**: enter the **Code** and **Apply**. A code gives either a plan for some days or a discount on the next payment.
-- **Invite friends** shows your invitation code. When someone who signed up with it pays for the first time, you get 20% of what they paid, up to $50, as credit for 12 months. The credit pays part of your next crypto invoice.
+- **Invite friends** shows your invitation code. When someone who signed up with it pays for a plan for the first time, you get 20% of the part paid with money or bought balance, up to $50, as credit for 12 months. A balance top-up earns nothing by itself. The credit pays part of your next crypto invoice.
 - **Were you invited? Enter the code** accepts an invitation code in the first 30 days after sign-up, before the first payment.
 
 ## Founders
 
-The first paying customers get the Founders discount, −30% on the plan and its extras, for as long as the plan keeps going. The badge **Founders −30%** shows it. If the plan lapses for longer than the grace period after a failed or missing payment, the discount is gone for good.
+The first 1,000 accounts that pay for a plan get the Founders discount: −30% on the plan and its extras for 12 months from the first payment. The badge **Founders −30%** shows it, and the page names the date the discount applies until. After that date the regular price applies.
+
+If the plan lapses for longer than the grace period during those 12 months, the discount ends early and does not come back.
 
 ## Refunds
 

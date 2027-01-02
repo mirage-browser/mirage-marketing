@@ -29,14 +29,14 @@ Un motor antidetect es un navegador con parches. Cada nueva versión upstream ob
 ## ¿Cómo lo maneja Mirage?
 
 - **Núcleo Firefox.** Informa su versión real de Firefox. El núcleo se actualiza aparte de la aplicación, en segundo plano, así que un núcleo nuevo no espera a una versión de la aplicación.
-- **Te avisa del retraso.** El **Self-check** del perfil compara el núcleo con el Firefox estable actual y avisa cuando el núcleo va por detrás. Entre actualizaciones el núcleo puede ir algunas versiones por detrás del Firefox estable, y el self-check lo muestra.
+- **Te avisa del retraso.** El **Autocomprobación** del perfil compara el núcleo con el Firefox estable actual y avisa cuando el núcleo va por detrás. Entre actualizaciones el núcleo puede ir algunas versiones por detrás del Firefox estable, y el self-check lo muestra.
 - **Fijar la versión si un sitio falla.** Un perfil puede quedarse en una versión concreta del núcleo si un sitio deja de funcionar con la nueva. Una versión fijada no recibe correcciones de seguridad, así que es una excepción, no una forma de evitar actualizaciones.
 - **Núcleo Chromium.** Está en desarrollo y aún no se ofrece. Sigue el mismo principio: la versión que informa es la versión de su motor.
 
 ## ¿Cómo compruebo la versión de mi perfil?
 
 1. Abre el perfil y visita nuestra [comprobación del navegador](/check/). Muestra el user agent y la versión que informa el navegador.
-2. En Mirage, ejecuta **Self-check** desde el menú del perfil y lee la línea del núcleo.
+2. En Mirage, ejecuta **Autocomprobación** desde el menú del perfil y lee la línea del núcleo.
 3. Compara la versión con la versión estable actual de Chrome o Firefox en la página de versiones del fabricante.
 
 ## ¿De dónde salen estos datos?

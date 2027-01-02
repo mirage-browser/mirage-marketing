@@ -68,6 +68,23 @@
     }
   };
 
+  // On a phone the banner would cover the main button of the first screen, so it waits until the visitor has
+  // scrolled half a screen. Until then nothing is stored and nothing goes to Google, as before any choice.
+  const ask = () => {
+    const page = document.documentElement;
+    const distance = Math.min(window.innerHeight / 2, page.scrollHeight - window.innerHeight);
+    if (!window.matchMedia("(max-width: 640px)").matches || window.scrollY >= distance) {
+      box.hidden = false;
+      return;
+    }
+    const onScroll = () => {
+      if (window.scrollY < distance) return;
+      window.removeEventListener("scroll", onScroll);
+      if (read() === null) box.hidden = false;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+  };
+
   for (const button of box.querySelectorAll("[data-consent]")) {
     button.addEventListener("click", () => decide(button.dataset.consent));
   }
@@ -87,5 +104,5 @@
   }
   const choice = read();
   if (choice === "granted") load();
-  else if (choice !== "denied") box.hidden = false;
+  else if (choice !== "denied") ask();
 })();

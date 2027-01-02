@@ -37,7 +37,7 @@ export const ABOUT: Record<FullLocale, AboutCopy> = {
     whyTitle: "Why we started",
     why: [
       "When a browser syncs profiles through a server that can read them, one breach of that server or one request to its owner exposes every account inside.",
-      "We wanted the opposite: profiles encrypted on your computer before they reach the cloud, an API and MCP server for automation and AI agents from the first day, and a free plan that has every feature.",
+      "We wanted the opposite: profiles encrypted on your computer before they reach the cloud, an API and MCP server for automation and AI agents from the first day, and a free plan that includes all three.",
     ],
     principlesTitle: "What we hold ourselves to",
     principles: [
@@ -80,7 +80,7 @@ export const ABOUT: Record<FullLocale, AboutCopy> = {
     whyTitle: "Зачем мы начали",
     why: [
       "Если браузер синхронизирует профили через сервер, который может их прочитать, одна утечка с этого сервера или один запрос к его владельцу открывают все аккаунты внутри.",
-      "Мы хотели наоборот: профили шифруются на вашем компьютере до отправки в облако, API и MCP-сервер для автоматизации и ИИ-агентов с первого дня, бесплатный тариф со всеми функциями.",
+      "Мы хотели наоборот: профили шифруются на вашем компьютере до отправки в облако, API и MCP-сервер для автоматизации и ИИ-агентов с первого дня, бесплатный тариф, в который входит всё это.",
     ],
     principlesTitle: "Каких правил держимся",
     principles: [

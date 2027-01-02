@@ -13,14 +13,14 @@ author: "Mirage Browser"
 
 Haz dos cosas en Mirage primero para que el cliente no se conecte a una lista vacía:
 
-1. Abre **Agents › Connect** y elige **Connect agent apps**. Mirage crea una clave de agente dentro de su propia carpeta de datos, legible solo por tu usuario. Esa clave nunca entra en el archivo de configuración del cliente, y **Disconnect** la revoca al instante.
-2. Abre **Agents › Policies** y asigna una política a cada perfil que el agente tenga permitido tocar. **Un perfil sin política sigue cerrado para los agentes.**
+1. Abre **Agentes › Conexión** y elige **Conectar aplicaciones de agentes**. Mirage crea una clave de agente dentro de su propia carpeta de datos, legible solo por tu usuario. Esa clave nunca entra en el archivo de configuración del cliente, y **Desconectar** la revoca al instante.
+2. Abre **Agentes › Políticas** y asigna una política a cada perfil que el agente tenga permitido tocar. **Un perfil sin política sigue cerrado para los agentes.**
 
-Partir de una plantilla **Careful** mantiene activos los clics y la escritura, mientras retiene las acciones arriesgadas para confirmación y deja el modo protegido activado. Las claves para scripts siguen separadas; una clave de agente recibe `403` en los endpoints de inicio o parada de perfil de la Local API hasta que el perfil tenga política.
+Partir de una plantilla **Prudente** mantiene activos los clics y la escritura, mientras retiene las acciones arriesgadas para confirmación y deja el modo protegido activado. Las claves para scripts siguen separadas; una clave de agente recibe `403` en los endpoints de inicio o parada de perfil de la Local API hasta que el perfil tenga política.
 
 ## ¿Cómo conecto Claude, Cursor o Codex en modo `--mcp` stdio?
 
-En modo stdio, el cliente MCP lanza Mirage como un subproceso local usando la bandera `--mcp`. Si Mirage aún no está abierto, el cliente lo inicia; si abres **Agents › Connect**, la aplicación muestra la ruta exacta del binario en tu equipo.
+En modo stdio, el cliente MCP lanza Mirage como un subproceso local usando la bandera `--mcp`. Si Mirage aún no está abierto, el cliente lo inicia; si abres **Agentes › Conexión**, la aplicación muestra la ruta exacta del binario en tu equipo.
 
 Las rutas habituales son `/Applications/Mirage Browser.app/Contents/MacOS/Mirage Browser` en macOS, `C:\Users\<you>\AppData\Local\Programs\Mirage Browser\Mirage Browser.exe` en Windows, y el AppImage o `/opt/Mirage Browser/mirage-browser` en Linux.
 
@@ -62,13 +62,13 @@ Algunos clientes o ejecutores de agentes propios no pueden lanzar un proceso loc
 | `--mcp` stdio | El cliente lanza Mirage (`args: ["--mcp"]`) | La clave se queda en la carpeta de datos de Mirage | El cliente abre Mirage si está cerrado |
 | Streamable HTTP | El cliente envía JSON-RPC por POST a `http://127.0.0.1:<port>/mcp` | Cabecera `Authorization: Bearer <key>` | Tú inicias Mirage y activas la Local API |
 
-Para streamable HTTP, crea una clave con alcance *for AI agent (MCP)* en **Automation › API keys**, y copia la dirección localhost exacta que aparece en **Agents › Connect**.
+Para streamable HTTP, crea una clave con alcance para *Agente de IA (MCP)* en **Automatización › Claves de API**, y copia la dirección localhost exacta que aparece en **Agentes › Conexión**.
 
 ## ¿Qué ocurre en la primera conexión?
 
-Reinicia tu cliente tras guardar su configuración. La primera vez que el cliente envía una petición MCP, Mirage muestra una solicitud de confirmación con el nombre declarado por el cliente —por ejemplo, `"Cursor wants to connect to Mirage"`— y te pide elegir **Allow** o **Block**.
+Reinicia tu cliente tras guardar su configuración. La primera vez que el cliente envía una petición MCP, Mirage muestra una solicitud de confirmación con el nombre declarado por el cliente —por ejemplo, `"Cursor wants to connect to Mirage"`— y te pide elegir **Permitir** o **Bloquear**.
 
-Mientras Mirage espera tu respuesta, el cliente queda bloqueado hasta cinco minutos y no puede invocar herramientas. Más adelante puedes cambiar un cliente entre permitido y bloqueado en **Agents › Connect**.
+Mientras Mirage espera tu respuesta, el cliente queda bloqueado hasta cinco minutos y no puede invocar herramientas. Más adelante puedes cambiar un cliente entre permitido y bloqueado en **Agentes › Conexión**.
 
 ## ¿Qué herramientas recibe el agente?
 
@@ -78,15 +78,15 @@ Una vez conectado, el cliente ve herramientas del navegador limitadas a los perf
 - **Lectura de páginas**: `snapshot`, `extract`, `screenshot`, `scroll`, `wait_for`
 - **Acciones en la página**: `click`, `fill`, `press_key`, `select_option`, `hover`
 
-Los clics y la escritura avanzan a ritmo humano, y el texto de la página vuelve al modelo marcado como contenido no fiable para que el agente distinga el texto del sitio de tus instrucciones. Cada llamada —incluidas las denegadas por una política— se registra en **Agents › Journal**.
+Los clics y la escritura avanzan a ritmo humano, y el texto de la página vuelve al modelo marcado como contenido no fiable para que el agente distinga el texto del sitio de tus instrucciones. Cada llamada —incluidas las denegadas por una política— se registra en **Agentes › Registro**.
 
 ## ¿Qué hago si el cliente conecta pero no puede abrir un perfil?
 
 | Síntoma | Causa probable | Solución |
 |---|---|---|
-| `list_profiles` no devuelve nada | Ningún perfil tiene una política asignada | Asigna una política en **Agents › Policies** |
-| El cliente se queda colgado o es rechazado | Se pasó por alto o se bloqueó la primera solicitud de conexión | Permite el cliente en **Agents › Approvals** o **Agents › Connect** |
-| El cliente HTTP recibe error de autorización | La clave carece del alcance `mcp` | Crea una clave *for AI agent (MCP)* en **Automation › API keys** |
+| `list_profiles` no devuelve nada | Ningún perfil tiene una política asignada | Asigna una política en **Agentes › Políticas** |
+| El cliente se queda colgado o es rechazado | Se pasó por alto o se bloqueó la primera solicitud de conexión | Permite el cliente en **Agentes › Aprobaciones** o **Agentes › Conexión** |
+| El cliente HTTP recibe error de autorización | La clave carece del alcance `mcp` | Crea una clave para *Agente de IA (MCP)* en **Automatización › Claves de API** |
 | Conexión HTTP rechazada | La aplicación o la Local API no están en marcha | Inicia Mirage y activa la Local API |
 
 Referencia completa y solución de problemas: [agentes de IA y MCP](/features/ai-agents-mcp/) y la [guía de agentes de IA (MCP)](/docs/automation/agents/).

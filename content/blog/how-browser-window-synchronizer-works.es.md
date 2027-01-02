@@ -36,14 +36,14 @@ Cuando un sincronizador del SO falla un botón, no tiene forma de saberlo: sigue
 
 Dentro del núcleo del navegador, cada acción en la ventana principal corresponde a un elemento del Document Object Model (DOM), un desplazamiento, escritura en un campo activo o un evento de pestaña. Las ventanas seguidoras resuelven el objetivo equivalente en su propia página sin depender de coordenadas de pantalla.
 
-En Mirage eliges una ventana **Leading** y marcas en **Windows** las que siguen. Puedes ordenarlas en **Grid** o **Cascade** para que el mismo ancho de ventana mantenga un desplazamiento uniforme, o dejarlas apiladas en cualquier parte. Incluso puedes mezclar perfiles Firefox y Chrome en la misma sesión.
+En Mirage eliges una ventana **Principal** y marcas en **Ventanas** las que siguen. Puedes ordenarlas en **Cuadrícula** o **Cascada** para que el mismo ancho de ventana mantenga un desplazamiento uniforme, o dejarlas apiladas en cualquier parte. Incluso puedes mezclar perfiles Firefox y Chrome en la misma sesión.
 
 ## ¿Por qué importan las pausas aleatorias y las pausas automáticas ante error?
 
 Dos salvaguardas evitan que las sesiones sincronizadas parezcan robóticas o corrompan páginas:
 
 1. **Rango de pausa aleatoria.** Antes de repetir cada acción, cada ventana seguidora espera un retardo aleatorio dentro del rango fijado, para que diez perfiles no pulsen el mismo botón en el mismo milisegundo.
-2. **Pausar en lugar de adivinar.** Si una ventana no encuentra el elemento, falla al abrir una pestaña, un diálogo espera respuesta o el navegador rechaza la acción, esa ventana se pausa y muestra el motivo. Luego puedes elegir **Retry**, **Skip step**, **Resume** o **Exclude** sin frenar al resto del lote.
+2. **Pausar en lugar de adivinar.** Si una ventana no encuentra el elemento, falla al abrir una pestaña, un diálogo espera respuesta o el navegador rechaza la acción, esa ventana se pausa y muestra el motivo. Luego puedes elegir **Reintentar**, **Omitir paso**, **Reanudar** o **Excluir** sin frenar al resto del lote.
 
 En Mirage, la pausa automática cuando una ventana no puede seguir no se puede desactivar: ninguna ventana hace clic a ciegas.
 
@@ -51,7 +51,7 @@ En Mirage, la pausa automática cuando una ventana no puede seguir no se puede d
 
 Clonar pulsaciones del sistema escribe exactamente los mismos caracteres en todas las ventanas. La sincronización en el núcleo permite variar la escritura cuando un formulario pide datos únicos por perfil, como nombres, direcciones o búsquedas distintas.
 
-Con **A different text in every window**, haces clic en un campo de la ventana principal, pegas una lista de líneas (una por ventana seguidora) y pulsas **Type**. Cada ventana recibe su propia cadena dentro del campo elegido.
+Con **Texto para las ventanas**, haces clic en un campo de la ventana principal, pegas una lista de líneas (una por ventana seguidora) y pulsas **Escribir el grupo 1**. Cada ventana recibe su propia cadena dentro del campo elegido.
 
 ## ¿Cuándo usar un sincronizador en vez de bloques sin código o código?
 

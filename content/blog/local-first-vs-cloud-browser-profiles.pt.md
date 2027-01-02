@@ -15,13 +15,13 @@ O Mirage funciona totalmente offline desde o primeiro lançamento, sem precisar 
 
 - **Zero metadados no servidor**: nada sobre perfis locais — nem contagem de perfis, nem horários de envio, nem e-mail da conta — sai da sua máquina.
 - **I/O local rápido no disco**: abrir e fechar perfis acessa apenas o armazenamento local, sem idas e vindas de rede nem cotas de envio na nuvem.
-- **Backups manuais**: se quiser mover ou guardar perfis locais, use **Export to file…** para criar um arquivo criptografado com senha gerada para armazenar em separado.
+- **Backups manuais**: se quiser mover ou guardar perfis locais, use **Exportar para arquivo…** para criar um arquivo criptografado com senha gerada para armazenar em separado.
 
 Se você sair de uma conta do Mirage, os perfis locais continuam intactos no seu computador.
 
 ## O que adicionam os perfis na nuvem com criptografia de ponta a ponta?
 
-Quando você ativa a sincronização na nuvem e converte perfis selecionados via **More › Make cloud**, o Mirage criptografa cookies, armazenamento, histórico, nomes, tags, notas, proxies e impressões digitais no seu dispositivo antes do envio:
+Quando você ativa a sincronização na nuvem e converte perfis selecionados via **Mais › Mover para a nuvem**, o Mirage criptografa cookies, armazenamento, histórico, nomes, tags, notas, proxies e impressões digitais no seu dispositivo antes do envio:
 
 - **Troca entre dispositivos**: abra o mesmo perfil em computadores aprovados com reserva por dispositivo para que duas cópias não sobrescrevam os cookies uma da outra.
 - **Colaboração em equipe**: compartilhe pastas com colegas usando papéis e convites conferidos por número de segurança em vez de exportar arquivos ou mandar senhas.
@@ -44,7 +44,7 @@ Caches pesados em perfis de longa duração podem encostar no limite por perfil 
 
 ## Quando um fluxo híbrido faz mais sentido?
 
-Você não precisa colocar todo perfil na nuvem. Como o Mirage deixa perfis locais e na nuvem conviverem no mesmo espaço — e converte entre eles com **Make cloud** e **Make local** — uma configuração híbrida atende melhor à maioria dos fluxos:
+Você não precisa colocar todo perfil na nuvem. Como o Mirage deixa perfis locais e na nuvem conviverem no mesmo espaço — e converte entre eles com **Mover para a nuvem** e **Tornar local** — uma configuração híbrida atende melhor à maioria dos fluxos:
 
 - **Mantenha apenas locais**: perfis individuais muito sensíveis (cobrança raiz, banco pessoal, e-mail principal), perfis descartáveis e sessões temporárias grandes de QA ou coleta que nunca precisam de outro dispositivo.
 - **Mantenha na nuvem E2EE**: perfis ativos de clientes compartilhados com a equipe, perfis alternados entre notebook e desktop e contas críticas em que a lixeira criptografada ajuda.
@@ -54,7 +54,7 @@ Você não precisa colocar todo perfil na nuvem. Como o Mirage deixa perfis loca
 A recuperação depende de onde moram suas chaves e cópias:
 
 - **Perda somente local**: se um disco falhar sem uma exportação criptografada ou backup do sistema, perfis locais se perdem de vez.
-- **Perda na nuvem**: se um computador for perdido ou roubado, remova-o em **Settings › Account** (**Devices**) para revogar o acesso e rotacionar as chaves, e restaure numa máquina nova usando outro dispositivo confiável ou sua chave de recuperação de 24 palavras. Lembre que perder todos os dispositivos confiáveis junto com a chave de 24 palavras torna os dados na nuvem irrecuperáveis também.
+- **Perda na nuvem**: se um computador for perdido ou roubado, remova-o em **Configurações › Conta** (**Dispositivos**) para revogar o acesso e rotacionar as chaves, e restaure numa máquina nova usando outro dispositivo confiável ou sua chave de recuperação de 24 palavras. Lembre que perder todos os dispositivos confiáveis junto com a chave de 24 palavras torna os dados na nuvem irrecuperáveis também.
 
 Compare os detalhes em [sincronização na nuvem](/features/cloud-sync/) e na [página de segurança](/security/).
 

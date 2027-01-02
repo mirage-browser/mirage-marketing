@@ -10,7 +10,7 @@ demo: "fingerprint"
 
 ## De onde vem a impressão digital de um perfil?
 
-De um dispositivo real. O Mirage guarda gravações de computadores reais e dá a cada perfil uma delas, para o SO escolhido. Tela, threads de CPU, placa de vídeo, fontes e dispositivos de mídia, portanto, combinam. Você não edita um por um: **Generate new** escolhe outro dispositivo.
+De um dispositivo real. O Mirage guarda gravações de computadores reais e dá a cada perfil uma delas, para o SO escolhido. Tela, threads de CPU, placa de vídeo, fontes e dispositivos de mídia, portanto, combinam. Você não edita um por um: **Gerar novo** escolhe outro dispositivo.
 
 Trocar o dispositivo significa que o site vê outro computador. Contas ligadas ao antigo podem pedir login de novo ou uma confirmação de que é você.
 
@@ -25,27 +25,27 @@ Sites comparam valores entre si. Uma combinação aleatória mas rara chama mais
 | Tela em retrato num SO de desktop | Desktops raramente têm uma |
 | SO diferente do deste computador | Fontes, emojis e gráficos continuam desenhados por este computador |
 
-**Fix: back to auto** redefine um valor que contradiz o resto.
+**Corrigir: voltar ao automático** redefine um valor que contradiz o resto.
 
 ## Posso definir valores manualmente?
 
-Sim, em **Advanced**: seu próprio fuso horário, idioma e coordenadas têm prioridade sobre o proxy. **Manual device values** permite definir tela, threads de CPU, dispositivos de mídia, canvas, WebGL, Do Not Track e Global Privacy Control. Cada valor é marcado como seguro, com cuidado ou arriscado, para você saber o que está mudando. **Next launch parameters** lista exatamente o que o núcleo do navegador recebe.
+Sim, em **Avançado**: seu próprio fuso horário, idioma e coordenadas têm prioridade sobre o proxy. **Valores manuais do dispositivo** permite definir tela, threads de CPU, dispositivos de mídia, canvas, WebGL, Do Not Track e Global Privacy Control. Cada valor é marcado como seguro, com cuidado ou arriscado, para você saber o que está mudando. **Parâmetros do próximo início** lista exatamente o que o núcleo do navegador recebe.
 
 ## Como verificar o que um site vê?
 
-1. Abra o menu de um perfil e escolha **Self-check**. Ele mostra IP e local, plataforma e tela, WebRTC e cada inconsistência com uma explicação.
-2. Escolha **Check inside the browser**. O Mirage inicia o perfil em segundo plano e abre uma página de verificação local. Ela confirma que o navegador realmente aplica os valores do perfil, que o WebRTC não revela o endereço deste computador e mostra se canvas, áudio e WebGL desenham diferente da última verificação.
-3. Veja a coluna **Risk** na página de perfis: ela resume a última autoverificação de cada perfil.
+1. Abra o menu de um perfil e escolha **Autoverificação**. Ele mostra IP e local, plataforma e tela, WebRTC e cada inconsistência com uma explicação.
+2. Escolha **Verificação dentro do navegador**. O Mirage inicia o perfil em segundo plano e abre uma página de verificação local. Ela confirma que o navegador realmente aplica os valores do perfil, que o WebRTC não revela o endereço deste computador e mostra se canvas, áudio e WebGL desenham diferente da última verificação.
+3. Veja a coluna **Consistência** na página de perfis: ela resume a última autoverificação de cada perfil.
 
 A página de verificação roda no seu computador e não envia nada. Para comparar com o que qualquer site vê, abra nossa [verificação de navegador](/check/) pública dentro do perfil.
 
 ## E o WebRTC?
 
-O WebRTC vai **Through the proxy**, e os sites veem o endereço do proxy, ou fica desligado. Seu endereço real não chega à página em nenhum dos casos. Contexto em [What is a WebRTC leak?](/blog/what-is-a-webrtc-leak/).
+O WebRTC vai **Pelo proxy**, e os sites veem o endereço do proxy, ou fica desligado. Seu endereço real não chega à página em nenhum dos casos. Contexto em [What is a WebRTC leak?](/blog/what-is-a-webrtc-leak/).
 
 ## A impressão digital continua igual entre execuções?
 
-Quase toda. O dispositivo, a tela, as fontes, a placa de vídeo, os idiomas e o resto ficam guardados no perfil e são iguais a cada execução. A exceção é o canvas no núcleo Firefox: como a própria proteção do Firefox contra impressões digitais, ele muda alguns pixels, igual para um site durante uma sessão e diferente após a próxima execução. Em **Manual device values** você pode desligar isso, e o canvas passa a ser desenhado pelo seu computador como ele é. Mais em [O que é a impressão digital de canvas?](/blog/what-is-canvas-fingerprinting/).
+Quase toda. O dispositivo, a tela, as fontes, a placa de vídeo, os idiomas e o resto ficam guardados no perfil e são iguais a cada execução. A exceção é o canvas no núcleo Firefox: como a própria proteção do Firefox contra impressões digitais, ele muda alguns pixels, igual para um site durante uma sessão e diferente após a próxima execução. Em **Valores manuais do dispositivo** você pode desligar isso, e o canvas passa a ser desenhado pelo seu computador como ele é. Mais em [O que é a impressão digital de canvas?](/blog/what-is-canvas-fingerprinting/).
 
 ## O que a impressão digital não esconde?
 

@@ -1,0 +1,24 @@
+name: Purge
+
+# Every day: delete the waitlist addresses nobody confirmed in 30 days and the voting links nobody opened in 7,
+# as the privacy policy says. The forms do it too, but only when somebody uses them, and Pages has no timer.
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  purge:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    # The same address the site forwards its forms to (deploy.yml).
+    environment: production
+    steps:
+      - name: Ask the functions to delete what is past its time
+        env:
+          MIRAGE_API_ORIGIN: ${{ vars.MIRAGE_API_ORIGIN || 'https://mirage-site-7k0.pages.dev' }}
+        run: |
+          curl --fail-with-body --silent --show-error --retry 5 --retry-all-errors --max-time 30 \
+            --request POST "$MIRAGE_API_ORIGIN/api/waitlist/purge"

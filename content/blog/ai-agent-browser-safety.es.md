@@ -45,7 +45,7 @@ El Model Context Protocol permite que un cliente como Claude, Cursor o Codex lla
 claude mcp add mirage -- "/Applications/Mirage Browser.app/Contents/MacOS/Mirage Browser" --mcp
 ```
 
-4. Observa las primeras ejecuciones en **Agents › Approvals** y **Agents › Journal** antes de relajar nada.
+4. Observa las primeras ejecuciones en **Agentes › Aprobaciones** y **Agentes › Registro** antes de relajar nada.
 
 ## ¿Basta con una solicitud de aprobación?
 

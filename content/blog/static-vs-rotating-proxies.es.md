@@ -43,7 +43,7 @@ Los proxies móviles funcionan de otra forma. Como las operadoras celulares reas
 
 ## ¿Cómo detecta Mirage si un proxy cambia de IP entre inicios?
 
-En Mirage puedes activar la columna **Last exit IP** en la lista de perfiles para comparar la IP de salida actual de un proxy con la dirección que usó el perfil en su ejecución anterior. Si la IP cambió, un icono de aviso te alerta antes de abrir una sesión sensible.
+En Mirage puedes activar la columna **Última IP de salida** en la lista de perfiles para comparar la IP de salida actual de un proxy con la dirección que usó el perfil en su ejecución anterior. Si la IP cambió, un icono de aviso te alerta antes de abrir una sesión sensible.
 
 Los proxies móviles pueden incluir su enlace de cambio de IP directamente entre corchetes al final de la línea al importarlos. Si un proxy móvil deja de responder al iniciar un perfil, Mirage reintenta una vez, llama al enlace de cambio de IP para obtener una dirección nueva, verifica esa salida y cancela el inicio en lugar de exponer tu conexión real si el proxy sigue inaccesible.
 

@@ -9,6 +9,7 @@ REST API of the Mirage desktop app on 127.0.0.1. Authenticate with `Authorizatio
 
 - Version: `1`
 - Base URL: `http://127.0.0.1:{port}`
+- Or the app's Unix socket, when **Automation → Local API → Connection** is *Unix socket* (macOS, Linux): `unix:<dataDir>/automation/local-api.sock`, owner-only, no TCP port; send `Host: localhost`. The SDKs and the CLI take it as `unix:/path/to/local-api.sock`.
 - Authentication: `Authorization: Bearer <key>` on every request.
 
 ## `GET /v1/`
@@ -54,7 +55,7 @@ Create a local profile with its browser (`coreKind`), OS, proxy, folder, tags, n
 |---|---|---|---|
 | `name` | `string` | yes | Min length 1. Max length 120. |
 | `temporary` | `boolean` | no |  |
-| `os` | `"windows"`, `"macos"`, `"linux"` | no |  |
+| `os` | `"windows"`, `"macos"`, `"linux"`, `"android"` | no |  |
 | `coreKind` | `"camoufox"`, `"chromium"` | no |  |
 | `notes` | `string` | no | Max length 10000. |
 | `proxyId` | `string` or `null` | no |  |
@@ -71,7 +72,7 @@ Create a local profile with its browser (`coreKind`), OS, proxy, folder, tags, n
 | `settings.device.screen` | `object` or `null` | no |  |
 | `settings.device.cores` | `integer` or `null` | no |  |
 | `settings.device.pinCores` | `boolean` | no |  |
-| `settings.device.mediaDevices` | `"auto"`, `"none"` | no |  |
+| `settings.device.mediaDevices` | `"auto"`, `"none"`, `"real"` | no |  |
 | `settings.device.canvas` | `"placeholder"`, `"real"` | no |  |
 | `settings.device.webgl` | `"auto"`, `"off"` | no |  |
 | `settings.device.doNotTrack` | `boolean` | no |  |
@@ -80,6 +81,7 @@ Create a local profile with its browser (`coreKind`), OS, proxy, folder, tags, n
 | `settings.device.video` | `"auto"`, `"off"` | no |  |
 | `settings.deleteProtected` | `boolean` | no |  |
 | `settings.proxyPool` | `string` or `null` | no |  |
+| `settings.iphonePreview` | `object` or `null` | no |  |
 
 **Responses**
 
@@ -133,7 +135,7 @@ Change name, notes, status, proxy, folder or tags; only the fields present chang
 | `settings.device.screen` | `object` or `null` | no |  |
 | `settings.device.cores` | `integer` or `null` | no |  |
 | `settings.device.pinCores` | `boolean` | no |  |
-| `settings.device.mediaDevices` | `"auto"`, `"none"` | no |  |
+| `settings.device.mediaDevices` | `"auto"`, `"none"`, `"real"` | no |  |
 | `settings.device.canvas` | `"placeholder"`, `"real"` | no |  |
 | `settings.device.webgl` | `"auto"`, `"off"` | no |  |
 | `settings.device.doNotTrack` | `boolean` | no |  |
@@ -142,6 +144,7 @@ Change name, notes, status, proxy, folder or tags; only the fields present chang
 | `settings.device.video` | `"auto"`, `"off"` | no |  |
 | `settings.deleteProtected` | `boolean` | no |  |
 | `settings.proxyPool` | `string` or `null` | no |  |
+| `settings.iphonePreview` | `object` or `null` | no |  |
 
 **Responses**
 
@@ -346,9 +349,35 @@ Close the browser gracefully; resolves when it has exited
 - `409`: [`Problem`](#problem)
 - `503`: [`Problem`](#problem)
 
+## `POST /v1/profiles/{id}/open-urls`
+
+Open links in new tabs of the running profile; its open tabs stay
+
+The site rules come first, as for any run without a person: a robots.txt refusal, an owner's request or an unreachable robots.txt answers 403 `blocked_by_site_policy` with the findings, and no tab opens. A site a person marked in the app as theirs opens.
+
+| Parameter | In | Type | Required | Notes |
+|---|---|---|---|---|
+| `id` | path | `string` | yes | Min length 1. Max length 64. |
+
+**Request body**
+
+| Field | Type | Required | Notes |
+|---|---|---|---|
+| `urls` | array of `string` | yes |  |
+
+**Responses**
+
+- `200`: [`OpenUrlsResult`](#openurlsresult)
+- `400`: [`Problem`](#problem)
+- `401`: [`Problem`](#problem)
+- `403`: [`Problem`](#problem)
+- `404`: [`Problem`](#problem)
+- `409`: [`Problem`](#problem)
+- `503`: [`Problem`](#problem)
+
 ## `POST /v1/profiles/{id}/markers`
 
-Put a mark with an optional note in the profile's Blackbox recording
+Put a mark with an optional note in the profile's Black Box recording
 
 The mark appears on the recording's timeline with a screenshot of the active page. 404 when the profile is not being recorded.
 
@@ -397,11 +426,15 @@ List proxies with their last check; passwords are never returned
 | Field | Type | Required | Notes |
 |---|---|---|---|
 | `name` | `string` | no | Max length 120. |
-| `type` | `"http"`, `"https"`, `"socks5"` | yes |  |
+| `type` | `"http"`, `"https"`, `"socks5"`, `"ssh"`, `"tunnel"` | yes |  |
 | `host` | `string` | yes | Min length 1. Max length 253. |
 | `port` | `integer` | yes | Min 1. Max 65535. |
 | `username` | `string` | no | Max length 255. |
 | `password` | `string` | no | Max length 255. |
+| `privateKey` | `string` | no | Max length 16384. |
+| `passphrase` | `string` | no | Max length 1024. |
+| `hostKey` | `string` | no |  |
+| `tunnel` | `string` | no | Max length 65536. |
 | `changeIpUrl` | `string` (uri) | no | Max length 2000. |
 | `rotateOnLaunch` | `boolean` | no |  |
 | `rotateEveryMin` | `integer` or `null` | no |  |
@@ -425,7 +458,7 @@ Add proxies from a pasted list (one per line, common formats); checks them by de
 | Field | Type | Required | Notes |
 |---|---|---|---|
 | `text` | `string` | yes | Max length 1000000. |
-| `defaultType` | `"http"`, `"https"`, `"socks5"` | no | Default `"http"`. |
+| `defaultType` | `"http"`, `"https"`, `"socks5"`, `"ssh"` | no | Default `"http"`. |
 | `tags` | array of `string` | no | Default `[]`. |
 | `skipDuplicates` | `boolean` | no | Default `true`. |
 | `check` | `boolean` | no | Default `true`. |
@@ -467,11 +500,15 @@ Change a proxy; `null` clears the login, password or change-IP link
 | Field | Type | Required | Notes |
 |---|---|---|---|
 | `name` | `string` | no | Max length 120. |
-| `type` | `"http"`, `"https"`, `"socks5"` | no |  |
+| `type` | `"http"`, `"https"`, `"socks5"`, `"ssh"`, `"tunnel"` | no |  |
 | `host` | `string` | no | Min length 1. Max length 253. |
 | `port` | `integer` | no | Min 1. Max 65535. |
 | `username` | `string` or `null` | no |  |
 | `password` | `string` or `null` | no |  |
+| `privateKey` | `string` or `null` | no |  |
+| `passphrase` | `string` or `null` | no |  |
+| `hostKey` | `string` or `null` | no |  |
+| `tunnel` | `string` | no | Max length 65536. |
 | `changeIpUrl` | `string` (uri) or `null` | no |  |
 | `rotateOnLaunch` | `boolean` | no |  |
 | `rotateEveryMin` | `integer` or `null` | no |  |
@@ -553,7 +590,7 @@ The extension library with access, versions and how many profiles use each
 
 ## `POST /v1/extensions`
 
-Add an extension from Firefox Add-ons (page, slug, id or guid), Chrome Web Store (page or id) or a link to an .xpi or .crx; the same extension added again replaces its version. Refusals say why in `reason`
+Add an extension from Firefox Add-ons (page, slug, id or guid), Chrome Web Store (page or id) or a link to an .xpi or .crx; the same extension added again replaces its version, unless the new build may reach more: then it waits (`held`, `extension.pending`) until a person allows it in Mirage. Refusals say why in `reason`
 
 **Request body**
 
@@ -646,7 +683,7 @@ Remove an extension from the library and from every profile
 
 ## `POST /v1/extensions/{id}/update`
 
-Install the newest Firefox Add-ons version now; profiles get it at their next launch
+Install the newest store version now; profiles get it at their next launch. A version that may reach more waits for consent in Mirage (`updated: false`, `extension.pending`)
 
 | Parameter | In | Type | Required | Notes |
 |---|---|---|---|---|
@@ -772,6 +809,7 @@ Ids of the profile's extensions in the order the browser loads them
 | `sha256` | `string` | yes |  |
 | `size` | `integer` | yes | Min 0. |
 | `profiles` | `integer` | yes | Min 0. |
+| `pending` | `object` or `null` | yes |  |
 | `createdAt` | `string` (date-time) | yes |  |
 | `updatedAt` | `string` (date-time) | yes |  |
 
@@ -781,6 +819,7 @@ Ids of the profile's extensions in the order the browser loads them
 |---|---|---|---|
 | `extension` | [`Extension`](#extension) | yes |  |
 | `replaced` | `boolean` | yes |  |
+| `held` | `boolean` | yes |  |
 
 ### ExtensionDeleteResult
 
@@ -869,6 +908,12 @@ Ids of the profile's extensions in the order the browser loads them
 | `at` | `number` | yes |  |
 | `screenshot` | `boolean` | yes |  |
 
+### OpenUrlsResult
+
+| Field | Type | Required | Notes |
+|---|---|---|---|
+| `opened` | `integer` | yes | Min 0. |
+
 ### Problem
 
 | Field | Type | Required | Notes |
@@ -899,6 +944,7 @@ Ids of the profile's extensions in the order the browser loads them
 | `tagIds` | array of `string` | yes |  |
 | `proxyId` | `string` or `null` | yes |  |
 | `coreKind` | `string` | yes |  |
+| `os` | `"windows"`, `"macos"`, `"linux"`, `"android"` or `null` | yes |  |
 | `createdAt` | `string` (date-time) | yes |  |
 | `updatedAt` | `string` (date-time) | yes |  |
 | `lastLaunchedAt` | `string` (date-time) or `null` | yes |  |
@@ -947,7 +993,7 @@ Ids of the profile's extensions in the order the browser loads them
 | `device.screen` | `object` or `null` | yes | Default `null`. |
 | `device.cores` | `integer` or `null` | yes | Default `null`. |
 | `device.pinCores` | `boolean` | yes | Default `false`. |
-| `device.mediaDevices` | `"auto"`, `"none"` | yes | Default `"auto"`. |
+| `device.mediaDevices` | `"auto"`, `"none"`, `"real"` | yes | Default `"auto"`. |
 | `device.canvas` | `"placeholder"`, `"real"` | yes | Default `"placeholder"`. |
 | `device.webgl` | `"auto"`, `"off"` | yes | Default `"auto"`. |
 | `device.doNotTrack` | `boolean` | yes | Default `false`. |
@@ -956,6 +1002,8 @@ Ids of the profile's extensions in the order the browser loads them
 | `device.video` | `"auto"`, `"off"` | yes | Default `"auto"`. |
 | `deleteProtected` | `boolean` | yes | Default `false`. |
 | `proxyPool` | `string` or `null` | yes | Default `null`. |
+| `origin` | `string` or `null` | yes | Default `null`. |
+| `iphonePreview` | `object` or `null` | yes | Default `null`. |
 
 ### ProfileStartResult
 
@@ -970,11 +1018,19 @@ Ids of the profile's extensions in the order the browser loads them
 |---|---|---|---|
 | `id` | `string` | yes |  |
 | `name` | `string` | yes |  |
-| `type` | `"http"`, `"https"`, `"socks5"` | yes |  |
+| `type` | `"http"`, `"https"`, `"socks5"`, `"ssh"`, `"tunnel"` | yes |  |
 | `host` | `string` | yes |  |
 | `port` | `integer` | yes |  |
 | `username` | `string` or `null` | yes |  |
 | `hasPassword` | `boolean` | yes |  |
+| `ssh` | `object` | no |  |
+| `ssh.auth` | `"password"`, `"key"`, `"none"` | yes |  |
+| `ssh.hasPassphrase` | `boolean` | yes |  |
+| `ssh.hostKey` | `string` or `null` | yes |  |
+| `ssh.seenHostKey` | `object` or `null` | yes |  |
+| `tunnel` | `object` | no |  |
+| `tunnel.format` | `"wireguard"`, `"vless"`, `"vmess"`, `"trojan"`, `"shadowsocks"` | yes |  |
+| `tunnel.recommended` | `boolean` | yes |  |
 | `hasChangeIpUrl` | `boolean` | yes |  |
 | `rotateOnLaunch` | `boolean` | yes |  |
 | `rotateEveryMin` | `integer` or `null` | yes |  |
@@ -1000,7 +1056,7 @@ Ids of the profile's extensions in the order the browser loads them
 | `latencyMs` | `integer` | no | Min 0. |
 | `ip` | `string` | no |  |
 | `previousIp` | `string` | no |  |
-| `error` | `"timeout"`, `"auth_failed"`, `"refused"`, `"dns"`, `"unreachable"`, `"protocol"`, `"tls"`, `"bad_response"` | no |  |
+| `error` | `"timeout"`, `"auth_failed"`, `"refused"`, `"dns"`, `"unreachable"`, `"protocol"`, `"tls"`, `"bad_response"`, `"ssh_host_key_unconfirmed"`, `"ssh_host_key_changed"`, `"tunnel_unavailable"` | no |  |
 | `detail` | `string` | no | Max length 300. |
 | `geo` | `object` | no |  |
 | `geo.country` | `string` | no | Min length 2. Max length 2. |

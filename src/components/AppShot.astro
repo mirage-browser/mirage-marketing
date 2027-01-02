@@ -27,7 +27,6 @@ const light = themed ? shotImage(locale, name, crop, "light") : undefined;
   height={image.height}
   alt={alt}
   loading={eager ? "eager" : "lazy"}
-  fetchpriority={eager ? "high" : "auto"}
   decoding="async"
   data-dark-src={light && image.src}
   data-dark-srcset={light && image.srcset}

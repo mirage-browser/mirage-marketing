@@ -2,9 +2,11 @@
 import Base from "../layouts/Base.astro";
 import ContentCta from "./ContentCta.astro";
 import { CONTENT_UI } from "../i18n/content.js";
+import { extractFaqFromMarkdown } from "../lib/blog.js";
 import { checkSignals, doc } from "../lib/content/load.js";
 import { fill, formatDay, renderMarkdown } from "../lib/content/render.js";
 import { faqPageLd, pageHref } from "../lib/seo.js";
+import { siteConfig } from "../lib/site.js";
 import type { Locale } from "../lib/legal.js";
 
 interface Props {
@@ -15,16 +17,19 @@ const ui = CONTENT_UI[locale];
 const t = ui.check;
 const { meta, markdown } = doc("check", "index", locale);
 const html = await renderMarkdown(markdown, locale);
-const signals = checkSignals(locale);
-const jsonLd = [faqPageLd([{ question: meta.title, answer: meta.answer }])];
+const dnsZone = siteConfig().dnsCheckZone;
+// The DNS card needs the name server: without its zone the card would only say "unavailable".
+const signals = checkSignals(locale).filter((s) => s.id !== "dns" || dnsZone);
+const faqItems = extractFaqFromMarkdown(meta.title, meta.answer, markdown);
+const jsonLd = faqItems.length > 0 ? [faqPageLd(faqItems, locale)] : [];
 ---
-<Base locale={locale} title={meta.title} description={meta.description} path="/check/" jsonLd={jsonLd}>
+<Base locale={locale} title={meta.title} description={meta.description} path="/check/" jsonLd={jsonLd} visitOnly>
   <section class="check-top">
     <div class="wrap">
       <h1>{meta.title}</h1>
       <p class="lead">{meta.answer}</p>
 
-      <div class="report" data-check data-labels={JSON.stringify(t)} data-locale={locale}>
+      <div class="report" data-check data-labels={JSON.stringify(t)} data-locale={locale} data-dns-zone={dnsZone}>
         <noscript><p class="notice">{t.noscript}</p></noscript>
         <div class="verdicts" aria-live="polite">
           <h2>{t.summaryTitle}</h2>
@@ -40,7 +45,7 @@ const jsonLd = [faqPageLd([{ question: meta.title, answer: meta.answer }])];
               <strong class="state">{t.reading}</strong>
             </li>
           </ul>
-          <button class="btn btn-ghost" type="button" data-again hidden>{t.runAgain}</button>
+          <button class="btn btn-ghost" type="button" data-again disabled>{t.runAgain}</button>
         </div>
 
         <div class="signals">
@@ -75,6 +80,7 @@ const jsonLd = [faqPageLd([{ question: meta.title, answer: meta.answer }])];
 <script>
   import {
     canvasHash,
+    dnsResolvers,
     fonts,
     hardware,
     languages,
@@ -124,29 +130,44 @@ const jsonLd = [faqPageLd([{ question: meta.title, answer: meta.answer }])];
       text.textContent = state === "pending" ? label("reading") : label(state);
     };
 
+    const again = root.querySelector<HTMLButtonElement>("[data-again]");
+    if (again) again.disabled = true;
+
     verdict("timezone", "pending");
     verdict("webrtc", "pending");
+
+    const yieldMain = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
+
+    // Start network probes first so they overlap with the local browser checks.
+    const ipRequest: Promise<IpAnswer | null> = fetch("/api/ip", { cache: "no-store" })
+      .then((res) => (res.ok ? (res.json() as Promise<IpAnswer>) : null))
+      .then((answer) => (answer && typeof answer.ip === "string" ? answer : null))
+      .catch(() => null);
+    const rtcRequest = webrtcAddresses(STUN);
+    const dnsZone = root.dataset.dnsZone;
+    if (dnsZone)
+      void dnsResolvers(dnsZone).then((found) =>
+        show("dns", found === null ? [] : found.length ? found : [label("dnsNone")]),
+      );
 
     const zone = timeZone();
     show("user-agent", userAgent());
     show("languages", languages());
     show("timezone", [zone.label]);
     show("screen", screenInfo());
-    const found = fonts();
-    show("fonts", [found.length ? fillIn(label("fontsFound"), { n: found.length }) : null, found.join(", ")]);
     const hw = hardware();
     show("hardware", [
       hw.cores ? fillIn(label("cores"), { n: hw.cores }) : null,
       hw.memoryGb ? fillIn(label("memory"), { n: hw.memoryGb }) : null,
     ]);
+    // Yield between the heavier canvas/WebGL probes so the main thread stays responsive during load.
+    await yieldMain();
+    const found = fonts();
+    show("fonts", [found.length ? fillIn(label("fontsFound"), { n: found.length }) : null, found.join(", ")]);
+    await yieldMain();
     void canvasHash().then((hash) => show("canvas", [hash && `${label("hash")} ${hash}`]));
+    await yieldMain();
     void webgl().then((gl) => show("webgl", gl ? [gl.renderer, `${label("hash")} ${gl.hash}`] : []));
-
-    const ipRequest: Promise<IpAnswer | null> = fetch("/api/ip", { cache: "no-store" })
-      .then((res) => (res.ok ? (res.json() as Promise<IpAnswer>) : null))
-      .then((answer) => (answer && typeof answer.ip === "string" ? answer : null))
-      .catch(() => null);
-    const rtcRequest = webrtcAddresses(STUN);
 
     const ip = await ipRequest;
     if (ip?.ip) {
@@ -181,8 +202,7 @@ const jsonLd = [faqPageLd([{ question: meta.title, answer: meta.answer }])];
     const rtcCard = root.querySelector<HTMLElement>('[data-signal="webrtc"]');
     if (rtcCard && rtcVerdict === "mismatch") rtcCard.dataset.state = "warn";
 
-    const again = root.querySelector<HTMLButtonElement>("[data-again]");
-    if (again) again.hidden = false;
+    if (again) again.disabled = false;
   }
 
   for (const root of document.querySelectorAll<HTMLElement>("[data-check]")) {

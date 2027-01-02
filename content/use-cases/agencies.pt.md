@@ -3,7 +3,7 @@ slug: "agencies"
 title: "Um gerenciador de perfis de navegador para agências e equipes de clientes"
 seoTitle: "Gerenciador de perfis de navegador para agências"
 description: "Como uma agência mantém cada cliente num perfil de navegador separado, dá acesso à equipe sem compartilhar senhas e vê quem fez o quê."
-answer: "Uma agência mantém cada cliente num perfil próprio do Mirage, com cookies, proxy e impressão digital separados, e compartilha perfis por papéis e pastas, não por senhas. Os perfis na nuvem têm criptografia de ponta a ponta: o Mirage não lê as sessões. Um diário mostra quem abriu o quê. O plano gratuito cobre 10 perfis para uma pessoa."
+answer: "Uma agência mantém cada cliente num perfil próprio do Mirage, com cookies, proxy e impressão digital separados, e compartilha perfis por papéis e pastas, não por senhas. Os perfis na nuvem têm criptografia de ponta a ponta: o Mirage não lê as sessões. Um diário mostra quem abriu o quê. O plano gratuito cobre {free.profiles} para uma pessoa."
 updated: "2026-12-05"
 ---
 
@@ -21,7 +21,7 @@ Os perfis ficam num espaço de trabalho da equipe. O colega abre um perfil compa
 |---|---|
 | Papéis | Definem quem pode criar, editar, iniciar e compartilhar perfis. Papéis flexíveis começam no plano Team |
 | Pastas e tags | Agrupam perfis por cliente ou projeto e dão acesso por pasta |
-| Gravador Blackbox | Um registro criptografado de páginas, cliques e erros de rede numa sessão, se você ativá-lo |
+| Gravador Caixa-preta | Um registro criptografado de páginas, cliques e erros de rede numa sessão, se você ativá-lo |
 
 ## O Mirage consegue ler as sessões dos nossos clientes?
 
@@ -33,8 +33,8 @@ O sincronizador repete as ações de uma janela nas outras. Cenários sem códig
 
 ## Quanto custa para uma equipe?
 
-Free e Pro são para uma pessoa. Team inclui 3 assentos, Agency inclui 10. Um assento extra custa $6 por mês no Team e $4 no Agency. Os preços são preliminares até a beta pública. Veja os [preços](/pricing/) e a comparação com outros produtos na [página de comparação](/compare/).
+Free e Pro são para uma pessoa. Team inclui {team.members}, Agency inclui {agency.members#}. Um assento extra custa $6 por mês no Team e $4 no Agency. Os preços são preliminares até a beta pública. Veja os [preços](/pricing/) e a comparação com outros produtos na [página de comparação](/compare/).
 
 ## O que uma agência deve verificar primeiro?
 
-As plataformas dos seus clientes têm regras próprias sobre quem pode acessar uma conta e como. O Mirage separa e protege sessões. Ele não muda o que essas regras permitem. O Mirage está em alfa fechada, então planeje um piloto com alguns perfis antes de migrar a equipe inteira.
+As plataformas dos seus clientes têm regras próprias sobre quem pode acessar uma conta e como. O Mirage separa e protege sessões. Ele não muda o que essas regras permitem. O Mirage ainda está em desenvolvimento, e a alfa fechada não começou. Quando receber o convite, comece com alguns perfis antes de migrar a equipe inteira.

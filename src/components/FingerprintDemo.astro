@@ -99,7 +99,7 @@ const first = { zone: countries.DE.zone, language: countries.DE.languages, platf
     }
   }
 
-  for (const box of document.querySelectorAll<HTMLElement>("[data-fingerprint]")) {
+  const init = (box: HTMLElement) => {
     const countries = JSON.parse(box.dataset.countries ?? "{}") as Record<string, Country>;
     const systems = JSON.parse(box.dataset.systems ?? "{}") as Record<string, System>;
     const cell = (kind: "profile" | "yours", row: string) =>
@@ -161,6 +161,23 @@ const first = { zone: countries.DE.zone, language: countries.DE.languages, platf
     box.addEventListener("change", () => render(true));
     box.querySelector("[data-another]")?.addEventListener("click", () => render(true));
     render(false);
+  };
+
+  // Defer WebGL context creation until the demo nears the viewport so it never blocks first load.
+  for (const box of document.querySelectorAll<HTMLElement>("[data-fingerprint]")) {
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((entry) => entry.isIntersecting)) return;
+          observer.disconnect();
+          init(box);
+        },
+        { rootMargin: "300px" },
+      );
+      observer.observe(box);
+    } else {
+      init(box);
+    }
   }
 </script>
 

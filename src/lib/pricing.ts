@@ -87,7 +87,8 @@ export interface AddonView {
   /** Set when the price depends on the plan, as for an extra seat. */
   prices: { plan: PlanId; monthly: number }[] | null;
   plans: PlanId[];
-  caps: { plan: PlanId; max: number }[];
+  /** The most a plan sells; at that many the next plan (`next`) costs no more (test/pricing.test.ts). */
+  caps: { plan: PlanId; max: number; next: PlanId }[];
 }
 
 export function addons(): AddonView[] {
@@ -102,7 +103,10 @@ export function addons(): AddonView[] {
       plans: a.plans.filter(isListed),
       caps: Object.entries(a.maxQuantity)
         .filter(([plan]) => isListed(plan as PlanId))
-        .map(([plan, max]) => ({ plan: plan as PlanId, max: max ?? 0 })),
+        .flatMap(([plan, max]) => {
+          const next = PLAN_ORDER[PLAN_ORDER.indexOf(plan as (typeof PLAN_ORDER)[number]) + 1];
+          return next ? [{ plan: plan as PlanId, max: max ?? 0, next }] : [];
+        }),
     };
   });
 }
@@ -118,4 +122,30 @@ export function formatBytes(bytes: number, locale: Locale): string {
 /** Fills {name} placeholders in a site string. */
 export function fill(text: string, vars: Record<string, string | number>): string {
   return text.replace(/\{(\w+)\}/g, (m, k: string) => (k in vars ? String(vars[k]) : m));
+}
+
+interface PaymentStep {
+  title: string;
+  text: string;
+}
+
+/**
+ * The steps of "How payment works". While plans are paid in crypto only, the page promises no card and no
+ * automatic renewal; once card payments open, the steps that choose, pay and renew a plan say how a card does
+ * it, and the refund line names the card.
+ */
+export function paymentCopy(
+  t: {
+    steps: readonly PaymentStep[];
+    refundsText: string;
+    card: { choose: PaymentStep; pay: PaymentStep; extend: PaymentStep; refundsText: string };
+  },
+  cardPayments: boolean,
+): { steps: PaymentStep[]; refundsText: string } {
+  if (!cardPayments) return { steps: [...t.steps], refundsText: t.refundsText };
+  const [start, , , , ...rest] = t.steps;
+  return {
+    steps: [...(start ? [start] : []), t.card.choose, t.card.pay, t.card.extend, ...rest],
+    refundsText: t.card.refundsText,
+  };
 }

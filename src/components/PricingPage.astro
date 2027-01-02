@@ -1,11 +1,21 @@
 ---
+import { mainAction } from "../lib/cta.js";
 import { localized, pageHref, softwareLd } from "../lib/seo.js";
 import { siteConfig } from "../lib/site.js";
 import Base from "../layouts/Base.astro";
 import PlanCards from "./PlanCards.astro";
 import PricingTable from "./PricingTable.astro";
 import { STRINGS } from "../i18n/strings.js";
-import { PAYMENT_TERMS, PLAN_ORDER, SEAT_DEVICES, addons, fill, planName, plans } from "../lib/pricing.js";
+import {
+  PAYMENT_TERMS,
+  PLAN_ORDER,
+  SEAT_DEVICES,
+  addons,
+  fill,
+  paymentCopy,
+  planName,
+  plans,
+} from "../lib/pricing.js";
 import type { Locale } from "../lib/legal.js";
 
 interface Props {
@@ -15,9 +25,11 @@ const { locale } = Astro.props;
 const s = STRINGS[locale];
 const t = s.pricing;
 const list = addons();
+const action = await mainAction(locale);
 const free = plans().find((p) => p.id === PLAN_ORDER[0]);
 const payForVars = { free: free?.limits.profiles ?? 0, devices: SEAT_DEVICES };
-const { siteUrl } = siteConfig();
+const { siteUrl, cardPayments } = siteConfig();
+const payment = paymentCopy(t, cardPayments);
 const jsonLd = [
   softwareLd({
     siteUrl: new URL("/", siteUrl).href,
@@ -32,7 +44,7 @@ const jsonLd = [
     <div class="wrap">
       <p><span class="badge">{t.payStatus}</span></p>
       <PlanCards locale={locale} level={1} />
-      <p><a class="btn btn-primary" href={`${pageHref(locale, "/")}#waitlist`} data-umami-event="cta" data-umami-event-place="pricing">{s.nav.join}</a></p>
+      <p><a class="btn btn-primary" href={action.href} data-umami-event="cta" data-umami-event-place="pricing">{action.label}</a></p>
     </div>
   </section>
 
@@ -73,7 +85,7 @@ const jsonLd = [
               <tr>
                 <td>
                   {t.addons[a.kind]}
-                  {a.caps.map((c) => <div class="muted small">{fill(t.addonCap, { n: c.max, plan: planName(c.plan) })}</div>)}
+                  {a.caps.map((c) => <div class="muted small">{fill(t.addonCap, { n: c.max, plan: planName(c.plan), next: planName(c.next) })}</div>)}
                 </td>
                 <td>
                   {a.prices
@@ -93,7 +105,7 @@ const jsonLd = [
     <div class="wrap">
       <h2>{t.payTitle}</h2>
       <ol class="steps" role="list">
-        {t.steps.map((step, i) => (
+        {payment.steps.map((step, i) => (
           <li class="card">
             <span class="num mono" aria-hidden="true">{i + 1}</span>
             <h3>{step.title}</h3>
@@ -101,7 +113,7 @@ const jsonLd = [
           </li>
         ))}
       </ol>
-      <p>{t.refundsText} <a href={pageHref(locale, "/legal/refunds/")}>{t.refunds}</a>.</p>
+      <p>{payment.refundsText} <a href={pageHref(locale, "/legal/refunds/")}>{t.refunds}</a>.</p>
     </div>
   </section>
 </Base>

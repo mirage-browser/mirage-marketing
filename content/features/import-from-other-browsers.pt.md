@@ -10,13 +10,13 @@ demo: "import"
 
 ## Como mudo do AdsPower?
 
-1. No AdsPower, selecione os perfis, escolha **Export**, **Excel** e marque cookies e as colunas de proxy.
-2. No Mirage, abra **Profiles › Move from Dolphin Anty or AdsPower…**, escolha **AdsPower** e selecione o arquivo. XLSX, CSV e o modelo TXT do AdsPower são lidos.
+1. No AdsPower, selecione os perfis, escolha **Exportar**, **Excel** e marque cookies e as colunas de proxy.
+2. No Mirage, abra **Perfis › Migrar de outro navegador antidetect…**, escolha **AdsPower** e selecione o arquivo. XLSX, CSV e o modelo TXT do AdsPower são lidos.
 
 ## Como mudo do Dolphin Anty?
 
 1. No Dolphin Anty, abra sua área pessoal, depois **API**, e crie um token.
-2. No Mirage, escolha **Dolphin Anty**, cole o token e pressione **Load profiles**.
+2. No Mirage, escolha **Dolphin Anty**, cole o token e pressione **Carregar perfis**.
 
 O Mirage envia o token só para a API do Dolphin, usa-o uma vez e não o guarda. Cookies não fazem parte dessa API: exporte-os no Dolphin e solte os arquivos sobre os perfis no Mirage.
 
@@ -38,7 +38,7 @@ Uma impressão digital copiada de outro motor contradiria o núcleo do Mirage em
 
 ## Meus scripts do Dolphin Anty vão continuar funcionando?
 
-Em grande parte. Ligue **Dolphin Anty compatibility** em **Automation**: o Mirage responde aos endpoints que os scripts usam para listar, criar, iniciar, parar e apagar perfis, na própria porta do Dolphin. Você troca o token e, para perfis Firefox, a linha que conecta o Playwright:
+Em grande parte. Ligue **Compatibilidade com o Dolphin Anty** em **Automação**: o Mirage responde aos endpoints que os scripts usam para listar, criar, iniciar, parar e apagar perfis, na própria porta do Dolphin. Você troca o token e, para perfis Firefox, a linha que conecta o Playwright:
 
 ```js
 const base = "http://localhost:3001";

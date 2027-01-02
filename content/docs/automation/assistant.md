@@ -1,13 +1,13 @@
 ---
 title: Assistant
-description: How to tell Mirage in plain words what to do in a profile and have a model do it with your own API key, at Anthropic or at a service with an OpenAI-compatible API.
+description: Tell Mirage in plain words what to do in a profile and have a model do it with your own API key, from Anthropic or any OpenAI-compatible service.
 ---
 
 The assistant does in your profiles what you wrote in plain words: it opens pages, reads them, clicks and fills in. A model does the work with your own API key: Claude at Anthropic, or a model at any service with an OpenAI-compatible API (OpenAI, OpenRouter, Ollama or LM Studio on this computer). You pay the service directly and Mirage adds nothing on top.
 
 ## What to know first
 
-- Your requests and what the assistant reads on pages (text, screenshots) go from your computer to the service whose key you saved. Mirage's server takes no part and does not see them.
+- Your requests and what the assistant reads on pages go from your computer to the service whose key you saved. Mirage's server takes no part and does not see them. Pages go as text; screenshots go only if you tick **Show pages to the assistant as pictures**.
 - Every request costs money on your account at the service. The number of tokens it took is shown under the answer.
 - The assistant works only in profiles that have an agent policy. A profile without one is closed to it, as to any other agent.
 - Before the steps the policy names (paying, typing a password, sending messages and others) the assistant waits for your approval.
@@ -40,17 +40,20 @@ The key is stored on this computer, encrypted. It goes only to the service. It i
 
 ## Choose the model
 
-At an OpenAI-compatible service, type another name in **Model** and press **Use this model**. At Anthropic, pick one of three in **Model**:
+At an OpenAI-compatible service, type another name in **Model** and press **Use this model**. At Anthropic, pick one of four in **Model**:
 
 | Model | When to pick it |
 |---|---|
 | Claude Opus 5.5 | The default. Best at long tasks of several steps |
+| Claude Opus 5.6 | The newer Opus at the same price. Anthropic keeps its requests and answers for 30 days: a key from an organization with zero data retention may be refused |
 | Claude Sonnet 5.5 | Faster and about half the price |
 | Claude Haiku 5.5 | The cheapest, for simple actions on one page |
 
 ## Limit what one request spends
 
 **Limit per request** sets how many tokens one request may use, input and output together: 300,000 by default. The request stops when it has used them and says so; whatever it did up to then stays done. Page pictures cost the most, so a long task on many pages needs a higher limit. The window shows the tokens a request took under its steps.
+
+**Show pages to the assistant as pictures** is off at first. Off, the assistant reads pages by their structure and data: it is cheaper, and no picture of a page leaves your computer. Tick it when a task needs to see the page, for example a chart or a picture without text.
 
 ## Give the assistant a profile
 

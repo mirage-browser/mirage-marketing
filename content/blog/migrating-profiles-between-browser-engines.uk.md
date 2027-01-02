@@ -65,4 +65,4 @@ author: "Mirage Browser"
 - [Gecko, глосарій MDN Web Docs](https://developer.mozilla.org/en-US/docs/Glossary/Gecko)
 - [Browser Extensions (WebExtensions), документація MDN](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions)
 - [Browsers, документація Playwright](https://playwright.dev/docs/browsers)
-- [Проєкт Camoufox](https://camoufox.com/)
+- [Проєкт Camoucat (раніше Camoufox)](https://camoubrowser.com/)

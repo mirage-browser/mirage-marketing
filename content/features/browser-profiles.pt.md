@@ -22,12 +22,12 @@ Nada é compartilhado entre dois perfis, a menos que você mesmo copie.
 
 ## Como criar perfis?
 
-- **Quick profile**: um clique, o SO deste computador, sem proxy.
-- **New profile**: o formulário completo com nome, SO, proxy, pasta e tags.
-- **One-time profile**: abre na hora e é apagado com todos os dados quando você fecha. Bom para dar uma olhada rápida num site.
-- **Create several…**: muitos perfis de uma vez. Nomeie por padrão, `Shop-{n:3}` gera `Shop-001`, `Shop-002` e assim por diante, ou crie um perfil por linha de um arquivo CSV, TXT ou XLSX com colunas de nome, proxy, cookies, tags e notas.
+- **Perfil rápido**: um clique, o SO deste computador, sem proxy.
+- **Novo perfil**: o formulário completo com nome, SO, proxy, pasta e tags.
+- **Perfil descartável**: abre na hora e é apagado com todos os dados quando você fecha. Bom para dar uma olhada rápida num site.
+- **Criar vários…**: muitos perfis de uma vez. Nomeie por padrão, `Shop-{n:3}` gera `Shop-001`, `Shop-002` e assim por diante, ou crie um perfil por linha de um arquivo CSV, TXT ou XLSX com colunas de nome, proxy, cookies, tags e notas.
 
-Um arquivo para **Create several…** pode ser assim:
+Um arquivo para **Criar vários…** pode ser assim:
 
 ```csv
 name,proxy,tags,notes
@@ -37,26 +37,26 @@ Client B,http://user:pass@203.0.113.11:8080,client-b;us,Ads preview
 
 ## O que é um modelo?
 
-Um modelo guarda navegador, SO, regra de proxy, configurações, extensões, pasta e tags para novos perfis. **Save as template** transforma um perfil existente em modelo, sem os cookies e o histórico dele. A regra de proxy pode ser **Proxies by tag**: cada novo perfil recebe o proxy menos usado com aquela tag. Cada perfil criado a partir de um modelo ainda recebe seu próprio dispositivo.
+Um modelo guarda navegador, SO, regra de proxy, configurações, extensões, pasta e tags para novos perfis. **Salvar como modelo** transforma um perfil existente em modelo, sem os cookies e o histórico dele. A regra de proxy pode ser **Proxies por tag**: cada novo perfil recebe o proxy menos usado com aquela tag. Cada perfil criado a partir de um modelo ainda recebe seu próprio dispositivo.
 
 ## Como trabalhar com centenas de perfis?
 
-1. Filtre por **Running**, **Favorites**, **Without proxy**, pasta, tag ou status.
-2. Escolha e ordene as **Columns** e depois use **Save view**.
+1. Filtre por **Em execução**, **Favoritos**, **Sem proxy**, pasta, tag ou status.
+2. Escolha e ordene as **Colunas** e depois use **Salvar visualização**.
 3. Selecione perfis e aja sobre todos juntos: iniciar, parar, abrir links, mudar pasta, tags, status, cor ou proxy, dar novos dispositivos.
-4. Se uma alteração em massa foi um erro, **Action history** guarda os últimos 7 dias e **Undo** devolve os valores antigos.
+4. Se uma alteração em massa foi um erro, **Histórico de ações** guarda os últimos 7 dias e **Desfazer** devolve os valores antigos.
 
-**Protect from deletion** mantém um perfil importante fora da lixeira, mesmo quando um script pede para apagá-lo.
+**Proteger contra exclusão** mantém um perfil importante fora da lixeira, mesmo quando um script pede para apagá-lo.
 
 ## Como levar perfis para outro computador?
 
-**Export to file…** grava os perfis selecionados num único arquivo criptografado e gera a senha dele. O Mirage não guarda a senha, então copie na hora. **Import** no outro computador pergunta a pasta, as tags e os proxies, e avisa se já existe lá um perfil com o mesmo dispositivo, porque dois gêmeos de um dispositivo são fáceis de vincular.
+**Exportar para arquivo…** grava os perfis selecionados num único arquivo criptografado e gera a senha dele. O Mirage não guarda a senha, então copie na hora. **Importar** no outro computador pergunta a pasta, as tags e os proxies, e avisa se já existe lá um perfil com o mesmo dispositivo, porque dois gêmeos de um dispositivo são fáceis de vincular.
 
 Para ter os perfis em vários computadores o tempo todo, use a [sincronização na nuvem](/features/cloud-sync/) em vez de arquivos.
 
 ## O que acontece depois de uma falha?
 
-Se o Mirage fechar de repente, a próxima abertura lista os perfis que estavam abertos. **Open again** reabre todos com as abas, quatro de cada vez para não sobrecarregar o computador.
+Se o Mirage fechar de repente, a próxima abertura lista os perfis que estavam abertos. **Abrir novamente** reabre todos com as abas, quatro de cada vez para não sobrecarregar o computador.
 
 ## Scripts podem criar perfis?
 

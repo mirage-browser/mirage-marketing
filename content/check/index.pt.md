@@ -40,6 +40,8 @@ A verificação lista os endereços que o WebRTC devolveu e marca se o público 
 
 Os valores da impressão digital são lidos e mostrados no seu navegador e não são enviados a lugar nenhum. Para mostrar seu endereço IP público, país e fuso horário, a página faz uma requisição ao nosso servidor, porque o navegador não consegue ver o próprio endereço público. Nosso código não salva o endereço nem o grava em log. Para descobrir o endereço público que o WebRTC revela, seu navegador também consulta um servidor STUN público da Cloudflare, como faria em qualquer site que teste esse vazamento. A página não usa cookies e não guarda o resultado. Feche a aba e ele desaparece.
 
+Para mostrar os resolvers DNS que o seu navegador usa, a página consulta três nomes aleatórios do nosso domínio e o nosso servidor DNS anota quais resolvers perguntaram. Ele guarda os endereços dos resolvers, não o seu, por 10 minutos para que a página possa lê-los, e depois os apaga. Se, usando um proxy, os seus resolvers são do seu provedor de internet, leia [o que é um vazamento de DNS](/blog/what-is-a-dns-leak-in-proxy/).
+
 ## Por que minha impressão digital importa?
 
 A impressão digital permite a um site reconhecer um navegador numa visita posterior, mesmo depois de apagar os cookies. Isso ajuda contra fraude e é um problema para a privacidade. Também importa no trabalho: quando você mantém perfis de navegador separados para clientes, lojas ou regiões de teste diferentes, cada perfil deve parecer um dispositivo comum e coerente.

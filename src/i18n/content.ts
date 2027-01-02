@@ -31,6 +31,19 @@ const en = {
     "A monthly summary of what changed in Mirage Browser: new features, fixes and the state of the browser cores.",
   changelogLead:
     "One summary a month of what changed in the app. Version numbers start with the public beta.",
+  coreStatus: {
+    title: "Browser core",
+    core: "Firefox-based core",
+    stable: "Current stable Firefox",
+    released: "Firefox {major}, released {date}",
+    releasesBehind: "Firefox releases behind",
+    daysBetween: "Days between the two releases",
+    noVersion: "The core version could not be read from our update server when this page was built.",
+    noGap:
+      "Firefox release dates could not be read from Mozilla when this page was built, so the gap is not shown.",
+    checked:
+      "The core version comes from our update server, Firefox versions and dates come from Mozilla. Checked on {date}.",
+  },
   blogRelated: "Read next",
   blogFilterLabel: "Filter articles by topic",
   blogClusters: {
@@ -73,7 +86,9 @@ const en = {
     "Each page describes one kind of work: the problem, how separate profiles solve it, what the free plan covers and where the limits are.",
   updated: "Updated {date}",
   cta: "Join the waitlist",
-  ctaNote: "Mirage Browser is in closed alpha. Builds go out by invitation.",
+  ctaNote: "Mirage Browser is in development. The closed alpha opens to the waitlist first.",
+  packagesNote:
+    "The Mirage SDK, command line and Docker image are not published yet: npm, PyPI and the image registry do not have them. The code on this page shows how they will work.",
   checkNav: "Browser check",
   check: {
     noscript: "This check reads values with JavaScript. Turn it on for this page to see the result.",
@@ -96,6 +111,7 @@ const en = {
     rtcNone: "WebRTC returned no addresses",
     rtcPublic: "public",
     rtcLocal: "local",
+    dnsNone: "No resolver reached our name server in time. Run the check again.",
   },
 };
 
@@ -125,6 +141,19 @@ const ru: typeof en = {
     "Ежемесячная сводка изменений в Mirage Browser: новые функции, исправления и состояние ядер браузера.",
   changelogLead:
     "Одна сводка в месяц о том, что изменилось в приложении. Номера версий появятся с публичной бетой.",
+  coreStatus: {
+    title: "Ядро браузера",
+    core: "Ядро на основе Firefox",
+    stable: "Текущий стабильный Firefox",
+    released: "Firefox {major}, вышел {date}",
+    releasesBehind: "Отставание в выпусках Firefox",
+    daysBetween: "Дней между этими выпусками",
+    noVersion: "При сборке страницы не удалось прочитать версию ядра с нашего сервера обновлений.",
+    noGap:
+      "При сборке страницы не удалось прочитать у Mozilla даты выпусков Firefox, поэтому отставание не показано.",
+    checked:
+      "Версия ядра взята с нашего сервера обновлений, версии и даты Firefox — у Mozilla. Проверено {date}",
+  },
   blogRelated: "Читайте также",
   blogFilterLabel: "Фильтр статей по темам",
   blogClusters: {
@@ -167,7 +196,9 @@ const ru: typeof en = {
     "Каждая страница описывает один вид работы: задачу, как её решают отдельные профили, что входит в бесплатный тариф и где ограничения.",
   updated: "Обновлено {date}",
   cta: "Записаться в лист ожидания",
-  ctaNote: "Mirage Browser в закрытой альфе. Сборки рассылаются по приглашениям.",
+  ctaNote: "Mirage Browser в разработке. Закрытая альфа сначала откроется для листа ожидания.",
+  packagesNote:
+    "SDK, командная строка и Docker-образ Mirage ещё не опубликованы: в npm, PyPI и реестре образов их нет. Код на этой странице показывает, как они будут работать.",
   checkNav: "Проверка браузера",
   check: {
     noscript:
@@ -191,6 +222,7 @@ const ru: typeof en = {
     rtcNone: "WebRTC не вернул адресов",
     rtcPublic: "публичный",
     rtcLocal: "локальный",
+    dnsNone: "Ни один резолвер не дошёл до нашего DNS-сервера вовремя. Запустите проверку ещё раз.",
   },
 };
 

@@ -6,6 +6,7 @@ import type { Locale } from "../lib/legal.js";
 import { ES_LANDING, ES_LANDING_MAIN } from "./es.js";
 import { PT_LANDING, PT_LANDING_MAIN } from "./pt.js";
 import { UK_LANDING } from "./uk.js";
+import { count, FREE_PROFILES, PACK_GB, PACK_PROFILES, trialDays } from "./plan-figures.js";
 
 const en = {
   nav: {
@@ -14,7 +15,10 @@ const en = {
   },
   stats: [
     { title: "Encrypted on your device", text: "Our servers store ciphertext only" },
-    { title: "10 free profiles", text: "With every feature, the API and MCP" },
+    {
+      title: `${count("en", FREE_PROFILES, { one: "free profile", other: "free profiles" })}`,
+      text: "With the local API and MCP",
+    },
     { title: "API on every plan", text: "Playwright, SDK, CLI and MCP" },
     { title: "macOS and Linux first", text: "Windows later. Local profiles work without an account" },
   ],
@@ -101,19 +105,26 @@ const en = {
   answer: {
     kicker: "Short answer",
     text: "Mirage Browser is an antidetect browser for people who run many clients, stores and projects from one computer. Every profile is a separate browser with its own cookies, fingerprint and proxy; cloud copies are encrypted on your device, and an API lets scripts and AI agents work in profiles under your rules.",
+    more: "What an antidetect browser is and how it works",
     facts: [
       { name: "Category", value: "Antidetect browser, browser automation" },
       {
         name: "Platforms",
-        value: "macOS 12+, Ubuntu 22.04+ and other Linux x64 now; Windows 10 and 11 later",
+        value: "macOS 12+, Ubuntu 22.04+ and other Linux x64 first; Windows 10 and 11 later",
       },
-      { name: "Plans", value: "Free, Pro, Team, Agency. 14 days of Team for every new account" },
-      { name: "Status", value: "Closed alpha by invitation. Public downloads open with the beta" },
+      {
+        name: "Plans",
+        value: `Free, Pro, Team, Agency. Team free for ${trialDays("en")}: you turn it on in the app`,
+      },
+      {
+        name: "Status",
+        value: "In development, the closed alpha has not started yet. Public downloads open with the beta",
+      },
     ],
   },
   features: {
     kicker: "What is inside",
-    tags: ["Encryption", "Free plan", "Automation", "AI agents", "Synchronizer", "Blackbox"],
+    tags: ["Encryption", "Free plan", "Automation", "AI agents", "Synchronizer", "Black Box"],
     all: "Every feature on its own page",
     tryKicker: "Try it here",
   },
@@ -174,6 +185,8 @@ const en = {
     perMonth: "/ mo",
     yearlyNote: "per month, billed yearly",
     monthlyNote: "per month, billed every 3 months",
+    monthlyCard: "Monthly",
+    monthlyNoteCard: "per month: monthly by card, every 3 months in crypto",
     blurbs: {
       free: "To try everything and for small work",
       pro: "For one person with many profiles",
@@ -203,16 +216,17 @@ const en = {
       storage: "Cloud storage, GB",
       perMonthYearly: "per month, billed yearly",
       yearTotal: "{amount} for 12 months",
+      quarterTotal: "{amount} for 3 months",
       result: "Cheapest fit",
-      perMonth: "per month",
-      bundles: "{n} × capacity add-on (50 profiles, 5 GB)",
+      perMonthQuarterly: "per month, billed every 3 months",
+      bundles: `{n} × capacity add-on (${count("en", PACK_PROFILES, { one: "profile", other: "profiles" })}, ${PACK_GB} GB)`,
       extraSeats: "{n} extra seats",
       free: "Free plan covers this",
       enterprise: "More than Agency holds: write to us",
     },
   },
   cta: {
-    kicker: "Closed alpha",
+    kicker: "Closed alpha soon",
     waiting: "Already on the waitlist: {count}.",
   },
   news: {
@@ -233,7 +247,10 @@ const ru: LandingStrings = {
   },
   stats: [
     { title: "Шифрование на устройстве", text: "На наших серверах только шифротекст" },
-    { title: "10 профилей бесплатно", text: "Со всеми функциями, API и MCP" },
+    {
+      title: `${count("ru", FREE_PROFILES, { one: "профиль", few: "профиля", many: "профилей", other: "профиля" })} бесплатно`,
+      text: "С локальным API и MCP",
+    },
     { title: "API на любом тарифе", text: "Playwright, SDK, CLI и MCP" },
     { title: "Сначала macOS и Linux", text: "Windows позже. Локальные профили работают без аккаунта" },
   ],
@@ -320,19 +337,26 @@ const ru: LandingStrings = {
   answer: {
     kicker: "Короткий ответ",
     text: "Mirage Browser — антидетект-браузер для тех, кто ведёт много клиентов, магазинов и проектов с одного компьютера. Каждый профиль — отдельный браузер со своими cookies, отпечатком и прокси; облачные копии шифруются на вашем устройстве, а через API в профилях работают скрипты и ИИ-агенты по вашим правилам.",
+    more: "Что такое антидетект-браузер и как он работает",
     facts: [
       { name: "Категория", value: "Антидетект-браузер, автоматизация браузера" },
       {
         name: "Платформы",
-        value: "Сейчас macOS 12+, Ubuntu 22.04+ и другой Linux x64; Windows 10 и 11 позже",
+        value: "Сначала macOS 12+, Ubuntu 22.04+ и другой Linux x64; Windows 10 и 11 позже",
       },
-      { name: "Тарифы", value: "Free, Pro, Team, Agency. 14 дней Team каждому новому аккаунту" },
-      { name: "Статус", value: "Закрытая альфа по приглашениям. Публичные загрузки откроются с бетой" },
+      {
+        name: "Тарифы",
+        value: `Free, Pro, Team, Agency. Team бесплатно на ${trialDays("ru")}: проба включается в приложении`,
+      },
+      {
+        name: "Статус",
+        value: "В разработке, закрытая альфа ещё не началась. Публичные загрузки откроются с бетой",
+      },
     ],
   },
   features: {
     kicker: "Что внутри",
-    tags: ["Шифрование", "Бесплатный тариф", "Автоматизация", "ИИ-агенты", "Синхронизатор", "Blackbox"],
+    tags: ["Шифрование", "Бесплатный тариф", "Автоматизация", "ИИ-агенты", "Синхронизатор", "Чёрный ящик"],
     all: "Каждая возможность на своей странице",
     tryKicker: "Попробуйте здесь",
   },
@@ -387,6 +411,8 @@ const ru: LandingStrings = {
     perMonth: "/ мес",
     yearlyNote: "в месяц при оплате за год",
     monthlyNote: "в месяц при оплате за 3 месяца",
+    monthlyCard: "Месяц",
+    monthlyNoteCard: "в месяц: картой помесячно, криптовалютой за 3 месяца",
     blurbs: {
       free: "Попробовать всё и для небольшой работы",
       pro: "Одному человеку с большим числом профилей",
@@ -399,7 +425,7 @@ const ru: LandingStrings = {
       local: "Локальные профили без лимита",
       cloud: "{n} облачных профилей",
       cloudUnlimited: "Облачные профили по договору",
-      seats: "{n} мест включено",
+      seats: "Мест включено: {n}",
       seatOne: "Для одного человека",
       api: "{n} параллельных браузеров API/MCP",
       apiUnlimited: "Браузеры API/MCP по договору",
@@ -416,16 +442,17 @@ const ru: LandingStrings = {
       storage: "Облачное хранилище, ГБ",
       perMonthYearly: "в месяц при оплате за год",
       yearTotal: "{amount} за 12 месяцев",
+      quarterTotal: "{amount} за 3 месяца",
       result: "Самый выгодный вариант",
-      perMonth: "в месяц",
-      bundles: "{n} × пакет ёмкости (50 профилей, 5 ГБ)",
+      perMonthQuarterly: "в месяц при оплате за 3 месяца",
+      bundles: `{n} × пакет ёмкости (${count("ru", PACK_PROFILES, { one: "профиль", few: "профиля", many: "профилей", other: "профиля" })}, ${PACK_GB} ГБ)`,
       extraSeats: "доп. мест: {n}",
       free: "Хватит бесплатного тарифа",
       enterprise: "Больше, чем вмещает Agency: напишите нам",
     },
   },
   cta: {
-    kicker: "Закрытая альфа",
+    kicker: "Скоро закрытая альфа",
     waiting: "Уже в листе ожидания: {count}.",
   },
   news: {

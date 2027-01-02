@@ -39,9 +39,9 @@ The webhook URL is the only protection unless you check the signature. Whoever k
 
 ## The Mirage node for n8n
 
-The package `n8n-nodes-mirage` adds two nodes:
+The package `@mirage-browser/n8n-nodes-mirage` adds two nodes:
 
-- *Mirage Trigger* starts a workflow on the events you choose and refuses requests that Mirage did not sign.
+- *Mirage Trigger* starts a workflow on the events you choose and refuses requests that Mirage did not sign. When Mirage sends an event again because the answer to it was lost, the workflow runs only once: the node remembers the ids of the last 5000 events for at most 48 hours, apart for this computer and for the team's server. Once 5000 other events have come after an event, a repeat of it runs the workflow again. Two deliveries of one event handled at the same time are caught within one n8n process; with several webhook processes (queue mode) they are not. Before an action that cannot be undone (a payment, a deletion), check the event id yourself as well, for example against your own table. It offers team events too, for a webhook on a team's tab.
 - *Mirage* manages the app on this computer: get, create, start, stop and delete profiles; list and check proxies and change a mobile proxy's IP.
 
 The package is not published to npm yet, so it cannot be installed from *Settings*, *Community Nodes*. It will be announced here when it is.

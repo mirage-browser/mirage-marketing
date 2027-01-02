@@ -36,10 +36,10 @@ O local vem de uma base GeoIP local, então a verificação só fala com serviç
 ## Como atribuir proxies aos perfis?
 
 1. Na página de perfis, selecione os perfis.
-2. Escolha **Assign proxy…**.
-3. Escolha um proxy para todos, ou vários e **Spread one per profile** para distribuí-los em sequência.
+2. Escolha **Atribuir proxy…**.
+3. Escolha um proxy para todos, ou vários e **Distribuir um por perfil** para distribuí-los em sequência.
 
-Modelos podem usar **Proxies by tag**: cada novo perfil recebe o proxy menos usado com aquela tag. A autoverificação avisa quando vários perfis compartilham um proxy, porque contas atrás de um mesmo IP podem ser vinculadas.
+Modelos podem usar **Proxies por tag**: cada novo perfil recebe o proxy menos usado com aquela tag. A autoverificação avisa quando vários perfis compartilham um proxy, porque contas atrás de um mesmo IP podem ser vinculadas.
 
 ## Por que o navegador nunca vê a senha do proxy?
 
@@ -51,7 +51,7 @@ O perfil não inicia silenciosamente na sua própria conexão. Na inicializaçã
 
 ## Como saber por onde um perfil saiu da última vez?
 
-Ative a coluna **Last exit IP**. Um sinal de aviso ao lado significa que o proxy agora sai por outro endereço, e sites que lembram o IP da conta verão a mudança na próxima execução.
+Ative a coluna **Último IP de saída**. Um sinal de aviso ao lado significa que o proxy agora sai por outro endereço, e sites que lembram o IP da conta verão a mudança na próxima execução.
 
 ## Posso gerenciar proxies por script?
 

@@ -105,6 +105,31 @@ describe("waitlist and roadmap API from a separate deployment", () => {
   });
 });
 
+describe("DNS leak check", () => {
+  it("allows lookups under the probe zone only when it is set", () => {
+    const csp = (zone?: string) =>
+      securityHeaders({ scripts: [], dnsZone: zone })["Content-Security-Policy"]!;
+    expect(csp("leak.example.test")).toContain("connect-src 'self' https://*.leak.example.test ");
+    expect(csp()).not.toContain("leak");
+  });
+
+  it("reads the resolvers from the Cloud API under the site's own address", () => {
+    const routes = vercelRoutes({}, undefined, undefined, "https://cloud.example.test") as {
+      src: string;
+      dest?: string;
+    }[];
+    const dns = routes.find((r) => r.dest?.startsWith("https://cloud.example.test"));
+    expect(dns?.dest).toBe("https://cloud.example.test/v1/check/dns/$1");
+    const re = new RegExp(dns!.src);
+    expect(re.test("/api/check/dns/abcdefghijklmnopqrstuvwx")).toBe(true);
+    expect(re.test("/api/check/dns/../../v1/me")).toBe(false);
+    expect(routes.indexOf(dns!)).toBeLessThan(routes.findIndex((r) => r.dest === API_PLACEHOLDER));
+    expect(vercelRoutes({}).some((r) => (r as { dest?: string }).dest?.includes("/v1/check/dns/"))).toBe(
+      false,
+    );
+  });
+});
+
 describe("legal texts in English only", () => {
   it("moves the old Russian addresses to the English pages before the filesystem", () => {
     const routes = vercelRoutes({}) as {

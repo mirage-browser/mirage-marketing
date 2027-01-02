@@ -10,11 +10,11 @@ demo: "scenario"
 
 ## Como monto meu primeiro cenário?
 
-1. Abra **Automation › Scenarios** e escolha **New scenario**.
-2. Adicione passos com **Add step**: páginas e abas, ações, espera, dados e lógica.
+1. Abra **Automação › Cenários** e escolha **Novo cenário**.
+2. Adicione passos com **Adicionar passo**: páginas e abas, ações, espera, dados e lógica.
 3. Para um passo que age sobre um elemento, escolha como encontrá-lo: papel e nome, rótulo, placeholder, texto, test id ou seletor CSS.
-4. Pressione **Run**, escolha um perfil e preencha as variáveis. **Without a window** roda um perfil parado em segundo plano.
-5. Abra a execução em **Recent runs** para ler o log.
+4. Pressione **Executar**, escolha um perfil e preencha as variáveis. **Sem janela (headless)** roda um perfil parado em segundo plano.
+5. Abra a execução em **Execuções recentes** para ler o log.
 
 ## Como é um arquivo de cenário?
 
@@ -46,19 +46,19 @@ O mesmo cenário também é JSON, que você pode guardar no git ou mandar para u
 | Dados | `extract`, `set`, `http`, `log` |
 | Lógica | `if`, `repeat`, `forEach`, `stop` |
 
-As condições combinam `exists`, `visible`, `urlContains`, `equals` e `contains` com `not`, `all` e `any`. Uma **Data table** importada de CSV alimenta o `forEach`, uma linha por passagem.
+As condições combinam `exists`, `visible`, `urlContains`, `equals` e `contains` com `not`, `all` e `any`. Uma **Tabela de dados** importada de CSV alimenta o `forEach`, uma linha por passagem.
 
 ## Posso gravar um cenário em vez de montá-lo?
 
-Sim. **Record** no cartão Scenarios abre um perfil; faça a tarefa, pressione **Done**, e o Mirage transforma páginas em passos `open` e `waitUrl`, cliques em `click` e texto digitado em passos `fill` com variáveis. Senhas e campos ocultos nunca são gravados. Uma [gravação de sessão](/features/session-recordings/) pode virar cenário do mesmo jeito.
+Sim. **Gravar** no cartão **Cenários** abre um perfil; faça a tarefa, pressione **Concluir**, e o Mirage transforma páginas em passos `open` e `waitUrl`, cliques em `click` e texto digitado em passos `fill` com variáveis. Senhas e campos ocultos nunca são gravados. Uma [gravação de sessão](/features/session-recordings/) pode virar cenário do mesmo jeito.
 
 ## Como rodo em muitos perfis ou com agenda?
 
-No diálogo **Run**, marque vários perfis e defina **At a time**. **Repeat** transforma a execução numa agenda: a cada N minutos, ou em dias da semana escolhidos num horário. O Mirage precisa estar aberto para a agenda disparar. Um [webhook](/features/webhooks/) ou o [bot do Telegram](/features/telegram-bot/) pode avisar quando uma execução falha.
+No diálogo **Executar**, marque vários perfis e defina **Ao mesmo tempo**. **Repetir** transforma a execução numa agenda: a cada N minutos, ou em dias da semana escolhidos num horário. O Mirage precisa estar aberto para a agenda disparar. Um [webhook](/features/webhooks/) ou o [bot do Telegram](/features/telegram-bot/) pode avisar quando uma execução falha.
 
 ## E se os blocos ficarem pequenos para mim?
 
-**Export** transforma um cenário em código Playwright para TypeScript ou Python sobre o [SDK](/features/automation-sdk/), com a mesma busca de elementos e entrada parecida com a humana:
+**Exportar** transforma um cenário em código Playwright para TypeScript ou Python sobre o [SDK](/features/automation-sdk/), com a mesma busca de elementos e entrada parecida com a humana:
 
 ```sh
 MIRAGE_API_KEY=mrg_... npx tsx check-order.ts "Client A"

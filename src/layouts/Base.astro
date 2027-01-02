@@ -1,5 +1,7 @@
 ---
 import "../styles/site.css";
+import interLatinUrl from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
+import interCyrillicUrl from "@fontsource-variable/inter/files/inter-cyrillic-wght-normal.woff2?url";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { CONTENT_UI } from "../i18n/content.js";
@@ -21,6 +23,11 @@ type Props = Indexing & {
    * token from the URL, so the analytics script never sees one.
    */
   analytics?: boolean;
+  /**
+   * Counts the visit and nothing else: no screen size, no language, no Google Analytics question. For the browser check, which promises
+   * that what it reads is not sent anywhere.
+   */
+  visitOnly?: boolean;
   /** schema.org objects, each rendered as its own ld+json script. */
   jsonLd?: object[];
   /** Pages between the home page and this one, for the breadcrumb trail, e.g. the /compare/ hub. */
@@ -29,6 +36,7 @@ type Props = Indexing & {
 
 const { locale, title, description, path, noindex = false, jsonLd = [], trail = [] } = Astro.props;
 const analytics = Astro.props.analytics ?? !noindex;
+const consent = analytics && !Astro.props.visitOnly;
 /** Google Tag Manager container; loaded by /consent.js only after the visitor allows Google Analytics. */
 const GOOGLE_TAG_ID = "GTM-WQSXCRGG";
 const t = STRINGS[locale];
@@ -58,6 +66,10 @@ const crumbs =
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" as="font" type="font/woff2" href={interLatinUrl} crossorigin />
+    {(locale === "ru" || locale === "uk") && (
+      <link rel="preload" as="font" type="font/woff2" href={interCyrillicUrl} crossorigin />
+    )}
     <title>{fullTitle}</title>
     <meta name="description" content={metaDescription} />
     <link rel="canonical" href={canonical} />
@@ -106,7 +118,8 @@ const crumbs =
     <meta name="twitter:card" content="summary_large_image" />
     {(noindex || !config.publish) && <meta name="robots" content="noindex" />}
     {[...jsonLd, ...crumbs].map((data) => <script type="application/ld+json" set:html={jsonLdScript(data)} />)}
-    {config.umami && analytics && <script is:inline defer src={config.umami.src} data-website-id={config.umami.websiteId} data-do-not-track="true"></script>}
+    {config.umami && analytics && !consent && <script is:inline defer src="/visit-only.js" data-counter={config.umami.src} data-website-id={config.umami.websiteId}></script>}
+    {config.umami && consent && <script is:inline defer src={config.umami.src} data-website-id={config.umami.websiteId} data-do-not-track="true"></script>}
   </head>
   <body>
     <a class="skip" href="#main">{t.nav.skip}</a>
@@ -115,7 +128,7 @@ const crumbs =
       <slot />
     </main>
     <Footer locale={locale} />
-    {analytics && (
+    {consent && (
       <div id="consent" class="consent" data-gtm={GOOGLE_TAG_ID} role="region" aria-label={t.footer.consentSettings} hidden>
         <p>{t.footer.consentText} <a href={pageHref(locale, "/legal/privacy/")}>{t.legal.privacy}</a></p>
         <div class="consent-actions">
@@ -124,7 +137,7 @@ const crumbs =
         </div>
       </div>
     )}
-    {analytics && <script is:inline defer src="/consent.js"></script>}
+    {consent && <script is:inline defer src="/consent.js"></script>}
   </body>
 
 <style>
@@ -150,6 +163,17 @@ const crumbs =
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
+  }
+  @media (max-width: 640px) {
+    .consent {
+      inset: auto 12px 12px;
+      padding: 12px;
+      font-size: 0.875rem;
+      line-height: 1.4;
+    }
+    .consent p {
+      margin-bottom: 8px;
+    }
   }
 </style>
 </html>

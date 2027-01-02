@@ -38,7 +38,7 @@ O custo fica com o fornecedor: o navegador precisa ser compilado a partir do có
 
 ## Como o Mirage faz isso?
 
-- **Núcleo Firefox.** Construído sobre o Camoufox, um fork de código aberto do Firefox que altera os valores da impressão digital em C++. Os valores do perfil são entregues ao navegador na inicialização. O Mirage não injeta scripts nas páginas para mudar a impressão digital.
+- **Núcleo Firefox.** Construído sobre o Camoucat (antes Camoufox), um fork de código aberto do Firefox que altera os valores da impressão digital em C++. Os valores do perfil são entregues ao navegador na inicialização. O Mirage não injeta scripts nas páginas para mudar a impressão digital.
 - **Núcleo Chromium.** Construído do mesmo jeito, sobre um fork de código aberto do Chromium que altera os valores em C++ e os recebe na inicialização. Está em desenvolvimento e ainda não é oferecido no aplicativo. O estado está em [núcleos do navegador](/features/browser-cores/).
 - **As mesmas regras para os dois.** Cada perfil recebe um dispositivo completo gravado de um computador real, por padrão com o mesmo sistema operacional do seu computador. Fuso horário, idioma e localização seguem o proxy. Como essas regras funcionam está em [impressões digitais do navegador](/features/browser-fingerprints/).
 
@@ -49,12 +49,12 @@ Não. Ela elimina um tipo de contradição, nada mais. Alguns valores vêm do se
 ## Como vejo o que um site vê?
 
 1. Abra o perfil e acesse nossa [verificação do navegador](/check/). Ela mostra os valores que uma página pode ler e explica cada um.
-2. No Mirage, rode **Self-check** no menu do perfil. **Check inside the browser** inicia o perfil e confirma que o motor realmente aplica os valores do perfil.
+2. No Mirage, rode **Autoverificação** no menu do perfil. **Verificação dentro do navegador** inicia o perfil e confirma que o motor realmente aplica os valores do perfil.
 3. Compare o resultado com algumas páginas de teste públicas, como o CreepJS, e procure contradições em vez de uma única «nota».
 
 ## De onde vêm esses fatos?
 
-- [Projeto Camoufox](https://camoufox.com/)
+- [Projeto Camoucat](https://camoubrowser.com/)
 - [CreepJS, teste de impressão digital de código aberto](https://github.com/abrahamjuliot/creepjs)
 - [Function.prototype.toString(), MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/toString)
 - [Web Workers API, MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API)

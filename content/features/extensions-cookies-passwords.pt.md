@@ -11,11 +11,11 @@ demo: "none"
 
 ## Como funciona a biblioteca de extensões?
 
-1. Abra **Extensions** e pressione **Add**: pesquise nos Firefox Add-ons, cole um link ou escolha um arquivo `.xpi`.
-2. No menu da extensão, escolha **Install into profiles…** e indique todos os perfis, uma pasta, uma tag ou perfis escolhidos.
-3. Perfis em execução a recebem no próximo início. **Remove from profiles…** a retira de novo.
+1. Abra **Extensões** e pressione **Adicionar**: pesquise nos Firefox Add-ons, cole um link ou escolha um arquivo `.xpi`.
+2. No menu da extensão, escolha **Instalar em perfis…** e indique todos os perfis, uma pasta, uma tag ou perfis escolhidos.
+3. Perfis em execução a recebem no próximo início. **Remover dos perfis…** a retira de novo.
 
-Extensões dos Firefox Add-ons podem se atualizar sozinhas com **Auto-update**. Modelos podem incluir extensões, para que todo perfil novo comece com as que você precisa. Perfis Chrome aceitam extensões do Chrome; veja [núcleos de navegador](/features/browser-cores/).
+Extensões dos Firefox Add-ons podem se atualizar sozinhas com **Atualização automática**. Modelos podem incluir extensões, para que todo perfil novo comece com as que você precisa. Perfis Chrome aceitam extensões do Chrome; veja [núcleos de navegador](/features/browser-cores/).
 
 ## Toda extensão é uma boa ideia?
 
@@ -23,7 +23,7 @@ Não. Alguns sites conseguem detectar extensões instaladas, então instale só 
 
 ## Como importo cookies em muitos perfis?
 
-Selecione os perfis e escolha **More › Import cookies…**. Cole os cookies ou escolha arquivos; o formato é reconhecido sozinho:
+Selecione os perfis e escolha **Mais › Importar cookies…**. Cole os cookies ou escolha arquivos; o formato é reconhecido sozinho:
 
 | Formato | Origem típica |
 |---|---|
@@ -31,7 +31,7 @@ Selecione os perfis e escolha **More › Import cookies…**. Cole os cookies ou
 | `cookies.txt` do Netscape | curl, wget, muitos exportadores |
 | Base64 | Outras ferramentas que empacotam cookies |
 
-Vários arquivos vão para os perfis cujos nomes batem com os nomes dos arquivos: `Client A.json` para o perfil **Client A**. Escolha **Add to existing** ou **Replace all cookies**. Registros quebrados são pulados e contados.
+Vários arquivos vão para os perfis cujos nomes batem com os nomes dos arquivos: `Client A.json` para o perfil **Client A**. Escolha **Adicionar aos existentes** ou **Substituir todos os cookies**. Registros quebrados são pulados e contados.
 
 Por script:
 
@@ -42,7 +42,7 @@ mirage cookies export "Client A" --format netscape --domain example.com -o clien
 
 ## Como levo senhas salvas para um perfil?
 
-Inicie o perfil, abra **Saved passwords** e escolha **Import from CSV…**. Exportações do Firefox, Chrome, Edge, Bitwarden, 1Password, KeePass e outros gerenciadores de senhas funcionam. Os logins vão direto para o navegador do perfil; linhas sem endereço ou senha são puladas e contadas.
+Inicie o perfil, abra **Senhas salvas** e escolha **Importar de CSV…**. Exportações do Firefox, Chrome, Edge, Bitwarden, 1Password, KeePass e outros gerenciadores de senhas funcionam. Os logins vão direto para o navegador do perfil; linhas sem endereço ou senha são puladas e contadas.
 
 ## É seguro passar arquivos de cookies adiante?
 

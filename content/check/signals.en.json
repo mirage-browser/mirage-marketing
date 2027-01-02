@@ -69,6 +69,13 @@
       "what": "Addresses the browser reveals when it prepares a direct audio or video connection.",
       "why": "If a public address here differs from your IP address, the page sees the address behind the proxy.",
       "learnMore": "/blog/what-is-a-webrtc-leak/"
+    },
+    {
+      "id": "dns",
+      "name": "DNS resolvers",
+      "what": "The servers that turn site names into addresses for this browser.",
+      "why": "If these belong to your internet provider while you use a proxy, the provider sees which sites you open, and sites can see a network that differs from your IP address.",
+      "learnMore": "/blog/what-is-a-dns-leak-in-proxy/"
     }
   ]
 }

@@ -11,7 +11,7 @@ demo: "import"
 ## How do I move from AdsPower?
 
 1. In AdsPower select the profiles, choose **Export**, **Excel**, and tick cookies and the proxy columns.
-2. In Mirage open **Profiles › Move from Dolphin Anty or AdsPower…**, choose **AdsPower** and pick the file. XLSX, CSV and AdsPower's TXT template are read.
+2. In Mirage open **Profiles › Move from another antidetect browser…**, choose **AdsPower** and pick the file. XLSX, CSV and AdsPower's TXT template are read.
 
 ## How do I move from Dolphin Anty?
 

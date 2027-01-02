@@ -11,18 +11,18 @@ demo: "telegram"
 ## ¿Cómo conecto un bot?
 
 1. En Telegram abre @BotFather, envía `/newbot`, ponle un nombre y copia el token.
-2. En Mirage abre **Automation › Telegram bot**, pega el token y pulsa **Connect the bot**.
-3. Abre el enlace que muestra Mirage y pulsa **Start**. El chat aparece en **Chats that get messages**.
+2. En Mirage abre **Automatización › Bot de Telegram**, pega el token y pulsa **Conectar el bot**.
+3. Abre el enlace que muestra Mirage y pulsa **Start**. El chat aparece en **Chats que reciben mensajes**.
 
 Se pueden vincular hasta cinco chats, grupos incluidos. Usa un bot distinto para cada equipo: Telegram entrega los mensajes de un bot a un solo programa.
 
 ## ¿Qué dicen los mensajes?
 
-Por defecto solo lo que pasó: "A profile started.", "An agent waits for your decision in Mirage." Telegram guarda todo lo que envía un bot, así que los nombres se quedan en tu equipo hasta que activas **Show names in messages**. Nunca se envían capturas de pantalla ni la dirección completa de la página.
+Por defecto solo lo que pasó: "A profile started.", "An agent waits for your decision in Mirage." Telegram guarda todo lo que envía un bot, así que los nombres se quedan en tu equipo hasta que activas **Mostrar nombres en los mensajes**. Nunca se envían capturas de pantalla ni la dirección completa de la página.
 
 ## ¿Puedo aprobar el paso de un agente de IA desde el chat?
 
-Cada mensaje sobre un paso en espera tiene un botón **Decline**. **Allow agent steps from Telegram** añade **Allow once**, y exige nombres en los mensajes, para que decidas por lo que ves. Los pagos, cambios de credenciales y concesiones de acceso nunca se permiten desde Telegram: para eso, abre Mirage. Cada decisión queda en el [diario del agente](/features/ai-agents-mcp/) con el nombre de Telegram de la persona.
+Cada mensaje sobre un paso en espera tiene un botón **Rechazar**. **Permitir pasos de agentes desde Telegram** añade **Allow once**, y exige nombres en los mensajes, para que decidas por lo que ves. Los pagos, cambios de credenciales y concesiones de acceso nunca se permiten desde Telegram: para eso, abre Mirage. Cada decisión queda en el [diario del agente](/features/ai-agents-mcp/) con el nombre de Telegram de la persona.
 
 ## ¿Qué eventos puedo elegir?
 
@@ -40,6 +40,6 @@ En tu equipo, dentro de Mirage, mientras la aplicación está abierta. Mirage ha
 
 ## ¿Cómo lo detengo?
 
-`/stop` en un chat lo desvincula. **Disconnect** en Mirage olvida el token y todos los chats; borra el bot en BotFather si ya no lo necesitas.
+`/stop` en un chat lo desvincula. **Desconectar** en Mirage olvida el token y todos los chats; borra el bot en BotFather si ya no lo necesitas.
 
 Para eventos en tus propios sistemas, usa [webhooks](/features/webhooks/). Guía completa: [bot de Telegram](/docs/automation/telegram/).

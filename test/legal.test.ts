@@ -1,4 +1,5 @@
-import { readFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import { readFile, readdir } from "node:fs/promises";
 import { describe, expect, it } from "vitest";
 import { loadSiteConfig } from "../src/lib/config.js";
 import {
@@ -28,6 +29,30 @@ describe.each(LEGAL_DOCS)("legal document %s", (doc) => {
   });
 });
 
+describe("source record of the legal texts", () => {
+  it("matches every text by version, date and hash", async () => {
+    // legal/SOURCE.json comes from the app with the texts: a stale or hand-edited copy differs from it.
+    const record: unknown = JSON.parse(
+      await readFile(new URL("../legal/SOURCE.json", import.meta.url), "utf8"),
+    );
+    const actual: Record<string, unknown> = {};
+    for (const file of await readdir(new URL("../legal/en/", import.meta.url))) {
+      const text = await readFile(new URL(`../legal/en/${file}`, import.meta.url), "utf8");
+      const body = text.replace(/^---\n[\s\S]*?\n---\n/, "");
+      const field = (name: string) => new RegExp(`^${name}: *"?([^"\\n]+)"?$`, "m").exec(text)?.[1];
+      actual[file.replace(/\.md$/, "")] = {
+        en: {
+          version: field("version"),
+          updated: field("updated"),
+          sha256: createHash("sha256").update(body).digest("hex"),
+        },
+      };
+    }
+    expect(actual).toEqual(record);
+    expect(Object.keys(actual).sort()).toEqual([...LEGAL_DOCS].sort());
+  });
+});
+
 describe("placeholders", () => {
   it("fails on an unknown name instead of leaving a blank", () => {
     const vars = loadSiteConfig({}).legal.en;
@@ -43,6 +68,12 @@ describe("placeholders", () => {
 });
 
 describe("site config", () => {
+  it("knows the 1.0 stage besides the waitlist and the beta", () => {
+    expect(loadSiteConfig({}).stage).toBe("waitlist");
+    expect(loadSiteConfig({ MIRAGE_SITE_STAGE: "stable" }).stage).toBe("stable");
+    expect(() => loadSiteConfig({ MIRAGE_SITE_STAGE: "1.0" })).toThrow();
+  });
+
   it("uses visible placeholders in preview builds", () => {
     const config = loadSiteConfig({});
     expect(config.publish).toBe(false);

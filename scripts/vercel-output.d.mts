@@ -4,6 +4,7 @@ export declare function vercelRoutes(
   headers: Record<string, string>,
   docsCsp?: string,
   api?: string,
+  dnsApi?: string,
   paymentCsp?: string,
 ): Record<string, unknown>[];
 

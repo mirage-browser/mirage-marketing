@@ -15,12 +15,27 @@ Mirage nunca entrega el proxy directamente al navegador. Cada perfil habla con u
 - `host:port:user:pass`
 - `user:pass@host:port`
 - `socks5://user:pass@host:port`, `http://…`, `https://…`
+- `ssh://user:pass@host:port` para un servidor SSH (ver abajo)
 
 El enlace para cambiar la IP de un proxy móvil va entre corchetes al final de la línea: `host:port:user:pass[https://example.com/change?key=…]`.
 
 Mirage muestra cuántas líneas ha reconocido, cuáles están duplicadas y cuáles tienen errores, con el número de línea y el motivo. **Tipo si no se indica** fija el protocolo de las líneas sin esquema. **Omitir duplicados** deja fuera los proxies que ya tienes. **Comprobar tras añadir** comprueba los nuevos de inmediato.
 
 **Añadir un proxy** abre un formulario para un solo proxy con nombre, etiquetas y un enlace para cambiar la IP.
+
+## Servidores SSH
+
+Cualquier servidor SSH en el que puedas iniciar sesión sirve como proxy. Añádelo con **Añadir un proxy**, tipo SSH. **Iniciar sesión con** es **Contraseña** o **Clave privada**: pega una clave OpenSSH o PEM o elige el archivo, con su frase de contraseña si la tiene. La clave se guarda cifrada, igual que las contraseñas de los proxies.
+
+Mirage comprueba la identidad del servidor antes de enviar ningún dato de acceso. Después de añadirlo, **Mostrar la clave del servidor** muestra su huella SHA256. Compárala con la que te dio tu proveedor y pulsa **Confiar en esta clave**. Si ya tienes la huella, escríbela en **Huella de la clave del servidor** al añadir el servidor. Hasta que la clave sea de confianza, los perfiles detrás del servidor no se inician.
+
+Si más adelante el servidor muestra otra clave, los perfiles detrás de él dejan de conectarse y el formulario del proxy muestra la nueva clave. Pulsa **Confiar en la nueva clave** solo si tu proveedor sustituyó de verdad el servidor. Las páginas viajan por la conexión SSH como túneles TCP; los nombres se resuelven en el servidor y no se envía UDP.
+
+## VPN: WireGuard y VLESS
+
+**Añadir VPN (WireGuard, VLESS…)** en el menú **Añadir** acepta un archivo `.conf` de WireGuard, un enlace `vless://`, `vmess://`, `trojan://` o `ss://`, o un JSON de Xray con un solo outbound. Pégalo o usa **Abrir archivo…**. Antes de guardar, Mirage muestra el formato y el servidor, marca WireGuard y VLESS como **Recomendado** y los demás protocolos como **Experimental**, e indica las líneas del archivo que no ejecuta, como `PostUp`.
+
+Cada perfil detrás de una VPN obtiene su propio túnel, sin permisos de administrador y sin cambiar la red del ordenador. Si el túnel se cierra, las conexiones del perfil se bloquean hasta reiniciarlo; nunca salen directas. Los archivos de OpenVPN y los que envían solo parte del tráfico por la VPN se rechazan con el motivo. Las claves de la VPN se guardan como las contraseñas de los proxies.
 
 ## Comprobar proxies
 

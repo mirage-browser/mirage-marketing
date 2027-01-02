@@ -12,7 +12,7 @@ author: "Mirage Browser"
 
 ## Por que não um só motor?
 
-Cada motor fecha algumas portas. Um navegador baseado em Chromium roda extensões do Chrome e fala o Chrome DevTools Protocol, então Puppeteer, Selenium e a maioria dos scripts existentes funcionam com ele. Um navegador baseado em Firefox pode ser modificado a fundo a partir do código aberto e se destaca da multidão de navegadores Chromium. Um produto com um só motor pede que você abra mão de uma dessas coisas. Uma tabela comparativa está em [Núcleo Firefox ou Chromium num navegador antidetect?](/blog/firefox-vs-chromium-core/).
+Cada motor fecha algumas portas. Um navegador baseado em Chromium roda extensões do Chrome e fala o Chrome DevTools Protocol, então Puppeteer, Selenium e a maioria dos scripts existentes funcionam com ele. Um navegador baseado em Firefox pode ser modificado a fundo a partir do código aberto e se destaca da multidão de navegadores Chromium. Um produto com um só motor pede que você abra mão de uma dessas coisas. Uma tabela comparativa está em [Núcleo Firefox ou Chromium num navegador antidetect?](/blog/firefox-vs-chromium-core/). Veja quais produtos oferecem Firefox hoje em [navegadores antidetect baseados no Firefox](/blog/firefox-based-antidetect-browsers/).
 
 ## O que é igual nos dois núcleos do Mirage?
 
@@ -31,7 +31,7 @@ O modelo de perfil não depende do motor:
 | Se apresenta como | Firefox | Um navegador Chromium |
 | Extensões | Complementos do Firefox | Extensões do Chrome |
 | Automação | Playwright | Playwright, Puppeteer, Selenium, CDP |
-| Estado no Mirage | Disponível, padrão em todo perfil | Em desenvolvimento, ainda não oferecido |
+| Estado no Mirage | Pronto, padrão em todo perfil | Em desenvolvimento, ainda não oferecido |
 
 O motor é escolhido quando o perfil é criado e não pode ser trocado depois. Uma impressão digital pertence ao seu motor: um perfil que diz ser Chrome enquanto roda por dentro com Firefox se contradiz.
 
@@ -39,7 +39,7 @@ O motor é escolhido quando o perfil é criado e não pode ser trocado depois. U
 
 Com honestidade: ele não foi lançado. O aplicativo está pronto para ele: perfis, inicialização, proxies, gravações, o agente e as conexões do Puppeteer foram feitos para os dois motores. O núcleo em si precisa ser compilado a partir do código-fonte com nossas mudanças e passar nos testes em Linux, Windows e macOS. Até lá, todos os perfis do Mirage rodam no Firefox, e um fluxo que não vive sem extensões do Chrome ou Puppeteer ainda precisa de um produto baseado em Chromium.
 
-Quando o núcleo for lançado, o campo **Browser** em **New profile** oferecerá Chrome, e o primeiro perfil Chrome baixará o núcleo em segundo plano.
+Quando o núcleo for lançado, o campo **Navegador** em **Novo perfil** oferecerá Chrome, e o primeiro perfil Chrome baixará o núcleo em segundo plano.
 
 ## Qual núcleo escolher quando os dois estiverem disponíveis?
 
@@ -54,7 +54,7 @@ Não. A mudança trocaria toda a impressão digital de uma vez, e os sites veria
 
 ## De onde vêm esses fatos?
 
-- [Projeto Camoufox](https://camoufox.com/)
+- [Projeto Camoucat (antes Camoufox)](https://camoubrowser.com/)
 - [The Chromium Projects](https://www.chromium.org/Home/)
 - [Chrome DevTools Protocol](https://chromedevtools.github.io/devtools-protocol/)
 - [Gecko, glossário do MDN Web Docs](https://developer.mozilla.org/en-US/docs/Glossary/Gecko)

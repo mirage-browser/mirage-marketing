@@ -56,7 +56,7 @@ Quando você precisa de um teste limpo de primeira visita sem cookies anteriores
 
 ## Como equipes de QA compartilham evidências de bugs e ambientes?
 
-Guardar os perfis regionais em um workspace compartilhado do Mirage permite que todo engenheiro reproduza falhas exatamente sob as mesmas configurações, em vez de copiar listas longas de flags do Chrome nos tickets. Quando surge um bug de layout ou checkout, a gravação Blackbox do Mirage captura páginas, cliques e erros de rede em um registro criptografado que você pode anexar ao chamado.
+Guardar os perfis regionais em um workspace compartilhado do Mirage permite que todo engenheiro reproduza falhas exatamente sob as mesmas configurações, em vez de copiar listas longas de flags do Chrome nos tickets. Quando surge um bug de layout ou checkout, a caixa-preta do Mirage captura páginas, cliques e erros de rede em um registro criptografado que você pode anexar ao chamado.
 
 ## Quais são os limites práticos do geo QA baseado em perfis?
 

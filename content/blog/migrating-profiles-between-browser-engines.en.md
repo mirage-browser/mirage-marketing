@@ -65,4 +65,4 @@ For a broader look at engine trade-offs before switching, see [Firefox or Chromi
 - [Gecko, MDN Web Docs glossary](https://developer.mozilla.org/en-US/docs/Glossary/Gecko)
 - [Browser Extensions (WebExtensions), MDN Web Docs](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions)
 - [Browsers, Playwright documentation](https://playwright.dev/docs/browsers)
-- [Camoufox project](https://camoufox.com/)
+- [Camoucat project (formerly Camoufox)](https://camoubrowser.com/)

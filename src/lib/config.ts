@@ -9,8 +9,15 @@ import { legalVarsSchema, type LegalVars } from "./legal.js";
 const envSchema = z.object({
   MIRAGE_SITE_PUBLISH: z.enum(["0", "1"]).default("0"),
   MIRAGE_PAYMENTS_OPEN: z.enum(["0", "1"]).default("0"),
-  // "beta" makes "Download free" the main action once MIRAGE_RELEASE_URL has installers (src/lib/release.ts).
-  MIRAGE_SITE_STAGE: z.enum(["waitlist", "beta"]).default("waitlist"),
+  // Card payments through Paddle are open: the pricing page then offers a month or a year by card next to
+  // crypto. Off until the card partner approves the account.
+  MIRAGE_CARD_PAYMENTS: z.enum(["0", "1"]).default("0"),
+  // "beta" and "stable" make "Download free" the main action once MIRAGE_RELEASE_URL has installers
+  // (src/lib/release.ts); "stable" drops the beta wording from the download page.
+  // Headline test on the home page (src/i18n/headlines.ts): each page view shows one variant at random,
+  // with nothing stored on the device, and a sign-up keeps the variant it was shown. Off by default.
+  MIRAGE_HEADLINE_TEST: z.enum(["0", "1"]).default("0"),
+  MIRAGE_SITE_STAGE: z.enum(["waitlist", "beta", "stable"]).default("waitlist"),
   // Public base URL of the update bucket: channels/desktop/latest*.yml and releases/desktop/<version>/.
   MIRAGE_RELEASE_URL: z.url().startsWith("https://").optional(),
   MIRAGE_SITE_URL: z.url().optional(),
@@ -40,6 +47,12 @@ const envSchema = z.object({
   // Self-hosted Umami: no cookies, no persistent id. Off when unset.
   MIRAGE_UMAMI_SRC: z.url().optional(),
   MIRAGE_UMAMI_WEBSITE_ID: z.uuid().optional(),
+  // The browser check's DNS probe zone, e.g. leak.mirage-browser.app; off when unset. Its
+  // results come through /api/check/dns/, which MIRAGE_DNS_CHECK_API routes to the Cloud API.
+  MIRAGE_DNS_CHECK_ZONE: z
+    .string()
+    .regex(/^(?:[a-z0-9-]+\.)+[a-z]{2,}$/)
+    .optional(),
 });
 
 export type SiteEnv = z.infer<typeof envSchema>;
@@ -52,8 +65,11 @@ export interface SiteConfig {
   turnstileSiteKey: string | undefined;
   umami: { src: string; websiteId: string } | undefined;
   telegram: Record<"en" | "ru", string | undefined>;
-  stage: "waitlist" | "beta";
+  stage: SiteEnv["MIRAGE_SITE_STAGE"];
   releaseUrl: string | undefined;
+  dnsCheckZone: string | undefined;
+  cardPayments: boolean;
+  headlineTest: boolean;
 }
 
 const PREVIEW_URL = PUBLIC_SITE_URL;
@@ -126,5 +142,8 @@ export function loadSiteConfig(raw: Record<string, string | undefined>): SiteCon
     telegram,
     stage: env.MIRAGE_SITE_STAGE,
     releaseUrl: env.MIRAGE_RELEASE_URL,
+    dnsCheckZone: env.MIRAGE_DNS_CHECK_ZONE,
+    cardPayments: env.MIRAGE_CARD_PAYMENTS === "1",
+    headlineTest: env.MIRAGE_HEADLINE_TEST === "1",
   };
 }

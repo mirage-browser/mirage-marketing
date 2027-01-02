@@ -30,13 +30,13 @@ Passwords and card numbers are masked, and every recording is encrypted with thi
 | Moments | Likely turning points, each with why it matters |
 | Requests, Connections | Network requests and WebSockets, filtered by address, method or status |
 | Page activity | Console messages, errors and dialogs |
-| Screenshot, Page replay | What was on screen; the replay rebuilds a page from its recorded markup |
+| Screenshot, Page playback | What was on screen; the replay rebuilds a page from its recorded markup |
 | Agent | The steps of an AI agent, when one worked in the profile |
 | API | Endpoints the page called, grouped and compared between recordings |
 
 ## What is the API map?
 
-Requests are grouped into endpoints by method, host and path, with ids replaced by `{id}`, `{uuid}` and `{token}`. Each endpoint lists its calls, statuses, parameters and JSON fields. Credentials appear by name and kind, never by value. **Compare with recording** shows which endpoints appeared, disappeared or changed. **Save HAR** writes HAR 1.2 for DevTools, with cookies and tokens hidden unless you tick them in. **Save Markdown** writes the map as text, for example for an AI agent.
+Requests are grouped into endpoints by method, host and path, with ids replaced by `{id}`, `{uuid}` and `{token}`. Each endpoint lists its calls, statuses, parameters and JSON fields. Credentials appear by name and kind, never by value. **Compare with recording** shows which endpoints appeared, disappeared or changed. **Save HAR** writes [HAR 1.2](/blog/what-is-a-har-file/) for DevTools, with cookies and tokens hidden unless you tick them in. **Save Markdown** writes the map as text, for example for an AI agent.
 
 ## Can I follow a checklist during a recording?
 

@@ -1,0 +1,44 @@
+{
+  "aup": {
+    "en": {
+      "version": "0.3.0",
+      "updated": "2026-12-10",
+      "sha256": "548026df74b70c0e7e5abe003d45b72746413cb8cdaf62fe6fac3a9e8d0b8b4b"
+    }
+  },
+  "dpa": {
+    "en": {
+      "version": "0.3.0",
+      "updated": "2026-12-24",
+      "sha256": "4211e46581d252c68a3628708cb2dea29e8d16050dec2842b950722916fec45d"
+    }
+  },
+  "open-source": {
+    "en": {
+      "version": "0.1.1",
+      "updated": "2026-12-22",
+      "sha256": "6d993fa1a8ef95b76cfabf516785205107933c1d35b50b9ed070307c625d8183"
+    }
+  },
+  "privacy": {
+    "en": {
+      "version": "0.10.0",
+      "updated": "2026-12-24",
+      "sha256": "e4935103a3bcec24a24f056c1171e6540b53a0f2da33c0cb7a06dcae47cbedee"
+    }
+  },
+  "refunds": {
+    "en": {
+      "version": "0.7.0",
+      "updated": "2026-12-17",
+      "sha256": "2cb38a34dd914717fe880e7a94ea8808395b7943b39c21322d0cb95afca902e3"
+    }
+  },
+  "terms": {
+    "en": {
+      "version": "0.13.0",
+      "updated": "2026-12-17",
+      "sha256": "31bcea6e16b1e92343d8a60be2af1876fd312a39967513a1dfeed90adb4ee90a"
+    }
+  }
+}

@@ -46,7 +46,7 @@ Clientes HTTP comuns — Python `httpx`, Node `undici` ou Go `net/http` — fixa
 
 ## Por que motores reais de navegador importam para impressões digitais de rede?
 
-Rodar um motor real de navegador alinha TLS, HTTP/2, HTTP/3 e JavaScript automaticamente porque os quatro vêm da mesma base de código compilada. Nos [núcleos de navegador do Mirage](/features/browser-cores/), perfis Firefox usam um motor Firefox compilado (Camoufox) em vez de um invólucro que se diz Chrome, e o núcleo Chromium em desenvolvimento usa a pilha de rede nativa do Chromium. Como alinhar TLS, HTTP e JavaScript é explicado em [O que é impressão digital TLS (JA3 e JA4)?](/blog/what-is-tls-and-ja4-fingerprinting/).
+Rodar um motor real de navegador alinha TLS, HTTP/2, HTTP/3 e JavaScript automaticamente porque os quatro vêm da mesma base de código compilada. Nos [núcleos de navegador do Mirage](/features/browser-cores/), perfis Firefox usam um motor Firefox compilado (Camoucat, antes Camoufox) em vez de um invólucro que se diz Chrome, e o núcleo Chromium em desenvolvimento usa a pilha de rede nativa do Chromium. Como alinhar TLS, HTTP e JavaScript é explicado em [O que é impressão digital TLS (JA3 e JA4)?](/blog/what-is-tls-and-ja4-fingerprinting/).
 
 ## De onde vêm esses fatos?
 

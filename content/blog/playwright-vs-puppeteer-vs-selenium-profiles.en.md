@@ -80,7 +80,7 @@ For a deeper walkthrough of `connect` vs `connectOverCDP`, see [connecting Playw
 
 ## When should you choose Playwright over Puppeteer or Selenium?
 
-1. **You use Firefox profiles or want engine flexibility**: Only Playwright runs on both Mirage's Firefox core (Camoufox) and the upcoming Chrome core.
+1. **You use Firefox profiles or want engine flexibility**: Only Playwright runs on both Mirage's Firefox core (Camoucat, formerly Camoufox) and the upcoming Chrome core.
 2. **You want fewer flaky waits**: Playwright's actionability checks wait for elements to become visible, stable and enabled before clicking.
 3. **You need built-in tracing and codegen**: Playwright's inspector and trace viewer cut debugging time on complex multi-step flows.
 

@@ -1,0 +1,94 @@
+---
+// The state of the Firefox-based core on the changelog page: every figure is read at build time.
+import { CONTENT_UI } from "../i18n/content.js";
+import { fill, formatDay } from "../lib/content/render.js";
+import { siteCoreStatus, type FirefoxRelease } from "../lib/core-status.js";
+import type { Locale } from "../lib/legal.js";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = CONTENT_UI[locale].coreStatus;
+const status = await siteCoreStatus();
+const released = (r: FirefoxRelease) =>
+  fill(t.released, { major: String(r.major), date: formatDay(r.released, locale) });
+---
+{
+  status && (
+    <section class="card core" aria-labelledby="core-status">
+      <h2 id="core-status">{t.title}</h2>
+      {status.version === null ? (
+        <p>{t.noVersion}</p>
+      ) : (
+        <>
+          <dl>
+            <div>
+              <dt>{t.core}</dt>
+              <dd>
+                <strong>{status.version}</strong>
+                {status.gap && <span class="muted small">{released(status.gap.base)}</span>}
+              </dd>
+            </div>
+            {status.gap && (
+              <>
+                <div>
+                  <dt>{t.stable}</dt>
+                  <dd>
+                    <strong>{status.gap.stable.version}</strong>
+                    <span class="muted small">{released(status.gap.stable)}</span>
+                  </dd>
+                </div>
+                <div>
+                  <dt>{t.releasesBehind}</dt>
+                  <dd>
+                    <strong>{status.gap.releasesBehind}</strong>
+                  </dd>
+                </div>
+                <div>
+                  <dt>{t.daysBetween}</dt>
+                  <dd>
+                    <strong>{status.gap.daysBetween}</strong>
+                  </dd>
+                </div>
+              </>
+            )}
+          </dl>
+          {!status.gap && <p>{t.noGap}</p>}
+        </>
+      )}
+      <p class="muted small">{fill(t.checked, { date: formatDay(status.checkedOn, locale) })}</p>
+    </section>
+  )
+}
+
+<style>
+  .core {
+    margin-top: 40px;
+  }
+  .core h2 {
+    font-size: 1.15rem;
+    margin: 0 0 16px;
+  }
+  dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+    gap: 20px;
+    margin: 0;
+  }
+  dt {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+  }
+  dd {
+    margin: 4px 0 0;
+  }
+  dd strong {
+    display: block;
+    font-size: 1.25rem;
+    overflow-wrap: anywhere;
+  }
+  .core > p {
+    margin: 16px 0 0;
+  }
+</style>

@@ -42,9 +42,9 @@ Quando o perfil abrir, acesse [/check/](/check/) dentro dele. Confirme que o IP 
 
 ## Como o Mirage testa proxies e alerta sobre mudanças no IP de saída?
 
-No [gerenciador de proxies do Mirage](/features/proxy-manager/), colar uma lista e clicar em **Check** consulta serviços públicos de IP estritamente através de cada proxy e resolve país, cidade e tipo de rede (residencial, móvel ou data center) contra uma base GeoIP local. Cada proxy recebe um estado claro — **Working**, **Slow**, **Dead** ou **IP changed** — junto com a latência medida.
+No [gerenciador de proxies do Mirage](/features/proxy-manager/), colar uma lista e clicar em **Verificar** consulta serviços públicos de IP estritamente através de cada proxy e resolve país, cidade e tipo de rede (residencial, móvel ou data center) contra uma base GeoIP local. Cada proxy recebe um estado claro — **Funcionando**, **Lento**, **Não funciona** ou **IP alterado** — junto com a latência medida.
 
-Na abertura do perfil, o Mirage testa o proxy atribuído automaticamente, tenta mais uma vez se não houver resposta e aciona o link de troca de IP em proxies móveis se configurado — interrompendo o início em vez de usar sua conexão real se o proxy seguir morto. Ativar a coluna **Last exit IP** na tabela de perfis também exibe um ícone de aviso sempre que um proxy passar a sair de um IP diferente da execução anterior.
+Na abertura do perfil, o Mirage testa o proxy atribuído automaticamente, tenta mais uma vez se não houver resposta e aciona o link de troca de IP em proxies móveis se configurado — interrompendo o início em vez de usar sua conexão real se o proxy seguir morto. Ativar a coluna **Último IP de saída** na tabela de perfis também exibe um ícone de aviso sempre que um proxy passar a sair de um IP diferente da execução anterior.
 
 ## De onde vêm esses fatos?
 

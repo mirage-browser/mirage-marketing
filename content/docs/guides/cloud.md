@@ -34,6 +34,8 @@ New profiles are local: they live only on this computer. To move profiles to the
 
 A cloud profile can be open on one device at a time. If it is open elsewhere, the profile shows **Open on another device**, and a launch here asks you to close it there first. When you close a cloud profile, its browser data is saved to the cloud before another device can open it.
 
+To know when such a profile is free, press the bell next to its lock, **Tell me when it is free**. Mirage waits on this computer only while it runs and you stay signed in; nothing is stored. When the other device closes the profile and its changes are saved, **Notifications** says the profile is free. **Go to profile** checks again and opens the profile's card without launching it; if someone opened it meanwhile, choose **Wait again**. If the other device stopped without a clean close, the notification warns that its last changes may be missing. **Stop waiting** cancels a wait. You can wait for up to 100 profiles at once in each team or in your own profiles, on any plan. A wait does not reserve the profile: whoever launches it first gets it.
+
 ## Sync state
 
 The account page shows when profiles last synced and whether changes are waiting for the network. **Sync now** starts a round at once. Without a connection, changes wait and go out later.
@@ -61,6 +63,7 @@ Under **Your data**, **Download my data** saves what the Mirage server holds abo
 Under **Your data**, choose **Delete account**, type the word the dialog asks for and choose **Schedule deletion**. The account is deleted 7 days later, and you get an email with the date. Until then, **Keep my account** cancels the deletion.
 
 - Cloud copies of profiles, the plan and team memberships are deleted with the account. Profiles on this computer stay.
+- What is left of the Mirage balance is cancelled with its history. To get a top-up back, ask for the refund first (see the [Refund Policy](/legal/refunds/)).
 - A running card subscription stops renewing. Payment records are kept as long as the law requires.
 - If you own a team with other members, hand it over or remove the members first.
 - For safety, deletion works within 15 minutes after signing in. If the app asks, sign out, sign in again and ask once more.

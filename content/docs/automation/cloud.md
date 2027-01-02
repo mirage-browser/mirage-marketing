@@ -8,7 +8,7 @@ The [Local API](/docs/automation/) works only while Mirage is open on your compu
 The Mirage server cannot read your profiles: they are encrypted on your devices. So the script encrypts and decrypts them itself, with the [SDK](/docs/automation/sdk/) or the `mirage` command line. A plain HTTP request cannot see profile names.
 
 :::note
-The SDK and the command line are published on npm together with the public beta. Until then these commands do not find the packages.
+The SDKs and the command line are not published on npm and PyPI yet, so these commands do not find the packages. *What's new* on the site will say when they are.
 :::
 
 ## Connect a script
@@ -37,6 +37,13 @@ mirage cloud profiles list
 mirage cloud profiles create "Shop 12" --os windows --tag us --proxy socks5://user:pass@203.0.113.5:1080
 mirage cloud profiles update <id> --status "Warm-up"
 mirage cloud profiles trash <id>
+```
+
+An SSH server works as a profile's proxy too. Its private key comes from a file, the key's passphrase from the `MIRAGE_SSH_PASSPHRASE` environment variable, so neither shows up in the command line. `--host-key` is the server key fingerprint your provider gave. Without it, the app asks you to confirm the key before the profile goes online.
+
+```sh
+mirage cloud profiles update <id> --proxy ssh://user@ssh.example.com:22 --key-file ~/.ssh/id_ed25519 \
+  --host-key SHA256:…
 ```
 
 From TypeScript:
@@ -68,6 +75,8 @@ cloud.profiles.update(p.id, status="Warm-up")
 `enroll_automation(url, code, on_code)` connects a script from Python and returns the same credentials as `mirage cloud enroll`, so one file works for both.
 
 The apps pick up the changes on their next sync. A profile created by a script gets its fingerprint in the app from the OS you chose and a random seed, the same way on every device.
+
+An Android phone runs in Chrome only: `--os android --browser chrome` on the command line, `{ os: "android", coreKind: "chromium" }` from TypeScript, `os="android", core_kind="chromium"` from Python. Without Chrome the script gets an error and nothing is written. At the first sync the app gives the profile a phone that none of your other profiles on that computer has. There are 14 models: when all of them are taken, phones repeat.
 
 ## Revoke
 

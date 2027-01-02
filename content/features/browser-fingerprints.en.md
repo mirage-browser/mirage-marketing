@@ -35,7 +35,7 @@ Yes, under **Advanced**: your own time zone, language and coordinates win over t
 
 1. Open a profile's menu and choose **Self-check**. It shows IP and place, platform and screen, WebRTC, and every inconsistency with an explanation.
 2. Choose **Check inside the browser**. Mirage starts the profile in the background and opens a local check page. It confirms that the browser really applies the profile's values, that WebRTC does not reveal this computer's address, and it shows whether canvas, audio and WebGL draw differently than at the last check.
-3. Look at the **Risk** column on the Profiles page: it sums up the last self-check of each profile.
+3. Look at the **Consistency** column on the Profiles page: it sums up the last self-check of each profile.
 
 The check page runs on your computer and sends nothing out. To compare with what any website sees, open our public [browser check](/check/) inside the profile.
 

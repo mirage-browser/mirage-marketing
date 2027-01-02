@@ -12,7 +12,7 @@ author: "Mirage Browser"
 
 ## Why not just one engine?
 
-Each engine closes some doors. A Chromium-based browser runs Chrome extensions and speaks the Chrome DevTools Protocol, so Puppeteer, Selenium and most existing scripts work with it. A Firefox-based browser can be changed deeply from open source and stands apart from the crowd of Chromium browsers. A product with one engine asks its users to give up one of these. A side-by-side table is in [Firefox or Chromium core in an antidetect browser](/blog/firefox-vs-chromium-core/).
+Each engine closes some doors. A Chromium-based browser runs Chrome extensions and speaks the Chrome DevTools Protocol, so Puppeteer, Selenium and most existing scripts work with it. A Firefox-based browser can be changed deeply from open source and stands apart from the crowd of Chromium browsers. A product with one engine asks its users to give up one of these. A side-by-side table is in [Firefox or Chromium core in an antidetect browser](/blog/firefox-vs-chromium-core/). Which products offer Firefox today is in [Firefox-based antidetect browsers](/blog/firefox-based-antidetect-browsers/).
 
 ## What is the same on both cores in Mirage?
 
@@ -31,7 +31,7 @@ The profile model does not depend on the engine:
 | Presents itself as | Firefox | A Chromium browser |
 | Extensions | Firefox add-ons | Chrome extensions |
 | Automation | Playwright | Playwright, Puppeteer, Selenium, CDP |
-| Status in Mirage | Available, default for every profile | In development, not yet offered |
+| Status in Mirage | Built, default for every profile | In development, not yet offered |
 
 The engine is chosen when a profile is created and cannot be changed later. A fingerprint belongs to its engine: a profile that claims to be Chrome while running on Firefox internals contradicts itself.
 
@@ -54,7 +54,7 @@ No. Moving it would change the whole fingerprint at once, and sites would see a 
 
 ## Where do these facts come from?
 
-- [Camoufox project](https://camoufox.com/)
+- [Camoucat project (formerly Camoufox)](https://camoubrowser.com/)
 - [The Chromium Projects](https://www.chromium.org/Home/)
 - [Chrome DevTools Protocol](https://chromedevtools.github.io/devtools-protocol/)
 - [Gecko, MDN Web Docs glossary](https://developer.mozilla.org/en-US/docs/Glossary/Gecko)

@@ -13,6 +13,12 @@ export type UseCase = (typeof USE_CASES)[number];
 /** The system a person wants the alpha build for, in release order: Windows comes last. */
 export const PLATFORMS = ["macos", "linux", "windows"] as const;
 export type Platform = (typeof PLATFORMS)[number];
+/**
+ * Home-page headline a visitor saw when signing up: "a" is the page's own title, "b" and "c" are the
+ * alternatives under test. Sign-ups from before the test, or without JavaScript, have none.
+ */
+export const HEADLINE_VARIANTS = ["a", "b", "c"] as const;
+export type HeadlineVariant = (typeof HEADLINE_VARIANTS)[number];
 /** Every site language: its pages and the confirmation email come in it. */
 export const WAITLIST_LOCALES = LOCALES;
 export type WaitlistLocale = (typeof WAITLIST_LOCALES)[number];
@@ -23,6 +29,8 @@ export interface WaitlistEntry {
   locale: WaitlistLocale;
   useCase: UseCase | null;
   platform: Platform | null;
+  /** Kept from the first sign-up: asking for a new link never moves an address to another group. */
+  headline: HeadlineVariant | null;
   createdAt: number;
   confirmTokenHash: string | null;
   confirmSentAt: number | null;

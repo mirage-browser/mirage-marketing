@@ -35,7 +35,7 @@ Inicia un perfil desde un script con la Local API y conecta Playwright a él. El
 
 ## ¿Cómo comparte un equipo las configuraciones de prueba?
 
-Pon los perfiles regionales en un espacio de trabajo del equipo. Todos los testers abren el mismo perfil con los mismos ajustes, así que un informe de error dice "perfil DE desktop" en lugar de una lista de ajustes. El grabador Blackbox puede guardar un registro cifrado de la sesión con páginas, clics y errores de red para adjuntarlo al informe.
+Pon los perfiles regionales en un espacio de trabajo del equipo. Todos los testers abren el mismo perfil con los mismos ajustes, así que un informe de error dice "perfil DE desktop" en lugar de una lista de ajustes. El grabador Caja negra puede guardar un registro cifrado de la sesión con páginas, clics y errores de red para adjuntarlo al informe.
 
 ## ¿Cuáles son los límites?
 
@@ -43,4 +43,4 @@ Mirage solo tiene perfiles de escritorio, así que no cubre dispositivos móvile
 
 ## ¿Cómo empiezo?
 
-El plan gratuito tiene 10 perfiles con la API incluida. Mirage está en alfa cerrada, por invitación. Consulta los [precios](/pricing/).
+El plan gratuito tiene {free.profiles} con la API incluida. Mirage sigue en desarrollo: la alfa cerrada aún no ha empezado. Consulta los [precios](/pricing/).

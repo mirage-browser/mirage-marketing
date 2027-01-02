@@ -11,7 +11,7 @@ author: "Mirage Browser"
 
 ## ¿Qué motor necesito?
 
-La mayoría de los productos se basan en Chromium, unos pocos ofrecen un núcleo basado en Firefox. Empieza por tus extensiones y herramientas de automatización: las extensiones de Chrome y Puppeteer necesitan Chromium. Más en [Núcleo Firefox o Chromium](/blog/firefox-vs-chromium-core/).
+La mayoría de los productos se basan en Chromium, [unos pocos ofrecen un núcleo basado en Firefox](/blog/firefox-based-antidetect-browsers/). Empieza por tus extensiones y herramientas de automatización: las extensiones de Chrome y Puppeteer necesitan Chromium. Más en [Núcleo Firefox o Chromium](/blog/firefox-vs-chromium-core/).
 
 ## ¿Quién puede leer mis perfiles en la nube?
 
@@ -29,7 +29,7 @@ El precio de la página de precios casi nunca es el que pagas. Calcúlalo para t
 | Periodo de facturación | Si el precio mostrado exige pago anual |
 | Complementos | Tráfico de proxy, almacenamiento, espacios de trabajo extra |
 
-Nuestra [comparativa](/compare/) recoge los planes de entrada de siete productos con la fecha y la fuente de cada precio.
+Nuestra [comparativa](/compare/) recoge los planes de entrada de siete productos con la fecha y la fuente de cada precio. Lo que se puede tener sin pagar está en [navegadores antidetect gratis](/blog/free-antidetect-browsers/).
 
 ## ¿Necesito una API?
 
@@ -46,6 +46,8 @@ Un producto consolidado, con descargas públicas y un historial de actualizacion
 ## ¿Qué permiten los términos?
 
 Lee la política de uso aceptable. Un proveedor que prohíbe abiertamente el fraude y responde a las denuncias de abuso tiene más posibilidades de conservar sus proveedores de pago y, por tanto, de seguir existiendo el año que viene.
+
+Si el tema es nuevo para ti, empieza por [¿Qué es un navegador antidetect?](/blog/what-is-an-antidetect-browser/).
 
 ## ¿De dónde salen estos datos?
 

@@ -32,15 +32,15 @@ En Mirage, los perfiles no comparten nada entre sí salvo que exportes o importe
 No toda tarea necesita que sus cookies sobrevivan hasta mañana:
 
 - **Usa un perfil de un solo uso (desechable)** para investigación rápida, consultar páginas públicas o abrir enlaces no fiables. Mirage borra el perfil de un solo uso junto con sus cookies, almacenamiento e historial en cuanto lo cierras, así que nada pasa a la siguiente ejecución.
-- **Usa un perfil persistente** cuando un agente repite un flujo en un portal que exige una sesión duradera, verificación en dos pasos o preferencias del espacio de trabajo. Mantén cada cliente o proyecto en su propio perfil persistente y activa **Protect from deletion** en perfiles importantes para que un script o llamada accidental no los borre.
+- **Usa un perfil persistente** cuando un agente repite un flujo en un portal que exige una sesión duradera, verificación en dos pasos o preferencias del espacio de trabajo. Mantén cada cliente o proyecto en su propio perfil persistente y activa **Proteger contra eliminación** en perfiles importantes para que un script o llamada accidental no los borre.
 
 ## ¿Cómo refuerzan el aislamiento las políticas MCP?
 
 Las cookies separadas impiden que el agente llegue a cuentas fuera del perfil; las políticas impiden que abuse de las cuentas que están dentro del perfil.
 
-En Mirage, **un perfil sin política sigue cerrado para los agentes**: el servidor MCP rechaza abrirlo y las claves de agente reciben `403` desde la Local API. Para cada perfil que un agente pueda usar, configura **Agents › Policies**:
+En Mirage, **un perfil sin política sigue cerrado para los agentes**: el servidor MCP rechaza abrirlo y las claves de agente reciben `403` desde la Local API. Para cada perfil que un agente pueda usar, configura **Agentes › Políticas**:
 
-- **Allowed domains**: enumera hosts exactos o `*.example.com`, y pon **Other domains** en preguntar o denegar para que un enlace en la página no lleve al agente a un sitio desconocido.
+- **Dominios permitidos**: enumera hosts exactos o `*.example.com`, y pon **Otros dominios** en preguntar o denegar para que un enlace en la página no lleve al agente a un sitio desconocido.
 - **Acciones arriesgadas**: permitir, preguntar o denegar por categoría: pagos, credenciales, envío de mensajes, exportación de sesión, autorización de apps, concesiones de acceso, subidas, descargas y borrado.
 - **Modo protegido**: retiene peticiones de la página que cambian estado mientras hay un agente conectado, impidiendo que scripts de la página lancen cambios en silencio sin pasar por reglas de clic.
 - **Límites**: topes de acciones por minuto, duración de sesión en minutos y pestañas abiertas.
@@ -51,8 +51,8 @@ Consulta [¿Cómo doy un navegador a un agente de IA sin darle todo?](/blog/ai-a
 
 1. Crea un perfil desde una plantilla limpia en Mirage con su propio proxy y cero sesiones personales.
 2. Inicia sesión manualmente solo en la cuenta de servicio dedicada que el agente necesita para esa tarea.
-3. Abre **Agents › Policies** y asigna una política **Careful** o **Read only** con **Allowed domains** explícitos.
-4. Vigila la primera ejecución en **Agents › Approvals** y **Agents › Journal** antes de confiar en sesiones largas.
+3. Abre **Agentes › Políticas** y asigna una política **Prudente** o **Solo lectura** con **Dominios permitidos** explícitos.
+4. Vigila la primera ejecución en **Agentes › Aprobaciones** y **Agentes › Registro** antes de confiar en sesiones largas.
 
 ## ¿De dónde salen estos datos?
 

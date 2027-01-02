@@ -18,6 +18,10 @@ The device must be signed in to the account and hold its keys. A profile runs on
 
 ## Send a command
 
+:::note
+The SDKs and the command line are not published on npm and PyPI yet: see [SDK](/docs/automation/sdk/).
+:::
+
 ```sh
 mirage cloud remote targets
 mirage cloud remote start "Shop 12" --device <id>

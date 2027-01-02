@@ -1,0 +1,19 @@
+---
+import { CONTENT_UI } from "../i18n/content.js";
+import type { Locale } from "../lib/locales.js";
+
+interface Props {
+  locale: Locale;
+}
+---
+<p class="packages-note" role="note">{CONTENT_UI[Astro.props.locale].packagesNote}</p>
+
+<style>
+  .packages-note {
+    padding: 14px 18px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    color: var(--text-muted);
+  }
+</style>

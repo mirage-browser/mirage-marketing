@@ -14,11 +14,12 @@ import WaitlistForm from "./WaitlistForm.astro";
 import WhatsNew from "./WhatsNew.astro";
 import { STRINGS } from "../i18n/strings.js";
 import { LANDING } from "../i18n/landing.js";
+import { HEADLINES } from "../i18n/headlines.js";
 import { TOUR_ROWS } from "../lib/app-shots.js";
 import { COMPETITOR_PRICES, assertFreshPrices } from "../lib/competitors.js";
 import { fill } from "../lib/pricing.js";
 import { siteConfig } from "../lib/site.js";
-import { siteReleases } from "../lib/release.js";
+import { mainAction } from "../lib/cta.js";
 import type { Locale } from "../lib/locales.js";
 
 interface Props {
@@ -29,10 +30,8 @@ const t = STRINGS[locale];
 const l = LANDING[locale];
 assertFreshPrices(siteConfig().publish);
 // In a beta build with installers the main action is the download; otherwise the waitlist.
-const cta =
-  (await siteReleases()).length > 0
-    ? { href: pageHref(locale, "/download/"), label: t.nav.downloadFree }
-    : { href: "#waitlist", label: t.hero.primary };
+const action = await mainAction(locale);
+const cta = action.download ? action : { href: "#waitlist", label: t.hero.primary };
 
 const dateFormat = new Intl.DateTimeFormat(locale === "en" ? "en-GB" : INTL_TAG[locale], {
   day: "numeric",
@@ -54,6 +53,8 @@ const ICONS = [
 const sdkDocs = docsHref(locale, "automation/sdk/");
 // The feature page behind each tile of the features grid, in the same order.
 const TILE_PAGES = ["cloud-sync", "", "automation-sdk", "ai-agents-mcp", "synchronizer", "session-recordings"];
+// Alternatives to the title while the headline test runs in this language (src/i18n/headlines.ts).
+const headlines = siteConfig().headlineTest && locale in HEADLINES ? HEADLINES[locale as keyof typeof HEADLINES] : undefined;
 const tileHref = (i: number) => (TILE_PAGES[i] ? pageHref(locale, `/features/${TILE_PAGES[i]}/`) : pageHref(locale, "/pricing/"));
 ---
 <section class="hero">
@@ -61,7 +62,24 @@ const tileHref = (i: number) => (TILE_PAGES[i] ? pageHref(locale, `/features/${T
   <div class="wrap pitch">
     <div class="headline">
       <span class="badge"><i class="live"></i>{t.hero.badge}</span>
-      <h1>{t.hero.title}</h1>
+      <h1 data-headlines={headlines && JSON.stringify(headlines)}>{t.hero.title}</h1>
+      {
+        headlines && (
+          // Runs before the first paint, so the swap moves no layout. One variant per page view, stored
+          // nowhere: the form reads it from <html data-headline> and the sign-up keeps it.
+          <script is:inline>
+            (() => {
+              const h1 = document.currentScript.previousElementSibling;
+              const alternatives = JSON.parse(h1.dataset.headlines);
+              const variants = ["a", ...Object.keys(alternatives)];
+              const variant = variants[Math.floor(Math.random() * variants.length)];
+              if (variant !== "a") h1.textContent = alternatives[variant];
+              document.documentElement.dataset.headline = variant;
+            })();
+          </script>
+        )
+      }
+      <p class="muted">{t.hero.agentQa} <a href={pageHref(locale, "/blog/human-in-the-loop-browser-agents/")}>{t.hero.agentGuide}</a></p>
     </div>
     <div class="offer">
       <p class="lead">{t.hero.lead}</p>
@@ -92,6 +110,7 @@ const tileHref = (i: number) => (TILE_PAGES[i] ? pageHref(locale, `/features/${T
     <div class="answer-main" data-reveal>
       <h2 class="kicker" id="answer-title">{l.answer.kicker}</h2>
       <p>{l.answer.text}</p>
+      <p class="more"><a href={pageHref(locale, "/blog/what-is-an-antidetect-browser/")}>{l.answer.more}</a></p>
     </div>
     <dl class="facts">
       {l.answer.facts.map((f) => (
@@ -116,7 +135,7 @@ const tileHref = (i: number) => (TILE_PAGES[i] ? pageHref(locale, `/features/${T
             <h3>{l.tour.rows[i]!.title}</h3>
             <p>{l.tour.rows[i]!.text}</p>
           </div>
-          <AppShot locale={locale} name={name} crop alt={l.tour.alt[name]} sizes="(min-width: 1020px) 760px, calc(100vw - 2 * var(--gutter))" />
+          <AppShot locale={locale} name={name} crop alt={l.tour.alt[name]} sizes="(min-width: 1020px) 760px, calc(100vw - 32px)" />
         </li>
       ))}
     </ol>
@@ -148,7 +167,9 @@ const tileHref = (i: number) => (TILE_PAGES[i] ? pageHref(locale, `/features/${T
     <span class="kicker">{l.features.tryKicker}</span>
     <div class="try-grid">
       <FingerprintDemo locale={locale} />
-      <PolicyDemo locale={locale} />
+      <div id="agent-policy">
+        <PolicyDemo locale={locale} />
+      </div>
     </div>
   </div>
 </section>
@@ -287,6 +308,12 @@ const tileHref = (i: number) => (TILE_PAGES[i] ? pageHref(locale, `/features/${T
 </section>
 
 <script>
+  import { track } from "../lib/track.js";
+
+  // Headline test: Umami gets the variant shown and nothing else (no address, no token).
+  const headline = document.documentElement.dataset.headline;
+  if (headline) track("headline-view", { variant: headline });
+
   // The waitlist size, once it is worth showing: the API answers null below its threshold.
   const waiting = document.querySelector<HTMLElement>("[data-waiting]");
   if (waiting) {
@@ -316,6 +343,11 @@ const tileHref = (i: number) => (TILE_PAGES[i] ? pageHref(locale, `/features/${T
 <style>
   section {
     padding-block: clamp(64px, 9vw, 120px);
+  }
+  /* Skip layout and paint for off-screen sections until they approach the viewport. */
+  section:not(.hero) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 700px;
   }
 
   /* ---------- hero ---------- */
@@ -359,6 +391,7 @@ const tileHref = (i: number) => (TILE_PAGES[i] ? pageHref(locale, `/features/${T
   @media (prefers-reduced-motion: no-preference) {
     .backdrop::after {
       animation: drift 18s ease-in-out infinite alternate;
+      will-change: transform;
     }
   }
   @keyframes drift {
@@ -378,6 +411,12 @@ const tileHref = (i: number) => (TILE_PAGES[i] ? pageHref(locale, `/features/${T
     margin: 0;
     font-size: 1.0625rem;
   }
+  .headline p {
+    margin: 16px 0 0;
+  }
+  .headline a {
+    display: inline-block;
+  }
   .hero h1 {
     font-size: clamp(2.15rem, 4.2vw, 3.4rem);
     line-height: 1.04;
@@ -386,21 +425,31 @@ const tileHref = (i: number) => (TILE_PAGES[i] ? pageHref(locale, `/features/${T
     text-wrap: balance;
   }
   .live {
+    position: relative;
     width: 7px;
     height: 7px;
     border-radius: 50%;
     background: var(--accent);
-    box-shadow: 0 0 0 0 rgb(44 197 189 / 0.6);
   }
   @media (prefers-reduced-motion: no-preference) {
-    .live {
+    .live::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: rgb(44 197 189 / 0.6);
       animation: ping 2.4s ease-out infinite;
     }
   }
   @keyframes ping {
+    0% {
+      transform: scale(1);
+      opacity: 1;
+    }
     70%,
     100% {
-      box-shadow: 0 0 0 8px rgb(44 197 189 / 0);
+      transform: scale(3.3);
+      opacity: 0;
     }
   }
   .actions {
@@ -533,6 +582,10 @@ const tileHref = (i: number) => (TILE_PAGES[i] ? pageHref(locale, `/features/${T
     font-size: 1.08rem;
     line-height: 1.55;
   }
+  .answer-main .more {
+    margin-top: 14px;
+    font-size: 1rem;
+  }
   .facts {
     margin: 0;
     display: grid;
@@ -592,6 +645,10 @@ const tileHref = (i: number) => (TILE_PAGES[i] ? pageHref(locale, `/features/${T
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr));
     gap: 20px;
     align-items: start;
+  }
+  #agent-policy :global([data-outcome]) {
+    flex-shrink: 1;
+    text-align: end;
   }
   .bento {
     margin-top: clamp(28px, 4vw, 48px);

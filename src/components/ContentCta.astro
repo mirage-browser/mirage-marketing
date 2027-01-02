@@ -1,5 +1,5 @@
 ---
-import { pageHref } from "../lib/seo.js";
+import { mainAction } from "../lib/cta.js";
 import { CONTENT_UI } from "../i18n/content.js";
 import type { Locale } from "../lib/legal.js";
 
@@ -11,10 +11,11 @@ interface Props {
 }
 const { locale, label, place } = Astro.props;
 const ui = CONTENT_UI[locale];
+const action = await mainAction(locale);
 ---
 <aside class="content-cta">
   <p>{ui.ctaNote}</p>
-  <a class="btn btn-primary" href={`${pageHref(locale, "/")}#waitlist`} data-umami-event="cta" data-umami-event-place={place}>{label ?? ui.cta}</a>
+  <a class="btn btn-primary" href={action.href} data-umami-event="cta" data-umami-event-place={place}>{action.download ? action.label : (label ?? ui.cta)}</a>
 </aside>
 
 <style>

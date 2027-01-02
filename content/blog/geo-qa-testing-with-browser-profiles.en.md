@@ -57,7 +57,7 @@ When you need a clean first-time visitor test with zero prior cookies, the [comm
 
 ## How do QA teams share bug evidence and test setups?
 
-Storing regional profiles in a shared Mirage workspace means every engineer reproduces issues under the exact same settings instead of copying long lists of Chrome flags into bug tickets. When a layout or checkout bug appears, Mirage's Blackbox session recording captures pages, clicks and network errors in an encrypted record you can attach to the issue.
+Storing regional profiles in a shared Mirage workspace means every engineer reproduces issues under the exact same settings instead of copying long lists of Chrome flags into bug tickets. When a layout or checkout bug appears, Mirage's Black Box session recording captures pages, clicks and network errors in an encrypted record you can attach to the issue.
 
 ## What are the practical limits of profile-based geo QA?
 

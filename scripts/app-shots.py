@@ -1,6 +1,6 @@
 """Turn screenshots of the desktop app into the site's WebP images.
 
-Input: a folder with one subfolder per app language (en, ru, uk), holding 2x PNG screenshots of a
+Input: a folder with one subfolder per app language (en, ru, uk, es, pt), holding 2x PNG screenshots of a
 1440x900 window in both themes (<screen>-dark.png and <screen>-light.png), taken from the app with demo
 data (no real names, accounts or keys).
 Output: public/app/<lang>/<name>-<width>.webp, a full window or a crop of it, at 1x and 2x. A full window

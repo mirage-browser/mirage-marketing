@@ -52,6 +52,10 @@ const posts = docs("blog")
 </section>
 
 <style>
+  section {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 480px;
+  }
   .news {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));

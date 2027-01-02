@@ -29,7 +29,7 @@ Los sitios pueden notar el navegador nuevo y pedirte que inicies sesión de nuev
 
 La vista previa cuenta cada uno de estos elementos antes de importar:
 
-- las contraseñas de las cuentas y las claves 2FA, que añades al perfil en marcha en **Saved passwords**;
+- las contraseñas de las cuentas y las claves 2FA, que añades al perfil en marcha en **Contraseñas guardadas**;
 - proxies rotativos gestionados por un proveedor y túneles SSH;
 - proxies de AdsPower indicados solo por su número en la lista de proxies de AdsPower;
 - cookies cortadas por el límite de celda de Excel, que exportas aparte;
@@ -40,7 +40,7 @@ La vista previa cuenta cada uno de estos elementos antes de importar:
 ## ¿Cómo paso desde Dolphin Anty?
 
 1. En Dolphin Anty abre tu área personal, luego API, y crea un token.
-2. En Mirage abre **Profiles**, elige **Move from Dolphin Anty or AdsPower…**, selecciona Dolphin Anty y pega el token.
+2. En Mirage abre **Perfiles**, elige **Mudarse desde otro navegador antidetect…**, selecciona Dolphin Anty y pega el token.
 3. Revisa la vista previa e importa.
 
 Mirage envía el token solo a la Dolphin API, lo usa una vez y no lo guarda. Lee hasta 1.000 perfiles de una vez. Los perfiles protegidos con contraseña no se leen y se cuentan en la vista previa.

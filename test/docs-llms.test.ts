@@ -8,12 +8,14 @@ const pages = [
     id: "automation/sdk",
     title: "SDK",
     description: "Drive profiles from code.",
-    body: "## Install\n\nnpm i",
+    body: "## Install\n\nnpm i\n\nSee [install](/docs/install/).",
   },
   { id: "index", title: "Mirage Browser documentation", description: "Start here.", body: "Hello." },
   { id: "ru/automation/sdk", title: "SDK", description: "По-русски.", body: "Привет" },
   { id: "help/startup", title: "The app does not start", body: "Steps." },
   { id: "automation", title: "Automation overview", body: "Overview." },
+  { id: "self-hosted", title: "Self-hosted server", description: "Run it yourself.", body: "Compose." },
+  { id: "privacy", title: "What the app sends", description: "Telemetry and cloud.", body: "Details." },
 ];
 
 test("builds page URLs under /docs/ with a trailing slash", () => {
@@ -41,14 +43,22 @@ test("llms.txt has the title, the summary, sections like the sidebar and English
     txt,
     /## Automation\n\n- \[Automation overview\]\(https:\/\/example\.com\/docs\/automation\/\)\n/,
   );
+  assert.match(
+    txt,
+    /## Self-hosted server\n\n- \[Self-hosted server\]\(https:\/\/example\.com\/docs\/self-hosted\/\): Run it yourself\./,
+  );
+  assert.match(
+    txt,
+    /## Privacy and data\n\n- \[What the app sends\]\(https:\/\/example\.com\/docs\/privacy\/\): Telemetry and cloud\./,
+  );
 });
 
-test("llms-full.txt carries each English page in full with its source URL", () => {
+test("llms-full.txt carries each English page in full with its source URL and absolute links", () => {
   const full = llmsFullTxt("https://example.com/", pages);
   assert.match(
     full,
-    /# SDK\n\nSource: https:\/\/example\.com\/docs\/automation\/sdk\/\n\n## Install\n\nnpm i\n/,
+    /# SDK\n\nSource: https:\/\/example\.com\/docs\/automation\/sdk\/\n\n## Install\n\nnpm i\n\nSee \[install\]\(https:\/\/example\.com\/docs\/install\/\)\.\n/,
   );
   assert.ok(!full.includes("Привет"));
-  assert.equal(full.split("\n---\n").length, 4);
+  assert.equal(full.split("\n---\n").length, 6);
 });

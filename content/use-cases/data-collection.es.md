@@ -40,8 +40,8 @@ Los perfiles separados mantienen aparte los trabajos distintos: cada uno tiene s
 
 ## ¿Cuáles son los límites?
 
-Hoy Mirage es una app de escritorio. Un ejecutor headless y una imagen Docker para servidores Linux llegan con la beta pública; hasta entonces, para flotas grandes son mejores las herramientas hechas para eso. El plan gratuito permite 5 navegadores por la API a la vez, Pro 25 y Team 100. El primer núcleo está basado en Firefox y se controla con Playwright.
+Hoy Mirage es una app de escritorio. Un ejecutor headless y una imagen Docker para servidores Linux llegan con la beta pública; hasta entonces, para flotas grandes son mejores las herramientas hechas para eso. El plan gratuito permite {free.apiBrowsers} por la API a la vez, Pro {pro.apiBrowsers#} y Team {team.apiBrowsers#}. El primer núcleo está basado en Firefox y se controla con Playwright.
 
 ## ¿Cómo empiezo?
 
-El plan gratuito incluye la API. Mirage está en alfa cerrada, por invitación. Consulta los [precios](/pricing/).
+El plan gratuito incluye la API. Mirage sigue en desarrollo: la alfa cerrada aún no ha empezado. Consulta los [precios](/pricing/).

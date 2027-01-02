@@ -15,17 +15,17 @@ No. Sin cuenta, Mirage guarda todo en tu equipo y funciona sin conexión. La cue
 
 ## ¿Cómo activo la sincronización?
 
-1. Abre **Settings › Account** e inicia sesión con Google, Telegram o un enlace por correo.
-2. Pulsa **Turn on cloud sync**. Mirage crea tus claves en este dispositivo y muestra una clave de recuperación de 24 palabras.
-3. Apunta las palabras o usa **Save to file**, y guárdalas en privado. Mirage te pide que escribas algunas de vuelta.
-4. En la página Profiles, selecciona perfiles y elige **More › Make cloud**.
+1. Abre **Ajustes › Cuenta** e inicia sesión con Google, Telegram o un enlace por correo.
+2. Pulsa **Activar la sincronización en la nube**. Mirage crea tus claves en este dispositivo y muestra una clave de recuperación de 24 palabras.
+3. Apunta las palabras o usa **Guardar en un archivo**, y guárdalas en privado. Mirage te pide que escribas algunas de vuelta.
+4. En la página **Perfiles**, selecciona perfiles y elige **Más › Pasar a la nube**.
 
 ## ¿Cómo añado otro equipo?
 
 Inicia sesión con la misma cuenta. El equipo nuevo no es de confianza hasta que lo apruebes:
 
-- **Approve from another device**: el equipo nuevo muestra un número, lo escribes en un equipo que ya sincroniza y pulsas **It's me, approve**.
-- **Enter recovery key**: escribe las 24 palabras, en los 15 minutos siguientes al inicio de sesión.
+- **Aprobar desde otro dispositivo**: el equipo nuevo muestra un número, lo escribes en un equipo que ya sincroniza y pulsas **Soy yo, aprobar**.
+- **Introducir la clave de recuperación**: escribe las 24 palabras, en los 15 minutos siguientes al inicio de sesión.
 
 Aprueba solo un dispositivo que estés configurando tú en ese momento.
 
@@ -42,7 +42,7 @@ Los detalles están en la [página de seguridad](/security/).
 
 ## ¿Pueden dos personas abrir el mismo perfil a la vez?
 
-No. Un perfil en la nube está abierto en un dispositivo a la vez. Si está en marcha en otro sitio, el perfil muestra **Open on another device**. Al cerrarse, sus datos se guardan en la nube antes de que otro dispositivo pueda abrirlo, así que nunca hay dos copias que diverjan.
+No. Un perfil en la nube está abierto en un dispositivo a la vez. Si está en marcha en otro sitio, el perfil muestra **Abierto en otro dispositivo**. Al cerrarse, sus datos se guardan en la nube antes de que otro dispositivo pueda abrirlo, así que nunca hay dos copias que diverjan.
 
 ## ¿Y si no tengo conexión?
 
@@ -50,7 +50,7 @@ Los cambios esperan y salen cuando vuelve la conexión. Si mientras tanto alguie
 
 ## ¿Puede un script de servidor acceder a perfiles en la nube?
 
-Sí, con **Cloud access for scripts**. El script se convierte en un dispositivo con sus propias claves, aprobado con un código de seis dígitos, y trabaja con un espacio de trabajo con todas las aplicaciones cerradas:
+Sí, con **Acceso a la nube para scripts**. El script se convierte en un dispositivo con sus propias claves, aprobado con un código de seis dígitos, y trabaja con un espacio de trabajo con todas las aplicaciones cerradas:
 
 ```sh
 mirage cloud enroll mrge_... --url https://...
@@ -58,6 +58,6 @@ mirage cloud profiles list
 mirage cloud profiles create "Client E" --os windows --tag us
 ```
 
-**Revoke access** lo detiene al instante y cambia la clave del espacio de trabajo, así que su copia no abre nada nuevo.
+**Revocar acceso** lo detiene al instante y cambia la clave del espacio de trabajo, así que su copia no abre nada nuevo.
 
 Para compartir perfiles con colegas, mira [acceso de equipo](/features/team-access/). Guía completa: [sincronización en la nube](/docs/guides/cloud/) y [acceso a la nube para scripts](/docs/automation/cloud/).

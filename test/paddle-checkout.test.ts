@@ -71,7 +71,7 @@ it("allows only the selected Paddle environment, only on /pay/ on both hosts", (
   expect(buildHeaders({ scripts: [], paymentCsp: sandboxCsp })).toContain(
     `/pay/\n  ! Content-Security-Policy\n  Content-Security-Policy: ${sandboxCsp}`,
   );
-  const routes = vercelRoutes(base, undefined, undefined, sandboxCsp);
+  const routes = vercelRoutes(base, undefined, undefined, undefined, sandboxCsp);
   expect(routes).toContainEqual({
     src: "^/pay/?$",
     headers: { "Content-Security-Policy": sandboxCsp },

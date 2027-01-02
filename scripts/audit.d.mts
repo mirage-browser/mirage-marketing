@@ -21,3 +21,14 @@ export function evaluate(
   allowlist: AllowEntry[],
   now?: Date,
 ): { failures: string[]; accepted: string[]; warnings: string[]; unused: string[] };
+export function gate(input: {
+  report?: {
+    advisories?: Record<string, Advisory>;
+    error?: { summary?: string; code?: string };
+    metadata?: { totalDependencies?: number };
+  };
+  failure?: string;
+  strict: boolean;
+  allowlist: AllowEntry[];
+  now?: Date;
+}): { code: 0 | 1; out: string[]; err: string[] };

@@ -12,13 +12,13 @@ author: "Mirage Browser"
 
 ## ¿Qué ocurre criptográficamente cuando eliminas a un miembro?
 
-La salida de un colaborador empieza dentro del espacio de trabajo, no en un mensaje de chat. Cuando un Owner o Admin pulsa **Remove** junto al nombre del colaborador en la página **Team** de Mirage:
+La salida de un colaborador empieza dentro del espacio de trabajo, no en un mensaje de chat. Cuando un Propietario o Administrador pulsa **Quitar** junto al nombre del colaborador en la página **Equipo** de Mirage:
 
 1. Su pertenencia al espacio y su acceso en el servidor terminan al instante.
 2. Mirage rota la clave del espacio de trabajo del equipo y la vuelve a envolver solo para los miembros restantes.
 3. Cualquier cambio en perfiles, cookies nuevas o instantáneas subidas después de la baja se cifran con la nueva clave, así que las claves del dispositivo del colaborador saliente no pueden descifrar nada guardado después.
 
-Conviene también revocar cualquier invitación pendiente sin usar en la pestaña **Invitations** para que ningún enlace antiguo siga activo.
+Conviene también revocar cualquier invitación pendiente sin usar en la pestaña **Invitaciones** para que ningún enlace antiguo siga activo.
 
 ## ¿Por qué ningún software puede borrar datos ya descifrados en el equipo saliente?
 
@@ -56,7 +56,7 @@ Centrarse primero en los perfiles que el colaborador realmente abrió evita pasa
 
 Una buena salida empieza con una entrada bien acotada antes de que el colaborador toque un solo perfil:
 
-- Asigna roles **Member** o **Viewer** limitados estrictamente a las carpetas concretas del cliente que necesite.
+- Asigna roles **Miembro** o **Lector** limitados estrictamente a las carpetas concretas del cliente que necesite.
 - Activa restricciones de rol que oculten contraseñas guardadas y bloqueen lanzamientos automáticos o por MCP cuando solo haga falta trabajo manual.
 - Separa los perfiles sensibles de facturación, administración raíz y propietarios de la agencia en una carpeta dedicada, o mantenlos como perfiles solo locales fuera de espacios compartidos.
 

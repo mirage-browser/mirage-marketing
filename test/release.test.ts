@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { feedVersion, loadReleases, parseSums } from "../src/lib/release.js";
 
 const A = "a".repeat(64);
@@ -7,7 +7,11 @@ const BASE = "https://updates.example.test/";
 
 function fakeFetch(files: Record<string, string>) {
   return (url: string) =>
-    Promise.resolve({ ok: url in files, text: () => Promise.resolve(files[url] ?? "") });
+    Promise.resolve({
+      ok: url in files,
+      status: url in files ? 200 : 404,
+      text: () => Promise.resolve(files[url] ?? ""),
+    });
 }
 
 describe("release feed", () => {
@@ -31,6 +35,7 @@ describe("release feed", () => {
   it("lists only platforms with a feed and installers", async () => {
     const releases = await loadReleases(
       BASE,
+      "latest",
       fakeFetch({
         [`${BASE}channels/desktop/latest-mac.yml`]: "version: 1.2.0\n",
         [`${BASE}releases/desktop/1.2.0/SHA256SUMS-mac.txt`]: `${A}  Mirage-1.2.0.dmg\n`,
@@ -50,8 +55,56 @@ describe("release feed", () => {
     ]);
   });
 
-  it("gives nothing when the bucket is empty or unreachable", async () => {
-    expect(await loadReleases(BASE, fakeFetch({}))).toEqual([]);
-    expect(await loadReleases(BASE, () => Promise.reject(new Error("offline")))).toEqual([]);
+  it("finds a pre-release in the beta feed, which the stable feed never gets", async () => {
+    const files = fakeFetch({
+      [`${BASE}channels/desktop/beta-linux.yml`]: "version: 0.1.0-beta.3\n",
+      [`${BASE}releases/desktop/0.1.0-beta.3/SHA256SUMS-linux.txt`]: `${A}  Mirage-0.1.0-beta.3.AppImage\n`,
+    });
+    expect((await loadReleases(BASE, "beta", files)).map((r) => [r.platform, r.version])).toEqual([
+      ["linux", "0.1.0-beta.3"],
+    ]);
+    expect(await loadReleases(BASE, "latest", files)).toEqual([]);
+  });
+
+  it("gives nothing for an empty bucket, but does not take a failure for one", async () => {
+    expect(await loadReleases(BASE, "beta", fakeFetch({}))).toEqual([]);
+    await expect(loadReleases(BASE, "beta", () => Promise.reject(new Error("offline")))).rejects.toThrow(
+      "offline",
+    );
+    const down = () => Promise.resolve({ ok: false, status: 503, text: () => Promise.resolve("") });
+    await expect(loadReleases(BASE, "beta", down)).rejects.toThrow("503");
+  });
+});
+
+describe("downloads of a beta build", () => {
+  const releases = async (env: { stage?: string; publish?: boolean }) => {
+    vi.resetModules();
+    vi.doMock("../src/lib/site.js", () => ({
+      siteConfig: () => ({ stage: "beta", publish: false, releaseUrl: BASE, ...env }),
+    }));
+    return (await import("../src/lib/release.js")).siteReleases();
+  };
+
+  beforeEach(() => {
+    vi.stubGlobal("fetch", fakeFetch({}));
+    vi.spyOn(console, "warn").mockImplementation(() => undefined);
+  });
+  afterEach(() => {
+    vi.doUnmock("../src/lib/site.js");
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
+
+  it("stops a publishing build without installers, so the live site keeps its downloads", async () => {
+    await expect(releases({ publish: true })).rejects.toThrow("no installers");
+  });
+
+  it("keeps the waitlist in a preview without installers, and says why", async () => {
+    expect(await releases({})).toEqual([]);
+    expect(console.warn).toHaveBeenCalledWith(expect.stringContaining("keeping the waitlist"));
+  });
+
+  it("does not look for installers in the waitlist stage", async () => {
+    expect(await releases({ stage: "waitlist", publish: true })).toEqual([]);
   });
 });

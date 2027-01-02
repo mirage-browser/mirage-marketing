@@ -37,8 +37,12 @@ export function inlineScripts(html) {
 
 export const sha256 = (text) => `'sha256-${createHash("sha256").update(text, "utf8").digest("base64")}'`;
 
-/** Security headers for a set of inline script bodies and an optional Umami script URL, as name → value. */
-export function securityHeaders({ scripts, umamiSrc, wasm = false, paddle }) {
+/**
+ * Security headers for a set of inline script bodies and an optional Umami script URL, as name → value.
+ * `dnsZone`: the browser check looks up names under it to see which DNS resolver answers.
+ * `paddle`: the policy of the payment page, which loads no analytics.
+ */
+export function securityHeaders({ scripts, umamiSrc, wasm = false, dnsZone, paddle }) {
   const umami = umamiSrc && !paddle ? new URL(umamiSrc).origin : undefined;
   const hashes = [...new Set(scripts.map(sha256))].sort();
   const paddleEnabled = paddle === "sandbox" || paddle === "production";
@@ -61,7 +65,7 @@ export function securityHeaders({ scripts, umamiSrc, wasm = false, paddle }) {
     `style-src 'self' 'unsafe-inline'${externalStyles}`,
     `img-src 'self' data: ${externalImages.join(" ")}`,
     "font-src 'self' data:",
-    `connect-src 'self'${umami ? ` ${umami}` : ""} ${externalConnections.join(" ")}`,
+    `connect-src 'self'${umami ? ` ${umami}` : ""}${dnsZone ? ` https://*.${dnsZone}` : ""} ${externalConnections.join(" ")}`,
     `frame-src ${frames}`,
     "frame-ancestors 'none'",
     "object-src 'none'",
@@ -121,6 +125,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     scripts,
     umamiSrc: process.env.MIRAGE_UMAMI_SRC,
     paymentCsp: paymentPageCsp(dist),
+    dnsZone: process.env.MIRAGE_DNS_CHECK_ZONE,
   });
   writeFileSync(join(dist, "_headers"), headers);
   console.warn(`_headers written (${new Set(scripts.map(sha256)).size} inline script hashes)`);

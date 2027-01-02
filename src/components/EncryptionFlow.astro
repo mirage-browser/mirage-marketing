@@ -169,7 +169,7 @@ const [device, cloud, team] = t.nodes;
   }
   @keyframes packet {
     0% {
-      left: 0;
+      transform: translateX(0);
       opacity: 0;
     }
     15%,
@@ -177,7 +177,7 @@ const [device, cloud, team] = t.nodes;
       opacity: 1;
     }
     100% {
-      left: calc(100% - 8px);
+      transform: translateX(28px);
       opacity: 0;
     }
   }
@@ -199,7 +199,7 @@ const [device, cloud, team] = t.nodes;
   }
   @keyframes packet-down {
     0% {
-      top: 0;
+      transform: translateY(0);
       opacity: 0;
     }
     15%,
@@ -207,7 +207,7 @@ const [device, cloud, team] = t.nodes;
       opacity: 1;
     }
     100% {
-      top: calc(100% - 8px);
+      transform: translateY(20px);
       opacity: 0;
     }
   }

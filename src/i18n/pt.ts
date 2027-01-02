@@ -5,12 +5,20 @@ import type { ContentUi } from "./content.js";
 import type { DemoStrings } from "./demos.js";
 import type { LandingStrings } from "./landing.js";
 import type { Strings, WaitlistPages } from "./strings.js";
+import {
+  count,
+  FREE_CLOUD_PROFILES,
+  FREE_PROFILES,
+  PACK_GB,
+  PACK_PROFILES,
+  TRIAL_GB,
+  trialDays,
+} from "./plan-figures.js";
 
 export const PT_STRINGS: Pick<Strings, "meta" | "nav" | "footer" | "legal"> = {
   meta: {
     title: "Mirage Browser: navegador antidetect com perfis criptografados",
-    description:
-      "Perfis de navegador isolados para equipes e automação. Sincronização na nuvem com criptografia de ponta a ponta, 10 perfis grátis com todos os recursos, API e MCP para agentes de IA.",
+    description: `Perfis de navegador isolados para equipes e automação. Sincronização na nuvem com criptografia de ponta a ponta, ${count("pt", FREE_PROFILES, { one: "perfil grátis", other: "perfis grátis" })} com API e MCP para agentes de IA.`,
     ogLocale: "pt_BR",
   },
   nav: {
@@ -31,7 +39,8 @@ export const PT_STRINGS: Pick<Strings, "meta" | "nav" | "footer" | "legal"> = {
     skip: "Pular para o conteúdo",
   },
   footer: {
-    tagline: "Navegador antidetect com perfis criptografados de ponta a ponta.",
+    tagline:
+      "Navegador multiperfil para equipes: perfis isolados, criptografia de ponta a ponta e automação controlada.",
     telegram: "Novidades e chat no Telegram",
     about: "Sobre o projeto",
     legal: "Documentos legais",
@@ -68,7 +77,7 @@ export const PT_LANDING: Pick<LandingStrings, "nav" | "tour"> = {
     theme: { label: "Tema do aplicativo", dark: "Escuro", light: "Claro" },
     kicker: "Dentro do aplicativo",
     title: "É aqui que você vai trabalhar",
-    lead: "Telas reais da versão atual. Nomes, proxies e endereços são dados de demonstração. O aplicativo ainda não tem português, por isso as telas estão em inglês.",
+    lead: "Telas reais da versão atual. Nomes, proxies e endereços são dados de demonstração.",
     screens: {
       profiles: {
         title: "Perfis",
@@ -166,6 +175,7 @@ export const PT_CONTENT: Partial<ContentUi> = {
     rtcNone: "O WebRTC não retornou endereços",
     rtcPublic: "público",
     rtcLocal: "local",
+    dnsNone: "Nenhum resolver chegou ao nosso servidor DNS a tempo. Execute a verificação de novo.",
   },
   useCasesTitle: "Para que as equipes usam o Mirage Browser?",
   useCasesDescription:
@@ -184,6 +194,20 @@ export const PT_CONTENT: Partial<ContentUi> = {
   changelogDescription:
     "Um resumo mensal do que mudou no Mirage Browser: novos recursos, correções e o estado dos núcleos do navegador.",
   changelogLead: "Um resumo por mês do que mudou no app. Os números de versão começam com o beta público.",
+  coreStatus: {
+    title: "Núcleo do navegador",
+    core: "Núcleo baseado no Firefox",
+    stable: "Firefox estável atual",
+    released: "Firefox {major}, lançado em {date}",
+    releasesBehind: "Versões do Firefox de atraso",
+    daysBetween: "Dias entre os dois lançamentos",
+    noVersion:
+      "Não foi possível ler a versão do núcleo no nosso servidor de atualizações quando esta página foi gerada.",
+    noGap:
+      "Não foi possível ler as datas de lançamento do Firefox na Mozilla quando esta página foi gerada, por isso o atraso não é mostrado.",
+    checked:
+      "A versão do núcleo vem do nosso servidor de atualizações; as versões e datas do Firefox vêm da Mozilla. Verificado em {date}.",
+  },
   blogRelated: "Leia também",
   blogFilterLabel: "Filtrar artigos por tema",
   blogClusters: {
@@ -230,11 +254,12 @@ export const PT_CONTENT: Partial<ContentUi> = {
   copy: "Copiar",
   copied: "Copiado",
   inApp: "No app",
-  inAppNote:
-    "Telas da versão atual com dados de demonstração, não um mock-up. O app ainda não está em português.",
+  inAppNote: "Telas da versão atual com dados de demonstração, não um mock-up.",
   updated: "Atualizado em {date}",
   cta: "Entrar na lista de espera",
-  ctaNote: "O Mirage Browser está em alfa fechado. As versões são enviadas por convite.",
+  ctaNote: "O Mirage Browser está em desenvolvimento. O alfa fechado abre primeiro para a lista de espera.",
+  packagesNote:
+    "O SDK, a linha de comando e a imagem Docker do Mirage ainda não foram publicados: não estão no npm, no PyPI nem no registro de imagens. O código desta página mostra como vão funcionar.",
   checkNav: "Teste do navegador",
 };
 
@@ -294,7 +319,10 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
   hero: {
     badge: "Em desenvolvimento · alfa fechado em breve",
     title: "Navegador antidetect para centenas de perfis. Chaves só com você.",
-    lead: "O Mirage Browser é um navegador antidetect para equipes e automação: perfis isolados em um núcleo baseado no Firefox, sincronização na nuvem com criptografia de ponta a ponta, um plano gratuito com 10 perfis e todos os recursos, e API e servidor MCP para agentes de IA desde o primeiro dia.",
+    agentQa:
+      "Seu agente de IA ajuda a testar seu próprio produto. Você decide quais sites ele pode visitar e o que pode fazer, e confere o resultado em uma captura de tela.",
+    agentGuide: "Como supervisionar um agente no navegador",
+    lead: `O Mirage Browser é um navegador antidetect para equipes e automação: perfis isolados em um núcleo baseado no Firefox, sincronização na nuvem com criptografia de ponta a ponta, um plano gratuito com ${count("pt", FREE_PROFILES, { one: "perfil", other: "perfis" })}, e API e servidor MCP para agentes de IA desde o primeiro dia.`,
     primary: "Entrar na lista de espera",
     secondary: "Ver preços",
     note: "Primeiro macOS e Linux, Windows depois. Basta um email para se inscrever.",
@@ -308,7 +336,7 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
       },
       {
         title: "Um plano gratuito em que dá para trabalhar",
-        text: "10 perfis, 5 deles na nuvem, a API e o MCP. Você paga pela escala, não por recursos básicos.",
+        text: `${count("pt", FREE_PROFILES, { one: "perfil", other: "perfis" })}, ${FREE_CLOUD_PROFILES} deles na nuvem, a API e o MCP. Você paga pela escala, não por recursos básicos.`,
       },
       {
         title: "Automação desde o primeiro dia",
@@ -323,7 +351,7 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
         text: "Repita as ações de uma janela em dezenas de perfis, embutido no núcleo do navegador e não acoplado como extensão.",
       },
       {
-        title: "Gravador de sessões Blackbox",
+        title: "Gravador de sessões Caixa-preta",
         text: "Veja depois o que aconteceu em um perfil: um registro criptografado de páginas, cliques e erros de rede, guardado onde você escolher.",
       },
     ],
@@ -383,9 +411,8 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
   },
   pricing: {
     title: "Preços",
-    metaDescription:
-      "Planos e limites do Mirage Browser: plano gratuito com 10 perfis, Pro com perfis ilimitados, Team e Agency, lugares, complementos, pagamento em cripto.",
-    lead: "O Free cobre 10 perfis com todos os recursos. Você paga só pela escala: mais perfis, nuvem, pessoas e navegadores em paralelo. Preços preliminares; serão fixados antes do beta público.",
+    metaDescription: `Planos e limites do Mirage Browser: plano gratuito com ${count("pt", FREE_PROFILES, { one: "perfil", other: "perfis" })}, Pro com perfis ilimitados, Team e Agency, lugares, complementos, pagamento em cripto.`,
+    lead: `O Free cobre ${count("pt", FREE_PROFILES, { one: "perfil", other: "perfis" })} e tudo o que você precisa para trabalhar por conta própria. Você paga pela escala: mais perfis, nuvem, pessoas e navegadores em paralelo. Preços preliminares; serão fixados antes do beta público.`,
     perMonth: "/ mês",
     yearly: "cobrança anual",
     onRequest: "Sob consulta",
@@ -407,7 +434,7 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
     days: "{n} dias",
     yes: "Sim",
     no: "Não",
-    trial: "Toda conta nova começa com {days} dias de Team, sem cartão.",
+    trial: `Com o email confirmado, ative o Team por ${trialDays("pt")} em Configurações → Plano e pagamento: uma vez por endereço e sem cartão. Durante o teste a nuvem guarda ${TRIAL_GB} GB, como no Pro.`,
     allLimits: "Todos os limites, complementos e pagamento",
     addonsTitle: "Complementos",
     addonsLead: "Aumente a capacidade de um plano pago sem passar para o próximo.",
@@ -415,16 +442,16 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
     addonPrice: "Preço",
     addonPlans: "Planos",
     addons: {
-      cloud_profiles_50: "+50 perfis na nuvem e +5 GB de armazenamento",
+      cloud_profiles_50: `+${count("pt", PACK_PROFILES, { one: "perfil na nuvem", other: "perfis na nuvem" })} e +${PACK_GB} GB de armazenamento`,
       api_browsers_50: "+50 navegadores API/MCP em paralelo",
       workspace_1: "+1 espaço de trabalho de equipe",
       seat_1: "+1 lugar (uma pessoa em todos os seus espaços de equipe)",
     },
-    addonCap: "Até {n} no {plan}: acima disso, o próximo plano sai mais barato.",
+    addonCap: "Até {n} no {plan}: com {n}, o {next} já sai mais barato.",
     limitsTitle: "Todos os limites por plano",
     payForTitle: "O que você paga",
     payForLead:
-      "Todos os recursos funcionam em todos os planos, inclusive no Free. Os planos pagos dão espaço para crescer.",
+      "O Free inclui tudo o que você precisa para trabalhar por conta própria. Os planos pagos dão espaço para crescer, e o Team acrescenta pessoas e papéis próprios.",
     payFor: [
       {
         title: "Perfis",
@@ -456,7 +483,7 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
     steps: [
       {
         title: "Comece grátis",
-        text: "Toda conta nova recebe {trial} dias de Team sem cartão. Depois ela passa sozinha para o Free e nada é cobrado.",
+        text: "Toda conta nova começa no Free. Quando quiser, ative {trial} dias de Team no app, sem cartão. Quando terminarem, a conta volta sozinha para o Free e nada é cobrado.",
       },
       {
         title: "Escolha um plano no aplicativo",
@@ -479,6 +506,22 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
         text: "Depois do fim você mantém o plano por mais {grace} dias. Então a conta passa para o Free: nada é apagado de imediato, e os perfis na nuvem acima do novo limite podem ser baixados por {overlimit} dias.",
       },
     ],
+    card: {
+      choose: {
+        title: "Escolha um plano no aplicativo",
+        text: "Em Configurações → Plano e pagamento escolha um plano, complementos e o período: um mês ou um ano no cartão, 3 meses ou um ano em cripto. Você precisa de uma conta Mirage com o email confirmado.",
+      },
+      pay: {
+        title: "Pague no cartão ou em cripto",
+        text: "Pagamentos com cartão passam pela Paddle, que vende o plano como merchant of record: ela soma o imposto sobre vendas ou o IVA do seu país e envia o recibo por email. Cripto passa pela NOWPayments em USDT ou outra moeda e conta quando a rede confirma o pagamento, normalmente em até 30 minutos.",
+      },
+      extend: {
+        title: "Renovação",
+        text: "Um plano pago no cartão renova sozinho no fim de cada período até você desligar a renovação no aplicativo; no portal do cliente da Paddle você troca o cartão e baixa as faturas. Um plano pago em cripto só renova pelo saldo do Mirage, se você ativar; enviamos lembretes a partir de {reminder} dias antes do fim.",
+      },
+      refundsText:
+        "O primeiro pagamento é reembolsado em até 14 dias: no cartão de onde veio, ou em USDT menos a taxa da rede. Detalhes na",
+    },
     payStatus: "Os pagamentos abrem com o beta público. Até lá nada é cobrado.",
     refunds: "Política de Reembolso",
     refundsText:
@@ -493,7 +536,7 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
       },
       {
         q: "Qual motor de navegador o Mirage usa?",
-        a: "O núcleo principal é baseado no Firefox, construído sobre o projeto open source Camoufox, que altera os valores da impressão digital dentro do motor e não com scripts na página. Um núcleo Chromium construído do mesmo jeito está em desenvolvimento.",
+        a: "O núcleo principal é baseado no Firefox, construído sobre o projeto open source Camoucat (antes Camoufox), que altera os valores da impressão digital dentro do motor e não com scripts na página. Um núcleo Chromium construído do mesmo jeito está em desenvolvimento.",
       },
       {
         q: "Vocês veem o que eu faço nos perfis?",
@@ -557,6 +600,11 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
     errors: {
       invalid: "Esse endereço de email não parece correto.",
       bot: "A verificação anti-bot falhou. Recarregue a página e tente de novo.",
+      check_again: "A verificação anti-bot falhou. Refaça-a acima do botão e envie de novo.",
+      check_first:
+        "Falta um passo: conclua a verificação anti-bot acima do botão. Depois o formulário é enviado sozinho.",
+      check_blocked:
+        "A verificação anti-bot não terminou. Se ela não se repetir sozinha, desative o bloqueador nesta página e recarregue-a, ou escreva para {contact}.",
       mail_failed: "Não conseguimos enviar o email. Tente de novo em alguns minutos.",
       not_configured: "A lista de espera abre muito em breve. Volte em um ou dois dias.",
       network: "Erro de rede. Tente de novo.",
@@ -596,14 +644,17 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
     title: "Roteiro",
     metaDescription:
       "O que estamos construindo no Mirage Browser e o que vem depois. Vote nos recursos de que você precisa primeiro.",
-    lead: "O que estamos construindo agora, o que vem com o alfa, o beta e a 1.0, e o que estamos avaliando. Vote no que você precisa primeiro: isso muda a nossa ordem de trabalho.",
+    lead: "O que já está pronto, no que estamos trabalhando agora e o que estamos avaliando. A etiqueta de cada cartão mostra para qual versão o recurso está previsto. Vote no que você precisa primeiro: isso muda a nossa ordem de trabalho.",
     statuses: {
+      built: "Pronto",
       in_progress: "Em andamento",
       planned: "Planejado",
       considering: "Em avaliação",
       shipped: "Lançado",
     },
     stages: { alpha: "Alfa", beta: "Beta", v1: "1.0", later: "Depois" },
+    builtNote:
+      "O trabalho está concluído, mas ainda não há download público. Cada recurso estará disponível até a versão indicada na etiqueta.",
     shippedEmpty: "Nada aqui ainda: os primeiros recursos chegam com o alfa fechado.",
     vote: "Votar",
     voted: "Votado",
@@ -630,18 +681,20 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
   download: {
     betaLead:
       "O Mirage Browser está em beta aberto. Baixe grátis para o seu sistema e confira o checksum SHA-256 antes de instalar.",
+    stableLead:
+      "Baixe o Mirage Browser grátis para o seu sistema e confira o checksum SHA-256 antes de instalar.",
     version: "Versão",
     checksums: "Checksums SHA-256 de todos os arquivos",
     yours: "Seu sistema",
     platforms: { windows: "Windows", macos: "macOS", linux: "Linux (x64)", "linux-arm64": "Linux (ARM64)" },
     title: "Baixar",
     metaDescription:
-      "Mirage Browser para macOS e Linux, Windows depois: o que dá para obter agora, sistemas suportados e como verificar uma versão.",
-    lead: "Ainda não há download público. O Mirage Browser está em alfa fechado para macOS e Linux: as versões vão por convite para quem está na lista de espera. O Windows vem quando a versão estiver assinada. Os downloads públicos abrem com o beta.",
+      "Mirage Browser para macOS e Linux, Windows depois: quando será possível baixar, sistemas suportados e como verificar uma versão.",
+    lead: "Ainda não há download público. O Mirage Browser está em desenvolvimento. O alfa fechado ainda não começou: ele abre para macOS e Linux, e quem está na lista de espera recebe os convites primeiro. O Windows vem quando a versão estiver assinada. Os downloads públicos abrem com o beta.",
     systems: "Sistemas suportados",
     systemsList: [
-      "macOS 12 ou mais recente (Apple silicon e Intel): alfa por convite",
-      "Ubuntu 22.04 ou mais recente e outros Linux modernos (x64): alfa por convite",
+      "macOS 12 ou mais recente (Apple silicon e Intel): com o alfa fechado",
+      "Ubuntu 22.04 ou mais recente e outros Linux modernos (x64): com o alfa fechado",
       "Windows 10 e 11 (x64): depois",
     ],
     warningsTitle: "Por que seu sistema pode avisar",
@@ -671,7 +724,7 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
     lead: "O Mirage envia dois tipos de dados, e você controla os dois em Configurações → Privacidade. Esta lista é gerada a partir do código que valida cada evento, então está sempre completa.",
     crashTitle: "Relatórios de erro: só se você ligá-los",
     crashText:
-      "Quando o app trava ou encontra um erro, ele envia o tipo do erro, o stack trace do nosso próprio código, a versão do app, o sistema e a arquitetura e um id aleatório da instalação. Antes de enviar, o app troca por *** endereços web, caminhos de arquivos na sua pasta pessoal, endereços IP, credenciais de proxy, emails e tokens longos. Nenhum dump de memória é enviado.",
+      "Quando o app trava ou encontra um erro, ele envia o tipo e a mensagem do erro, o stack trace do nosso próprio código, a versão do app, o sistema e a arquitetura e um id aleatório da instalação. Antes de enviar, o app troca por *** endereços web, caminhos de arquivos na sua pasta pessoal, endereços IP, credenciais de proxy, emails e tokens longos. Nenhum dump de memória é enviado.",
     analyticsTitle: "Análise de produto: só se você concordar",
     analyticsText:
       "Se você ligar a análise, o app envia os eventos abaixo em lotes, com a versão do app, a plataforma, o canal de atualização, o plano e o id aleatório da instalação. Os horários são arredondados para baixo até a hora. Os eventos não têm texto livre nem identificadores de perfis, sites ou contas.",
@@ -728,10 +781,10 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
         "Membros que podem abrir o perfil",
       ],
       [
-        "Gravações Blackbox",
-        "Só se você sincronizá-las",
+        "Gravações da caixa-preta",
+        "Não, ficam no seu dispositivo",
         "Criptografadas no seu dispositivo",
-        "Membros que podem ver o perfil",
+        "Só você, nesse dispositivo",
       ],
       [
         "Sites que você visita, conteúdo das páginas",
@@ -790,26 +843,36 @@ export const PT_MAIN: Omit<Strings, "meta" | "nav" | "footer" | "legal" | "pages
 export const PT_LANDING_MAIN: Omit<LandingStrings, "nav" | "tour"> = {
   stats: [
     { title: "Criptografado no seu dispositivo", text: "Nossos servidores guardam só texto cifrado" },
-    { title: "10 perfis grátis", text: "Com todos os recursos, a API e o MCP" },
+    {
+      title: `${count("pt", FREE_PROFILES, { one: "perfil grátis", other: "perfis grátis" })}`,
+      text: "Com a API local e o MCP",
+    },
     { title: "API em todos os planos", text: "Playwright, SDK, CLI e MCP" },
     { title: "Primeiro macOS e Linux", text: "Windows depois. Perfis locais funcionam sem conta" },
   ],
   answer: {
     kicker: "Resposta curta",
     text: "O Mirage Browser é um navegador antidetect para quem cuida de muitos clientes, lojas e projetos em um só computador. Cada perfil é um navegador separado, com cookies, impressão digital e proxy próprios; as cópias na nuvem são criptografadas no seu dispositivo, e uma API deixa scripts e agentes de IA trabalharem nos perfis sob as suas regras.",
+    more: "O que é um navegador antidetect e como ele funciona",
     facts: [
       { name: "Categoria", value: "Navegador antidetect, automação de navegador" },
       {
         name: "Plataformas",
-        value: "Agora macOS 12+, Ubuntu 22.04+ e outros Linux x64; Windows 10 e 11 depois",
+        value: "Primeiro macOS 12+, Ubuntu 22.04+ e outros Linux x64; Windows 10 e 11 depois",
       },
-      { name: "Planos", value: "Free, Pro, Team, Agency. 14 dias de Team para toda conta nova" },
-      { name: "Status", value: "Alfa fechado por convite. Downloads públicos abrem com o beta" },
+      {
+        name: "Planos",
+        value: `Free, Pro, Team, Agency. Team grátis por ${trialDays("pt")}: o teste é ativado no app`,
+      },
+      {
+        name: "Status",
+        value: "Em desenvolvimento, o alfa fechado ainda não começou. Downloads públicos abrem com o beta",
+      },
     ],
   },
   features: {
     kicker: "O que há dentro",
-    tags: ["Criptografia", "Plano gratuito", "Automação", "Agentes de IA", "Sincronizador", "Blackbox"],
+    tags: ["Criptografia", "Plano gratuito", "Automação", "Agentes de IA", "Sincronizador", "Caixa-preta"],
     all: "Cada recurso na sua própria página",
     tryKicker: "Experimente aqui",
   },
@@ -870,6 +933,8 @@ export const PT_LANDING_MAIN: Omit<LandingStrings, "nav" | "tour"> = {
     perMonth: "/ mês",
     yearlyNote: "por mês, cobrança anual",
     monthlyNote: "por mês, cobrança a cada 3 meses",
+    monthlyCard: "Mensal",
+    monthlyNoteCard: "por mês: mensal no cartão, a cada 3 meses em cripto",
     blurbs: {
       free: "Para experimentar tudo e para trabalhos pequenos",
       pro: "Para uma pessoa com muitos perfis",
@@ -899,15 +964,16 @@ export const PT_LANDING_MAIN: Omit<LandingStrings, "nav" | "tour"> = {
       storage: "Armazenamento na nuvem, GB",
       perMonthYearly: "por mês, cobrança anual",
       yearTotal: "{amount} por 12 meses",
+      quarterTotal: "{amount} por 3 meses",
       result: "Opção mais barata",
-      perMonth: "por mês",
-      bundles: "{n} × complemento de capacidade (50 perfis, 5 GB)",
+      perMonthQuarterly: "por mês, cobrança a cada 3 meses",
+      bundles: `{n} × complemento de capacidade (${count("pt", PACK_PROFILES, { one: "perfil", other: "perfis" })}, ${PACK_GB} GB)`,
       extraSeats: "{n} lugares extras",
       free: "O plano gratuito cobre isso",
       enterprise: "Mais do que cabe no Agency: escreva para nós",
     },
   },
-  cta: { kicker: "Alfa fechado", waiting: "Já na lista de espera: {count}." },
+  cta: { kicker: "Alfa fechado em breve", waiting: "Já na lista de espera: {count}." },
   news: {
     title: "Novidades",
     building: "Em desenvolvimento agora",

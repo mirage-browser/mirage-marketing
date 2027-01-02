@@ -1,8 +1,8 @@
 ---
 slug: "auditing-ai-agent-browser-sessions"
 title: "How do you audit what an AI agent did in a browser?"
-description: "Model chat logs miss network requests and denied calls. Combine an MCP tool-call journal with encrypted Blackbox session recordings to audit agent runs."
-answer: "Do not rely on an AI agent's own chat summary alone, because it omits background network requests, redirects and blocked attempts. Pair an MCP tool-call journal—recording time, client, profile, tool, arguments and decision—with an encrypted Blackbox session recording covering pages, clicks, screenshots and HAR network errors."
+description: "Model chat logs miss network requests and denied calls. Combine an MCP tool-call journal with encrypted Black Box session recordings to audit agent runs."
+answer: "Do not rely on an AI agent's own chat summary alone, because it omits background network requests, redirects and blocked attempts. Pair an MCP tool-call journal—recording time, client, profile, tool, arguments and decision—with an encrypted Black Box session recording covering pages, clicks, screenshots and HAR network errors."
 published: "2026-12-07"
 updated: "2026-12-07"
 tags: ["ai-agents", "mcp", "security", "recordings"]
@@ -34,9 +34,9 @@ An audit trail starts at the boundary between the client and the browser. In Mir
 
 Denied and expired entries are often the clearest signal in a review: they show whether an agent probed disallowed domains or tried a restricted action such as exporting a session or submitting credentials.
 
-## What do encrypted Blackbox session recordings add?
+## What do encrypted Black Box session recordings add?
 
-The MCP journal answers *what the agent asked the browser to do*. Encrypted Blackbox session recordings answer *what the page and network actually did*.
+The MCP journal answers *what the agent asked the browser to do*. Encrypted Black Box session recordings answer *what the page and network actually did*.
 
 When recording is enabled for a profile or template in Mirage, the player aligns everything on a single timeline:
 
@@ -58,7 +58,7 @@ Read more on [session recordings](/features/session-recordings/) and [What is a 
 
 ## How are sensitive fields handled inside recordings?
 
-Audit trails should not create a second security leak. In Mirage, passwords and credit card numbers are masked inside the browser, and **Hide the values of all fields** hides remaining form inputs when enabled. Every Blackbox recording is encrypted with the local device's key and never leaves your computer, and **Save HAR** hides `Cookie`, `Set-Cookie` and `Authorization` headers unless you explicitly tick **With cookies and tokens**.
+Audit trails should not create a second security leak. In Mirage, passwords and credit card numbers are masked inside the browser, and **Hide the values of all fields** hides remaining form inputs when enabled. Every Black Box recording is encrypted with the local device's key and never leaves your computer, and **Save HAR** hides `Cookie`, `Set-Cookie` and `Authorization` headers unless you explicitly tick **With cookies and tokens**.
 
 ## Where do these facts come from?
 

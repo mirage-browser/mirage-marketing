@@ -11,7 +11,7 @@ author: "Mirage Browser"
 
 ## Which engine do I need?
 
-Most products are Chromium-based, a few offer a Firefox-based core. Start from your extensions and automation tools: Chrome extensions and Puppeteer need Chromium. More in [Firefox or Chromium core](/blog/firefox-vs-chromium-core/).
+Most products are Chromium-based, [a few offer a Firefox-based core](/blog/firefox-based-antidetect-browsers/). Start from your extensions and automation tools: Chrome extensions and Puppeteer need Chromium. More in [Firefox or Chromium core](/blog/firefox-vs-chromium-core/).
 
 ## Who can read my cloud profiles?
 
@@ -29,7 +29,7 @@ The price on the pricing page is rarely the price you pay. Count it for your cas
 | Billing period | Whether the shown price needs yearly payment |
 | Add-ons | Proxy traffic, storage, extra workspaces |
 
-Our [comparison](/compare/) lists entry plans of seven products with the date and source of each price.
+Our [comparison](/compare/) lists entry plans of seven products with the date and source of each price. Plans that cost nothing are in [free antidetect browsers](/blog/free-antidetect-browsers/).
 
 ## Do I need an API?
 
@@ -46,6 +46,8 @@ An established product with public downloads and a visible update history is a l
 ## What do the terms allow?
 
 Read the acceptable use policy. A vendor that openly forbids fraud and answers abuse reports is more likely to keep its payment providers, and therefore to still exist next year.
+
+New to the topic? Start with [What is an antidetect browser?](/blog/what-is-an-antidetect-browser/).
 
 ## Where do these facts come from?
 

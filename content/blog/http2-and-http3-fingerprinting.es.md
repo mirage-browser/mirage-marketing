@@ -46,7 +46,7 @@ Los clientes HTTP corrientes —Python `httpx`, Node `undici` o Go `net/http`—
 
 ## ¿Por qué importan los motores reales para las huellas de red?
 
-Ejecutar un motor real de navegador alinea TLS, HTTP/2, HTTP/3 y JavaScript de forma automática porque los cuatro salen del mismo código compilado. En los [núcleos de navegador de Mirage](/features/browser-cores/), los perfiles Firefox usan un motor Firefox compilado (Camoufox) en lugar de un envoltorio que finge ser Chrome, y el núcleo Chromium en desarrollo usa la pila de red nativa de Chromium. Cómo se emparejan TLS, HTTP y JavaScript se explica en [¿Qué es la huella TLS (JA3 y JA4)?](/blog/what-is-tls-and-ja4-fingerprinting/).
+Ejecutar un motor real de navegador alinea TLS, HTTP/2, HTTP/3 y JavaScript de forma automática porque los cuatro salen del mismo código compilado. En los [núcleos de navegador de Mirage](/features/browser-cores/), los perfiles Firefox usan un motor Firefox compilado (Camoucat, antes Camoufox) en lugar de un envoltorio que finge ser Chrome, y el núcleo Chromium en desarrollo usa la pila de red nativa de Chromium. Cómo se emparejan TLS, HTTP y JavaScript se explica en [¿Qué es la huella TLS (JA3 y JA4)?](/blog/what-is-tls-and-ja4-fingerprinting/).
 
 ## ¿De dónde salen estos datos?
 

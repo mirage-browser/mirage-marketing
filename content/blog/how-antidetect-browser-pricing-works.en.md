@@ -15,6 +15,8 @@ Landing pages highlight the lowest monthly rate for one person running a small b
 
 Evaluating an antidetect browser by its entry card alone hides where the actual cost scales. Breaking pricing down into five concrete axes lets you model your real monthly total before committing profiles to a vendor.
 
+New to the topic? Start with [What is an antidetect browser?](/blog/what-is-an-antidetect-browser/).
+
 ## How do local and cloud profile limits differ?
 
 Vendors split profile allowances in two ways:
@@ -44,7 +46,7 @@ Automation is frequently gated behind mid-tier or enterprise plans. Before choos
 2. How many browser profiles an automation script can run concurrently or how many windows the synchronizer can drive at once.
 3. Whether rate limits on profile creation, cloud sync or headless server runs apply per minute or per day.
 
-If a team plans to run nightly Playwright checks or connect an AI agent via MCP, paying for a cheap UI-only tier forces an unplanned upgrade in week two.
+If a team plans to run nightly Playwright checks or connect an AI agent via MCP, paying for a cheap UI-only tier forces an unplanned upgrade in week two. [Free plans compared](/blog/free-antidetect-browsers/) shows which ones include the API.
 
 ## What storage, profile size and upload caps apply?
 

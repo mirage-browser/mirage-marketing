@@ -1,7 +1,7 @@
 ---
 title: Data Processing Addendum
-version: 0.1.0
-updated: 2026-12-09
+version: 0.3.0
+updated: 2026-12-24
 status: draft
 ---
 
@@ -62,7 +62,7 @@ We answer the customer's reasonable questions about our processing within 30 day
 
 ## 7. End of service
 
-When a workspace is deleted or its plan ends, the rules of the Terms of Service apply: data above the free limit stays available for download for 60 days, then it is deleted from our live systems, and from encrypted backups when they expire within 35 days. The customer can export or delete the data at any time before. We keep only what the law requires us to keep, and only for that purpose.
+When a workspace is deleted, its owner can restore it for 7 days; after that its data is deleted from our live systems. When its plan ends, the rules of the Terms of Service apply: data above the free limit stays available for download for 60 days, then it is hidden and kept for 30 more days so that it can come back, then it is deleted from our live systems. In both cases the data is deleted from encrypted backups when they expire within 35 days. The customer can export or delete the data at any time before. We keep only what the law requires us to keep, and only for that purpose.
 
 ## 8. Liability and order of precedence
 
@@ -73,8 +73,8 @@ The liability provisions of the Terms of Service apply, except where the Standar
 - **End-to-end encryption.** Profile contents, cookies, proxies, notes and recordings are encrypted on members' devices with workspace keys we do not have. We cannot read or restore them.
 - **Encryption in transit and at rest.** All connections use TLS. Database backups are encrypted before they leave our server and are stored in an EU storage location with deletion lock.
 - **Access control.** Only the operator has administrative access to the servers, with key-based sign-in. Members' devices are approved by public keys; two-factor sign-in is available to every account.
-- **Minimisation.** IP addresses in the activity log are truncated to /24 (IPv6 /48); server logs are kept for 14 days and contain no request bodies.
-- **Resilience.** Continuous database archiving, daily backups, a second copy of encrypted profile data, regular restore tests and monitoring of the service from outside the server.
+- **Minimisation.** IP addresses in the activity log and in server logs are truncated to /24 (IPv6 /48); server logs are kept for 14 days and contain no request bodies.
+- **Resilience.** Continuous database archiving, daily backups, regular restore tests and monitoring of the service from outside the server.
 - **Organisational measures.** Changes go through review and automated tests; failures of the service, backups and restore tests raise alerts to the operator.
 
 ## Annex 3. Sub-processors

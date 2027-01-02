@@ -2,6 +2,7 @@
 // imports, so any static site generator can call it.
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { fillPlanFigures } from "../../i18n/plan-figures.js";
 import { parseFrontmatter } from "./frontmatter.js";
 import {
   CONTENT_LOCALES,
@@ -55,12 +56,16 @@ export function comparePages(): { slug: string; locale: ContentLocale }[] {
   return entries("compare", "json");
 }
 
+/** A page's JSON in one language, with plan figures filled from billing.ts. */
+const localized = (rel: string, locale: ContentLocale): unknown =>
+  JSON.parse(fillPlanFigures(read(rel), locale, `content/${rel}`)) as unknown;
+
 export function comparePage(slug: string, locale: ContentLocale): ComparePage {
-  return comparePageSchema.parse(json(`compare/${slug}.${locale}.json`));
+  return comparePageSchema.parse(localized(`compare/${slug}.${locale}.json`, locale));
 }
 
 export function compareShared(locale: ContentLocale): CompareShared {
-  return compareSharedSchema.parse(json(`compare/_shared.${locale}.json`));
+  return compareSharedSchema.parse(localized(`compare/_shared.${locale}.json`, locale));
 }
 
 export interface Doc {
@@ -76,7 +81,10 @@ export function docs(collection: DocCollection): { slug: string; locale: Content
 
 export function doc(collection: DocCollection, slug: string, locale: ContentLocale): Doc {
   const file = `${collection}/${slug}.${locale}.md`;
-  const { data, body } = parseFrontmatter(read(file), `content/${file}`);
+  const { data, body } = parseFrontmatter(
+    fillPlanFigures(read(file), locale, `content/${file}`),
+    `content/${file}`,
+  );
   const meta = docSchema.parse(data);
   if (meta.slug !== slug)
     throw new Error(`content/${file}: slug "${meta.slug}" does not match the file name`);

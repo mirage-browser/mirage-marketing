@@ -56,7 +56,7 @@ If a script built with Python `requests`, Go `net/http` or `curl` sends a Chrome
 
 A real browser engine compiles its own TLS stack into the binary, so the `ClientHello` matches the declared engine naturally without fragile network-layer emulation.
 
-On Mirage's [browser cores](/features/browser-cores/), a Firefox profile runs on a compiled Firefox-based core (Camoufox) with NSS, and the upcoming Chromium core runs with Chromium's own network stack. How engine patches keep JavaScript and lower-level signals aligned is covered in [How does an antidetect browser change its fingerprint: scripts or engine patches?](/blog/engine-level-fingerprint-spoofing/).
+On Mirage's [browser cores](/features/browser-cores/), a Firefox profile runs on a compiled Firefox-based core (Camoucat, formerly Camoufox) with NSS, and the upcoming Chromium core runs with Chromium's own network stack. How engine patches keep JavaScript and lower-level signals aligned is covered in [How does an antidetect browser change its fingerprint: scripts or engine patches?](/blog/engine-level-fingerprint-spoofing/).
 
 ## Where do these facts come from?
 

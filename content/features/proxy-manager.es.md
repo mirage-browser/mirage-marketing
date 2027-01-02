@@ -35,11 +35,11 @@ La ubicación sale de una base GeoIP local, así que la comprobación solo habla
 
 ## ¿Cómo asigno proxies a perfiles?
 
-1. En la página Profiles, selecciona los perfiles.
-2. Elige **Assign proxy…**.
-3. Elige un proxy para todos, o varios y **Spread one per profile** para repartirlos por turnos.
+1. En la página **Perfiles**, selecciona los perfiles.
+2. Elige **Asignar proxy…**.
+3. Elige un proxy para todos, o varios y **Repartir uno por perfil** para repartirlos por turnos.
 
-Las plantillas pueden usar **Proxies by tag**: cada perfil nuevo recibe el proxy menos usado con esa etiqueta. La autocomprobación avisa cuando varios perfiles comparten un proxy, porque las cuentas detrás de una IP se pueden vincular.
+Las plantillas pueden usar **Proxies por etiqueta**: cada perfil nuevo recibe el proxy menos usado con esa etiqueta. La autocomprobación avisa cuando varios perfiles comparten un proxy, porque las cuentas detrás de una IP se pueden vincular.
 
 ## ¿Por qué el navegador nunca ve la contraseña del proxy?
 
@@ -51,7 +51,7 @@ Un perfil no arranca en silencio con tu propia conexión. Al iniciar, Mirage da 
 
 ## ¿Cómo sé por dónde salió un perfil la última vez?
 
-Activa la columna **Last exit IP**. Una señal de aviso a su lado significa que el proxy ahora sale por otra dirección, y los sitios que recuerdan la IP de la cuenta verán el cambio en el siguiente inicio.
+Activa la columna **Última IP de salida**. Una señal de aviso a su lado significa que el proxy ahora sale por otra dirección, y los sitios que recuerdan la IP de la cuenta verán el cambio en el siguiente inicio.
 
 ## ¿Puedo gestionar proxies desde un script?
 

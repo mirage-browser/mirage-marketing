@@ -45,7 +45,7 @@ Não. Ela protege os dados no servidor e no caminho. Não protege um dispositivo
 
 ## Como ativo no Mirage?
 
-Abra **Settings › Account**, entre na conta, clique em **Turn on cloud sync**, guarde as 24 palavras, depois selecione os perfis e escolha **More › Make cloud**. Detalhes: [sincronização na nuvem](/features/cloud-sync/) e [acesso da equipe](/features/team-access/).
+Abra **Configurações › Conta**, entre na conta, clique em **Ativar a sincronização na nuvem**, guarde as 24 palavras, depois selecione os perfis e escolha **Mais › Mover para a nuvem**. Detalhes: [sincronização na nuvem](/features/cloud-sync/) e [acesso da equipe](/features/team-access/).
 
 ## De onde vêm esses fatos?
 

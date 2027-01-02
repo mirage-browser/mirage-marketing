@@ -2,6 +2,7 @@
 import { pageHref, localized } from "../lib/seo.js";
 import Base from "../layouts/Base.astro";
 import ContentCta from "./ContentCta.astro";
+import CoreStatus from "./CoreStatus.astro";
 import { CONTENT_UI } from "../i18n/content.js";
 import { BLOG_CLUSTER_IDS, blogCluster, type BlogClusterId } from "../lib/blog.js";
 import { doc, docs } from "../lib/content/load.js";
@@ -100,6 +101,7 @@ const blogGroups: { id: BlogClusterId; items: DocMeta[] }[] =
           </>
         )
       }
+      {collection === "changelog" && <CoreStatus locale={locale} />}
       <ContentCta locale={locale} place={`${collection}-index`} />
     </div>
   </section>

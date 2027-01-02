@@ -20,9 +20,9 @@ La sesión de trabajo, nada más. El compañero abre el perfil y ya tiene la ses
 
 | Rol | Persona típica | Perfiles |
 |---|---|---|
-| Manager | Líder del equipo | Todos, puede gestionar |
-| Member | Gestor de cuentas | Solo los asignados, puede editar |
-| Viewer | Cliente o auditor | Solo los asignados, solo lectura |
+| Gestor | Líder del equipo | Todos, puede gestionar |
+| Miembro | Gestor de cuentas | Solo los asignados, puede editar |
+| Lector | Cliente o auditor | Solo los asignados, solo lectura |
 
 ## ¿Cómo invito a alguien de forma segura?
 

@@ -11,13 +11,13 @@ author: "Mirage Browser"
 
 ## O que acontece criptograficamente quando você remove um membro?
 
-O desligamento começa dentro do espaço de trabalho, não numa mensagem de chat. Quando um Owner ou Admin clica em **Remove** ao lado do prestador na página **Team** do Mirage:
+O desligamento começa dentro do espaço de trabalho, não numa mensagem de chat. Quando um Proprietário ou Administrador clica em **Remover** ao lado do prestador na página **Equipe** do Mirage:
 
 1. A participação dele no espaço e o acesso no servidor terminam imediatamente.
 2. O Mirage rotaciona a chave do espaço de trabalho da equipe e a encapsula novamente apenas para os membros restantes.
 3. Quaisquer edições de perfil, novos cookies ou capturas enviadas após a remoção são criptografadas com a nova chave, então as chaves do dispositivo do prestador desligado não conseguem ler nada salvo depois.
 
-Revogue também convites pendentes não utilizados na aba **Invitations** para que nenhum link antigo continue válido.
+Revogue também convites pendentes não utilizados na aba **Convites** para que nenhum link antigo continue válido.
 
 ## Por que nenhum software consegue apagar dados já descriptografados no dispositivo que sai?
 
@@ -55,7 +55,7 @@ Focar primeiro nos perfis que o prestador realmente abriu evita deixar sessões 
 
 Um bom desligamento começa com uma entrada bem restrita antes que o prestador toque qualquer perfil:
 
-- Atribua papéis **Member** ou **Viewer** restritos exatamente às pastas de cliente de que ele precisa.
+- Atribua papéis **Membro** ou **Leitor** restritos exatamente às pastas de cliente de que ele precisa.
 - Ative restrições de papel que escondam senhas salvas e bloqueiem inicializações automáticas ou via MCP quando só trabalho manual for necessário.
 - Separe perfis sensíveis de cobrança, administração raiz e donos da agência numa pasta dedicada — ou mantenha-os como perfis somente locais fora de espaços compartilhados.
 

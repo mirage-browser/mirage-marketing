@@ -8,12 +8,20 @@ import type { Platform, UseCase } from "../lib/waitlist/types.js";
 import { ES_MAIN, ES_PAGES, ES_STRINGS } from "./es.js";
 import { PT_MAIN, PT_PAGES, PT_STRINGS } from "./pt.js";
 import { UK_EXTRA, UK_PAGES, UK_STRINGS } from "./uk.js";
+import {
+  count,
+  FREE_CLOUD_PROFILES,
+  FREE_PROFILES,
+  PACK_GB,
+  PACK_PROFILES,
+  TRIAL_GB,
+  trialDays,
+} from "./plan-figures.js";
 
 const en = {
   meta: {
     title: "Mirage Browser: antidetect browser with encrypted profiles",
-    description:
-      "Isolated browser profiles for teams and automation. End-to-end encrypted cloud sync, 10 free profiles with every feature, API and MCP for AI agents.",
+    description: `Isolated browser profiles for teams and automation. End-to-end encrypted cloud sync, ${count("en", FREE_PROFILES, { one: "free profile", other: "free profiles" })} with the API and MCP for AI agents.`,
     ogLocale: "en_US",
   },
   nav: {
@@ -37,7 +45,10 @@ const en = {
   hero: {
     badge: "In development · closed alpha soon",
     title: "Antidetect browser for hundreds of profiles. Keys only you hold.",
-    lead: "Mirage Browser is an antidetect browser for teams and automation: isolated profiles on a Firefox-based core, end-to-end encrypted cloud sync, a free plan with 10 profiles and every feature, and an API and MCP server for AI agents from day one.",
+    agentQa:
+      "Your AI agent can help you test your own product. You choose which sites and actions to allow, then check the result in a screenshot.",
+    agentGuide: "How a human-in-the-loop browser agent works",
+    lead: `Mirage Browser is an antidetect browser for teams and automation: isolated profiles on a Firefox-based core, end-to-end encrypted cloud sync, a free plan with ${count("en", FREE_PROFILES, { one: "profile", other: "profiles" })}, and an API and MCP server for AI agents from day one.`,
     primary: "Join the waitlist",
     secondary: "See pricing",
     note: "macOS and Linux first, Windows later. Sign up with just an email.",
@@ -51,7 +62,7 @@ const en = {
       },
       {
         title: "A free plan you can actually work on",
-        text: "10 profiles, 5 of them in the cloud, the API and MCP. You pay for scale, not for basic features.",
+        text: `${count("en", FREE_PROFILES, { one: "profile", other: "profiles" })}, ${FREE_CLOUD_PROFILES} of them in the cloud, the API and MCP. You pay for scale, not for basic features.`,
       },
       {
         title: "Automation from day one",
@@ -66,7 +77,7 @@ const en = {
         text: "Repeat one window's actions across dozens of profiles, built into the browser core rather than bolted on as an extension.",
       },
       {
-        title: "Blackbox session recorder",
+        title: "Black Box session recorder",
         text: "See what happened in a profile after the fact: an encrypted record of pages, clicks and network errors, stored where you choose.",
       },
     ],
@@ -123,9 +134,8 @@ const en = {
   },
   pricing: {
     title: "Pricing",
-    metaDescription:
-      "Mirage Browser plans and limits: a free plan with 10 profiles, Pro with unlimited profiles, Team and Agency, seats, add-ons, payment in crypto.",
-    lead: "Free covers 10 profiles with every feature. You pay only for scale: more profiles, cloud, people and parallel browsers. Prices are preliminary and fixed before the public beta.",
+    metaDescription: `Mirage Browser plans and limits: a free plan with ${count("en", FREE_PROFILES, { one: "profile", other: "profiles" })}, Pro with unlimited profiles, Team and Agency, seats, add-ons, payment in crypto.`,
+    lead: `Free covers ${count("en", FREE_PROFILES, { one: "profile", other: "profiles" })} and everything you need to work alone. You pay for scale: more profiles, cloud, people and parallel browsers. Prices are preliminary and fixed before the public beta.`,
     perMonth: "/ month",
     yearly: "billed yearly",
     onRequest: "On request",
@@ -147,7 +157,7 @@ const en = {
     days: "{n} days",
     yes: "Yes",
     no: "No",
-    trial: "Every new account starts with {days} days of Team, no card required.",
+    trial: `After you confirm your email, turn on Team for ${trialDays("en")} in Settings → Plan and billing: once per address, no card required. During the trial cloud storage is ${TRIAL_GB} GB, as on Pro.`,
     allLimits: "All limits, add-ons and payment",
     addonsTitle: "Add-ons",
     addonsLead: "Add capacity to a paid plan without moving to the next one.",
@@ -155,15 +165,16 @@ const en = {
     addonPrice: "Price",
     addonPlans: "Plans",
     addons: {
-      cloud_profiles_50: "+50 cloud profiles and +5 GB storage",
+      cloud_profiles_50: `+${count("en", PACK_PROFILES, { one: "cloud profile", other: "cloud profiles" })} and +${PACK_GB} GB storage`,
       api_browsers_50: "+50 parallel API/MCP browsers",
       workspace_1: "+1 team workspace",
       seat_1: "+1 seat (a person across all your team workspaces)",
     } satisfies Record<AddonKind, string>,
-    addonCap: "Up to {n} on {plan}: past that the next plan is cheaper.",
+    addonCap: "Up to {n} on {plan}: at {n}, {next} already costs less.",
     limitsTitle: "All limits by plan",
     payForTitle: "What you pay for",
-    payForLead: "Every feature works on every plan, including Free. Paid plans add room to grow.",
+    payForLead:
+      "Free has everything you need to work alone. Paid plans add room to grow, and Team adds people and roles of your own.",
     payFor: [
       {
         title: "Profiles",
@@ -195,7 +206,7 @@ const en = {
     steps: [
       {
         title: "Start free",
-        text: "Every new account gets {trial} days of Team without a card. Then it moves to Free by itself and nothing is charged.",
+        text: "Every new account starts on Free. When you are ready, turn on {trial} days of Team in the app, without a card. When they end, the account goes back to Free by itself and nothing is charged.",
       },
       {
         title: "Choose a plan in the app",
@@ -218,6 +229,23 @@ const en = {
         text: "After the end you keep the plan for {grace} more days. Then the account moves to Free: nothing is deleted at once, and cloud profiles over the new limit stay downloadable for {overlimit} days.",
       },
     ],
+    // Shown instead of the crypto-only steps once card payments open (MIRAGE_CARD_PAYMENTS=1).
+    card: {
+      choose: {
+        title: "Choose a plan in the app",
+        text: "In Settings → Plan and billing pick a plan, add-ons and the period: a month or a year by card, 3 months or a year in crypto. You need a Mirage account with a confirmed email.",
+      },
+      pay: {
+        title: "Pay by card or in crypto",
+        text: "Card payments go through Paddle, which sells the plan as merchant of record: it adds the sales tax or VAT of your country and emails the receipt. Crypto goes through NOWPayments in USDT or another coin and counts once the network confirms it, usually within 30 minutes.",
+      },
+      extend: {
+        title: "Renewal",
+        text: "A plan paid by card renews by itself at the end of each period until you turn renewal off in the app; the Paddle customer portal changes the card and keeps the invoices. A plan paid in crypto renews only from your Mirage balance, if you turn that on; we email you from {reminder} days before it ends.",
+      },
+      refundsText:
+        "A first payment is refunded within 14 days: to the card it came from, or in USDT minus the network fee. Details are in the",
+    },
     payStatus: "Payments open with the public beta. Until then nothing is charged.",
     refunds: "Refund Policy",
     refundsText:
@@ -232,7 +260,7 @@ const en = {
       },
       {
         q: "Which browser engine does Mirage use?",
-        a: "The main core is Firefox-based, built on the open-source Camoufox project, which changes fingerprint values inside the engine rather than with page scripts. A Chromium core built the same way is in development.",
+        a: "The main core is Firefox-based, built on the open-source Camoucat (formerly Camoufox) project, which changes fingerprint values inside the engine rather than with page scripts. A Chromium core built the same way is in development.",
       },
       {
         q: "Can you see what I do in profiles?",
@@ -296,6 +324,12 @@ const en = {
     errors: {
       invalid: "That email address doesn't look right.",
       bot: "The anti-bot check failed. Reload the page and try again.",
+      /** Shown by the form's script instead of `bot`, whose text is for the error page. */
+      check_again: "The anti-bot check failed. Complete it again above the button and resend the form.",
+      check_first:
+        "One more step: complete the anti-bot check above the button. The form will then send itself.",
+      check_blocked:
+        "The anti-bot check could not finish. If it does not repeat by itself, turn off your blocker for this page and reload it, or write to {contact}.",
       mail_failed: "We couldn't send the email. Please try again in a few minutes.",
       not_configured: "The waitlist opens very soon. Please come back in a day or two.",
       network: "Network error. Please try again.",
@@ -335,8 +369,9 @@ const en = {
     title: "Roadmap",
     metaDescription:
       "What we are building in Mirage Browser and what comes next. Vote for the features you need first.",
-    lead: "What we are building now, what comes with the alpha, beta and 1.0, and what we are considering. Vote for what you need first: it changes our order of work.",
+    lead: "What is already built, what we are working on now and what we are considering. The label on each card shows the release it is planned for. Vote for what you need first: it changes our order of work.",
     statuses: {
+      built: "Built",
       in_progress: "In progress",
       planned: "Planned",
       considering: "Considering",
@@ -346,6 +381,8 @@ const en = {
       RoadmapStage,
       string
     >,
+    builtNote:
+      "The work is finished, but there is no public download yet. Each feature opens no later than the release on its label.",
     shippedEmpty: "Nothing here yet: the first features ship with the closed alpha.",
     vote: "Vote",
     voted: "Voted",
@@ -417,18 +454,20 @@ const en = {
   download: {
     betaLead:
       "Mirage Browser is in public beta. Download it free for your system and check the SHA-256 checksum before you install.",
+    stableLead:
+      "Download Mirage Browser free for your system and check the SHA-256 checksum before you install.",
     version: "Version",
     checksums: "SHA-256 checksums of every file",
     yours: "Your system",
     platforms: { windows: "Windows", macos: "macOS", linux: "Linux (x64)", "linux-arm64": "Linux (ARM64)" },
     title: "Download",
     metaDescription:
-      "Mirage Browser for macOS and Linux, Windows later: what you can get now, supported systems and how to verify a build.",
-    lead: "There is nothing to download publicly yet. Mirage Browser is in closed alpha for macOS and Linux: builds go to people from the waitlist by invitation. Windows follows once its build is signed. Public downloads open with the beta.",
+      "Mirage Browser for macOS and Linux, Windows later: when you can get it, supported systems and how to verify a build.",
+    lead: "There is nothing to download publicly yet. Mirage Browser is in development. The closed alpha has not started yet: it opens on macOS and Linux, and people from the waitlist get invitations first. Windows follows once its build is signed. Public downloads open with the beta.",
     systems: "Supported systems",
     systemsList: [
-      "macOS 12 or later (Apple silicon and Intel): alpha by invitation",
-      "Ubuntu 22.04 or later and other modern Linux (x64): alpha by invitation",
+      "macOS 12 or later (Apple silicon and Intel): with the closed alpha",
+      "Ubuntu 22.04 or later and other modern Linux (x64): with the closed alpha",
       "Windows 10 and 11 (x64): later",
     ],
     warningsTitle: "Why your system may warn you",
@@ -458,7 +497,7 @@ const en = {
     lead: "Mirage sends two kinds of data, and you control both in Settings → Privacy. This list is generated from the code that validates every event, so it is always complete.",
     crashTitle: "Error reports: only if you turn them on",
     crashText:
-      "When the app crashes or hits an error, it sends the error type, a stack trace of our own code, the app version, OS and architecture, and a random installation id. Before sending, the app replaces web addresses, file paths in your home folder, IP addresses, proxy credentials, email addresses and long tokens with ***. No crash dumps of memory are sent.",
+      "When the app crashes or hits an error, it sends the error type and message, a stack trace of our own code, the app version, OS and architecture, and a random installation id. Before sending, the app replaces web addresses, file paths in your home folder, IP addresses, proxy credentials, email addresses and long tokens with ***. No crash dumps of memory are sent.",
     analyticsTitle: "Product analytics: only if you agree",
     analyticsText:
       "If you turn analytics on, the app sends the events below in batches with the app version, platform, update channel, plan and the random installation id. Times are rounded down to the hour. Events have no free text and no identifiers of profiles, sites or accounts.",
@@ -515,10 +554,10 @@ const en = {
         "Members who can run the profile",
       ],
       [
-        "Blackbox recordings",
-        "Only if you sync them",
+        "Black Box recordings",
+        "No, they stay on your device",
         "Encrypted on your device",
-        "Members who can view the profile",
+        "Only you, on that device",
       ],
       [
         "Sites you visit, page contents",
@@ -557,7 +596,8 @@ const en = {
     report: "Found a vulnerability? Write to",
   },
   footer: {
-    tagline: "Antidetect browser with end-to-end encrypted profiles.",
+    tagline:
+      "Multi-profile browser for teams: isolated profiles, end-to-end encryption, controlled automation.",
     telegram: "News and chat in Telegram",
     about: "About",
     legal: "Legal",
@@ -603,8 +643,7 @@ export type WaitlistPages = Pick<Strings["pages"], "checkEmail" | "confirm" | "u
 const ru: Strings = {
   meta: {
     title: "Mirage Browser: антидетект-браузер с зашифрованными профилями",
-    description:
-      "Изолированные браузерные профили для команд и автоматизации. Облачная синхронизация со сквозным шифрованием, 10 профилей бесплатно со всеми функциями, API и MCP для ИИ-агентов.",
+    description: `Изолированные браузерные профили для команд и автоматизации. Облачная синхронизация со сквозным шифрованием, ${count("ru", FREE_PROFILES, { one: "профиль", few: "профиля", many: "профилей", other: "профиля" })} бесплатно, API и MCP для ИИ-агентов.`,
     ogLocale: "ru_RU",
   },
   nav: {
@@ -627,7 +666,10 @@ const ru: Strings = {
   hero: {
     badge: "В разработке · скоро закрытая альфа",
     title: "Антидетект-браузер для сотен профилей. Ключи только у вас.",
-    lead: "Mirage Browser — антидетект-браузер для команд и автоматизации: изолированные профили на ядре на базе Firefox, облачная синхронизация со сквозным шифрованием, бесплатный тариф на 10 профилей со всеми функциями, API и MCP-сервер для ИИ-агентов с первого дня.",
+    agentQa:
+      "ИИ-агент помогает тестировать ваш продукт. Вы решаете, какие сайты и действия ему разрешить, а результат проверяете по снимку экрана.",
+    agentGuide: "Как контролировать действия агента в браузере",
+    lead: `Mirage Browser — антидетект-браузер для команд и автоматизации: изолированные профили на ядре на базе Firefox, облачная синхронизация со сквозным шифрованием, бесплатный тариф на ${count("ru", FREE_PROFILES, { one: "профиль", few: "профиля", many: "профилей", other: "профиля" })}, API и MCP-сервер для ИИ-агентов с первого дня.`,
     primary: "Записаться в лист ожидания",
     secondary: "Посмотреть тарифы",
     note: "Сначала macOS и Linux, Windows позже. Для регистрации достаточно почты.",
@@ -641,7 +683,7 @@ const ru: Strings = {
       },
       {
         title: "Бесплатный тариф, на котором можно работать",
-        text: "10 профилей, из них 5 в облаке, API и MCP. Вы платите за масштаб, а не за базовые функции.",
+        text: `${count("ru", FREE_PROFILES, { one: "профиль", few: "профиля", many: "профилей", other: "профиля" })}, из них ${FREE_CLOUD_PROFILES} в облаке, API и MCP. Вы платите за масштаб, а не за базовые функции.`,
       },
       {
         title: "Автоматизация с первого дня",
@@ -713,9 +755,8 @@ const ru: Strings = {
   },
   pricing: {
     title: "Тарифы",
-    metaDescription:
-      "Тарифы и лимиты Mirage Browser: бесплатный тариф на 10 профилей, Pro с профилями без лимита, Team и Agency, места, аддоны, оплата криптовалютой.",
-    lead: "Free — 10 профилей со всеми функциями. Платите только за масштаб: больше профилей, облака, людей и параллельных браузеров. Цены предварительные и фиксируются перед публичной бетой.",
+    metaDescription: `Тарифы и лимиты Mirage Browser: бесплатный тариф на ${count("ru", FREE_PROFILES, { one: "профиль", few: "профиля", many: "профилей", other: "профиля" })}, Pro с профилями без лимита, Team и Agency, места, аддоны, оплата криптовалютой.`,
+    lead: `Free — ${count("ru", FREE_PROFILES, { one: "профиль", few: "профиля", many: "профилей", other: "профиля" })} и всё, что нужно для работы в одиночку. Платите за масштаб: больше профилей, облака, людей и параллельных браузеров. Цены предварительные и фиксируются перед публичной бетой.`,
     perMonth: "/ мес",
     yearly: "при оплате за год",
     onRequest: "По запросу",
@@ -737,7 +778,7 @@ const ru: Strings = {
     days: "{n} дн.",
     yes: "Да",
     no: "Нет",
-    trial: "Каждый новый аккаунт начинает с {days} дней тарифа Team без карты.",
+    trial: `После подтверждения почты Team можно включить на ${trialDays("ru")} в «Настройки → Тариф и оплата»: один раз на адрес, без карты. Облако в пробе — ${TRIAL_GB} ГБ, как на Pro.`,
     allLimits: "Все лимиты, аддоны и оплата",
     addonsTitle: "Аддоны",
     addonsLead: "Добавьте ёмкость к платному тарифу, не переходя на следующий.",
@@ -745,15 +786,16 @@ const ru: Strings = {
     addonPrice: "Цена",
     addonPlans: "Тарифы",
     addons: {
-      cloud_profiles_50: "+50 облачных профилей и +5 ГБ хранилища",
+      cloud_profiles_50: `+${count("ru", PACK_PROFILES, { one: "облачный профиль", few: "облачных профиля", many: "облачных профилей", other: "облачного профиля" })} и +${PACK_GB} ГБ хранилища`,
       api_browsers_50: "+50 параллельных браузеров API/MCP",
       workspace_1: "+1 командное рабочее пространство",
       seat_1: "+1 место (человек во всех ваших командных пространствах)",
     },
-    addonCap: "На {plan} до {n} штук: дальше следующий тариф выгоднее.",
+    addonCap: "На {plan} до {n} штук: при {n} штуках {next} уже дешевле.",
     limitsTitle: "Все лимиты по тарифам",
     payForTitle: "За что вы платите",
-    payForLead: "Все функции работают на всех тарифах, включая Free. Платные тарифы дают место для роста.",
+    payForLead:
+      "На Free есть всё, что нужно для работы в одиночку. Платные тарифы дают место для роста, а с Team появляются коллеги и свои роли.",
     payFor: [
       {
         title: "Профили",
@@ -785,7 +827,7 @@ const ru: Strings = {
     steps: [
       {
         title: "Начните бесплатно",
-        text: "Каждый новый аккаунт получает {trial} дней тарифа Team без карты. Потом он сам переходит на Free, ничего не списывается.",
+        text: "Каждый новый аккаунт начинает с Free. Когда будете готовы, включите {trial} дней тарифа Team в приложении, без карты. Когда они закончатся, аккаунт сам вернётся на Free, ничего не списывается.",
       },
       {
         title: "Выберите тариф в приложении",
@@ -808,6 +850,22 @@ const ru: Strings = {
         text: "После окончания тариф действует ещё {grace} дня. Затем аккаунт переходит на Free: сразу ничего не удаляется, облачные профили сверх нового лимита можно скачать ещё {overlimit} дней.",
       },
     ],
+    card: {
+      choose: {
+        title: "Выберите тариф в приложении",
+        text: "В «Настройки → Тариф и оплата» выберите тариф, аддоны и период: месяц или год картой, 3 месяца или год криптовалютой. Нужен аккаунт Mirage с подтверждённой почтой.",
+      },
+      pay: {
+        title: "Оплатите картой или криптовалютой",
+        text: "Карту принимает Paddle: он продаёт тариф как продавец (merchant of record), добавляет налог с продаж или НДС вашей страны и присылает квитанцию. Криптовалюта идёт через NOWPayments в USDT или другой монете и засчитывается, когда сеть подтвердит платёж, обычно в течение 30 минут.",
+      },
+      extend: {
+        title: "Продление",
+        text: "Тариф, оплаченный картой, продлевается сам в конце каждого периода, пока вы не выключите продление в приложении; в кабинете покупателя Paddle можно сменить карту и скачать счета. Тариф, оплаченный криптовалютой, продлевается только с баланса Mirage, если вы это включили; за {reminder} дней до конца мы начинаем присылать напоминания.",
+      },
+      refundsText:
+        "Первый платёж возвращаем в течение 14 дней: на карту, с которой он пришёл, или в USDT за вычетом комиссии сети. Подробнее — в",
+    },
     payStatus: "Оплата откроется с публичной бетой. До этого ничего не списывается.",
     refunds: "Политике возвратов",
     refundsText: "Первый платёж возвращаем в течение 14 дней, в USDT за вычетом комиссии сети. Подробнее — в",
@@ -821,7 +879,7 @@ const ru: Strings = {
       },
       {
         q: "На каком движке работает Mirage?",
-        a: "На ядре на базе Firefox из открытого проекта Camoufox. Значения отпечатка меняются внутри движка, а не скриптами на странице. Ядро на Chromium, сделанное так же, в разработке.",
+        a: "На ядре на базе Firefox из открытого проекта Camoucat (ранее Camoufox). Значения отпечатка меняются внутри движка, а не скриптами на странице. Ядро на Chromium, сделанное так же, в разработке.",
       },
       {
         q: "Вы видите, что я делаю в профилях?",
@@ -885,6 +943,11 @@ const ru: Strings = {
     errors: {
       invalid: "Похоже, в адресе почты ошибка.",
       bot: "Проверка на бота не прошла. Обновите страницу и попробуйте снова.",
+      check_again: "Проверка на бота не прошла. Пройдите её ещё раз над кнопкой и отправьте форму снова.",
+      check_first:
+        "Остался один шаг: пройдите проверку на бота над кнопкой. После этого форма отправится сама.",
+      check_blocked:
+        "Проверка на бота не завершилась. Если она не повторится сама, отключите блокировщик на этой странице и обновите её или напишите нам: {contact}.",
       mail_failed: "Не получилось отправить письмо. Попробуйте через несколько минут.",
       not_configured: "Лист ожидания откроется совсем скоро. Загляните через день-два.",
       network: "Ошибка сети. Попробуйте ещё раз.",
@@ -924,14 +987,17 @@ const ru: Strings = {
     title: "Роадмап",
     metaDescription:
       "Что мы делаем в Mirage Browser и что будет дальше. Голосуйте за функции, которые нужны вам в первую очередь.",
-    lead: "Что делаем сейчас, что выйдет к альфе, бете и 1.0 и что рассматриваем. Голосуйте за то, что нужно вам раньше: от голосов зависит порядок работы.",
+    lead: "Что уже сделано, над чем работаем сейчас и что рассматриваем. Метка на карточке показывает, к какому выпуску функция запланирована. Голосуйте за то, что нужно вам раньше: от голосов зависит порядок работы.",
     statuses: {
+      built: "Готово",
       in_progress: "В работе",
       planned: "Запланировано",
       considering: "Рассматриваем",
       shipped: "Вышло",
     },
     stages: { alpha: "Альфа", beta: "Бета", v1: "1.0", later: "Позже" },
+    builtNote:
+      "Работа закончена, но открытой загрузки пока нет. Каждая функция откроется не позже выпуска, указанного на метке.",
     shippedEmpty: "Пока пусто: первые функции выйдут с закрытой альфой.",
     vote: "Голосовать",
     voted: "Ваш голос",
@@ -1003,18 +1069,20 @@ const ru: Strings = {
   download: {
     betaLead:
       "Mirage Browser в открытой бете. Скачайте бесплатно для своей системы и сверьте контрольную сумму SHA-256 перед установкой.",
+    stableLead:
+      "Скачайте Mirage Browser бесплатно для своей системы и сверьте контрольную сумму SHA-256 перед установкой.",
     version: "Версия",
     checksums: "Контрольные суммы SHA-256 всех файлов",
     yours: "Ваша система",
     platforms: { windows: "Windows", macos: "macOS", linux: "Linux (x64)", "linux-arm64": "Linux (ARM64)" },
     title: "Скачать",
     metaDescription:
-      "Mirage Browser для macOS и Linux, Windows позже: что доступно сейчас, поддерживаемые системы и как проверить сборку.",
-    lead: "Публично скачать пока нечего. Mirage Browser в закрытой альфе для macOS и Linux: сборки рассылаются по приглашениям из листа ожидания. Windows выйдет, когда её сборка будет подписана. Публичные загрузки откроются с бетой.",
+      "Mirage Browser для macOS и Linux, Windows позже: когда можно будет скачать, поддерживаемые системы и как проверить сборку.",
+    lead: "Публично скачать пока нечего. Mirage Browser в разработке. Закрытая альфа ещё не началась: она откроется для macOS и Linux, первыми приглашения получат люди из листа ожидания. Windows выйдет, когда её сборка будет подписана. Публичные загрузки откроются с бетой.",
     systems: "Поддерживаемые системы",
     systemsList: [
-      "macOS 12 и новее (Apple silicon и Intel): альфа по приглашению",
-      "Ubuntu 22.04 и новее и другие современные Linux (x64): альфа по приглашению",
+      "macOS 12 и новее (Apple silicon и Intel): с закрытой альфой",
+      "Ubuntu 22.04 и новее и другие современные Linux (x64): с закрытой альфой",
       "Windows 10 и 11 (x64): позже",
     ],
     warningsTitle: "Почему система может предупреждать",
@@ -1044,7 +1112,7 @@ const ru: Strings = {
     lead: "Mirage отправляет два вида данных, оба управляются в «Настройки → Приватность». Список сгенерирован из кода, который проверяет каждое событие, поэтому он всегда полный.",
     crashTitle: "Отчёты об ошибках: только если вы их включите",
     crashText:
-      "При падении или ошибке приложение отправляет тип ошибки, стек вызовов нашего кода, версию приложения, ОС и архитектуру и случайный id установки. Перед отправкой адреса сайтов, пути в домашней папке, IP-адреса, логины и пароли прокси, почтовые адреса и длинные токены заменяются на ***. Дампы памяти не отправляются.",
+      "При падении или ошибке приложение отправляет тип и текст ошибки, стек вызовов нашего кода, версию приложения, ОС и архитектуру и случайный id установки. Перед отправкой адреса сайтов, пути в домашней папке, IP-адреса, логины и пароли прокси, почтовые адреса и длинные токены заменяются на ***. Дампы памяти не отправляются.",
     analyticsTitle: "Продуктовая аналитика: только с вашего согласия",
     analyticsText:
       "Если вы включите аналитику, приложение отправляет события ниже пакетами вместе с версией приложения, платформой, каналом обновлений, тарифом и случайным id установки. Время округляется вниз до часа. В событиях нет свободного текста и идентификаторов профилей, сайтов или аккаунтов.",
@@ -1102,9 +1170,9 @@ const ru: Strings = {
       ],
       [
         "Записи «Чёрного ящика»",
-        "Только если вы их синхронизируете",
+        "Нет, они остаются на вашем устройстве",
         "Зашифрованы на вашем устройстве",
-        "Участники с правом просмотра профиля",
+        "Только вы, на этом устройстве",
       ],
       [
         "Посещённые сайты, содержимое страниц",
@@ -1143,7 +1211,8 @@ const ru: Strings = {
     report: "Нашли уязвимость? Напишите на",
   },
   footer: {
-    tagline: "Антидетект-браузер с профилями под сквозным шифрованием.",
+    tagline:
+      "Мультипрофильный браузер для команд: изолированные профили, сквозное шифрование, управляемая автоматизация.",
     telegram: "Новости и чат в Telegram",
     about: "О проекте",
     legal: "Документы",

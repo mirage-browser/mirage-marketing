@@ -2,7 +2,7 @@
 slug: "agencies"
 title: "A browser profile manager for agencies and client teams"
 description: "How an agency keeps each client in a separate browser profile, shares access with the team without sharing passwords, and sees who did what."
-answer: "An agency can keep every client in its own Mirage profile, with separate cookies, proxy and fingerprint, and share profiles with teammates through roles and folders instead of passwords. Cloud profiles are end-to-end encrypted, so Mirage cannot read client sessions. An activity journal shows who opened what. The free plan covers 10 profiles for one person."
+answer: "An agency can keep every client in its own Mirage profile, with separate cookies, proxy and fingerprint, and share profiles with teammates through roles and folders instead of passwords. Cloud profiles are end-to-end encrypted, so Mirage cannot read client sessions. An activity journal shows who opened what. The free plan covers {free.profiles} for one person."
 updated: "2026-12-05"
 ---
 
@@ -20,7 +20,7 @@ Profiles live in a team workspace. A teammate opens a shared profile and is alre
 |---|---|
 | Roles | Decide who can create, edit, launch and share profiles. Flexible roles start on the Team plan |
 | Folders and tags | Group profiles by client or project and give access by folder |
-| Blackbox recorder | An encrypted record of pages, clicks and network errors in a session, if you turn it on |
+| Black Box recorder | An encrypted record of pages, clicks and network errors in a session, if you turn it on |
 
 ## Can Mirage read our clients' sessions?
 
@@ -32,8 +32,8 @@ The synchronizer repeats the actions of one window in the others. Scenarios with
 
 ## What does it cost for a team?
 
-Free and Pro are for one person. Team includes 3 seats, Agency includes 10. An extra seat is $6 a month on Team and $4 on Agency. Prices are preliminary until the public beta. See [pricing](/pricing/) and how this compares with other products on the [comparison page](/compare/).
+Free and Pro are for one person. Team includes {team.members}, Agency includes {agency.members#}. An extra seat is $6 a month on Team and $4 on Agency. Prices are preliminary until the public beta. See [pricing](/pricing/) and how this compares with other products on the [comparison page](/compare/).
 
 ## What should an agency check first?
 
-Your clients' platforms have their own rules about who may access an account and how. Mirage separates and protects sessions. It does not change what those rules allow. Mirage is in closed alpha, so plan a pilot with a few profiles before you move the whole team.
+Your clients' platforms have their own rules about who may access an account and how. Mirage separates and protects sessions. It does not change what those rules allow. Mirage is still in development and its closed alpha has not started yet. When you get an invitation, begin with a few profiles before you move the whole team.

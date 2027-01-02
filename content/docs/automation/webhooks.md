@@ -5,7 +5,7 @@ description: Send profile, agent and scenario events from Mirage to n8n, Make, Z
 
 A webhook is an address Mirage calls when something happens: a profile started, its proxy failed, an agent waits for your approval, a scenario finished. Point it at n8n, Make, Zapier or your own server to post to a chat, update a table or start the next step.
 
-The webhooks on the **This computer** tab are sent by the app on your computer. They carry what you see in Mirage: profile names, folders and tags. They go out while the app is open. Team webhooks are sent by the Mirage server, even when every app is closed; see [Team webhooks](#team-webhooks).
+The webhooks on the **This computer** tab are sent by the app on your computer. They carry what you see in Mirage: profile names, folders and tags. They go out while the app is open. On a [headless runner](/docs/automation/headless/#webhooks) the `mirage-headless webhooks` command sets up the same webhooks. Team webhooks are sent by the Mirage server, even when every app is closed; see [Team webhooks](#team-webhooks).
 
 ## Add a webhook
 
@@ -25,7 +25,7 @@ The webhooks on the **This computer** tab are sent by the app on your computer. 
 | `profile.crashed` | The browser of a profile crashed | `profile`, `reason` |
 | `profile.proxy_failed` | A running profile could not connect through its proxy, or the proxy was taken away | `profile`, `issue`, `failure`: `auth`, `refused`, `timeout`…, `host` |
 | `agent.approval_requested` | An AI agent waits for your approval | `profile`, `approval`: `id`, `client`, `tool`, `action`, `origin`, `classes`, `reason`, `expiresAt` |
-| `scenario.succeeded`, `scenario.failed` | A scenario run ended; a stopped run counts as failed | `profile`, `run`: `id`, `scenarioId`, `scenario` (its name), `state`, `steps`, `error`, `startedAt`, `endedAt`, `batchId` (`null` outside a batch run) |
+| `scenario.succeeded`, `scenario.failed` | A scenario run ended; a stopped run counts as failed | `profile`, `run`: `id`, `scenarioId`, `scenario` (its name), `state`, `steps`, `error`, `startedAt`, `endedAt`, `batchId` (`null` outside a batch run), `aiRestricted` (sites whose rules keep the extracted content from training AI or feeding AI answers; empty when none) |
 
 `profile` is `{ "id", "name", "status", "folder", "tags" }`. An approval never carries the screenshot or the full address of the page: open Mirage to see them and decide.
 
@@ -47,9 +47,13 @@ Each event is a `POST` with JSON:
 
 Headers: `mirage-event` is the type, `mirage-delivery` is the delivery's id, and `mirage-signature` is `t=<unix time>,v1=<signature>`.
 
-Answer with any 2xx code within 10 seconds. Otherwise Mirage sends the same event again, with the same `id`, after 10 seconds, 30 seconds, 2 minutes and so on, for about 24 hours while the app is open. Drop an event whose `id` you have already seen.
+Answer with any 2xx code within 10 seconds. Otherwise Mirage sends the same event again, with the same `id`, after 10 seconds, 30 seconds, 2 minutes and so on, for about 24 hours while the app is open. Drop an event whose `id` you have already seen; the Mirage Trigger node for n8n does it for you ([Connectors](/docs/automation/connectors/)).
 
 ## Check the signature
+
+:::note
+The SDKs and the command line are not published on npm and PyPI yet: see [SDK](/docs/automation/sdk/).
+:::
 
 The signature is HMAC-SHA256 of `t`, a dot and the raw body, with the webhook's secret as the key, in hex. The SDKs check it for you, and refuse a signature older than 5 minutes:
 
@@ -73,7 +77,7 @@ If you manage automation in a team, the **Webhooks** card has a tab for that tea
 
 The server cannot read profile, folder or member names: they are encrypted. So team events carry ids, the type, the time and who did it. Look the names up by id with the [SDK](/docs/automation/sdk/) on a computer with Mirage, or use this computer's webhooks.
 
-The server calls `https://` addresses on the internet only: it refuses private network addresses and does not follow redirects.
+The server calls `https://` addresses on the internet only: it refuses private network addresses and does not follow redirects. A self-hosted server started with `WEBHOOKS_ALLOW_PRIVATE=true` also calls `http://` and addresses in its own network; the webhook dialog then accepts them.
 
 | Event | When | `data` besides `workspaceId` and `actor` |
 |---|---|---|
