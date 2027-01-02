@@ -21,6 +21,7 @@
     "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm audit:check && pnpm build",
     "a11y": "node scripts/a11y.mjs",
     "cwv": "node scripts/cwv.mjs",
+    "har": "node scripts/har-viewer.mjs",
     "vercel:output": "node scripts/vercel-output.mjs",
     "audit:check": "node scripts/audit.mjs"
   },

@@ -49,3 +49,5 @@ A fingerprint lets a site recognize a browser on a later visit even after cookie
 ## How do I check a browser profile?
 
 Open this page inside the profile, with its proxy switched on. The result should describe the device the profile is meant to be: the IP address of the proxy, a time zone and languages that fit that address, and no second public address in WebRTC. Check again after changing the proxy.
+
+This page shows what the browser tells every site. To see what it exchanged with one particular site, save a [HAR file](/blog/what-is-a-har-file/) and open it in our [HAR viewer](/tools/har-viewer/).

@@ -51,6 +51,7 @@ export const INDEXED_PATHS: readonly string[] = [
   "/changelog/",
   ...contentPaths("changelog", docs("changelog")),
   "/check/",
+  ...contentPaths("tools", docs("tools")),
 ];
 
 /** Content sections a partial language carries once it has pages in them. */
