@@ -81,7 +81,7 @@ Las pruebas comparativas de estas herramientas caducan en semanas, porque cambia
 
 ## ¿Se puede conectar Camoufox a Claude por MCP?
 
-Sí. Desde finales de diciembre de 2026 el paquete npm `camoucat` tiene un servidor propio, y hay dos de la comunidad:
+Sí. El paquete npm `camoucat` tiene un servidor propio, y hay dos de la comunidad:
 
 | Servidor | Cómo funciona | Última versión que vimos |
 |---|---|---|

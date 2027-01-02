@@ -81,7 +81,7 @@ Benchmarks of such tools age within weeks, because both sides change. Run your o
 
 ## Can Claude use Camoufox through MCP?
 
-Yes. Since the end of December 2026 the npm package `camoucat` has a server of its own, and there are two from the community:
+Yes. The npm package `camoucat` has a server of its own, and there are two from the community:
 
 | Server | How it works | Last release we saw |
 |---|---|---|
