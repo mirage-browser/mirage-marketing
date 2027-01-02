@@ -49,9 +49,12 @@ Without configuration the build is a preview: legal pages show visible placehold
 | `MIRAGE_CONTACT_EMAIL`, `MIRAGE_PRIVACY_EMAIL`, `MIRAGE_ABUSE_EMAIL` | Mailboxes |
 | `MIRAGE_TURNSTILE_SITE_KEY` | Public Cloudflare Turnstile key |
 | `MIRAGE_UMAMI_SRC`, `MIRAGE_UMAMI_WEBSITE_ID` | Cookieless Umami analytics, optional |
+| `MIRAGE_PADDLE_CLIENT_TOKEN` | Optional public Paddle.js token for `/pay/`. Publishing accepts `live_`, previews accept `test_`. |
 | `MIRAGE_RELEASE_URL` | Public address of the update bucket, optional: the changelog compares the browser core there with stable Firefox (Mozilla's release data), and from the beta stage the download page lists the installers |
 | `MIRAGE_HEADLINE_TEST=1` | Headline test on the home page, optional (see below) |
 | `MIRAGE_DNS_CHECK_ZONE`, `MIRAGE_DNS_CHECK_API` | DNS leak check on `/check/`: the probe zone served by our name server and the Cloud API origin that lists the resolvers it saw; optional, the DNS card is hidden without the zone |
+
+Set `/pay/` as the default payment link in Paddle. With no client token, the page shows instructions for returning to Mirage Browser. To test locally, set the sandbox client token with `MIRAGE_SITE_PUBLISH=0` and open a Paddle sandbox payment link on the development site. Keep the backend API key and webhook secret out of the website configuration.
 
 ### Headline test
 

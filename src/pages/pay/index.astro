@@ -1,0 +1,28 @@
+---
+import MessagePage from "../../components/MessagePage.astro";
+import { STRINGS } from "../../i18n/strings.js";
+import { siteConfig } from "../../lib/site.js";
+
+const { paddle } = siteConfig();
+const en = STRINGS.en.pages.pay;
+const ru = STRINGS.ru.pages.pay;
+---
+<MessagePage locale="en" path="/pay/" title={en.title}>
+  <p data-paddle-token={paddle?.token} data-paddle-environment={paddle?.environment}>
+    {paddle ? en.help : en.unavailable}
+  </p>
+  <p><a href="/support/">{STRINGS.en.pages.billing.support}</a></p>
+  <hr />
+  <div lang="ru">
+    <h2>{ru.title}</h2>
+    <p>{paddle ? ru.help : ru.unavailable}</p>
+    <p><a href="/ru/support/">{STRINGS.ru.pages.billing.support}</a></p>
+  </div>
+</MessagePage>
+
+<script>
+  import { startCheckout } from "../../lib/paddle-checkout.js";
+
+  const config = document.querySelector<HTMLElement>("[data-paddle-token]");
+  if (config) startCheckout(config.dataset, window);
+</script>
